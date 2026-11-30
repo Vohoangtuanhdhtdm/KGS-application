@@ -4,6 +4,8 @@
 > Hạ tầng sẽ được dựng bằng Terraform trong `deploy/terraform/` (đang viết). Các bước dưới đây là
 > **quy trình đích**; tên tệp và lệnh sẽ được cập nhật khớp khi Terraform và workflow hoàn tất.
 > Kiến trúc cũ (CloudFront + S3 + một EC2) đã bỏ — tài khoản bị AWS từ chối quyền dùng CloudFront.
+> Còn phải viết: image **web** (Dockerfile nginx cho `quanly-tai-san`, build với `VITE_API_BASE_URL=/api`,
+> mọi đường dẫn SPA trả về trang vỏ), `docker-compose.prod.yml` 3 container, user data, workflow mới.
 
 Sau khi dựng xong một lần, mỗi lần đẩy mã lên nhánh triển khai là hệ thống tự cập nhật, thay lần
 lượt từng máy sau load balancer, không gián đoạn dịch vụ.
@@ -49,11 +51,15 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
 | IPv4 công khai × 4 (2 ALB, 2 EC2) | $14,60 | $14,60 |
 | RDS `db.t4g.micro` + 20 GB | $21,01 (Single-AZ) | $42,75 (Multi-AZ) |
 | Route 53 hosted zone · ACM | $0,50 | $0,50 |
-| **Tổng** (chưa gồm EBS gốc, log, truyền dữ liệu) | **~$95** | **~$117** |
+| **Tổng theo bảng** | **~$95** | **~$117** |
+| Thực tế (thêm EBS gốc, ECR/S3, log và alarm, truyền dữ liệu) | **~$100** | **~$122** |
 
-> **Credit có hạn ($183 lúc 2026-11-30, chưa đủ 2 tháng chạy liên tục).** Làm trước tiên: Billing →
-> Budgets, tạo budget có cảnh báo qua email. Chỉ dựng hạ tầng khi làm việc hoặc demo; xong thì
-> `terraform destroy` (giữ snapshot RDS) và dựng lại trong khoảng 15 phút khi cần.
+> **Credit có hạn ($183 lúc 2026-11-30, chưa đủ 2 tháng chạy liên tục).** Phần `app/` (VPC, ALB, ASG,
+> RDS) chỉ dựng khi làm việc hoặc demo, xong thì `terraform destroy` (giữ snapshot RDS). Phần
+> `bootstrap/` (hosted zone, ACM, ECR, bucket, Budgets) giữ nguyên, nên dựng lại không phải đụng tới DNS.
+>
+> **Gói Free tự đóng tài khoản** khi hết credit hoặc tròn 6 tháng kể từ ngày mở, tuỳ điều kiện nào
+> đến trước. Cảnh báo Budgets qua email là bắt buộc.
 
 ---
 
@@ -76,6 +82,9 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
    Hoặc dùng **Tools → MobaKeyGen** trong MobaXterm (chọn EdDSA/Ed25519, lưu khoá riêng dạng `.ppk`
    và chép phần *Public key for pasting into OpenSSH authorized_keys*).
 5. Lấy IP công khai hiện tại của bạn để chỉ IP đó được SSH (ví dụ mở `https://checkip.amazonaws.com`).
+6. **Kiểm tra hạn mức vCPU:** Service Quotas → Amazon EC2 → *Running On-Demand Standard (A, C, D, H, I,
+   M, R, T, Z) instances* (`L-1216C47A`). Cần **≥ 4** cho 2 máy `t3.small` (8 nếu muốn ASG lên 4 máy).
+   Tài khoản mới có thể chỉ được 1–5 — thiếu thì bấm *Request increase* (miễn phí) trước khi apply.
 
 ---
 
@@ -83,19 +92,30 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
 
 ### 1 · Dựng hạ tầng bằng Terraform
 
+Terraform chia hai phần (lý do: [`kien-truc-aws.md`](kien-truc-aws.md#terraform-chia-hai-phần)).
+
+**Phần lâu dài — làm một lần:**
+
 ```bash
-cd deploy/terraform
+cd deploy/terraform/bootstrap
 terraform init
-terraform apply -var "domain=<tên-miền>" -var "subdomain=app" \
-  -var "ssh_public_key=$(cat ~/.ssh/kgs-aws.pub)" -var "admin_cidr=<IP của bạn>/32"
+terraform apply -var "domain=<tên-miền>" -var "subdomain=app" -var "budget_email=<email nhận cảnh báo>"
 ```
 
-Terraform tạo VPC 2 AZ, ALB + 2 target group, Auto Scaling group + launch template, RDS, ECR, bucket
-S3 (mô hình ML, state), Route 53 hosted zone + bản ghi alias, chứng chỉ ACM, IAM role (EC2, GitHub OIDC),
-CloudWatch, CloudTrail, SNS và Budgets. Đầu ra in ra **4 nameserver** của hosted zone.
+Tạo bucket state, Route 53 hosted zone, chứng chỉ ACM, ECR, bucket mô hình, role GitHub OIDC và
+Budgets. Đầu ra in ra **4 nameserver** của hosted zone. Chứng chỉ ACM chỉ được cấp sau khi bước 2 có
+hiệu lực (xác thực qua DNS); nếu `apply` chờ ở bước này, làm bước 2 rồi để nó chạy tiếp.
 
-> Chứng chỉ ACM chỉ được cấp sau khi bước 2 có hiệu lực (xác thực qua DNS). Nếu `terraform apply`
-> chờ ở bước xác thực chứng chỉ, làm bước 2 rồi để nó chạy tiếp.
+**Phần dựng/xoá theo nhu cầu:**
+
+```bash
+cd deploy/terraform/app
+terraform init
+terraform apply -var "ssh_public_key=$(cat ~/.ssh/kgs-aws.pub)" -var "admin_cidr=<IP của bạn>/32"
+```
+
+Tạo VPC 2 AZ, security group, ALB + 2 target group, launch template + Auto Scaling group, RDS
+(khôi phục từ snapshot cuối nếu có), bản ghi alias, CloudWatch, CloudTrail và SNS.
 
 ### 2 · Uỷ quyền tên miền con ở PA Việt Nam
 
@@ -110,14 +130,15 @@ nslookup -type=NS app.<tên-miền>
 
 ### 3 · Bí mật trong SSM Parameter Store
 
-Mọi khoá nằm dưới `/kgs/prod/`, đúng tên biến môi trường .NET đọc (dấu `:` viết thành `__`).
+Làm một lần (tham số không bị xoá khi `destroy` phần `app/`). Mọi khoá nằm dưới `/kgs/prod/`, đúng tên
+biến môi trường .NET đọc (dấu `:` viết thành `__`).
 
 ```bash
 put() { aws ssm put-parameter --name "/kgs/prod/$1" --value "$2" \
         --type SecureString --overwrite --region ap-southeast-1; }
 
 put "ConnectionStrings__PostgresDb" \
-    "Host=<endpoint RDS>;Port=5432;Database=kgs;Username=<người dùng chính>;Password=...;SSL Mode=Require;Trust Server Certificate=true"
+    "Host=<endpoint RDS>;Port=5432;Database=kgs;Username=<người dùng chính>;Password=...;SSL Mode=Require"
 put "AppSettings__TokenKey"            "$(openssl rand -base64 48)"
 put "AuthSettings__ClientBaseUrl"      "https://app.<tên-miền>"
 put "Cors__AllowedOrigins__0"          "https://app.<tên-miền>"
@@ -133,12 +154,19 @@ put "SmtpSettings__FromName"           "KGS"
 put "SeedAdmin__Email"                 "..."
 put "SeedAdmin__Password"              "..."
 put "GoogleAuth__ClientId"             "..."
+put "Groq__ApiKey"                     "..."   # trợ lý KiGi; thiếu thì trợ lý trả 503
+put "Gemini__ApiKey"                   "..."   # giọng nói KiGi; thiếu thì ẩn nút micro
+put "Analytics__ViewerHashSalt"        "$(openssl rand -hex 16)"
+put "KGS_MODELS_BUCKET"                "<bucket mô hình, đầu ra bootstrap>"   # fetch-models.sh đọc
 ```
 
 > **Quan trọng:** migration tự chạy `CREATE EXTENSION postgis`, nên chuỗi kết nối phải dùng **người
 > dùng chính** của RDS (có vai trò `rds_superuser`). Người dùng thường làm migration dừng ngay bước đầu.
 >
 > **Mail:** EC2 chặn cổng 25 ra ngoài; dùng cổng 587 hoặc 465 của máy chủ mail PA Việt Nam.
+>
+> **Cấu hình không bí mật** đặt thẳng trong `docker-compose.prod.yml`, không cần đưa vào Parameter Store:
+> `ASPNETCORE_ENVIRONMENT=Production`, `Valuation__BaseUrl=http://ml:8000`, `RunMigrations=true`.
 
 ### 4 · Tải mô hình định giá lên S3
 
@@ -157,10 +185,14 @@ khoá đúng `repo:Vohoangtuanhdhtdm/KGS-application:ref:refs/heads/<nhánh tri�
 |---|---|---|
 | Secret | `AWS_DEPLOY_ROLE_ARN` | ARN role GitHub (đầu ra Terraform) |
 | Secret | `VITE_GOOGLE_CLIENT_ID` | Google OAuth Client ID |
+| Secret | `VITE_MAPBOX_TOKEN` | Mapbox token (thiếu thì bản đồ dùng Leaflet) |
 | Variable | `AWS_REGION` | `ap-southeast-1` |
 | Variable | `ECR_REGISTRY` | đầu ra Terraform |
 | Variable | `ASG_NAME` | đầu ra Terraform |
 | Variable | `APP_DOMAIN` | `app.<tên-miền>` |
+
+`VITE_API_BASE_URL` không cần khai báo: workflow build web với `/api` (cùng tên miền với giao diện,
+nên không phải cấu hình CORS).
 
 ### 6 · Chạy thử
 
@@ -180,9 +212,9 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 
 | Việc | Cách làm |
 |---|---|
-| Bật HA cơ sở dữ liệu | `terraform apply -var "rds_multi_az=true"` — làm **trước** tuần demo (tạo standby tăng tải I/O) |
+| Bật HA cơ sở dữ liệu | Trong `deploy/terraform/app`: `terraform apply -var "rds_multi_az=true"` — làm **trước** tuần demo. Gói Free chưa chắc cho Multi-AZ: thử một lần sớm |
 | Tắt sau demo | `terraform apply -var "rds_multi_az=false"` |
-| Xoá hết khi không dùng | `terraform destroy` (RDS để lại snapshot cuối) |
+| Tắt hạ tầng khi không dùng | Trong `deploy/terraform/app`: `terraform destroy` (RDS để lại snapshot cuối). **Không** destroy `bootstrap/` |
 
 ---
 
@@ -195,12 +227,12 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 | `terraform apply` treo ở chứng chỉ ACM | Bản ghi NS ở PA Việt Nam chưa có hiệu lực |
 | SSH báo *Connection timed out* | IP của bạn đã đổi (mạng gia đình thường đổi IP) → chạy lại `terraform apply` với `admin_cidr` mới |
 | MobaXterm cảnh báo host key đã đổi | ASG vừa thay máy, đây là máy mới — chấp nhận khoá mới |
-| ASG không thêm được máy thứ 3 | Hạn mức vCPU của tài khoản (~5) — xin nâng trong Service Quotas |
+| ASG không dựng đủ máy | Hạn mức vCPU (`L-1216C47A`) thấp hơn số máy × 2 — xin nâng trong Service Quotas |
 | `/api/valuation/model-info` báo `loaded: false` | Bucket mô hình rỗng hoặc thiếu `avm.txt`; chạy lại `fetch-models.sh` |
 | Container `ml` bị giết liên tục | Hết RAM; kiểm tra `free -h`, swap phải được bật trong user data |
 | Migration dừng ở `CREATE EXTENSION postgis` | Chuỗi kết nối không dùng người dùng chính của RDS |
-| Đăng nhập lúc được lúc không | Hai máy không dùng chung khoá ASP.NET Data Protection |
-| Thông báo realtime lúc có lúc không | SignalR thiếu sticky session hoặc thiếu backplane giữa hai máy |
+| Link xác nhận email / đặt lại mật khẩu báo token không hợp lệ | Khoá ASP.NET Data Protection không được lưu chung (phải lưu vào cơ sở dữ liệu) |
+| Thông báo realtime lúc có lúc không | Client SignalR chưa nối thẳng WebSocket (`skipNegotiation`), hoặc thông báo phát từ máy kia khi chưa có backplane |
 
 ## Truy cập máy chủ bằng SSH (MobaXterm)
 

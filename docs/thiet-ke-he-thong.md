@@ -853,20 +853,24 @@ file, ví dụ `tin-dang.$slug.tsx` ↔ `/tin-dang/:slug`).
 
 ### Hình 2.23 — Kiến trúc triển khai AWS (dự kiến)
 
+Sơ đồ chi tiết: `deploy/kien-truc-aws.drawio`; ghi chú thiết kế: `deploy/kien-truc-aws.md`.
+
 ```
-Người dùng ──HTTPS──► CloudFront (một tên miền, HTTPS)
-                         ├── "/" (mặc định) ──► S3: giao diện tĩnh (bản build React)
-                         └── "/api/*" ────────► EC2 t3.small, Docker Compose
-                                                  ├── api  (.NET 8, cổng 8080)
-                                                  └── ml   (FastAPI, cổng 8000)  ◄─HTTP nội bộ─ api
-                                                api ──TCP 5432──► RDS PostgreSQL + PostGIS
+Người dùng ─► Route 53 (app.<tên-miền>) ─alias─► ALB (HTTPS, chứng chỉ ACM) — vùng ap-southeast-1
+                 /api/*, /hubs/*, /health → api        còn lại → web (nginx + bản build React)
+                    ├─► EC2 t3.small · AZ A ─┐  Docker: web + api (.NET 8) + ml (FastAPI, chỉ api gọi)
+                    └─► EC2 t3.small · AZ B ─┘  một Auto Scaling group: min 2, co giãn theo CPU
+                              api ──TCP 5432──► RDS PostgreSQL + PostGIS (private subnet, Multi-AZ khi demo)
+CI/CD: GitHub Actions (OIDC) → ECR → ASG instance refresh (thay lần lượt từng máy)
 ```
 
-**Ý tưởng:** **một tên miền duy nhất** — CloudFront chia đường dẫn: giao diện tĩnh lấy từ S3, `/api/*`
-chuyển về EC2. Lợi ích: không phải cấu hình CORS, chứng chỉ HTTPS đặt một chỗ, giao diện được cache ở CDN.
+**Ý tưởng:** **tính sẵn sàng cao** nhờ hai máy ở hai vùng sẵn sàng (AZ) sau load balancer — một máy
+hoặc một AZ hỏng thì ALB chỉ gửi yêu cầu tới máy còn lại, Auto Scaling group tự dựng máy thay thế.
+**Một tên miền duy nhất** cho cả giao diện và API nên không phải cấu hình CORS; chứng chỉ HTTPS đặt
+một chỗ trên ALB. Không dùng CloudFront vì tài khoản AWS gói Free bị từ chối dịch vụ này.
 
-**Trạng thái:** đây là **kiến trúc dự kiến**. Hạ tầng AWS sẽ dựng ở giai đoạn cuối đồ án; hiện hệ thống
-chạy cục bộ. Cấu hình chi tiết có trong `deploy/README.md` và `deploy/docker-compose.prod.yml`.
+**Trạng thái:** đây là **kiến trúc dự kiến**, dựng ở giai đoạn cuối đồ án bằng Terraform; hiện hệ thống
+chạy cục bộ. Quy trình chi tiết có trong `deploy/README.md`.
 
 ---
 
