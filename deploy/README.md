@@ -5,8 +5,8 @@
 > **quy trình đích**; tên tệp và lệnh sẽ được cập nhật khớp khi Terraform và workflow hoàn tất.
 > Kiến trúc cũ (CloudFront + S3 + một EC2) đã bỏ — tài khoản bị AWS từ chối quyền dùng CloudFront.
 
-Sau khi dựng xong một lần, mỗi lần đẩy mã lên nhánh triển khai là hệ thống tự cập nhật, lần lượt
-từng máy, không gián đoạn dịch vụ.
+Sau khi dựng xong một lần, mỗi lần đẩy mã lên nhánh triển khai là hệ thống tự cập nhật, thay lần
+lượt từng máy sau load balancer, không gián đoạn dịch vụ.
 
 ---
 
@@ -16,22 +16,22 @@ Sơ đồ: [`kien-truc-aws.drawio`](kien-truc-aws.drawio) · Ghi chú thiết k�
 hiện thực: [`kien-truc-aws.md`](kien-truc-aws.md).
 
 ```
-Người dùng ─► Route 53 (app.<tên-miền>, uỷ quyền từ DNS PA Việt Nam)
-                │ multivalue answer: chỉ trả IP của máy khoẻ (health check HTTPS /health)
-                ├─► EC2 #1 · AZ A · Elastic IP ─┐  Docker: Caddy (HTTPS Let's Encrypt)
-                └─► EC2 #2 · AZ B · Elastic IP ─┘          + web (React) + api (.NET) + ml (FastAPI)
-                       mỗi máy một Auto Scaling group (min = max = 1): máy hỏng tự được dựng lại
+Người dùng ─► Route 53 (app.<tên-miền>, uỷ quyền từ DNS PA Việt Nam) ─ alias ─► ALB (HTTPS, chứng chỉ ACM)
+                                                                             │ chỉ gửi tới máy khoẻ
+                       /api/*, /hubs/*, /health → api       còn lại → web   │
+                ┌────────────────────────────────────────────────────────────┤
+                ├─► EC2 #1 · AZ A ─┐  Docker: web (nginx + React) + api (.NET) + ml (FastAPI)
+                └─► EC2 #2 · AZ B ─┘  một Auto Scaling group: min 2, co giãn theo CPU, máy hỏng tự được thay
                        │
                        ▼
                 RDS PostgreSQL + PostGIS (private subnet) · Single-AZ thường ngày, Multi-AZ khi demo
 
-CI/CD: GitHub Actions (OIDC) → test → build image → ECR → SSM Run Command cập nhật máy #1,
-       chờ /health OK → máy #2
+CI/CD: GitHub Actions (OIDC) → test → build image → ECR → ghi tag vào Parameter Store
+       → ASG instance refresh: thay từng máy, chờ ALB báo khoẻ rồi mới thay máy tiếp theo
 ```
 
-**Vì sao không ALB / CloudFront:** tài khoản ở gói Free chưa có lịch sử thanh toán nên AWS từ chối
-CloudFront và chặn load balancer. HA được làm ở tầng DNS. Terraform giữ công tắc `use_alb` để chuyển
-sang ALB khi tài khoản được mở khoá.
+**Vì sao không CloudFront:** AWS từ chối CloudFront vì tài khoản chưa có lịch sử thanh toán. ALB thì
+đã tạo thử thành công (2026-11-30), phí trừ vào credit.
 
 **Mail:** tên miền gốc và mail server vẫn ở PA Việt Nam, không đụng tới. Chỉ thêm bản ghi NS cho
 tên miền con `app`.
@@ -45,13 +45,15 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
 | Hạng mục | Thường ngày | Khi demo |
 |---|---|---|
 | EC2 `t3.small` × 2 | $38,54 | $38,54 |
-| Elastic IP × 2 | $7,30 | $7,30 |
+| ALB + LCU | ~$20,40 | ~$20,40 |
+| IPv4 công khai × 4 (2 ALB, 2 EC2) | $14,60 | $14,60 |
 | RDS `db.t4g.micro` + 20 GB | $21,01 (Single-AZ) | $42,75 (Multi-AZ) |
-| Route 53: hosted zone + 2 health check HTTPS | $3,50 | $3,50 |
-| **Tổng** (chưa gồm EBS gốc, log, truyền dữ liệu) | **~$70** | **~$92** |
+| Route 53 hosted zone · ACM | $0,50 | $0,50 |
+| **Tổng** (chưa gồm EBS gốc, log, truyền dữ liệu) | **~$95** | **~$117** |
 
-> **Làm trước tiên:** Billing → Budgets, tạo budget 20 USD/tháng có cảnh báo qua email. Ngoài thời
-> gian demo có thể xoá hạ tầng bằng `terraform destroy` (giữ snapshot RDS) và dựng lại trong vài phút.
+> **Credit có hạn ($183 lúc 2026-11-30, chưa đủ 2 tháng chạy liên tục).** Làm trước tiên: Billing →
+> Budgets, tạo budget có cảnh báo qua email. Chỉ dựng hạ tầng khi làm việc hoặc demo; xong thì
+> `terraform destroy` (giữ snapshot RDS) và dựng lại trong khoảng 15 phút khi cần.
 
 ---
 
@@ -88,9 +90,12 @@ terraform apply -var "domain=<tên-miền>" -var "subdomain=app" \
   -var "ssh_public_key=$(cat ~/.ssh/kgs-aws.pub)" -var "admin_cidr=<IP của bạn>/32"
 ```
 
-Terraform tạo VPC 2 AZ, hai Auto Scaling group + Elastic IP, RDS, ECR, các bucket S3 (mô hình ML,
-chứng chỉ TLS dùng chung, state), Route 53 hosted zone + health check, IAM role (EC2, GitHub OIDC),
+Terraform tạo VPC 2 AZ, ALB + 2 target group, Auto Scaling group + launch template, RDS, ECR, bucket
+S3 (mô hình ML, state), Route 53 hosted zone + bản ghi alias, chứng chỉ ACM, IAM role (EC2, GitHub OIDC),
 CloudWatch, CloudTrail, SNS và Budgets. Đầu ra in ra **4 nameserver** của hosted zone.
+
+> Chứng chỉ ACM chỉ được cấp sau khi bước 2 có hiệu lực (xác thực qua DNS). Nếu `terraform apply`
+> chờ ở bước xác thực chứng chỉ, làm bước 2 rồi để nó chạy tiếp.
 
 ### 2 · Uỷ quyền tên miền con ở PA Việt Nam
 
@@ -154,12 +159,13 @@ khoá đúng `repo:Vohoangtuanhdhtdm/KGS-application:ref:refs/heads/<nhánh tri�
 | Secret | `VITE_GOOGLE_CLIENT_ID` | Google OAuth Client ID |
 | Variable | `AWS_REGION` | `ap-southeast-1` |
 | Variable | `ECR_REGISTRY` | đầu ra Terraform |
+| Variable | `ASG_NAME` | đầu ra Terraform |
 | Variable | `APP_DOMAIN` | `app.<tên-miền>` |
 
 ### 6 · Chạy thử
 
-Actions → Deploy → Run workflow. Thứ tự đúng: test → build 3 image → đẩy ECR → cập nhật máy #1 → chờ
-`/health` → cập nhật máy #2.
+Actions → Deploy → Run workflow. Thứ tự đúng: test → build 3 image → đẩy ECR → ghi tag vào Parameter
+Store → instance refresh (thay máy #1, chờ ALB báo khoẻ, thay máy #2). Mỗi máy mất khoảng 5 phút.
 
 ```bash
 curl https://app.<tên-miền>/health                       # {"status":"ok"}
@@ -184,47 +190,52 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 
 | Triệu chứng | Nguyên nhân thường gặp |
 |---|---|
-| Health check Route 53 luôn báo hỏng | Chưa đặt *Host name* = `app.<tên-miền>` và bật *SNI* — Caddy không bắt tay TLS với IP trần |
-| Máy dừng ở `/health` khi triển khai | Sai chuỗi kết nối RDS, hoặc nhóm bảo mật RDS chưa cho EC2 vào. SSH vào máy, xem `docker compose logs api` |
+| ALB trả 502 / 503 | Chưa có máy nào khoẻ trong target group. Xem EC2 → Target groups → Targets; SSH vào máy, `docker compose logs api` |
+| Instance refresh dừng / tự huỷ | Máy mới không khoẻ trong grace period: sai chuỗi kết nối RDS, nhóm bảo mật RDS chưa cho EC2 vào, hoặc thiếu tham số trong Parameter Store |
+| `terraform apply` treo ở chứng chỉ ACM | Bản ghi NS ở PA Việt Nam chưa có hiệu lực |
 | SSH báo *Connection timed out* | IP của bạn đã đổi (mạng gia đình thường đổi IP) → chạy lại `terraform apply` với `admin_cidr` mới |
-| MobaXterm cảnh báo host key đã đổi | ASG vừa dựng lại máy (Elastic IP giữ nguyên nhưng máy là máy mới) — chấp nhận khoá mới |
-| Caddy không lấy được chứng chỉ | Uỷ quyền NS ở PA Việt Nam chưa có hiệu lực, hoặc đã chạm giới hạn 5 chứng chỉ / 7 ngày của Let's Encrypt (chứng chỉ phải được lưu chung trên S3) |
-| Máy mới không có Elastic IP | Subnet chưa tự gán IPv4 công khai nên máy không gọi được EC2 API để gắn EIP |
+| MobaXterm cảnh báo host key đã đổi | ASG vừa thay máy, đây là máy mới — chấp nhận khoá mới |
+| ASG không thêm được máy thứ 3 | Hạn mức vCPU của tài khoản (~5) — xin nâng trong Service Quotas |
 | `/api/valuation/model-info` báo `loaded: false` | Bucket mô hình rỗng hoặc thiếu `avm.txt`; chạy lại `fetch-models.sh` |
 | Container `ml` bị giết liên tục | Hết RAM; kiểm tra `free -h`, swap phải được bật trong user data |
 | Migration dừng ở `CREATE EXTENSION postgis` | Chuỗi kết nối không dùng người dùng chính của RDS |
 | Đăng nhập lúc được lúc không | Hai máy không dùng chung khoá ASP.NET Data Protection |
+| Thông báo realtime lúc có lúc không | SignalR thiếu sticky session hoặc thiếu backplane giữa hai máy |
 
 ## Truy cập máy chủ bằng SSH (MobaXterm)
 
-Mỗi máy có Elastic IP cố định (đầu ra Terraform `ec2_public_ips`), nên địa chỉ SSH không đổi kể cả khi
-ASG dựng lại máy.
+Máy do Auto Scaling group dựng nên **IP công khai đổi mỗi khi máy được thay**. Tra IP hiện tại:
+
+```bash
+aws ec2 describe-instances --region ap-southeast-1   --filters "Name=tag:aws:autoscaling:groupName,Values=<tên ASG>" "Name=instance-state-name,Values=running"   --query "Reservations[].Instances[].[Placement.AvailabilityZone,PublicIpAddress]" --output table
+```
 
 MobaXterm → **Session → SSH**:
 
 | Mục | Giá trị |
 |---|---|
-| Remote host | Elastic IP của máy #1 hoặc #2 |
+| Remote host | IP công khai của máy (lệnh trên) |
 | Specify username | `ec2-user` |
 | Port | `22` |
 | Advanced SSH settings → Use private key | `~/.ssh/kgs-aws` (hoặc tệp `.ppk` từ MobaKeyGen) |
 
-Hoặc từ terminal: `ssh -i ~/.ssh/kgs-aws ec2-user@<Elastic IP>`.
+Hoặc từ terminal: `ssh -i ~/.ssh/kgs-aws ec2-user@<IP máy>`.
 
 Trên máy, ứng dụng nằm ở `/opt/kgs`:
 
 ```bash
-cd /opt/kgs && docker compose ps          # trạng thái 4 container
+cd /opt/kgs && docker compose ps          # trạng thái 3 container
 docker compose logs -f api                # log API
 free -h                                   # RAM / swap
 ```
 
 **Bảo mật:** cổng 22 chỉ mở cho IP trong `admin_cidr`, chỉ chấp nhận đăng nhập bằng khoá (tắt mật khẩu
-và root). Không bao giờ đặt `admin_cidr` là `0.0.0.0/0`. Pipeline CI/CD **không** dùng SSH — nó cập
-nhật máy qua SSM Run Command, nên không cần mở cổng 22 cho GitHub.
+và root). Không bao giờ đặt `admin_cidr` là `0.0.0.0/0`. Pipeline CI/CD **không** dùng SSH — nó thay
+máy bằng instance refresh, nên không cần mở cổng 22 cho GitHub. Sửa tay trên một máy sẽ mất khi máy
+bị thay; mọi thay đổi lâu dài phải đi qua mã và pipeline.
 
 ## Quay lui một bản
 
-Mọi ảnh gắn thẻ theo SHA của commit; quay lui là chạy lại workflow triển khai với SHA cũ (hoặc gọi
-`deploy.sh` trên từng máy qua SSM với thẻ cũ). Mã quay lui được, nhưng migration cơ sở dữ liệu thì
+Mọi ảnh gắn thẻ theo SHA của commit; quay lui là chạy lại workflow triển khai với SHA cũ (workflow ghi
+lại tag cũ vào Parameter Store và chạy instance refresh). Mã quay lui được, nhưng migration cơ sở dữ liệu thì
 không — mọi migration nên tương thích ngược.
