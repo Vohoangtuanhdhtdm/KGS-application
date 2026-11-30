@@ -13,6 +13,24 @@ Sơ đồ: [`kien-truc-aws.drawio`](kien-truc-aws.drawio). Vùng `ap-southeast-1
 - **Auto Scaling group làm đúng nghĩa:** một nhóm trải 2 AZ, `min = desired = 2`, `max = 4`, co giãn theo
   CPU trung bình, kiểm tra sức khoẻ bằng health check của ALB (máy ứng dụng hỏng cũng bị thay).
 
+## Phạm vi HA (đã chốt 2026-11-30)
+
+Hệ thống chịu được **hỏng một máy hoặc một AZ** trong vùng Singapore; không có dự phòng liên vùng (DR).
+
+| Tầng | Ngày thường | Khi demo |
+|---|---|---|
+| Route 53, ALB, ECR, S3, Parameter Store | HA (dịch vụ do AWS vận hành nhiều AZ) | HA |
+| EC2 + ASG | HA — ALB bỏ máy hỏng sau ~20 giây, ASG dựng máy thay ~5 phút | HA |
+| RDS | **Single-AZ — điểm lỗi đơn duy nhất** (chấp nhận để tiết kiệm credit) | **Multi-AZ** — chuyển sang standby ~1–2 phút |
+
+Quyết định: chỉ bật Multi-AZ khi demo; thử bật ngay lần dựng đầu tiên để biết gói Free có cho phép.
+Giới hạn đã biết: trong lúc instance refresh chỉ còn 1 máy phục vụ; khi một máy hỏng, máy còn lại gánh
+toàn bộ tải.
+
+**Kiểm chứng khi demo:** (1) terminate một EC2 trong khi `curl` mỗi giây — không lỗi, ASG dựng máy mới;
+(2) RDS *Reboot with failover* — gián đoạn ~1–2 phút rồi tự hồi phục; (3) đẩy một commit trong khi
+`curl` — instance refresh không gây lỗi.
+
 ## Thành phần
 
 | Lớp | Thành phần |
