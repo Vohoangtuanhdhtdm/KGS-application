@@ -65,6 +65,15 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
 
 2. Đăng nhập AWS: `aws configure` (vùng `ap-southeast-1`).
 3. Biết tên miền gốc ở PA Việt Nam và chọn tên miền con cho ứng dụng (mặc định `app.<tên-miền>`).
+4. Tạo cặp khoá SSH trên máy của bạn (khoá riêng không rời máy; Terraform chỉ nhận khoá công khai):
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/kgs-aws -C "kgs-admin"
+   ```
+
+   Hoặc dùng **Tools → MobaKeyGen** trong MobaXterm (chọn EdDSA/Ed25519, lưu khoá riêng dạng `.ppk`
+   và chép phần *Public key for pasting into OpenSSH authorized_keys*).
+5. Lấy IP công khai hiện tại của bạn để chỉ IP đó được SSH (ví dụ mở `https://checkip.amazonaws.com`).
 
 ---
 
@@ -75,7 +84,8 @@ Gói Free trả bằng credit — mọi dịch vụ dưới đây đều trừ v
 ```bash
 cd deploy/terraform
 terraform init
-terraform apply -var "domain=<tên-miền>" -var "subdomain=app"
+terraform apply -var "domain=<tên-miền>" -var "subdomain=app" \
+  -var "ssh_public_key=$(cat ~/.ssh/kgs-aws.pub)" -var "admin_cidr=<IP của bạn>/32"
 ```
 
 Terraform tạo VPC 2 AZ, hai Auto Scaling group + Elastic IP, RDS, ECR, các bucket S3 (mô hình ML,
@@ -175,7 +185,9 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 | Triệu chứng | Nguyên nhân thường gặp |
 |---|---|
 | Health check Route 53 luôn báo hỏng | Chưa đặt *Host name* = `app.<tên-miền>` và bật *SNI* — Caddy không bắt tay TLS với IP trần |
-| Máy dừng ở `/health` khi triển khai | Sai chuỗi kết nối RDS, hoặc nhóm bảo mật RDS chưa cho EC2 vào. Xem `docker compose logs api` qua Session Manager |
+| Máy dừng ở `/health` khi triển khai | Sai chuỗi kết nối RDS, hoặc nhóm bảo mật RDS chưa cho EC2 vào. SSH vào máy, xem `docker compose logs api` |
+| SSH báo *Connection timed out* | IP của bạn đã đổi (mạng gia đình thường đổi IP) → chạy lại `terraform apply` với `admin_cidr` mới |
+| MobaXterm cảnh báo host key đã đổi | ASG vừa dựng lại máy (Elastic IP giữ nguyên nhưng máy là máy mới) — chấp nhận khoá mới |
 | Caddy không lấy được chứng chỉ | Uỷ quyền NS ở PA Việt Nam chưa có hiệu lực, hoặc đã chạm giới hạn 5 chứng chỉ / 7 ngày của Let's Encrypt (chứng chỉ phải được lưu chung trên S3) |
 | Máy mới không có Elastic IP | Subnet chưa tự gán IPv4 công khai nên máy không gọi được EC2 API để gắn EIP |
 | `/api/valuation/model-info` báo `loaded: false` | Bucket mô hình rỗng hoặc thiếu `avm.txt`; chạy lại `fetch-models.sh` |
@@ -183,8 +195,33 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 | Migration dừng ở `CREATE EXTENSION postgis` | Chuỗi kết nối không dùng người dùng chính của RDS |
 | Đăng nhập lúc được lúc không | Hai máy không dùng chung khoá ASP.NET Data Protection |
 
-Không mở cổng 22: vào máy bằng **Session Manager** trong console — không cần khoá SSH, mọi phiên đều
-được ghi lại.
+## Truy cập máy chủ bằng SSH (MobaXterm)
+
+Mỗi máy có Elastic IP cố định (đầu ra Terraform `ec2_public_ips`), nên địa chỉ SSH không đổi kể cả khi
+ASG dựng lại máy.
+
+MobaXterm → **Session → SSH**:
+
+| Mục | Giá trị |
+|---|---|
+| Remote host | Elastic IP của máy #1 hoặc #2 |
+| Specify username | `ec2-user` |
+| Port | `22` |
+| Advanced SSH settings → Use private key | `~/.ssh/kgs-aws` (hoặc tệp `.ppk` từ MobaKeyGen) |
+
+Hoặc từ terminal: `ssh -i ~/.ssh/kgs-aws ec2-user@<Elastic IP>`.
+
+Trên máy, ứng dụng nằm ở `/opt/kgs`:
+
+```bash
+cd /opt/kgs && docker compose ps          # trạng thái 4 container
+docker compose logs -f api                # log API
+free -h                                   # RAM / swap
+```
+
+**Bảo mật:** cổng 22 chỉ mở cho IP trong `admin_cidr`, chỉ chấp nhận đăng nhập bằng khoá (tắt mật khẩu
+và root). Không bao giờ đặt `admin_cidr` là `0.0.0.0/0`. Pipeline CI/CD **không** dùng SSH — nó cập
+nhật máy qua SSM Run Command, nên không cần mở cổng 22 cho GitHub.
 
 ## Quay lui một bản
 

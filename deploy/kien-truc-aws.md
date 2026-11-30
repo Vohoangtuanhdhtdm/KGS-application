@@ -19,7 +19,8 @@ tài khoản được mở khoá.
 | Dữ liệu | RDS PostgreSQL + PostGIS `db.t4g.micro`, private subnet 2 AZ; Single-AZ thường ngày, Multi-AZ khi demo |
 | Lưu trữ | ECR (image web, api, ml) · S3 (mô hình ML, chứng chỉ TLS dùng chung, Terraform state) |
 | CI/CD | GitHub Actions (OIDC) → ECR → SSM Run Command cập nhật ASG A, chờ `/health`, rồi ASG B |
-| Giám sát, bảo mật | CloudWatch, CloudTrail, SNS, SSM Parameter Store + Session Manager, IAM, Budgets |
+| Giám sát, bảo mật | CloudWatch, CloudTrail, SNS, SSM Parameter Store, IAM, Budgets |
+| Quản trị máy | SSH bằng khoá (MobaXterm), cổng 22 chỉ mở cho IP quản trị; CI/CD vẫn dùng SSM Run Command |
 
 ## Những điểm bắt buộc khi hiện thực (từ đợt review)
 
@@ -39,9 +40,14 @@ tài khoản được mở khoá.
 7. **Ứng dụng không giữ trạng thái:** JWT + chia sẻ khoá ASP.NET Data Protection giữa hai máy.
 8. **t3 ở chế độ Standard** (không Unlimited) để tránh phí CPU; 2 GB RAM cho 4 container là chật →
    thêm swap. (`t3.medium` không nằm trong danh sách Free plan.)
-9. **Security group:** EC2 mở 80/443, không SSH; RDS chỉ nhận 5432 từ SG của EC2.
-10. **OIDC GitHub:** trust giới hạn `repo:<owner>/<repo>:ref:refs/heads/<nhánh>`.
-11. Bật Multi-AZ **trước** tuần demo (không gián đoạn nhưng tăng tải I/O khi tạo standby).
+9. **Security group:** EC2 mở 80/443 cho Internet; **22 chỉ cho `admin_cidr`** (IP quản trị /32,
+   không bao giờ `0.0.0.0/0`); RDS chỉ nhận 5432 từ SG của EC2.
+10. **SSH:** cặp khoá ed25519 tạo trên máy quản trị, Terraform chỉ nhận khoá công khai (`aws_key_pair`);
+    sshd tắt `PasswordAuthentication` và `PermitRootLogin`. SSM agent vẫn giữ vì CI/CD dùng Run Command
+    (GitHub Actions không SSH vào máy — nếu làm vậy phải mở 22 cho cả dải IP của GitHub).
+    Khi ASG dựng máy mới, host key đổi → MobaXterm sẽ cảnh báo; chấp nhận khoá mới là đúng.
+11. **OIDC GitHub:** trust giới hạn `repo:<owner>/<repo>:ref:refs/heads/<nhánh>`.
+12. Bật Multi-AZ **trước** tuần demo (không gián đoạn nhưng tăng tải I/O khi tạo standby).
 
 ## Chi phí (giá niêm yết ap-southeast-1, 730 giờ/tháng)
 
