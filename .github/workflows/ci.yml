@@ -3,8 +3,8 @@
 # Ba thành phần chạy SONG SONG và độc lập: hỏng phần định giá thì vẫn phải thấy ngay kết
 # quả của API và giao diện, thay vì phải sửa lần lượt từng cái rồi chờ lại từ đầu.
 #
-# Quy trình này KHÔNG triển khai gì cả. Việc đó nằm ở deploy.yml và chỉ chạy sau khi mã đã
-# vào main.
+# Quy trình này KHÔNG triển khai gì cả. deploy.yml gọi lại nó (workflow_call) làm cổng chặn:
+# kiểm thử hỏng thì không có ảnh nào được dựng.
 
 name: CI
 
@@ -12,6 +12,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 
 # Đẩy liên tiếp lên cùng một nhánh thì huỷ lượt chạy cũ: không ai đọc kết quả của một bản
 # đã bị thay thế, mà nó vẫn ăn hết số phút chạy của tài khoản.
@@ -99,3 +100,49 @@ jobs:
       # tên hành chính và logic dự báo — nên chạy được trên máy chạy CI trống trơn.
       - name: Chạy kiểm thử
         run: pytest -q
+
+  infra:
+    name: Hạ tầng · Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Định dạng
+        run: terraform fmt -recursive -check deploy/terraform
+
+      # -backend=false: chỉ kiểm cú pháp và tham chiếu, không cần quyền AWS nào.
+      - name: Kiểm tra cấu hình
+        run: |
+          for d in bootstrap app; do
+            terraform -chdir=deploy/terraform/$d init -backend=false -input=false
+            terraform -chdir=deploy/terraform/$d validate
+          done
+
+  web-image:
+    name: Ảnh web · nginx
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Dựng thử (không đẩy) rồi chạy container, gọi một route SPA: nginx phải trả trang vỏ
+      # chứ không phải 404 — lỗi cấu hình try_files chỉ lộ ra ở đây, không lộ lúc npm build.
+      - name: Dựng ảnh
+        uses: docker/build-push-action@v6
+        with:
+          context: quanly-tai-san
+          load: true
+          tags: kgs-web:ci
+          build-args: VITE_API_BASE_URL=/api
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+
+      - name: Chạy thử
+        run: |
+          docker run -d --name web -p 8088:80 kgs-web:ci
+          for i in $(seq 1 15); do curl -fsS -o /dev/null http://localhost:8088/ && break; sleep 1; done
+          curl -fsS http://localhost:8088/tin-dang | grep -qi "<html" && echo "Route SPA trả trang vỏ: OK"
+          curl -fsSI http://localhost:8088/ | grep -i "cache-control"

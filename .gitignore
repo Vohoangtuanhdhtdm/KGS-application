@@ -42,3 +42,12 @@ ml-service/.venv/
 *.user
 .DS_Store
 **/.claude/worktrees/
+
+# ---------------------------------------------------------------------------
+# Terraform — state chứa mật khẩu RDS, không bao giờ đưa vào kho mã
+# ---------------------------------------------------------------------------
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example

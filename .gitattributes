@@ -10,6 +10,8 @@
 Dockerfile  text eol=lf
 *.yml       text eol=lf
 *.yaml      text eol=lf
+*.tftpl     text eol=lf
+nginx.conf  text eol=lf
 
 # Hiện vật nhị phân — git không được chạm vào nội dung.
 *.parquet   binary

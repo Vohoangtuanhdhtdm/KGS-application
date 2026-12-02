@@ -16,15 +16,8 @@ BUCKET="${KGS_MODELS_BUCKET:-}"
 DEST=/opt/kgs/models
 
 if [[ -z "${BUCKET}" ]]; then
-  # Đọc từ .env nếu biến chưa được đặt sẵn trong môi trường.
-  if [[ -f /opt/kgs/.env ]]; then
-    BUCKET="$(grep -E '^KGS_MODELS_BUCKET=' /opt/kgs/.env | cut -d= -f2- || true)"
-  fi
-fi
-
-if [[ -z "${BUCKET}" ]]; then
-  echo "LỖI: chưa có KGS_MODELS_BUCKET. Đặt tham số /kgs/prod/KGS_MODELS_BUCKET trong" \
-       "SSM Parameter Store." >&2
+  # start.sh truyền biến này từ ARTIFACTS_BUCKET trong /etc/kgs.env (Terraform ghi vào user data).
+  echo "LỖI: chưa có KGS_MODELS_BUCKET. Chạy qua start.sh, hoặc đặt biến này bằng tay." >&2
   exit 1
 fi
 

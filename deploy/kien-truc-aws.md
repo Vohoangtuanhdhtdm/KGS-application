@@ -51,55 +51,57 @@ toàn bộ tải.
 
 | Phần | Gồm | Vòng đời |
 |---|---|---|
-| `deploy/terraform/bootstrap/` | bucket state, Route 53 hosted zone, chứng chỉ ACM, ECR (có lifecycle policy), bucket mô hình, role GitHub OIDC, Budgets | Dựng **một lần**, giữ suốt dự án (vài đô mỗi tháng) |
-| `deploy/terraform/app/` | VPC, security group, ALB, launch template + ASG, RDS (khôi phục từ snapshot nếu có), bản ghi alias | `apply` khi làm việc / demo, `destroy` khi xong |
+| `deploy/terraform/bootstrap/` | bucket state, Route 53 hosted zone, chứng chỉ ACM, ECR (có lifecycle policy), bucket hiện vật (mô hình + script máy chủ), tham số tag ảnh, role GitHub OIDC, CloudTrail, Budgets | Dựng **một lần**, giữ suốt dự án (vài đô mỗi tháng) |
+| `deploy/terraform/app/` | VPC, security group, ALB, launch template + ASG, RDS (khôi phục từ snapshot nếu có), chuỗi kết nối trong Parameter Store, bản ghi alias, CloudWatch Logs + alarm, SNS | `apply` khi làm việc / demo, `destroy` khi xong |
 
 Nếu hosted zone nằm chung với phần bị `destroy`, mỗi lần dựng lại sẽ ra **4 nameserver mới** — phải sửa
 lại NS ở PA Việt Nam, chờ lan truyền và xác thực lại ACM.
 
 ## Những điểm bắt buộc khi hiện thực
 
-1. **Không NAT Gateway** (~$43/tháng): EC2 ở public subnet có IPv4 công khai để kéo image và gọi API
+Đánh dấu ✅ là đã hiện thực trong mã (Terraform, `deploy/`, code ứng dụng).
+
+1. ✅ **Không NAT Gateway** (~$43/tháng): EC2 ở public subnet có IPv4 công khai để kéo image và gọi API
    bên ngoài, nhưng security group chỉ nhận 80/8080 **từ security group của ALB**, nên Internet không
    gọi thẳng vào máy được. (Điều này cũng là lý do an toàn khi `Program.cs` tin mọi `X-Forwarded-*`.)
-2. **Security group:** ALB mở 80/443 cho Internet; EC2 nhận 80/8080 từ SG ALB và **22 chỉ từ
+2. ✅ **Security group:** ALB mở 80/443 cho Internet; EC2 nhận 80/8080 từ SG ALB và **22 chỉ từ
    `admin_cidr`** (IP /32, không bao giờ `0.0.0.0/0`); RDS chỉ nhận 5432 từ SG EC2.
-3. **Health check:** target group api kiểm `/health` (`Program.cs`), web kiểm `/`; chu kỳ 10 giây,
+3. ✅ **Health check:** target group api kiểm `/health` (`Program.cs`), web kiểm `/`; chu kỳ 10 giây,
    2 lần lỗi là loại. ASG dùng `health_check_type = "ELB"`, grace period ~300 giây (máy mới cần kéo
    image và mô hình).
-4. **Khởi động lần đầu chỉ một máy làm:** EF Core 8 không tự khoá khi migrate, và ngay sau migrate là
+4. ✅ **Khởi động lần đầu chỉ một máy làm:** EF Core 8 không tự khoá khi migrate, và ngay sau migrate là
    seed vai trò/admin và backfill địa chỉ. Bọc **cả migrate + seed + backfill** trong một
    `pg_advisory_lock` (giữ trên cùng một kết nối).
-5. **Khoá ASP.NET Data Protection dùng chung:** hiện `AddDataProtection()` không lưu khoá ra ngoài, nên
+5. ✅ **Khoá ASP.NET Data Protection dùng chung:** mặc định `AddDataProtection()` không lưu khoá ra ngoài, nên
    khoá mất mỗi lần container được tạo lại. Đăng nhập không bị ảnh hưởng (JWT ký bằng `TokenKey`,
    refresh token trong DB), nhưng **link xác nhận email / đặt lại mật khẩu** tạo ở máy này sẽ báo
    "token không hợp lệ" ở máy kia hoặc sau mỗi lần thay máy. Sửa: `PersistKeysToDbContext` +
    `SetApplicationName("kgs")`.
-6. **SignalR qua nhiều máy:** cho client nối thẳng WebSocket (`skipNegotiation: true`,
+6. ✅ (nối thẳng WebSocket; backplane chưa làm) **SignalR qua nhiều máy:** cho client nối thẳng WebSocket (`skipNegotiation: true`,
    `transport: WebSockets` trong `src/lib/realtime.tsx`) để khỏi cần sticky session. Một thông báo phát
    từ máy A **không tới** người dùng nối vào máy B; cần backplane (ElastiCache Valkey ~$14/tháng,
    Redis ~$17,5/tháng) hoặc chấp nhận — client đã tự làm mới dữ liệu khi kết nối lại. Quyết định khi
    hiện thực.
-7. **Instance refresh:** `MinHealthyPercentage = 50`, giữ `MaxHealthyPercentage` mặc định 100 (tắt một
+7. ✅ **Instance refresh:** `MinHealthyPercentage = 50`, giữ `MaxHealthyPercentage` mặc định 100 (tắt một
    rồi mới dựng một → không vượt hạn mức vCPU; trong lúc thay chỉ còn 1 máy phục vụ). Không bật
    `SkipMatching`, vì launch template không đổi — chỉ tag trong Parameter Store đổi.
 8. **Hạn mức vCPU:** tuỳ tài khoản, tài khoản mới có thể chỉ 1–5 vCPU. **Kiểm tra trước khi apply**:
    Service Quotas → EC2 → *Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances*
    (`L-1216C47A`). Cần ≥ 4 cho 2 máy `t3.small`, 8 cho `max = 4`; xin nâng miễn phí.
-9. **t3 ở chế độ Standard** (không Unlimited) để tránh phí CPU; 2 GB RAM cho 3 container là chật →
+9. ✅ **t3 ở chế độ Standard** (không Unlimited) để tránh phí CPU; 2 GB RAM cho 3 container là chật →
    thêm swap. Nếu vẫn thiếu RAM: `c7i-flex.large` (4 GB) cũng nằm trong danh sách Free plan, giá cao hơn.
-10. **IMDSv2** bắt buộc, hop limit 1 (chỉ máy chủ gọi AWS API, container không gọi). Instance role chỉ
+10. ✅ **IMDSv2** bắt buộc, hop limit 1 (chỉ máy chủ gọi AWS API, container không gọi). Instance role chỉ
     đọc ECR, đọc `/kgs/prod/*`, đọc bucket mô hình.
-11. **SSH:** cặp khoá ed25519 tạo trên máy quản trị, Terraform chỉ nhận khoá công khai (`aws_key_pair`);
+11. ✅ **SSH:** cặp khoá ed25519 tạo trên máy quản trị, Terraform chỉ nhận khoá công khai (`aws_key_pair`);
     sshd tắt `PasswordAuthentication` và `PermitRootLogin`. Máy do ASG dựng nên **IP công khai đổi**
     mỗi lần thay máy — tra IP hiện tại bằng lệnh trong README; host key cũng đổi.
-12. **OIDC GitHub:** audience `sts.amazonaws.com`, trust giới hạn
+12. ✅ **OIDC GitHub:** audience `sts.amazonaws.com`, trust giới hạn
     `repo:<owner>/<repo>:ref:refs/heads/<nhánh>` (nếu job dùng `environment:` thì subject thành
     `repo:<owner>/<repo>:environment:<tên>`); quyền chỉ gồm đẩy ECR, ghi tham số tag image, gọi
     `autoscaling:StartInstanceRefresh` / `Describe*`.
 13. **Multi-AZ trên gói Free chưa được kiểm chứng** (tài liệu AWS không nói rõ). Thử bật một lần trước
     tuần demo; Terraform cần `apply_immediately = true`, nếu không sẽ chờ cửa sổ bảo trì.
-14. **Ghi chú khi có 2 máy:** giới hạn tần suất (rate limiter) đang nằm trong bộ nhớ từng máy nên hạn
+14. ✅ (đọc IP thật; rate limiter vẫn theo từng máy) **Ghi chú khi có 2 máy:** giới hạn tần suất (rate limiter) đang nằm trong bộ nhớ từng máy nên hạn
     mức thực tế gấp đôi; `AccountController` và `ListingViewTracker` đọc thẳng `X-Forwarded-For` (khách
     giả được) — nên dùng `HttpContext.Connection.RemoteIpAddress` đã được `UseForwardedHeaders` xử lý.
 
