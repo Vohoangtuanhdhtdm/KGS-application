@@ -95,16 +95,11 @@ namespace kgs_api.Services
         {
             var salt = _config["Analytics:ViewerHashSalt"] ?? "kgs-default-viewer-salt";
 
-            // X-Forwarded-For trước, RemoteIpAddress sau. Đứng sau reverse proxy mà chỉ đọc
-            // RemoteIpAddress thì MỌI khách vãng lai đều mang cùng một IP (của proxy) và
-            // gộp lại thành đúng một lượt xem mỗi ngày cho cả nền tảng.
-            //
-            // Header này giả mạo được, nhưng hậu quả tệ nhất là ai đó tự thổi phồng lượt xem
-            // tin của chính mình — việc họ vốn đã làm được bằng cách đổi mạng.
-            var forwarded = ctx.Request.Headers["X-Forwarded-For"].FirstOrDefault();
-            var ip = !string.IsNullOrWhiteSpace(forwarded)
-                ? forwarded.Split(',')[0].Trim()
-                : ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+            // Sau load balancer, UseForwardedHeaders (Program.cs) đã thay RemoteIpAddress bằng IP
+            // thật của người dùng — địa chỉ ALB gắn vào CUỐI X-Forwarded-For. Không đọc thẳng
+            // phần tử đầu của header: phần đó do khách tự điền, ai cũng thổi phồng lượt xem được
+            // bằng cách đổi header mỗi lần gọi.
+            var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
             var ua = ctx.Request.Headers.UserAgent.ToString();
 

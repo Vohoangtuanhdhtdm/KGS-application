@@ -59,7 +59,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Sau reverse proxy (nginx trên EC2, CloudFront phía trước), request tới Kestrel là HTTP
+// Sau load balancer (ALB trên AWS), request tới Kestrel là HTTP
 // thuần và mang IP của proxy chứ không phải của người dùng. Không đọc X-Forwarded-* thì ba
 // thứ hỏng cùng lúc: chuyển hướng HTTPS quay vòng, liên kết tuyệt đối sinh ra "http://",
 // và bộ giới hạn tốc độ gom mọi người dùng vào đúng một ngăn theo IP của proxy.
@@ -67,14 +67,16 @@ var forwarded = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
 };
-// Mặc định ASP.NET chỉ tin proxy ở loopback. Trong Docker, nginx nằm ở container khác nên
-// địa chỉ của nó không phải loopback — không xoá hai danh sách này thì header bị bỏ qua
-// hoàn toàn, lặng lẽ, và triệu chứng chỉ hiện ra dưới dạng vòng lặp chuyển hướng.
+// Mặc định ASP.NET chỉ tin proxy ở loopback, còn địa chỉ của ALB thì đổi liên tục — không xoá
+// hai danh sách này thì header bị bỏ qua hoàn toàn, lặng lẽ. Tin mọi nguồn là an toàn vì
+// security group của máy chỉ nhận cổng 8080 từ ALB (deploy/terraform/app/network.tf).
+// ForwardLimit mặc định 1: lấy địa chỉ CUỐI của X-Forwarded-For — địa chỉ ALB gắn vào —
+// chứ không phải phần đầu mà khách tự điền được.
 forwarded.KnownNetworks.Clear();
 forwarded.KnownProxies.Clear();
 app.UseForwardedHeaders(forwarded);
 
-// Trong container, TLS kết thúc ở nginx/CloudFront; Kestrel không có chứng chỉ nào để
+// Trong container, TLS kết thúc ở ALB; Kestrel không có chứng chỉ nào để
 // chuyển hướng sang, nên bật chuyển hướng HTTPS ở đây chỉ tạo ra vòng lặp vô hạn. Biến
 // DOTNET_RUNNING_IN_CONTAINER do chính ảnh nền của Microsoft đặt sẵn.
 if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") != "true")
@@ -87,7 +89,7 @@ if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") != "true")
 app.UseMiddleware<DomainExceptionMiddleware>();
 
 // Origin đọc từ cấu hình — hard-code localhost:8081 sẽ chặn đứng frontend sau khi
-// deploy lên AWS/CloudFront. Xem appsettings.json > Cors:AllowedOrigins.
+// deploy lên AWS. Xem appsettings.json > Cors:AllowedOrigins.
 var allowedOrigins = builder.Configuration
     .GetSection("Cors:AllowedOrigins").Get<string[]>()
     ?? new[] { "http://localhost:8081" };
@@ -112,25 +114,26 @@ using (var scope = app.Services.CreateScope())
 {
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
-    // Áp migration khi được bật TƯỜNG MINH qua RunMigrations=true.
-    //
-    // Không bật mặc định vì nó chỉ an toàn khi có đúng một tiến trình: nhân bản lên hai
-    // container mà cùng chạy migration lúc khởi động thì hai tiến trình cùng sửa schema.
-    // Ở quy mô một máy EC2 như hiện tại, đây là cách triển khai gọn nhất — schema luôn khớp
-    // với mã vừa deploy, không cần một bước thủ công mà ai đó sẽ quên.
-    //
-    // Phải chạy TRƯỚC seed: SeedRolesAndAdminAsync ghi vào bảng Identity, mà những bảng đó
-    // chỉ tồn tại sau khi migration chạy xong.
-    if (builder.Configuration.GetValue("RunMigrations", false))
+    // Migration + seed + backfill chạy trong một khoá advisory của PostgreSQL: trên AWS có
+    // hai máy khởi động cùng lúc, và EF Core 8 không tự khoá khi migrate. Xem StartupLock.
+    var startupDb = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await StartupLock.RunExclusiveAsync(startupDb, logger, async () =>
     {
-        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        logger.LogInformation("Đang áp migration cơ sở dữ liệu…");
-        await db.Database.MigrateAsync();
-        logger.LogInformation("Đã áp xong migration.");
-    }
+        // Áp migration khi được bật TƯỜNG MINH qua RunMigrations=true (bản production bật
+        // trong docker-compose.prod.yml) — schema luôn khớp với mã vừa deploy.
+        //
+        // Phải chạy TRƯỚC seed: SeedRolesAndAdminAsync ghi vào bảng Identity, mà những bảng đó
+        // chỉ tồn tại sau khi migration chạy xong.
+        if (builder.Configuration.GetValue("RunMigrations", false))
+        {
+            logger.LogInformation("Đang áp migration cơ sở dữ liệu…");
+            await startupDb.Database.MigrateAsync();
+            logger.LogInformation("Đã áp xong migration.");
+        }
 
-    await DbInitializer.SeedRolesAndAdminAsync(app.Services, builder.Configuration, logger);
-    await DbInitializer.BackfillNewAddressesAsync(app.Services, logger);
+        await DbInitializer.SeedRolesAndAdminAsync(app.Services, builder.Configuration, logger);
+        await DbInitializer.BackfillNewAddressesAsync(app.Services, logger);
+    });
 
     var recurringJobs = scope.ServiceProvider.GetRequiredService<IRecurringJobManager>();
     recurringJobs.AddOrUpdate<RefreshTokenCleanupJob>(

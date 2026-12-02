@@ -28,7 +28,7 @@
   "AuthSettings": {
     "AccessTokenMinutes": 60,
     "RefreshTokenDays": 7,
-    "//": "Gốc của giao diện — dùng để dựng liên kết trong email. Trên AWS là tên miền CloudFront.",
+    "//": "Gốc của giao diện — dùng để dựng liên kết trong email. Trên AWS là https://app.<tên-miền>.",
     "ClientBaseUrl": "http://localhost:8081",
     "RequireConfirmedEmail": false
   },
@@ -54,7 +54,7 @@
   },
 
   "Cors": {
-    "//": "Trên AWS, giao diện và API chung một tên miền CloudFront nên danh sách này rỗng cũng được.",
+    "//": "Trên AWS, giao diện và API chung một tên miền (sau ALB) nên danh sách này rỗng cũng được.",
     "AllowedOrigins": ["http://localhost:8081"]
   },
 

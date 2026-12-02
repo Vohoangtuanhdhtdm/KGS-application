@@ -4,7 +4,7 @@
 #     docker build -f kgs-api/Dockerfile -t kgs-api ./kgs-api
 #
 # Khác với bản Visual Studio sinh ra ban đầu, bản này:
-#   • chỉ mở một cổng HTTP (8080) — TLS kết thúc ở nginx/CloudFront, container không giữ
+#   • chỉ mở một cổng HTTP (8080) — TLS kết thúc ở ALB, container không giữ
 #     chứng chỉ nào;
 #   • có HEALTHCHECK để docker compose biết khi nào API thực sự phục vụ được;
 #   • chép đúng .csproj trước khi restore, nên sửa mã nguồn không kéo theo restore lại.
