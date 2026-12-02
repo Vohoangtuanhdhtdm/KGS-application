@@ -104,6 +104,13 @@ resource "aws_launch_template" "app" {
   vpc_security_group_ids = [aws_security_group.app.id]
   update_default_version = true
 
+  # Không theo AMI mới nhất ở mỗi lần plan: AWS ra AMI mới là mọi lần apply (kể cả chỉ để bật
+  # Multi-AZ) đều đổi launch template và tự thay cả hai máy, có thể đụng lượt triển khai của CI.
+  # Muốn cập nhật AMI: terraform apply -replace=aws_launch_template.app
+  lifecycle {
+    ignore_changes = [image_id]
+  }
+
   iam_instance_profile { arn = aws_iam_instance_profile.app.arn }
 
   # Standard: không trả thêm phí khi dùng quá CPU tích luỹ (Unlimited thì có).
@@ -163,14 +170,22 @@ resource "aws_autoscaling_group" "app" {
     }
   }
 
-  # Chờ máy khoẻ sau ALB trước khi coi apply là xong.
-  wait_for_elb_capacity = var.asg_min
+  # Chờ máy khoẻ sau ALB trước khi coi apply là xong. Lần đầu máy phải cài Docker, tạo swap,
+  # kéo 3 ảnh, tải mô hình và migrate cơ sở dữ liệu trống — 10 phút mặc định là không đủ.
+  wait_for_elb_capacity     = var.asg_min
+  wait_for_capacity_timeout = "25m"
 
   lifecycle {
     ignore_changes = [desired_capacity] # chính sách co giãn tự đổi số này
   }
 
-  depends_on = [aws_s3_object.deploy]
+  # Máy chỉ được dựng khi mọi thứ start.sh cần đã có: script trên S3, chuỗi kết nối (tức RDS
+  # đã xong — mất 5–15 phút) và tuyến ra Internet (thiếu thì dnf/ECR đều hỏng).
+  depends_on = [
+    aws_s3_object.deploy,
+    aws_ssm_parameter.connection_string,
+    aws_route_table_association.public,
+  ]
 }
 
 # Co giãn theo CPU trung bình của nhóm.

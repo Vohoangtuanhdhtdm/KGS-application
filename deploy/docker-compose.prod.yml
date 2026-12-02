@@ -10,7 +10,8 @@
 # Không có PostgreSQL ở đây: cơ sở dữ liệu nằm ở RDS.
 #
 # Biến ${...} lấy từ tệp .env cạnh tệp này (start.sh sinh ra: tên ảnh theo SHA, vùng, log
-# group). Bí mật nằm riêng ở app.env để compose không nội suy ký tự "$" trong mật khẩu.
+# group). Bí mật nằm riêng ở app.env, mỗi giá trị bọc nháy đơn để compose đọc nguyên văn
+# (không nội suy "$", không cắt " #" trong mật khẩu) — xem start.sh.
 
 name: kgs
 

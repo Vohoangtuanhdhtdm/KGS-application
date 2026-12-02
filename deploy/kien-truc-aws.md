@@ -67,7 +67,7 @@ lại NS ở PA Việt Nam, chờ lan truyền và xác thực lại ACM.
 2. ✅ **Security group:** ALB mở 80/443 cho Internet; EC2 nhận 80/8080 từ SG ALB và **22 chỉ từ
    `admin_cidr`** (IP /32, không bao giờ `0.0.0.0/0`); RDS chỉ nhận 5432 từ SG EC2.
 3. ✅ **Health check:** target group api kiểm `/health` (`Program.cs`), web kiểm `/`; chu kỳ 10 giây,
-   2 lần lỗi là loại. ASG dùng `health_check_type = "ELB"`, grace period ~300 giây (máy mới cần kéo
+   2 lần lỗi là loại. ASG dùng `health_check_type = "ELB"`, grace period 420 giây (máy mới cần kéo
    image và mô hình).
 4. ✅ **Khởi động lần đầu chỉ một máy làm:** EF Core 8 không tự khoá khi migrate, và ngay sau migrate là
    seed vai trò/admin và backfill địa chỉ. Bọc **cả migrate + seed + backfill** trong một
@@ -91,7 +91,7 @@ lại NS ở PA Việt Nam, chờ lan truyền và xác thực lại ACM.
 9. ✅ **t3 ở chế độ Standard** (không Unlimited) để tránh phí CPU; 2 GB RAM cho 3 container là chật →
    thêm swap. Nếu vẫn thiếu RAM: `c7i-flex.large` (4 GB) cũng nằm trong danh sách Free plan, giá cao hơn.
 10. ✅ **IMDSv2** bắt buộc, hop limit 1 (chỉ máy chủ gọi AWS API, container không gọi). Instance role chỉ
-    đọc ECR, đọc `/kgs/prod/*`, đọc bucket mô hình.
+    đọc ECR, đọc `/kgs/prod/*` và `/kgs/deploy/image_tag`, đọc bucket hiện vật, ghi CloudWatch Logs.
 11. ✅ **SSH:** cặp khoá ed25519 tạo trên máy quản trị, Terraform chỉ nhận khoá công khai (`aws_key_pair`);
     sshd tắt `PasswordAuthentication` và `PermitRootLogin`. Máy do ASG dựng nên **IP công khai đổi**
     mỗi lần thay máy — tra IP hiện tại bằng lệnh trong README; host key cũng đổi.

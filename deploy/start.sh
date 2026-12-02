@@ -48,12 +48,24 @@ echo "==> Nạp cấu hình từ /kgs/prod"
 aws ssm get-parameters-by-path --path /kgs/prod --recursive --with-decryption \
   --query "Parameters[].[Name,Value]" --output text \
   | while IFS=$'\t' read -r name value; do
-      # /kgs/prod/ConnectionStrings__PostgresDb  ->  ConnectionStrings__PostgresDb
-      echo "${name##*/}=${value}"
+      # Bọc nháy đơn: compose đọc giá trị trong nháy đơn đúng nguyên văn. Không bọc thì mật khẩu
+      # "Abc$xyz" bị nội suy thành "Abc" và " #..." bị coi là chú thích — hỏng trong im lặng.
+      # Nháy đơn bên trong giá trị không thoát được trong định dạng env_file → từ chối rõ ràng.
+      if [[ "${value}" == *"'"* ]]; then
+        echo "LỖI: tham số ${name} chứa dấu nháy đơn — hãy đổi giá trị." >&2
+        exit 1
+      fi
+      # /kgs/prod/ConnectionStrings__PostgresDb  ->  ConnectionStrings__PostgresDb='...'
+      echo "${name##*/}='${value}'"
     done > "${APP_DIR}/app.env.new"
 
 if [[ ! -s "${APP_DIR}/app.env.new" ]]; then
   echo "LỖI: không đọc được tham số nào từ /kgs/prod — dừng để không chạy với cấu hình rỗng." >&2
+  rm -f "${APP_DIR}/app.env.new"
+  exit 1
+fi
+if ! grep -q '^ConnectionStrings__PostgresDb=' "${APP_DIR}/app.env.new"; then
+  echo "LỖI: thiếu /kgs/prod/ConnectionStrings__PostgresDb (Terraform app/ ghi khi RDS xong)." >&2
   rm -f "${APP_DIR}/app.env.new"
   exit 1
 fi

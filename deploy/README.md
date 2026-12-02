@@ -225,6 +225,7 @@ curl -I https://app.<tên-miền>/tin-dang                  # 200 (giao diện S
 | Bật lại | `terraform apply` như bước 7, thêm `-var "rds_snapshot_id=<tên snapshot cuối>"` để giữ dữ liệu |
 | Bật HA cơ sở dữ liệu khi demo | `terraform apply ... -var "rds_multi_az=true"` — làm **trước** tuần demo |
 | Tắt sau demo | `terraform apply ... -var "rds_multi_az=false"` |
+| Cập nhật AMI Amazon Linux | `terraform apply ... -replace=aws_launch_template.app` (AMI được ghim để apply thường không tự thay máy) |
 
 Danh sách snapshot: `aws rds describe-db-snapshots --query "DBSnapshots[].[DBSnapshotIdentifier,SnapshotCreateTime]" --output table`
 
@@ -283,6 +284,7 @@ trên một máy sẽ mất khi máy bị thay; mọi thay đổi lâu dài ph�
 | Container `ml` bị giết liên tục | Hết RAM; kiểm tra `free -h` (swap 2 GB do user data bật) |
 | Migration dừng ở `CREATE EXTENSION postgis` | Chuỗi kết nối không dùng người dùng chính của RDS (Terraform đã dùng đúng — kiểm tra có ai sửa tay tham số không) |
 | Link xác nhận email / đặt lại mật khẩu báo token không hợp lệ | Khoá Data Protection chưa vào cơ sở dữ liệu (bảng `DataProtectionKeys`) |
+| `start.sh` báo tham số chứa dấu nháy đơn | Đổi giá trị đó trong Parameter Store (định dạng env_file không thoát được `'`) |
 | Không nhận email cảnh báo | Chưa bấm xác nhận thư đăng ký SNS / Budgets |
 
 ---

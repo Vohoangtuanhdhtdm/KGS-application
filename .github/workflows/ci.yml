@@ -141,8 +141,10 @@ jobs:
           cache-to: type=gha,scope=web,mode=max
 
       - name: Chạy thử
+        shell: bash # thêm -o pipefail: curl lỗi giữa ống dẫn cũng làm bước này đỏ
         run: |
           docker run -d --name web -p 8088:80 kgs-web:ci
           for i in $(seq 1 15); do curl -fsS -o /dev/null http://localhost:8088/ && break; sleep 1; done
-          curl -fsS http://localhost:8088/tin-dang | grep -qi "<html" && echo "Route SPA trả trang vỏ: OK"
+          curl -fsS http://localhost:8088/tin-dang | grep -qi "<html"
+          echo "Route SPA trả trang vỏ: OK"
           curl -fsSI http://localhost:8088/ | grep -i "cache-control"

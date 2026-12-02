@@ -76,9 +76,22 @@ jobs:
 
       - uses: aws-actions/amazon-ecr-login@v2
 
+      # Kho ECR đặt IMMUTABLE: chạy lại cả workflow cho cùng một commit sẽ đẩy lại cùng thẻ SHA
+      # và bị từ chối. Ảnh đã có thì bỏ qua bước dựng.
+      - name: Ảnh đã có?
+        id: exists
+        run: |
+          if aws ecr describe-images --repository-name "kgs-${{ matrix.name }}" \
+               --image-ids imageTag="${{ github.sha }}" > /dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::kgs-${{ matrix.name }}:${{ github.sha }} đã có trong ECR — bỏ qua bước dựng."
+          fi
+
       - uses: docker/setup-buildx-action@v3
+        if: steps.exists.outputs.found != 'true'
 
       - name: Dựng và đẩy
+        if: steps.exists.outputs.found != 'true'
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.context }}
@@ -86,6 +99,9 @@ jobs:
           push: true
           # Chỉ thẻ SHA: kho ECR đặt IMMUTABLE, một thẻ trỏ đúng một bản dựng mãi mãi.
           tags: ${{ vars.ECR_REGISTRY }}/kgs-${{ matrix.name }}:${{ github.sha }}
+          # Không đính kèm attestation: mỗi ảnh chỉ là một bản ghi trong ECR, nên quy tắc
+          # "giữ 15 ảnh" thật sự giữ 15 lần triển khai.
+          provenance: false
           # Chỉ ảnh web dùng các biến này (nhúng vào JS lúc dựng; đều là giá trị công khai).
           build-args: |
             VITE_API_BASE_URL=/api
@@ -111,7 +127,10 @@ jobs:
       TAG: ${{ inputs.image_tag || github.sha }}
       ASG_NAME: ${{ vars.ASG_NAME }}
     steps:
+      # Quay lui thì lấy script máy chủ của CHÍNH bản cũ, cho khớp với ảnh của bản đó.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.image_tag || github.sha }}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -141,8 +160,15 @@ jobs:
       - name: Bắt đầu instance refresh
         id: refresh
         run: |
-          if [ -z "$(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names "$ASG_NAME" \
-                      --query 'AutoScalingGroups[0].AutoScalingGroupName' --output text | grep -v None)" ]; then
+          if [ -z "$ASG_NAME" ]; then
+            echo "::error::Chưa khai báo biến GitHub ASG_NAME." >&2
+            exit 1
+          fi
+          # Lỗi AWS (quyền, mạng) phải làm bước này đỏ — chỉ bỏ qua khi CLI chạy được và trả
+          # lời rõ là không có nhóm nào.
+          FOUND=$(aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names "$ASG_NAME" \
+                    --query 'length(AutoScalingGroups)' --output text)
+          if [ "$FOUND" = "0" ]; then
             echo "::notice::Chưa có Auto Scaling group '$ASG_NAME' (hạ tầng app/ đang tắt). Tag đã ghi; lần terraform apply tới sẽ chạy bản này."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
