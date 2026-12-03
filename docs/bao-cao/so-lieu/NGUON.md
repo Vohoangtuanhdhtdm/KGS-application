@@ -64,3 +64,5 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | NB02_DOI_THO | +8,02 điểm | Thay đổi cả kỳ của chỉ số thô | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_SO_QUAN | 20 | Số quận có chỉ số riêng | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_SAI_SO_LUI | 2,723% | Sai số kiểm tra lùi của dự báo làm mượt hàm mũ | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| KTCN_TONG | 20 | Số ca kiểm thử chức năng theo ca sử dụng đã thực hiện (môi trường `bigfortune_eval`, dữ liệu mô phỏng) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-03 |
+| KTCN_DAT | 18 | Số ca kiểm thử chức năng đạt (kết quả quan sát bằng kết quả mong đợi) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-03 |
