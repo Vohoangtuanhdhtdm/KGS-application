@@ -12,6 +12,8 @@ def test_cum_cam_duoc_phep_o_huong_phat_trien():
 def test_aws_khong_mien_tru_o_huong_phat_trien():
     assert "CAM" in ma("## Hướng phát triển\nHệ thống đang vận hành trên AWS.")
 def test_so_co_nguon(): assert ma("MdAPE đạt 17,44% <!-- nguon: AVM_MDAPE -->") == []
+def test_so_bien_trai(): assert "NGUON" in ma("Giá 117,44% <!-- nguon: AVM_MDAPE -->")
+def test_so_bien_phai(): assert "NGUON" in ma("Giá 17,445% <!-- nguon: AVM_MDAPE -->")
 def test_so_khong_co_nguon(): assert "NGUON" in ma("MdAPE đạt 17,5% <!-- nguon: AVM_MDAPE -->")
 def test_ma_nguon_la(): assert "NGUON" in ma("Con số 3 <!-- nguon: KHONG_CO -->")
 def test_hinh_nhac_truoc_dinh_nghia():

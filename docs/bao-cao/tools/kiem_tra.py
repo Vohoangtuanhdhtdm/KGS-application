@@ -97,7 +97,7 @@ def kiem_tra_van_ban(text: str, ten_tep: str, nguon: dict) -> list:
             for ma in [x.strip() for x in m.group(1).split(",") if x.strip()]:
                 if ma not in nguon:
                     loi.append(Loi(so, "NGUON", f"mã nguồn không có trong NGUON.md: {ma}"))
-                elif nguon[ma] not in than:
+                elif not re.search(r"(?<![\d.,])" + re.escape(nguon[ma]) + r"(?!\d)", than):
                     loi.append(Loi(so, "NGUON", f"câu không chứa giá trị đăng ký của {ma} ({nguon[ma]})"))
 
         # CU

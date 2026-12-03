@@ -6,17 +6,17 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 |---|---|---|---|---|
 | AVM_ROWS_TOTAL | 637.598 | Tổng số dòng dữ liệu AVM | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_TEST | 95.532 | Số mẫu tập kiểm thử AVM | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_MDAPE | 17,44% | MdAPE của mô hình AVM | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_PPE10 | 31,11% | PPE10 của mô hình AVM | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_PPE20 | 55,46% | PPE20 của mô hình AVM | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_MDAPE | 17,44% | MdAPE của LightGBM trên tập kiểm thử | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_PPE10 | 31,11% | PPE10 của LightGBM trên tập kiểm thử | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_PPE20 | 55,46% | PPE20 của LightGBM trên tập kiểm thử | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_BASE_QUOC | 56,71% | MdAPE baseline trung vị toàn quốc | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_BASE_QUAN | 33,71% | MdAPE baseline trung vị theo quận | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_BASE_RIDGE | 26,83% | MdAPE baseline Ridge | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_GAIN_DISTRICT | 40,47% | Mức cải thiện so với baseline theo quận | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_COVER_CAO | 78,7% | Độ phủ khoảng dự báo, nhóm độ tin cậy cao | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_COVER_TB | 79,3% | Độ phủ khoảng dự báo, nhóm độ tin cậy trung bình | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_COVER_THAP | 75,2% | Độ phủ khoảng dự báo, nhóm độ tin cậy thấp | ml-service/models/avm.report.json | 2026-12-03 |
-| AVM_BEST_ITER | 3.000 | Số vòng lặp tốt nhất của mô hình | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_GAIN_DISTRICT | 40,47% | Tỷ trọng gain của đặc trưng quận/huyện (district) trong mô hình LightGBM | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_COVER_CAO | 78,7% | Độ phủ thực nghiệm của khoảng dự báo 80% trên tập kiểm thử, nhóm độ tin cậy cao | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_COVER_TB | 79,3% | Độ phủ thực nghiệm của khoảng dự báo 80% trên tập kiểm thử, nhóm độ tin cậy trung bình | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_COVER_THAP | 75,2% | Độ phủ thực nghiệm của khoảng dự báo 80% trên tập kiểm thử, nhóm độ tin cậy thấp | ml-service/models/avm.report.json | 2026-12-03 |
+| AVM_BEST_ITER | 3.000 | Số vòng lặp tốt nhất (best_iteration) của LightGBM | ml-service/models/avm.report.json | 2026-12-03 |
 | API_CONTROLLERS | 24 | Số controller của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | API_ENDPOINTS | 118 | Số endpoint của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | WEB_ROUTES | 32 | Số route của ứng dụng web (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
