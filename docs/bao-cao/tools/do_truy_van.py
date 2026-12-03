@@ -1,5 +1,10 @@
 """Đo truy vấn không gian và so sánh isochrone trên CSDL mô phỏng `bigfortune_eval`.
 
+Tái lập: (1) `python dung_csdl_danh_gia.py <log_api>` tạo CSDL `bigfortune_eval` + PostGIS, chạy
+API cổng 5298 (Release, `RunMigrations=true`, log EF Information), sinh corpus 20 seed từ 20260903,
+duyệt tin, `ANALYZE`; (2) chạy hai lệnh bên dưới. Cần PostgreSQL 18 + PostGIS cục bộ, token Mapbox
+trong `quanly-tai-san/.env`. Bước `iso` gọi Mapbox thật nên có thể lệch `so-sanh-isochrone.json` đã lưu.
+
 Dùng (API đánh giá đã chạy trên cổng 5298 với log EF mức Information):
     python do_truy_van.py iso   <log_api>   # Mapbox Isochrone + so sánh với vòng tròn
     python do_truy_van.py do    <log_api>   # EXPLAIN (ANALYZE, BUFFERS) + độ trễ HTTP
@@ -205,8 +210,8 @@ def viet_md_isochrone(kq):
         d += ["", "Đa giác có hơn 300 đỉnh được đơn giản hoá (Douglas-Peucker, giữ hình dạng) trước khi gửi "
               "qua tham số `within` vì API giới hạn 300 điểm: " +
               "; ".join(f"{r['ten']} từ {vi(r['diem_goc'], 0)} xuống {vi(r['diem_gui'], 0)} đỉnh" for r in nen) + "."]
-    d += ["", "Hạn chế: dữ liệu mô phỏng rải đều quanh tâm quận trong khoảng 2 km "
-          "(`SeedCorpusController`), nên số đếm phản ánh cách sinh dữ liệu, không phải phân bố thật của thị trường.", ""]
+    d += ["", "Hạn chế: dữ liệu mô phỏng rải trong ô vuông ±0,018° quanh tâm quận "
+          "(`SeedCorpusController.cs`), nên số đếm phản ánh cách sinh dữ liệu, không phải phân bố thật của thị trường.", ""]
     (SO_LIEU / "so-sanh-isochrone.md").write_text("\n".join(d), encoding="utf-8")
 
 
@@ -356,6 +361,23 @@ def thuc_hien_do(log):
         d += ["", f"## {r['mo_ta']}", "", f"Yêu cầu: `{r['duong_dan']}`", "",
               "Câu SQL do EF Core sinh (tham số giữ nguyên tên):", "", "```sql", r["sql"], "```", "",
               "Kế hoạch thực thi (`EXPLAIN (ANALYZE, BUFFERS)`):", "", "```text", r["ke_hoach"], "```", ""]
+    d += ["", "## Cách chạy lại", "",
+          "Yêu cầu: PostgreSQL 18 có PostGIS cục bộ (đường dẫn `psql` đặt qua biến `PSQL` trong "
+          "`dung_csdl_danh_gia.py`, và hằng `PSQL` trong `do_truy_van.py`), .NET 8, token Mapbox trong "
+          "`quanly-tai-san/.env` (`VITE_MAPBOX_TOKEN`). Không có bí mật nào được ghi vào tệp.", "",
+          "1. `dotnet build -c Release kgs-api/kgs-api/kgs-api.csproj`.",
+          "2. `python docs/bao-cao/tools/dung_csdl_danh_gia.py <tệp_log_api>`: tạo CSDL `bigfortune_eval` và `CREATE EXTENSION postgis`; "
+          "chạy API trên cổng 5298 với `ASPNETCORE_ENVIRONMENT=Development`, `RunMigrations=true`, "
+          "`ConnectionStrings__PostgresDb` trỏ `bigfortune_eval` (đọc từ cấu hình cục bộ lúc chạy), "
+          "`SeedAdmin__Email/Password/Name` (mật khẩu ngẫu nhiên tự sinh), log "
+          "`Microsoft.EntityFrameworkCore.Database.Command` mức Information; đăng nhập; "
+          "`POST /api/dev/corpus?houses=200&seed=<s>` cho s từ 20260903 đến 20260922; "
+          "`UPDATE \"Listings\" SET \"Status\"=2` (chỉ trên `bigfortune_eval`); `ANALYZE`.",
+          "3. `python docs/bao-cao/tools/do_truy_van.py iso` rồi `python docs/bao-cao/tools/do_truy_van.py do <tệp_log_api>`.",
+          "4. Dừng đúng tiến trình API đã chạy (PID do bước 2 in ra).", "",
+          "Bước `iso` gọi Mapbox thật nên kết quả có thể khác `so-sanh-isochrone.json` đã lưu; "
+          "để tái lập chính xác số đếm, dùng lại tệp JSON đã lưu thay vì gọi lại Mapbox. "
+          "Độ trễ phụ thuộc máy và lệch vài mili giây giữa các lần chạy.", ""]
     (SO_LIEU / "do-truy-van.md").write_text("\n".join(d), encoding="utf-8")
     print("p-values (vi):")
     for ma, mã in (("bankinh", "BANKINH"), ("vung", "VUNG"), ("vungvong", "VUNGVONG"), ("luoigia", "LUOIGIA")):

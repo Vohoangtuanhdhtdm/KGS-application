@@ -16,4 +16,4 @@ Nguồn: dữ liệu mô phỏng (`SeedCorpusController`), CSDL `bigfortune_eval
 
 Đa giác có hơn 300 đỉnh được đơn giản hoá (Douglas-Peucker, giữ hình dạng) trước khi gửi qua tham số `within` vì API giới hạn 300 điểm: Trung tâm Quận 1 từ 324 xuống 244 đỉnh; Bình Thạnh từ 392 xuống 296 đỉnh; Thủ Đức từ 439 xuống 257 đỉnh.
 
-Hạn chế: dữ liệu mô phỏng rải đều quanh tâm quận trong khoảng 2 km (`SeedCorpusController`), nên số đếm phản ánh cách sinh dữ liệu, không phải phân bố thật của thị trường.
+Hạn chế: dữ liệu mô phỏng rải trong ô vuông ±0,018° quanh tâm quận (`SeedCorpusController.cs`), nên số đếm phản ánh cách sinh dữ liệu, không phải phân bố thật của thị trường.

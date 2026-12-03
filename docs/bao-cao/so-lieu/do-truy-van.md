@@ -454,3 +454,14 @@ Planning:
 Planning Time: 8.907 ms
 Execution Time: 33.226 ms
 ```
+
+## Cách chạy lại
+
+Yêu cầu: PostgreSQL 18 có PostGIS cục bộ (đường dẫn `psql` đặt qua biến `PSQL` trong `dung_csdl_danh_gia.py`, và hằng `PSQL` trong `do_truy_van.py`), .NET 8, token Mapbox trong `quanly-tai-san/.env` (`VITE_MAPBOX_TOKEN`). Không có bí mật nào được ghi vào tệp.
+
+1. `dotnet build -c Release kgs-api/kgs-api/kgs-api.csproj`.
+2. `python docs/bao-cao/tools/dung_csdl_danh_gia.py <tệp_log_api>`: tạo CSDL `bigfortune_eval` và `CREATE EXTENSION postgis`; chạy API trên cổng 5298 với `ASPNETCORE_ENVIRONMENT=Development`, `RunMigrations=true`, `ConnectionStrings__PostgresDb` trỏ `bigfortune_eval` (đọc từ cấu hình cục bộ lúc chạy), `SeedAdmin__Email/Password/Name` (mật khẩu ngẫu nhiên tự sinh), log `Microsoft.EntityFrameworkCore.Database.Command` mức Information; đăng nhập; `POST /api/dev/corpus?houses=200&seed=<s>` cho s từ 20260903 đến 20260922; `UPDATE "Listings" SET "Status"=2` (chỉ trên `bigfortune_eval`); `ANALYZE`.
+3. `python docs/bao-cao/tools/do_truy_van.py iso` rồi `python docs/bao-cao/tools/do_truy_van.py do <tệp_log_api>`.
+4. Dừng đúng tiến trình API đã chạy (PID do bước 2 in ra).
+
+Bước `iso` gọi Mapbox thật nên kết quả có thể khác `so-sanh-isochrone.json` đã lưu; để tái lập chính xác số đếm, dùng lại tệp JSON đã lưu thay vì gọi lại Mapbox. Độ trễ phụ thuộc máy và lệch vài mili giây giữa các lần chạy.
