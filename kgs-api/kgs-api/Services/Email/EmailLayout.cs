@@ -100,7 +100,7 @@ namespace kgs_api.Services.Email
 <table role=""presentation"" width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""max-width:600px;font-family:{Font};"">
 <tr><td style=""padding:0 4px 14px;"">
   <table role=""presentation"" cellpadding=""0"" cellspacing=""0""><tr>
-    <td style=""background:{Primary};border-radius:9px;width:32px;height:32px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:700;font-size:14px;"">K</td>
+    <td style=""background:{Primary};border-radius:9px;width:32px;height:32px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:700;font-size:14px;"">B</td>
     <td style=""padding-left:10px;font-size:17px;font-weight:700;color:{Primary};"">BigFortune</td>
     <td style=""padding-left:10px;font-size:12px;color:#6b7280;"">Tìm nhà và kết nối bất động sản</td>
   </tr></table>
