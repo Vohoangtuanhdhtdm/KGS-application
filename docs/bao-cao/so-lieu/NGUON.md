@@ -20,4 +20,4 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | API_CONTROLLERS | 24 | Số controller của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | API_ENDPOINTS | 118 | Số endpoint của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | WEB_ROUTES | 32 | Số route của ứng dụng web (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
-| DB_TABLES | 22 | Số bảng cơ sở dữ liệu (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
+| DB_TABLES | 23 | Số bảng cơ sở dữ liệu (tên bảng riêng biệt trong ApplicationDbContextModelSnapshot, gồm DataProtectionKeys) | `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` sau merge PR #81 | 2026-12-03 |
