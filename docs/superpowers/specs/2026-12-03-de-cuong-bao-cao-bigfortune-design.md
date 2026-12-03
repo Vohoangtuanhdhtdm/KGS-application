@@ -21,8 +21,10 @@ Giai đoạn 4 (viết từng chương) thực hiện được mà không phải
 - **QĐ-1 — Hướng A:** mô tả sản phẩm hiện tại; đề cương `VoHoangTuan_De_Cuong_Tot_Nghiep_CNTT.docx` là
   đề cương chính thức; điều chỉnh phạm vi giải trình ở Mở đầu và Kết luận (bảng ánh xạ mục tiêu ở mục 6).
 - **QĐ-2 — 6 chương;** kết quả thực nghiệm từng giải pháp ở Chương 4, Chương 6 đánh giá hệ thống tích hợp.
-- **QĐ-3 (sửa 03/12/2026) — AWS:** phiên bản báo cáo này trình bày **kiến trúc và mã hạ tầng**; phần vận
-  hành thực tế bổ sung ở phiên bản sau.
+- **QĐ-3 (sửa 03/12/2026) — AWS:** phiên bản báo cáo này trình bày **kiến trúc, mã hạ tầng và quy trình
+  triển khai**; phần vận hành thực tế bổ sung ở phiên bản sau. **Không ghi trạng thái vận hành vào báo
+  cáo** — trạng thái theo dõi nội bộ ở mục 12; đồng thời không viết câu nào ngụ ý hệ thống đang chạy
+  trên AWS (URL, "đang vận hành", số đo từ môi trường thật).
 - **QĐ-5 — Lộ trình còn lại:** **bỏ** app Flutter; **không** làm lại ML/DL (giữ AVM LightGBM và hedonic hiện
   tại); **Data Engineering: bỏ khỏi phiên bản báo cáo này** (không thiết kế, không vẽ sơ đồ) — khi thực hiện
   sẽ brainstorming riêng. Mục tiêu 1 trình bày ở mức đáp ứng một phần (quy trình dữ liệu phục vụ ML); kho
@@ -188,7 +190,7 @@ kế/thuật toán → (c) hiện thực cốt lõi (trích mã ngắn) → (d) 
 | 5.2 Tổ chức mã nguồn và quy trình phát triển | Cấu trúc 3 dự án; quy trình nhánh tính năng → Pull Request → CI; tài liệu thiết kế trước khi làm (`docs/superpowers/specs`). | H5.1 cây thư mục rút gọn | repo, lịch sử PR |
 | 5.3 Kết quả xây dựng các phân hệ | Ảnh giao diện **chọn lọc** theo hai trụ cột và hỗ trợ quyết định (~10–14 ảnh), mỗi ảnh gắn FR tương ứng. | H5.2–H5.x | **mới** — chụp màn hình |
 | 5.4 Đóng gói và tích hợp liên tục | 3 Dockerfile (multi-stage, user không phải root, healthcheck); docker-compose; pipeline CI (build, test, kiểm Terraform, dựng thử ảnh web). | H5.x pipeline CI/CD (**mới**) | `Dockerfile`s, `ci.yml`, `deploy.yml` |
-| 5.5 Mã hạ tầng và quy trình triển khai lên AWS | Hạ tầng bằng mã (Terraform bootstrap/app, lý do tách hai phần); kịch bản khởi động máy (`user-data`, `start.sh`); triển khai liên tục bằng instance refresh; cơ chế quay lui; kiểm tra đã thực hiện (`terraform validate`, CI). **Nêu rõ trạng thái: chưa vận hành thực tế — bổ sung ở phiên bản sau (QĐ-3).** | H5.x luồng triển khai (**mới**) | `deploy/`, `.github/workflows/deploy.yml` (PR #81) |
+| 5.5 Mã hạ tầng và quy trình triển khai lên AWS | Hạ tầng bằng mã (Terraform bootstrap/app, lý do tách hai phần); kịch bản khởi động máy (`user-data`, `start.sh`); triển khai liên tục bằng instance refresh; cơ chế quay lui; kiểm tra mã hạ tầng (`terraform fmt/validate` trong CI). Viết theo giọng mô tả thiết kế và quy trình; **không ghi trạng thái vận hành, không ngụ ý đã chạy trên AWS** (QĐ-3, mục 12). | H5.x luồng triển khai (**mới**) | `deploy/`, `.github/workflows/deploy.yml` (PR #81) |
 | 5.6 Tiểu kết | | | |
 
 ### CHƯƠNG 6. KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG
@@ -237,7 +239,7 @@ kế/thuật toán → (c) hiện thực cốt lõi (trích mã ngắn) → (d) 
 | 3a. Định giá tham khảo | Đạt (mảng mua bán) | 4.4 |
 | 3b. Độ tin cậy thông tin tin đăng | Một phần, không dùng ML | 4.7; Kết luận |
 | Phân hệ Đối tác & Giao dịch, Tài chính, Vận hành | Điều chỉnh — loại khỏi phạm vi | Mở đầu (phạm vi), Kết luận |
-| Sản phẩm vận hành thực tế | Đã có kiến trúc + mã hạ tầng; vận hành bổ sung phiên bản sau | 3.8, 5.5 |
+| Sản phẩm có khả năng vận hành thực tế | Kiến trúc triển khai + mã hạ tầng (phần vận hành: mục 12, nội bộ) | 3.8, 5.5 |
 
 ---
 
@@ -318,10 +320,19 @@ kế/thuật toán → (c) hiện thực cốt lõi (trích mã ngắn) → (d) 
   truy cập), sửa sơ đồ trên bản v5, viết Terraform/triển khai **đến bước trước `apply`**. Người dùng —
   xác nhận chi phí và cho phép `terraform apply`, thao tác cần tài khoản (DNS ở PA Việt Nam, GitHub
   secrets), kiểm thử chức năng thủ công nếu muốn tự thực hiện, hỏi GVHD các điểm [CXN].
-- **AWS:** theo QĐ-3 sửa đổi, Giai đoạn 3 không triển khai; 5.5 viết ngay theo trạng thái "kiến trúc + mã
-  hạ tầng, chưa vận hành".
+- **AWS:** theo QĐ-3 sửa đổi, Giai đoạn 3 không triển khai; 5.5 viết ngay ở mức kiến trúc + mã hạ tầng +
+  quy trình.
 
 ## 11. Phần để người viết tự quyết
 
 Cách diễn đạt, thứ tự đoạn trong một mục, chọn đoạn mã minh hoạ, chọn ảnh giao diện cụ thể, độ dài từng
 tiểu mục trong khung dung lượng ở mục 2 — miễn tuân thủ nguyên tắc ở mục 0 và quy ước ở mục 7.
+
+---
+
+## 12. Ghi chú nội bộ — KHÔNG đưa vào báo cáo
+
+| Hạng mục | Trạng thái (03/12/2026) | Việc khi bổ sung ở phiên bản sau |
+|---|---|---|
+| Triển khai AWS | Chưa vận hành. Mã hạ tầng ở PR #81 (chưa merge), mới `terraform validate`; CloudFront bị AWS từ chối; ALB chỉ tạo thử rồi xoá | Merge PR #81 → bootstrap → NS ở PA Việt Nam → bí mật → ảnh → `terraform apply` (xác nhận chi phí) → minh chứng: URL, ALB/ASG, log instance refresh, thử tắt một máy, Multi-AZ → bổ sung 5.5 và 6.4 |
+| Data Engineering | Bỏ khỏi phiên bản này (QĐ-5); spec cũ `market-intel` ở nhánh `feat/quan-sat-thi-truong` | Brainstorming riêng trước khi làm; khi xong cập nhật mục tiêu 1 (mục 6) |
