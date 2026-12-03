@@ -3,7 +3,7 @@
 Tái lập: (1) `python dung_csdl_danh_gia.py <log_api>` tạo CSDL `bigfortune_eval` + PostGIS, chạy
 API cổng 5298 (Release, `RunMigrations=true`, log EF Information), sinh corpus 20 seed từ 20260903,
 duyệt tin, `ANALYZE`; (2) chạy hai lệnh bên dưới. Cần PostgreSQL 18 + PostGIS cục bộ, token Mapbox
-trong `quanly-tai-san/.env`. Bước `iso` gọi Mapbox thật nên có thể lệch `so-sanh-isochrone.json` đã lưu.
+trong `quanly-tai-san/.env.local` hoặc `.env`. Bước `iso` gọi Mapbox thật nên có thể lệch `so-sanh-isochrone.json` đã lưu.
 
 Dùng (API đánh giá đã chạy trên cổng 5298 với log EF mức Information):
     python do_truy_van.py iso   <log_api>   # Mapbox Isochrone + so sánh với vòng tròn
@@ -61,7 +61,8 @@ def psql(truy_van):
         _ENV_DB = dict(os.environ, **_cau_hinh_db())
     kiem = subprocess.run([PSQL, "-d", DB, "-tAc", "select current_database()"],
                           env=_ENV_DB, capture_output=True, text=True).stdout.strip()
-    assert kiem == DB, f"sai CSDL: {kiem!r}"
+    if kiem != DB:
+        raise SystemExit(f"sai CSDL: {kiem!r}")
     r = subprocess.run([PSQL, "-d", DB, "-tA", "-c", truy_van], env=_ENV_DB, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip()[:500])
@@ -363,8 +364,8 @@ def thuc_hien_do(log):
               "Kế hoạch thực thi (`EXPLAIN (ANALYZE, BUFFERS)`):", "", "```text", r["ke_hoach"], "```", ""]
     d += ["", "## Cách chạy lại", "",
           "Yêu cầu: PostgreSQL 18 có PostGIS cục bộ (đường dẫn `psql` đặt qua biến `PSQL` trong "
-          "`dung_csdl_danh_gia.py`, và hằng `PSQL` trong `do_truy_van.py`), .NET 8, token Mapbox trong "
-          "`quanly-tai-san/.env` (`VITE_MAPBOX_TOKEN`). Không có bí mật nào được ghi vào tệp.", "",
+          "`dung_csdl_danh_gia.py`, và hằng `PSQL` trong `do_truy_van.py`), .NET 8, token Mapbox (`VITE_MAPBOX_TOKEN`) trong "
+          "`quanly-tai-san/.env.local` hoặc `.env` (script đọc `.env.local` trước). Không có bí mật nào được ghi vào tệp.", "",
           "1. `dotnet build -c Release kgs-api/kgs-api/kgs-api.csproj`.",
           "2. `python docs/bao-cao/tools/dung_csdl_danh_gia.py <tệp_log_api>`: tạo CSDL `bigfortune_eval` và `CREATE EXTENSION postgis`; "
           "chạy API trên cổng 5298 với `ASPNETCORE_ENVIRONMENT=Development`, `RunMigrations=true`, "
@@ -375,6 +376,11 @@ def thuc_hien_do(log):
           "`UPDATE \"Listings\" SET \"Status\"=2` (chỉ trên `bigfortune_eval`); `ANALYZE`.",
           "3. `python docs/bao-cao/tools/do_truy_van.py iso` rồi `python docs/bao-cao/tools/do_truy_van.py do <tệp_log_api>`.",
           "4. Dừng đúng tiến trình API đã chạy (PID do bước 2 in ra).", "",
+          "Chạy lại bước 2 an toàn: không xoá CSDL; nếu `Listings` đã có dòng thì bỏ qua sinh corpus và duyệt tin "
+          "(chỉ chạy `ANALYZE`), mỗi lần dùng email quản trị riêng; script từ chối chạy khi cổng 5298 đang bị chiếm, "
+          "kiểm API thật sự kết nối `bigfortune_eval` qua `pg_stat_activity` (tên ứng dụng `bigfortune-eval`), và "
+          "khi lỗi chỉ dừng tiến trình API do chính nó khởi động. `price-grid` được đo với `type=2` (Thuê) vì corpus "
+          "chỉ gồm tin cho thuê.", "",
           "Bước `iso` gọi Mapbox thật nên kết quả có thể khác `so-sanh-isochrone.json` đã lưu; "
           "để tái lập chính xác số đếm, dùng lại tệp JSON đã lưu thay vì gọi lại Mapbox. "
           "Độ trễ phụ thuộc máy và lệch vài mili giây giữa các lần chạy.", ""]
