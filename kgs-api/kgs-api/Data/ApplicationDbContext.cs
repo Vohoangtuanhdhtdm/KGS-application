@@ -1,11 +1,12 @@
 ﻿using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace kgs_api.Data
 {
-    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>, IDataProtectionKeyContext
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
@@ -25,6 +26,9 @@ namespace kgs_api.Data
         public DbSet<ListingModerationEvent> ListingModerationEvents => Set<ListingModerationEvent>();
         public DbSet<ListingView> ListingViews => Set<ListingView>();
         public DbSet<DemandOpening> DemandOpenings => Set<DemandOpening>();
+
+        // Khoá ASP.NET Data Protection dùng chung cho mọi máy chạy api (xem ApplicationServiceExtensions).
+        public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
         public override int SaveChanges(bool acceptAllChangesOnSuccess)
         {

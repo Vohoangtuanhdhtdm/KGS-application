@@ -161,9 +161,10 @@ namespace kgs_api.Controllers
 
         // ==================== HELPER ====================
 
+        // RemoteIpAddress đã được UseForwardedHeaders (Program.cs) thay bằng IP thật của người
+        // dùng — địa chỉ mà load balancer gắn vào CUỐI X-Forwarded-For. Đọc thẳng phần tử đầu
+        // của header thì lấy đúng phần khách tự điền, giả mạo được.
         private string? GetIpAddress()
-            => Request.Headers.TryGetValue("X-Forwarded-For", out var forwarded)
-                ? forwarded.ToString().Split(',').FirstOrDefault()?.Trim()
-                : HttpContext.Connection.RemoteIpAddress?.ToString();
+            => HttpContext.Connection.RemoteIpAddress?.ToString();
     }
 }

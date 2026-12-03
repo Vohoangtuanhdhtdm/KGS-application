@@ -1,0 +1,44 @@
+#!/bin/bash
+# User data — chạy một lần khi Auto Scaling group dựng máy mới (Amazon Linux 2023).
+# Log đầy đủ: /var/log/cloud-init-output.log
+set -euxo pipefail
+
+# --- Docker + Compose ---------------------------------------------------------
+dnf install -y docker
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL "https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-x86_64" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+systemctl enable --now docker
+usermod -aG docker ec2-user
+
+# --- Swap 2 GB: 3 container trên 2 GB RAM là chật ---------------------------------
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=2048
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+fi
+
+# --- SSH: chỉ đăng nhập bằng khoá, không root ------------------------------------
+cat > /etc/ssh/sshd_config.d/10-kgs.conf <<'EOF'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+EOF
+systemctl reload sshd
+
+# --- Cấu hình cho start.sh ------------------------------------------------------
+cat > /etc/kgs.env <<'EOF'
+AWS_REGION=${region}
+ECR_REGISTRY=${ecr_registry}
+ARTIFACTS_BUCKET=${artifacts_bucket}
+LOG_GROUP=${log_group}
+EOF
+
+# --- Lấy script từ S3 và khởi động ứng dụng --------------------------------------
+mkdir -p /opt/kgs
+aws s3 cp "s3://${artifacts_bucket}/deploy/" /opt/kgs/ --recursive --region "${region}"
+chmod +x /opt/kgs/*.sh
+/opt/kgs/start.sh

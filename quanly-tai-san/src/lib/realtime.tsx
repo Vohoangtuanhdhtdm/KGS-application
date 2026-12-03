@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { HubConnectionBuilder, LogLevel, type HubConnection } from "@microsoft/signalr";
+import {
+  HttpTransportType,
+  HubConnectionBuilder,
+  LogLevel,
+  type HubConnection,
+} from "@microsoft/signalr";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { API_BASE_URL, getAccessTokenForRealtime } from "@/lib/auth/api";
 
@@ -33,6 +38,12 @@ export function RealtimeSync() {
         accessTokenFactory: async () => (await getAccessTokenForRealtime()) ?? "",
         // Token đi qua query (access_token), không cần cookie — khỏi đòi CORS credentials.
         withCredentials: false,
+        // Nối thẳng WebSocket, bỏ bước negotiate. Trên AWS có hai máy api sau load balancer:
+        // negotiate là một request HTTP riêng, có thể rơi vào máy A trong khi kết nối WebSocket
+        // sau đó rơi vào máy B — máy B không biết connection id đó và từ chối. Một request duy
+        // nhất thì không có chuyện lệch máy, nên khỏi cần sticky session.
+        skipNegotiation: true,
+        transport: HttpTransportType.WebSockets,
       })
       .withAutomaticReconnect([0, 2000, 5000, 10000, 30000])
       .configureLogging(LogLevel.Warning)

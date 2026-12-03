@@ -1,5 +1,6 @@
 ﻿using Hangfire;
 using Hangfire.PostgreSql;
+using Microsoft.AspNetCore.DataProtection;
 using kgs_api.Data;
 using kgs_api.Domain.Entity;
 using kgs_api.Infrastructure.Persistence.Interceptors;
@@ -40,8 +41,15 @@ namespace kgs_api.Extensions
 
             services.AddSingleton(NtsGeometryServices.Instance.CreateGeometryFactory(srid: 4326));
 
-            // Token Provider Tool
-            services.AddDataProtection();
+            // Khoá Data Protection ký token xác nhận email / đặt lại mật khẩu của Identity.
+            //
+            // Mặc định khoá nằm trong hệ thống tệp của container: mất mỗi lần container được tạo
+            // lại, và mỗi máy sau load balancer có một bộ khoá riêng — link tạo ở máy này bấm vào
+            // ở máy kia báo "token không hợp lệ". Lưu vào cơ sở dữ liệu thì mọi máy dùng chung.
+            // SetApplicationName để các máy (và các lần deploy) nhận nhau là cùng một ứng dụng.
+            services.AddDataProtection()
+                .PersistKeysToDbContext<ApplicationDbContext>()
+                .SetApplicationName("kgs");
             services.AddScoped<RefreshTokenCleanupJob>();
 
             // Identity

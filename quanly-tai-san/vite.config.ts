@@ -21,16 +21,16 @@ export default defineConfig({
       server: { entry: "server" },
 
       /**
-       * Chế độ SPA — dựng ra tệp tĩnh để phát qua S3 + CloudFront.
+       * Chế độ SPA — dựng ra tệp tĩnh, phát bằng nginx (quanly-tai-san/Dockerfile).
        *
        * Ứng dụng này KHÔNG dùng server function nào (đã kiểm: không có createServerFn,
        * createServerRoute hay server route nào trong src/). Mọi dữ liệu đều lấy từ API .NET
        * bằng fetch phía trình duyệt, nên tầng máy chủ của TanStack Start chỉ đang dựng sẵn
        * HTML mà không thêm dữ liệu gì vào đó.
        *
-       * Đổi sang SPA vì hạ tầng: giữ SSR nghĩa là phải nuôi thêm một tiến trình Node ngay
-       * trên EC2 — trên máy chỉ có vài GB RAM đang phải gánh cả .NET lẫn LightGBM. Bản tĩnh
-       * nằm trên S3, CloudFront phát đi, không tốn RAM nào của máy chủ và gần người dùng hơn.
+       * Đổi sang SPA vì hạ tầng: giữ SSR nghĩa là phải nuôi thêm một tiến trình Node trên
+       * mỗi máy EC2 — máy chỉ có 2 GB RAM đang phải gánh cả .NET lẫn LightGBM. Bản tĩnh do
+       * nginx phát chỉ tốn vài MB RAM.
        *
        * Đánh đổi đã biết: HTML trả về ban đầu chỉ là khung rỗng, nên công cụ tìm kiếm nào
        * không chạy JavaScript sẽ không đọc được nội dung tin đăng. Với một sàn bất động sản
