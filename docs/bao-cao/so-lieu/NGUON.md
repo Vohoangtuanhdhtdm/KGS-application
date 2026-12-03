@@ -17,9 +17,9 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | AVM_COVER_TB | 79,3% | Độ phủ thực nghiệm của khoảng dự báo 80% trên tập kiểm thử, nhóm độ tin cậy trung bình | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_COVER_THAP | 75,2% | Độ phủ thực nghiệm của khoảng dự báo 80% trên tập kiểm thử, nhóm độ tin cậy thấp | ml-service/models/avm.report.json | 2026-12-03 |
 | AVM_BEST_ITER | 3.000 | Số vòng lặp tốt nhất (best_iteration) của LightGBM | ml-service/models/avm.report.json | 2026-12-03 |
-| API_CONTROLLERS | 24 | Số controller của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
+| API_CONTROLLERS | 26 | Số lớp controller (`class …Controller`) trong `kgs-api/kgs-api/Controllers/` — 24 tệp, một tệp chứa 3 lớp | `kgs-api/kgs-api/Controllers/` | 2026-12-03 |
 | API_ENDPOINTS | 118 | Số endpoint của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
-| WEB_ROUTES | 32 | Số route của ứng dụng web (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
+| WEB_ROUTES | 30 | Số tệp route giao diện trong `quanly-tai-san/src/routes/` (không tính `README.md`, `__root.tsx`) | `quanly-tai-san/src/routes/` | 2026-12-03 |
 | DB_TABLES | 23 | Số bảng cơ sở dữ liệu (tên bảng riêng biệt trong ApplicationDbContextModelSnapshot, gồm DataProtectionKeys) | `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` sau merge PR #81 | 2026-12-03 |
 | TEST_BE_TONG | 253 | Tổng số ca kiểm thử backend (.NET) | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
 | TEST_BE_DAT | 253 | Số ca kiểm thử backend đạt | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
