@@ -40,7 +40,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/reports")({
-  head: () => ({ meta: [{ title: "Báo vi phạm — KGS" }] }),
+  head: () => ({ meta: [{ title: "Báo vi phạm — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <AdminReportsPage />

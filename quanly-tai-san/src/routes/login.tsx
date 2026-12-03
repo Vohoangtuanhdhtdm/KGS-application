@@ -24,7 +24,7 @@ const searchSchema = z.object({ redirect: z.string().optional() });
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s) => searchSchema.parse(s),
-  head: () => ({ meta: [{ title: "Đăng nhập — KGS" }] }),
+  head: () => ({ meta: [{ title: "Đăng nhập — BigFortune" }] }),
   component: LoginPage,
 });
 

@@ -33,7 +33,7 @@ import {
  * được tin hiện trên mô hình 3D. Trang này là lối vào đó.
  */
 export const Route = createFileRoute("/toa-nha/")({
-  head: () => ({ meta: [{ title: "Toà nhà & khu trọ — KGS" }] }),
+  head: () => ({ meta: [{ title: "Toà nhà & khu trọ — BigFortune" }] }),
   component: BuildingsPage,
 });
 

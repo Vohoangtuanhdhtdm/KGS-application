@@ -27,7 +27,7 @@ import { CloseOutcomesCard } from "@/components/listings/CloseOutcomesCard";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/admin/overview")({
-  head: () => ({ meta: [{ title: "Tổng quan quản trị — KGS" }] }),
+  head: () => ({ meta: [{ title: "Tổng quan quản trị — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <OverviewPage />

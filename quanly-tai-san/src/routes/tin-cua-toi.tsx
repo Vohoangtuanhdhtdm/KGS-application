@@ -69,7 +69,7 @@ const STATUS_TABS: { value: number | "all"; label: string }[] = [
 ];
 
 export const Route = createFileRoute("/tin-cua-toi")({
-  head: () => ({ meta: [{ title: "Tin đăng của tôi — KGS" }] }),
+  head: () => ({ meta: [{ title: "Tin đăng của tôi — BigFortune" }] }),
   // `nhu_cau` = mã tin cần mở ngay danh sách người đang tìm — từ thông báo "Tin vừa duyệt khớp
   // N người đang tìm" (DemandMatchNotifyJob).
   validateSearch: (s: Record<string, unknown>): { nhu_cau?: string } =>

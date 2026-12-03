@@ -160,7 +160,7 @@ export function MarketTrendCard({
               itemStyle={{ color: "var(--color-popover-foreground)" }}
               formatter={(v: number, name: string) => [
                 v?.toFixed(2),
-                name === "hedonic" ? "Chỉ số giá KGS" : "Giá phổ biến (chưa so cùng loại)",
+                name === "hedonic" ? "Chỉ số giá BigFortune" : "Giá phổ biến (chưa so cùng loại)",
               ]}
               labelFormatter={(l) => `Tuần ${l}`}
             />
@@ -196,7 +196,7 @@ export function MarketTrendCard({
               </>
             ) : (
               <>
-                Mới có số liệu {d.points.length} tuần nên KGS chưa dự đoán giá tuần tới. Biểu đồ
+                Mới có số liệu {d.points.length} tuần nên BigFortune chưa dự đoán giá tuần tới. Biểu đồ
                 trên là giá đã xảy ra, không phải dự đoán.
               </>
             )}
@@ -205,7 +205,7 @@ export function MarketTrendCard({
 
         <HowCalculated className="border-t pt-2">
           <p>
-            Chỉ số giá KGS so các căn <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua
+            Chỉ số giá BigFortune so các căn <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua
             từng tuần, nên chỉ lên khi giá thật sự lên.
           </p>
           {d.naivePoints.length > 0 && (

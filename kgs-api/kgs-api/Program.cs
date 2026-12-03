@@ -19,7 +19,7 @@ builder.Services.AddKgsRateLimiting(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
-    options.SwaggerDoc("v1", new OpenApiInfo { Title = "KGS API", Version = "v1" });
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "BigFortune API", Version = "v1" });
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {

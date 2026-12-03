@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "KGS — Tìm kiếm và kết nối bất động sản" },
+      { title: "BigFortune — Tìm kiếm và kết nối bất động sản" },
       {
         name: "description",
         content:
           "Nền tảng tìm kiếm và kết nối bất động sản: nhà trọ, phòng cho thuê, căn hộ và nhà đất. Xem đầy đủ chi phí, nội quy và tiện nghi trước khi đi xem.",
       },
-      { property: "og:title", content: "KGS — Tìm kiếm và kết nối bất động sản" },
+      { property: "og:title", content: "BigFortune — Tìm kiếm và kết nối bất động sản" },
       {
         property: "og:description",
         content:
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "KGS — Tìm kiếm và kết nối bất động sản" },
+      { name: "twitter:title", content: "BigFortune — Tìm kiếm và kết nối bất động sản" },
       {
         name: "twitter:description",
         content:

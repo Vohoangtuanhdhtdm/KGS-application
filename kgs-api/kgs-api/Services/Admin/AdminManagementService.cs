@@ -211,9 +211,9 @@ namespace kgs_api.Services.Admin
             _guard.Invalidate(userId);
 
             var until = req.Days is null ? "vô thời hạn" : $"tới {user.LockoutEnd:dd/MM/yyyy}";
-            await NotifyAsync(userId, "Tài khoản KGS của bạn đã bị khoá",
+            await NotifyAsync(userId, "Tài khoản BigFortune của bạn đã bị khoá",
                 $"Tài khoản bị khoá {until}. Lý do: {user.AdminLockReason}. Nếu cần trao đổi, hãy phản hồi email này.",
-                "/", "Mở KGS", ct);
+                "/", "Mở BigFortune", ct);
             return new AdminActionResultDto(
                 hidden > 0 ? $"Đã khoá tài khoản và gỡ {hidden} tin." : "Đã khoá tài khoản.", hidden);
         }
@@ -247,7 +247,7 @@ namespace kgs_api.Services.Admin
 
             await _db.SaveChangesAsync(ct);
             _guard.Invalidate(userId);
-            await NotifyAsync(userId, "Tài khoản KGS của bạn đã được mở khoá",
+            await NotifyAsync(userId, "Tài khoản BigFortune của bạn đã được mở khoá",
                 restored > 0 ? $"Bạn đăng nhập lại được; {restored} tin đã hiển thị trở lại." : "Bạn đăng nhập lại được.",
                 "/login", "Đăng nhập", ct);
             return new AdminActionResultDto(

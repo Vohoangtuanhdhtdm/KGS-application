@@ -18,7 +18,7 @@ import {
 import BlurText from "@/components/reactbits/BlurText";
 
 export const Route = createFileRoute("/chi-so-gia")({
-  head: () => ({ meta: [{ title: "Chỉ số giá bất động sản — KGS" }] }),
+  head: () => ({ meta: [{ title: "Chỉ số giá bất động sản — BigFortune" }] }),
   // Khu vực nằm trên URL: trang định giá dẫn thẳng sang đúng quận vừa tra, và người dùng
   // chia sẻ được đường dẫn tới đúng biểu đồ họ đang xem.
   validateSearch: (s: Record<string, unknown>): { province?: string; district?: string } => ({
@@ -103,7 +103,7 @@ function PriceIndexPage() {
           className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         />
         <p className="mt-3 max-w-[64ch] text-muted-foreground">
-          Chỉ số giá KGS so <em>cùng một kiểu căn nhà</em> — cùng khu vực, diện tích, loại nhà và số
+          Chỉ số giá BigFortune so <em>cùng một kiểu căn nhà</em> — cùng khu vực, diện tích, loại nhà và số
           phòng — qua từng tuần, nên chỉ lên khi giá thật sự lên. Tuần đầu tiên được lấy làm mốc
           100.
         </p>
@@ -164,7 +164,7 @@ function PriceIndexPage() {
                   <dt className="font-medium">Sao không lấy giá trung bình của các tin?</dt>
                   <dd className="text-muted-foreground">
                     Tuần nào nhiều tin ở khu đắt thì con số đó tự tăng dù không căn nào đổi giá. Mở
-                    mục "Cách KGS tính" dưới biểu đồ để xem hai cách khác nhau thế nào.
+                    mục "Cách BigFortune tính" dưới biểu đồ để xem hai cách khác nhau thế nào.
                   </dd>
                 </div>
                 <div>

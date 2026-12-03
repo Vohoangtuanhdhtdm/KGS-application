@@ -112,7 +112,7 @@ export const Route = createFileRoute("/dang-tin")({
     toaNha: typeof s.toaNha === "string" ? s.toaNha : undefined,
     can: typeof s.can === "string" ? s.can : undefined,
   }),
-  head: () => ({ meta: [{ title: "Đăng tin — KGS" }] }),
+  head: () => ({ meta: [{ title: "Đăng tin — BigFortune" }] }),
   component: CreateListingPage,
 });
 
