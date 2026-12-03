@@ -21,3 +21,9 @@ def test_hinh_nhac_truoc_dinh_nghia():
 def test_hinh_khong_duoc_nhac(): assert "HINH" in ma("**Hình 2.1.** Ca sử dụng tổng quát")
 def test_tham_chieu_kieu_cu(): assert "CU" in ma("Xem Hình 2.19c.")
 def test_bi_mat(): assert "BIMAT" in ma("key = gsk_ABCDEFGHIJKLMNOPQRSTUV")
+def test_so_bien_phai_thap_phan():
+    assert "NGUON" in [l[1] for l in kiem_tra_van_ban("Có 24,5 triệu <!-- nguon: X -->", "x.md", {"X": "24"})]
+def test_so_bien_phai_nghin():
+    assert "NGUON" in [l[1] for l in kiem_tra_van_ban("Đạt 3.000.000 vòng <!-- nguon: Y -->", "x.md", {"Y": "3.000"})]
+def test_so_cuoi_cau():
+    assert kiem_tra_van_ban("Có 24 controller. <!-- nguon: X -->", "x.md", {"X": "24"}) == []
