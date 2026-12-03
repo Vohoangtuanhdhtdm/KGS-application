@@ -38,3 +38,29 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | DO_VUNGVONG_P95 | 348,9 ms | Độ trễ HTTP p95, vùng isochrone kèm vòng tròn bao ngoài, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
 | DO_LUOIGIA_P50 | 53,0 ms | Độ trễ HTTP p50, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
 | DO_LUOIGIA_P95 | 77,8 ms | Độ trễ HTTP p95, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| NB01_DONG_THO | 1.050.225 | Số dòng thô tải về từ 3 shard | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_DONG_SAU_LAM_SACH | 637.598 | Số tin bán còn lại sau làm sạch và bỏ trùng | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_TRAIN | 487.763 | Số mẫu tập học | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_VAL | 54.195 | Số mẫu tập kiểm định | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_TEST | 95.640 | Số mẫu tập kiểm tra | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_RIDGE_MDAPE | 26,8% | MdAPE của mô hình nền tốt nhất (Ridge) | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_LGBM_VONG | 2.999 | Số vòng lặp của LightGBM | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_LGBM_GIAY | 107 giây | Thời gian huấn luyện LightGBM | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_MDAPE | 17,5% | MdAPE của LightGBM trên tập kiểm tra | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_PPE10 | 31,0% | PPE10 của LightGBM trên tập kiểm tra | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_PPE20 | 55,4% | PPE20 của LightGBM trên tập kiểm tra | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_GAIN_DISTRICT | 40,3% | Tỷ trọng gain của đặc trưng quận/huyện (district) | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_COVER_CAO | 78,4% | Độ phủ khoảng dự báo nhóm tin cậy cao | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_COVER_TB | 79,2% | Độ phủ khoảng dự báo nhóm tin cậy trung bình | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB01_COVER_THAP | 72,8% | Độ phủ khoảng dự báo nhóm tin cậy thấp | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_SO_TIN | 637.598 | Số tin bán sau làm sạch dùng cho chỉ số giá | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_TUAN_DU_MAU | 17 / 19 tuần | Số tuần đủ mẫu trên tổng số tuần | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_NGUONG_MAU | 3.000 | Ngưỡng tin tối thiểu mỗi tuần | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_TUONG_QUAN | 0,81 | Tương quan giữa biến động thô và biến động cơ cấu | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_MA_TRAN | 633.385 × 1.520 | Kích thước ma trận hồi quy hedonic (gồm 17 biến giả tuần) | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_DAO_DONG_HEDONIC | 2,36 điểm/tuần | Dao động hàng tuần của chỉ số hedonic | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_DAO_DONG_THO | 4,23 điểm/tuần | Dao động hàng tuần của chỉ số trung vị thô | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_DOI_HEDONIC | +6,02 điểm | Thay đổi cả kỳ của chỉ số hedonic | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_DOI_THO | +8,02 điểm | Thay đổi cả kỳ của chỉ số thô | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_SO_QUAN | 20 | Số quận có chỉ số riêng | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_SAI_SO_LUI | 2,723% | Sai số kiểm tra lùi của dự báo làm mượt hàm mũ | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
