@@ -1,6 +1,6 @@
 # Đề cương chi tiết Báo cáo tốt nghiệp — BigFortune
 
-> **Trạng thái:** bản đề xuất chờ phê duyệt (03/12/2026).
+> **Trạng thái:** **đã phê duyệt** (03/12/2026).
 > **Tài liệu làm việc liên quan:** [`docs/bao-cao/2026-12-03-brainstorm-de-cuong.md`](../../bao-cao/2026-12-03-brainstorm-de-cuong.md)
 > (kiểm kê, phản biện, các quyết định QĐ-1 → QĐ-4).
 > Ký hiệu: **[TT]** đã kiểm trong mã/tệp · **[ĐX]** đề xuất của người soạn đề cương · **[CXN]** cần xác nhận.
@@ -335,4 +335,4 @@ tiểu mục trong khung dung lượng ở mục 2 — miễn tuân thủ nguyê
 | Hạng mục | Trạng thái (03/12/2026) | Việc khi bổ sung ở phiên bản sau |
 |---|---|---|
 | Triển khai AWS | Chưa vận hành. Mã hạ tầng ở PR #81 (chưa merge), mới `terraform validate`; CloudFront bị AWS từ chối; ALB chỉ tạo thử rồi xoá | Merge PR #81 → bootstrap → NS ở PA Việt Nam → bí mật → ảnh → `terraform apply` (xác nhận chi phí) → minh chứng: URL, ALB/ASG, log instance refresh, thử tắt một máy, Multi-AZ → bổ sung 5.5 và 6.4 |
-| Data Engineering | Bỏ khỏi phiên bản này (QĐ-5); spec cũ `market-intel` ở nhánh `feat/quan-sat-thi-truong` | Brainstorming riêng trước khi làm; khi xong cập nhật mục tiêu 1 (mục 6) |
+| Data Engineering | Bỏ khỏi phiên bản này (QĐ-5); spec cũ `market-intel` ở nhánh `feat/quan-sat-thi-truong` | **Làm sau khi hoàn thành báo cáo**; brainstorming riêng trước khi làm; khi xong cập nhật mục tiêu 1 (mục 6) |
