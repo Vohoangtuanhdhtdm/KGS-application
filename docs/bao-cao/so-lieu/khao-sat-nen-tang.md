@@ -4,6 +4,8 @@ Ngày truy cập: 03/12/2026. Phương pháp: cả 5 nền tảng được mở 
 
 Quy ước giá trị: `Có` là thấy phần tử giao diện (hoặc văn bản của chính nền tảng) mô tả tính năng; `Không thấy` là đã xem các trang liệt kê ở cột URL mà không thấy tính năng; `Không truy cập được` là trang chặn truy cập tự động bằng bước xác minh nên không quan sát được, và không cố vượt qua bước đó.
 
+Ghi chú các chú thích trong ô: `(chưa xác nhận)` là thấy dấu hiệu của tính năng nhưng chưa mở hay dùng để xác nhận; `(chưa mở)` là thấy nhãn hoặc liên kết của tính năng nhưng không mở nó; `(có biểu tượng …, chưa xác định)` là thấy biểu tượng liên quan nhưng chưa xác định được có đúng là tính năng của tiêu chí hay không. Một ô `Không thấy` có chú thích có thể nêu dấu hiệu đã thấy nhưng không xác nhận được.
+
 ## Bảng tổng hợp
 
 | Tiêu chí | batdongsan.com.vn | nhatot.com | alonhadat.com.vn | zillow.com | rightmove.co.uk |
@@ -43,7 +45,7 @@ URL quan sát (03/12/2026): https://alonhadat.com.vn/, https://alonhadat.com.vn/
 | 4. Định giá tự động | Không thấy | Đã xem 3 trang trên; không có mục định giá |
 | 5. Trợ lý AI/hội thoại | Không thấy | Đã xem 3 trang trên; không có khung hội thoại hay mục trợ lý |
 | 6. Đăng nhu cầu cho chủ nhà tiếp cận | Có (chưa xác nhận) | Ô "Loại tin" của biểu mẫu tìm kiếm có lựa chọn "Cần mua" và "Cần thuê" bên cạnh "Cần bán" và "Cho thuê" (xem chú thích 1) |
-| 7. Minh bạch tổng chi phí thuê | Không thấy | Đã xem https://alonhadat.com.vn/ và https://alonhadat.com.vn/nha-dat/cho-thue.html (danh sách tin cho thuê); chỉ thấy giá thuê và diện tích, không có mục chi phí phát sinh. Chưa mở trang chi tiết từng tin |
+| 7. Minh bạch tổng chi phí thuê | Không thấy | Đã xem https://alonhadat.com.vn/ và https://alonhadat.com.vn/nha-dat/cho-thue.html (danh sách tin cho thuê); trang `can-ban.html` là trang bán nên không dùng cho tiêu chí này (chỉ dùng cho các tiêu chí khác); chỉ thấy giá thuê và diện tích, không có mục chi phí phát sinh. Chưa mở trang chi tiết từng tin |
 | 8. Xem toà nhà 3D | Không thấy | Đã xem 3 trang trên; không có phần tử xem 3D hay 360 độ |
 
 ### zillow.com (quốc tế)
@@ -58,7 +60,7 @@ URL quan sát (03/12/2026): https://www.rightmove.co.uk/, https://www.rightmove.
 
 | Tiêu chí | Giá trị | Bằng chứng / trang đã xem |
 |---|---|---|
-| 1. Lọc đa tiêu chí | Có | Trang kết quả thuê có nút "Filters", chọn giá, số phòng ngủ tối thiểu/tối đa và sắp xếp theo giá, ngày đăng |
+| 1. Lọc đa tiêu chí | Có | Trang kết quả thuê hiển thị nút "Filters", các mục giá, số phòng ngủ tối thiểu/tối đa và mục sắp xếp theo giá, ngày đăng (chỉ ghi nhận các mục hiển thị, không thao tác) |
 | 2. Tìm trên bản đồ | Có | Trang kết quả có nút "Map view" |
 | 3. Tìm theo vùng/thời gian di chuyển | Không thấy | Đã xem 3 trang trên; không thấy lựa chọn thời gian di chuyển hay vẽ vùng tìm kiếm |
 | 4. Định giá tự động | Có | Trang chủ có mục "Instant online valuation" (mô tả là cách nhanh để biết giá trị nhà của người dùng) |
@@ -72,7 +74,7 @@ URL quan sát (03/12/2026): https://www.rightmove.co.uk/, https://www.rightmove.
 1. alonhadat.com.vn: chỉ quan sát lựa chọn loại tin "Cần mua"/"Cần thuê" ở biểu mẫu tìm kiếm; không mở trang đăng tin (cần đăng nhập) nên không xác nhận được quy trình đăng nhu cầu và việc chủ nhà tiếp cận như thế nào.
 2. rightmove.co.uk: chỉ thấy thẻ "AI Search", không mở để dùng nên không đánh giá được hình thức hội thoại.
 3. rightmove.co.uk: nhãn virtual tour chỉ đọc được từ thuộc tính trong mã nguồn trang kết quả; không mở tin để xem nội dung, nên kết luận tiêu chí 8 của Rightmove là tạm thời.
-4. Các trang của Rightmove được mở như trang công khai thông thường, không đăng nhập và không thu thập hàng loạt.
+4. Các trang của Rightmove được mở như trang công khai thông thường, không đăng nhập. Điều khoản của Rightmove hạn chế việc thu thập nội dung tự động; khảo sát này chỉ tải 3 trang công khai, không thu thập hàng loạt và không lưu dữ liệu nào ngoài các ghi chú trong tệp này.
 
 ## Tóm tắt
 
