@@ -1,0 +1,62 @@
+Ngày giờ: 2026-12-03 10:07:08 +0700
+Commit: bbe6c4a9d4f83ac061847cb75dda6a2fc941bdc9
+Lệnh: cd quanly-tai-san && npx vitest run --reporter=verbose
+------------------------------
+
+ RUN  v5.0.5 D:/KGS-application/quanly-tai-san
+
+ ✓ src/components/voice/voiceErrorText.test.ts > voiceErrorText > hết lượt nói thì bảo chờ vài phút, không nói 'đang bận' 4ms
+ ✓ src/components/voice/voiceErrorText.test.ts > voiceErrorText > mất mạng thì bảo kiểm tra kết nối 0ms
+ ✓ src/components/voice/voiceErrorText.test.ts > voiceErrorText > dịch vụ không sẵn sàng thì gợi ý gõ 0ms
+ ✓ src/lib/voice/handoff.test.ts > save rồi take trả đúng kết quả và xoá khoá 5ms
+ ✓ src/lib/voice/handoff.test.ts > take khi không có khoá trả null 0ms
+ ✓ src/lib/voice/handoff.test.ts > take khi JSON hỏng trả null, không ném, và xoá khoá 0ms
+ ✓ src/lib/voice/pcm.test.ts > khứ hồi float → pcm16 → float sai số dưới một bậc lượng tử 4ms
+ ✓ src/lib/voice/pcm.test.ts > kẹp mẫu ngoài [-1, 1] 1ms
+ ✓ src/lib/voice/pcm.test.ts > pcm16 là little-endian: -0,5 → 0xC000 → byte 00 C0 0ms
+ ✓ src/lib/voice/pcm.test.ts > rms của im lặng là 0, của sóng vuông biên độ 1 là 1 0ms
+ ✓ src/lib/voice/pcm.test.ts > ngưỡng tiếng nói nằm giữa im lặng và giọng nói bình thường 0ms
+ ✓ src/lib/demandDraft.test.ts > lưu rồi lấy ra đúng bản nháp, lấy lần hai thì không còn 5ms
+ ✓ src/lib/demandDraft.test.ts > JSON hỏng thì trả null và xoá khoá 1ms
+ ✓ src/lib/demandDraft.test.ts > thiếu tiêu chí thì không coi là bản nháp 0ms
+ ✓ src/lib/demandDraft.test.ts > trình duyệt chặn bộ nhớ thì trả null, không ném lỗi 1ms
+ ✓ src/lib/demandDraft.test.ts > gắn cờ mở lại hộp vào đường dẫn quay về, giữ nguyên tham số cũ 1ms
+ ✓ src/lib/demandDraft.test.ts > nhận ra cờ kể cả khi mất bản nháp 1ms
+ ✓ src/lib/demandDraft.test.ts > bản nháp sai kiểu (tên không phải chuỗi) không được coi là bản nháp 0ms
+ ✓ src/lib/geocode.test.ts > splitQuery > tách tên tỉnh cũ ra khỏi phần chính 6ms
+ ✓ src/lib/geocode.test.ts > splitQuery > bỏ quận/huyện, giữ số nhà và tên đường 1ms
+ ✓ src/lib/geocode.test.ts > splitQuery > số nhà đứng riêng được ghép với tên đường phía sau 1ms
+ ✓ src/lib/geocode.test.ts > splitQuery > không có dấu phẩy thì giữ nguyên 0ms
+ ✓ src/lib/geocode.test.ts > nameScore > không phân biệt dấu và hoa thường 1ms
+ ✓ src/lib/geocode.test.ts > nameScore > khu vực trùng một phần tên thì điểm thấp 1ms
+ ✓ src/lib/geocode.test.ts > geocodeForward > v6 chỉ ra khu vực → gọi Search Box, đưa đúng trường đại học lên đầu 35ms
+ ✓ src/lib/geocode.test.ts > geocodeForward > v6 đã khớp tên thì không tốn lượt Search Box 1ms
+ ✓ src/lib/geocode.test.ts > geocodeForward > không có mã phiên thì không gọi Search Box 1ms
+ ✓ src/lib/geocode.test.ts > geocodeForward > resolveHit lấy toạ độ của gợi ý Search Box bằng retrieve cùng phiên 1ms
+ ✓ src/lib/voice/kigiTools.test.ts > missingInfo > thiếu hết thì trả đúng thứ tự ưu tiên 3ms
+ ✓ src/lib/voice/kigiTools.test.ts > missingInfo > đủ thuê + quận + giá thì chỉ còn loại nhà 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > missingInfo > tổng chi phí cũng tính là ngân sách, toạ độ cũng tính là khu vực 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > criteriaToFilters > bỏ null và mảng rỗng, đặt pageSize 1 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > buildToolPayload > điều kiện đã hiểu gồm mô tả bộ lọc và mong muốn mềm 1ms
+ ✓ src/lib/voice/kigiTools.test.ts > buildToolPayload > điểm neo bán kính ("gần chợ Bến Thành") cũng làm số căn thành ước tính và đủ khu vực 1ms
+ ✓ src/lib/voice/kigiTools.test.ts > buildToolPayload > có điểm neo thời gian đi lại thì số căn là ước tính 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > runCapNhatNhuCau > cộng dồn: lượt sau gửi kết quả lượt trước làm previous 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > runCapNhatNhuCau > 0 căn thì gợi ý nới điều kiện đầu tiên có căn, kèm số đếm thật 1ms
+ ✓ src/lib/voice/kigiTools.test.ts > runCapNhatNhuCau > có căn thì không gợi ý nới 0ms
+ ✓ src/lib/voice/kigiTools.test.ts > runCapNhatNhuCau > trợ lý lỗi (vd 429) thì trả loi, không ném 1ms
+ ✓ src/lib/demandState.test.ts > đã duyệt, còn hạn → đang mở 2ms
+ ✓ src/lib/demandState.test.ts > chờ duyệt 0ms
+ ✓ src/lib/demandState.test.ts > bị từ chối 0ms
+ ✓ src/lib/demandState.test.ts > tắt mà hạn đã qua → hết hạn 0ms
+ ✓ src/lib/demandState.test.ts > tắt, không hạn → chỉ nhận báo tin mới 0ms
+ ✓ src/lib/voice/useGeminiLive.test.ts > dừng khi start() còn đang chờ > dừng lúc đang hỏi quyền micro: micro được cấp sau đó phải tắt ngay, không xin phiên 22ms
+ ✓ src/lib/voice/useGeminiLive.test.ts > dừng khi start() còn đang chờ > dừng rồi bắt đầu lại khi lần đầu còn chờ: lần đầu không được chen vào phiên mới 5ms
+ ✓ src/lib/voice/useGeminiLive.test.ts > dừng khi start() còn đang chờ > dừng lúc đang kết nối Gemini: phiên mở xong sau đó phải bị đóng 3ms
+ ✓ src/lib/voice/useGeminiLive.test.ts > dừng khi start() còn đang chờ > sự kiện đóng muộn của phiên cũ không làm hỏng phiên mới 5ms
+ ✓ src/lib/voice/useGeminiLive.test.ts > không kẹt ở trạng thái đang nghĩ > lượt chỉ có tiếng ồn mà KiGi không trả lời: 10 giây sau về lại chạm để nói 12ms
+
+ Test Files  8 passed (8)
+      Tests  49 passed (49)
+   Start at  10:07:11
+   Duration  11.18s (environment 85%, transform 7%, import 6%, worker 1%, tests 1%)
+
