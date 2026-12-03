@@ -28,3 +28,13 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | TEST_ML_TONG | 49 | Tổng số ca kiểm thử dịch vụ ML (pytest) | `docs/bao-cao/so-lieu/test-ml.log` | 2026-12-03 |
 | TEST_ML_DAT | 49 | Số ca kiểm thử dịch vụ ML đạt | `docs/bao-cao/so-lieu/test-ml.log` | 2026-12-03 |
 | TEST_NGAY | 03/12/2026 | Ngày chạy kiểm thử tự động | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
+| EVAL_SO_TIN | 23.926 | Số tin đăng trong dữ liệu mô phỏng (SeedCorpusController, 20 seed từ 20260903, mỗi seed 200 khu trọ), CSDL bigfortune_eval; đã duyệt hết (`Status`=2) | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| EVAL_SO_TAISAN | 4.000 | Số tài sản trong dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_BANKINH_P50 | 48,2 ms | Độ trễ HTTP p50, truy vấn bán kính 2 km, 50 lần đo sau 5 lần khởi động, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_BANKINH_P95 | 68,9 ms | Độ trễ HTTP p95, truy vấn bán kính 2 km, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_VUNG_P50 | 367,6 ms | Độ trễ HTTP p50, truy vấn vùng isochrone (chỉ tham số `within`), dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_VUNG_P95 | 488,2 ms | Độ trễ HTTP p95, truy vấn vùng isochrone (chỉ tham số `within`), dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_VUNGVONG_P50 | 324,4 ms | Độ trễ HTTP p50, vùng isochrone kèm vòng tròn bao ngoài (`within` + `radiusMeters`), dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_VUNGVONG_P95 | 348,9 ms | Độ trễ HTTP p95, vùng isochrone kèm vòng tròn bao ngoài, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_LUOIGIA_P50 | 53,0 ms | Độ trễ HTTP p50, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
+| DO_LUOIGIA_P95 | 77,8 ms | Độ trễ HTTP p95, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
