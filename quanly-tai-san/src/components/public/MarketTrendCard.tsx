@@ -12,6 +12,7 @@ import {
 } from "recharts";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { priceIndexApi } from "@/lib/api/priceIndex";
+import { priceAxis } from "@/lib/priceAxis";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HowCalculated } from "@/components/common/HowCalculated";
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +30,10 @@ const NAIVE = "var(--color-muted-foreground)";
 function shortWeek(iso: string) {
   const d = new Date(iso);
   return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function naiveValues(rows: { naive: number | null }[]) {
+  return rows.flatMap((r) => (r.naive == null ? [] : [r.naive]));
 }
 
 /**
@@ -92,6 +97,8 @@ export function MarketTrendCard({
     n: p.count,
   }));
 
+  const axis = priceAxis([...rows.map((r) => r.hedonic), ...(showNaive ? naiveValues(rows) : [])]);
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -118,7 +125,7 @@ export function MarketTrendCard({
 
       <CardContent className="space-y-3">
         <ResponsiveContainer width="100%" height={chartHeight}>
-          <AreaChart data={rows} margin={{ top: 5, right: 8, left: -22, bottom: 0 }}>
+          <AreaChart data={rows} margin={{ top: 5, right: 8, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="hedFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={HEDONIC} stopOpacity={0.25} />
@@ -141,8 +148,11 @@ export function MarketTrendCard({
               tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }}
               tickLine={false}
               axisLine={false}
-              width={38}
-              domain={["dataMin - 3", "dataMax + 3"]}
+              width={40}
+              domain={axis.domain}
+              ticks={axis.ticks}
+              allowDecimals={false}
+              tickFormatter={(t: number) => String(Math.round(t))}
             />
             {/* Tooltip mặc định của Recharts là hộp trắng viền xám cứng — ở giao diện tối nó
                 thành một mảng trắng chói giữa nền tối. Dựng lại bằng token. */}
