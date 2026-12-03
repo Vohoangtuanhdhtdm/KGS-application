@@ -21,3 +21,10 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | API_ENDPOINTS | 118 | Số endpoint của API (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | WEB_ROUTES | 32 | Số route của ứng dụng web (đếm mã) | mã nguồn, đếm ngày 2026-12-03 | 2026-12-03 |
 | DB_TABLES | 23 | Số bảng cơ sở dữ liệu (tên bảng riêng biệt trong ApplicationDbContextModelSnapshot, gồm DataProtectionKeys) | `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` sau merge PR #81 | 2026-12-03 |
+| TEST_BE_TONG | 253 | Tổng số ca kiểm thử backend (.NET) | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
+| TEST_BE_DAT | 253 | Số ca kiểm thử backend đạt | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
+| TEST_FE_TONG | 49 | Tổng số ca kiểm thử frontend (vitest, 8 tệp) | `docs/bao-cao/so-lieu/test-frontend.log` | 2026-12-03 |
+| TEST_FE_DAT | 49 | Số ca kiểm thử frontend đạt | `docs/bao-cao/so-lieu/test-frontend.log` | 2026-12-03 |
+| TEST_ML_TONG | 49 | Tổng số ca kiểm thử dịch vụ ML (pytest) | `docs/bao-cao/so-lieu/test-ml.log` | 2026-12-03 |
+| TEST_ML_DAT | 49 | Số ca kiểm thử dịch vụ ML đạt | `docs/bao-cao/so-lieu/test-ml.log` | 2026-12-03 |
+| TEST_NGAY | 03/12/2026 | Ngày chạy kiểm thử tự động | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-03 |
