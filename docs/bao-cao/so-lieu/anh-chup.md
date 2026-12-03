@@ -15,15 +15,15 @@
 | `hinh/gd-06b-tro-ly-ai-ket-qua.png` | `/tin-dang` | Tìm kiếm | Kết quả trợ lý AI: các điều kiện được hiểu thành chip bộ lọc | 03/12/2026 |
 | `hinh/gd-07-kigi.png` | `/` | Tìm kiếm | KiGi ở trạng thái đang nghe (thiết bị micro giả của trình duyệt kiểm thử, không có giọng nói thật) | 03/12/2026 |
 | `hinh/gd-08-so-sanh.png` | `/so-sanh` | Hỗ trợ quyết định | Bảng so sánh ba tin: giá, tổng chi phí tháng, giá mỗi m², diện tích | 03/12/2026 |
-| `hinh/gd-09-chi-tiet-tong-chi-phi.png` | `/tin-dang/$slug` | Hỗ trợ quyết định | Chi tiết tin, mục chi phí và điều kiện thuê: tổng chi phí cố định mỗi tháng. Ảnh cắt cột trái để không lộ khối liên hệ | 03/12/2026 |
-| `hinh/gd-10-chi-tiet-tien-ich-xung-quanh.png` | `/tin-dang/$slug` | Hỗ trợ quyết định | Chi tiết tin, mục vị trí: vùng đi bộ 15 phút, sáu nhóm tiện ích quanh đây, thẻ toà nhà 3D | 03/12/2026 |
-| `hinh/gd-11-toa-nha-3d.png` | `/tin-dang/$slug` (hộp thoại 3D) | Kết nối | Toà nhà 3D: chọn tầng, trạng thái từng căn, thẻ tin của căn đang chọn | 03/12/2026 |
+| `hinh/gd-09-chi-tiet-tong-chi-phi.png` | trang chi tiết tin (`/tin-dang/<slug>`) | Hỗ trợ quyết định | Chi tiết tin, mục chi phí và điều kiện thuê: tổng chi phí cố định mỗi tháng. Ảnh cắt cột trái để không lộ khối liên hệ | 03/12/2026 |
+| `hinh/gd-10-chi-tiet-tien-ich-xung-quanh.png` | trang chi tiết tin (`/tin-dang/<slug>`) | Hỗ trợ quyết định | Chi tiết tin, mục vị trí: vùng đi bộ 15 phút, sáu nhóm tiện ích quanh đây, thẻ toà nhà 3D | 03/12/2026 |
+| `hinh/gd-11-toa-nha-3d.png` | trang chi tiết tin (`/tin-dang/<slug>`), hộp thoại 3D | Kết nối | Toà nhà 3D: chọn tầng, trạng thái từng căn, thẻ tin của căn đang chọn | 03/12/2026 |
 | `hinh/gd-12-dang-nhu-cau.png` | `/nhu-cau` (hộp thoại) | Kết nối | Biểu mẫu đăng nhu cầu tìm nhà, chưa gửi | 03/12/2026 |
 | `hinh/gd-13-nhu-cau-loi-moi.png` | `/nhu-cau` | Kết nối | Trang nhu cầu của tôi và lời mời xem nhà, ở trạng thái trống vì tài khoản quản trị không có nhu cầu | 03/12/2026 |
 | `hinh/gd-14-dinh-gia.png` | `/dinh-gia` | Hỗ trợ quyết định | Định giá: khoảng giá ước tính, độ tin cậy, mặt bằng quận (Bình Thạnh, 60 m²) | 03/12/2026 |
 | `hinh/gd-15-chi-so-gia.png` | `/chi-so-gia` | Hỗ trợ quyết định | Chỉ số giá theo tuần toàn quốc. Nhãn trục tung của biểu đồ hiển thị chưa đúng (9, 11, 11, 11) | 03/12/2026 |
 | `hinh/gd-15b-chi-so-gia-so-sanh-quan.png` | `/chi-so-gia` | Hỗ trợ quyết định | Bảng so sánh các quận theo mức thay đổi chỉ số | 03/12/2026 |
-| `hinh/gd-16-kiem-duyet.png` | `/admin/listings` | Quản trị | Hàng đợi duyệt tin đăng với số tin theo trạng thái | 03/12/2026 |
+| `hinh/gd-16-kiem-duyet.png` | `/admin/listings` | Quản trị | Hàng đợi duyệt tin đăng với số tin theo trạng thái; tên người đăng được che | 03/12/2026 |
 
 ### Màn hình chưa chụp
 
