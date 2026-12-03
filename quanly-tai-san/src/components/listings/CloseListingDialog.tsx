@@ -41,7 +41,7 @@ export function CloseListingDialog({
           <DialogTitle>Đóng tin</DialogTitle>
           <DialogDescription>
             {title ? <>“{title}” sẽ rời trang tìm kiếm. </> : null}
-            Vì sao bạn đóng tin? Câu trả lời giúp KGS biết nền tảng có thật sự giúp bạn tìm được
+            Vì sao bạn đóng tin? Câu trả lời giúp BigFortune biết nền tảng có thật sự giúp bạn tìm được
             khách.
           </DialogDescription>
         </DialogHeader>

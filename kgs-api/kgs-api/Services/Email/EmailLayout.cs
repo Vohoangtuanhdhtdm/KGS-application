@@ -81,7 +81,7 @@ namespace kgs_api.Services.Email
                     "Chủ nhà chỉ thấy tên và số điện thoại của bạn khi bạn nhận lời mời."),
                 "/tin-cua-toi" => ("Tin đăng của bạn", null),
                 "/tin-dang" => ("Tin mới cho bạn", null),
-                _ => ("Thông báo từ KGS", null),
+                _ => ("Thông báo từ BigFortune", null),
             };
         }
 
@@ -100,8 +100,8 @@ namespace kgs_api.Services.Email
 <table role=""presentation"" width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""max-width:600px;font-family:{Font};"">
 <tr><td style=""padding:0 4px 14px;"">
   <table role=""presentation"" cellpadding=""0"" cellspacing=""0""><tr>
-    <td style=""background:{Primary};border-radius:9px;width:32px;height:32px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:700;font-size:14px;"">K</td>
-    <td style=""padding-left:10px;font-size:17px;font-weight:700;color:{Primary};"">KGS</td>
+    <td style=""background:{Primary};border-radius:9px;width:32px;height:32px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:700;font-size:14px;"">B</td>
+    <td style=""padding-left:10px;font-size:17px;font-weight:700;color:{Primary};"">BigFortune</td>
     <td style=""padding-left:10px;font-size:12px;color:#6b7280;"">Tìm nhà và kết nối bất động sản</td>
   </tr></table>
 </td></tr>
@@ -176,8 +176,8 @@ namespace kgs_api.Services.Email
 <tr><td style=""padding:20px 8px 0;font-size:12px;line-height:1.65;color:#8b90a0;text-align:center;"">");
             if (!string.IsNullOrWhiteSpace(c.CtaUrl))
                 sb.Append($@"Nút không bấm được? Mở liên kết: <a href=""{E(c.CtaUrl)}"" style=""color:#6b7280;word-break:break-all;"">{E(c.CtaUrl)}</a><br>");
-            sb.Append(@"Bạn nhận email này vì có tài khoản trên KGS.<br>
-© KGS — nền tảng tìm kiếm và kết nối bất động sản
+            sb.Append(@"Bạn nhận email này vì có tài khoản trên BigFortune.<br>
+© BigFortune — nền tảng tìm kiếm và kết nối bất động sản
 </td></tr>
 </table>
 </td></tr>
@@ -198,7 +198,7 @@ namespace kgs_api.Services.Email
             if (!string.IsNullOrWhiteSpace(c.CtaUrl) && !string.IsNullOrWhiteSpace(c.CtaLabel))
                 sb.AppendLine($"{c.CtaLabel}: {c.CtaUrl}").AppendLine();
             if (!string.IsNullOrWhiteSpace(c.Tip)) sb.AppendLine($"KiGi mách bạn: {c.Tip}").AppendLine();
-            sb.Append("— KGS, nền tảng tìm kiếm và kết nối bất động sản");
+            sb.Append("— BigFortune, nền tảng tìm kiếm và kết nối bất động sản");
             return sb.ToString();
         }
     }

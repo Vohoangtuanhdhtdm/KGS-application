@@ -18,7 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CalendarClock, Gift, Inbox, Mail, Phone, Send } from "lucide-react";
 
 export const Route = createFileRoute("/yeu-cau/")({
-  head: () => ({ meta: [{ title: "Yêu cầu xem nhà — KGS" }] }),
+  head: () => ({ meta: [{ title: "Yêu cầu xem nhà — BigFortune" }] }),
   // Tab nằm trên URL chứ không trong state của trang: người tìm nhà bấm "Yêu cầu đã gửi"
   // phải mở thẳng tab đó, và không gian hiện trên khung (Tìm nhà hay Chủ nhà) đọc từ chính
   // tham số này — xem resolveWorkspace() trong lib/workspace.ts.

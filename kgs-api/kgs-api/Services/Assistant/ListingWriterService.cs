@@ -45,7 +45,7 @@ namespace kgs_api.Services.Assistant
         public ListingWriterService(GroqChatClient groq) => _groq = groq;
 
         private const string System = """
-            You write Vietnamese real-estate listings for KGS (Vietnam). Output JSON {title, description}.
+            You write Vietnamese real-estate listings for BigFortune (Vietnam). Output JSON {title, description}.
             HARD RULES:
             - Use ONLY facts in the input. Never invent amenities, distances, landmarks, views, prices, deposits, contacts or legal claims.
             - Vietnamese with full diacritics. No emoji, no markdown, no ALL CAPS, no hype words (siêu, cực, rẻ nhất, hot).

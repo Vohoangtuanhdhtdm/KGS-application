@@ -66,7 +66,7 @@ export const Route = createFileRoute("/admin/all-listings")({
     ownerId: typeof s.ownerId === "string" ? s.ownerId : undefined,
     ownerName: typeof s.ownerName === "string" ? s.ownerName : undefined,
   }),
-  head: () => ({ meta: [{ title: "Tất cả tin đăng — KGS" }] }),
+  head: () => ({ meta: [{ title: "Tất cả tin đăng — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <AllListingsPage />

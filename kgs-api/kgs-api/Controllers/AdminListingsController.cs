@@ -426,7 +426,7 @@ namespace kgs_api.Controllers
                     : $"Tin đăng bị từ chối: {listing.Title}";
 
                 var body = approved
-                    ? "Tin của bạn đã hiển thị công khai trên KGS."
+                    ? "Tin của bạn đã hiển thị công khai trên BigFortune."
                     // Một đoạn liền: body bị HTML-encode vào đúng một thẻ <p> nên ký tự
                     // xuống dòng không hiện ra — xem chú thích ở EmailNotificationSender.
                     : $"Lý do: {reason}. Bạn có thể sửa lại nội dung và gửi duyệt lần nữa.";

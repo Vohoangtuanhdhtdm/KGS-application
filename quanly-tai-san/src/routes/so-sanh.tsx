@@ -11,7 +11,7 @@ import { PublicHeader } from "@/components/public/PublicHeader";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/so-sanh")({
-  head: () => ({ meta: [{ title: "So sánh tin đăng — KGS" }] }),
+  head: () => ({ meta: [{ title: "So sánh tin đăng — BigFortune" }] }),
   component: ComparePage,
 });
 
@@ -332,7 +332,7 @@ function CompareTable({
       </table>
       {showValuation && items.some((it) => it.type === 1) && (
         <p className="border-t px-3 py-2 text-xs text-muted-foreground">
-          Giá tham khảo do AI của KGS ước tính, chỉ có cho tin rao bán — dùng làm mốc tham khảo,
+          Giá tham khảo do AI của BigFortune ước tính, chỉ có cho tin rao bán — dùng làm mốc tham khảo,
           không phải giá thẩm định. Ô trống là tin chưa đủ thông tin để ước tính.
         </p>
       )}

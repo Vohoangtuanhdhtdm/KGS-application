@@ -105,7 +105,7 @@ namespace kgs_api.Services
         {
             if (!ListingClosing.OwnerReasons.Contains(reason))
                 throw new ValidationFailedException(
-                    "Chọn lý do đóng tin: đã cho thuê/bán qua KGS, qua kênh khác, hoặc không cho thuê/bán nữa.");
+                    "Chọn lý do đóng tin: đã cho thuê/bán qua BigFortune, qua kênh khác, hoặc không cho thuê/bán nữa.");
 
             var listing = await GetOwnedListingAsync(listingId, ct);
 

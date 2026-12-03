@@ -82,6 +82,6 @@ public class EmailLayoutTests
         Assert.NotNull(EmailLayout.KindFor("/yeu-cau").Tip);
         Assert.Equal("Nhu cầu & lời mời", EmailLayout.KindFor("/nhu-cau").Eyebrow);
         Assert.Equal("Tin đăng của bạn", EmailLayout.KindFor("/tin-cua-toi?nhu_cau=1").Eyebrow);
-        Assert.Equal("Thông báo từ KGS", EmailLayout.KindFor(null).Eyebrow);
+        Assert.Equal("Thông báo từ BigFortune", EmailLayout.KindFor(null).Eyebrow);
     }
 }

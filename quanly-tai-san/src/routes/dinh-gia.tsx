@@ -34,7 +34,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import CountUp from "@/components/reactbits/CountUp";
 
 export const Route = createFileRoute("/dinh-gia")({
-  head: () => ({ meta: [{ title: "Định giá bất động sản — KGS" }] }),
+  head: () => ({ meta: [{ title: "Định giá bất động sản — BigFortune" }] }),
   component: ValuationPage,
 });
 
@@ -121,7 +121,7 @@ function ValuationPage() {
           className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         />
         <p className="mt-3 max-w-[62ch] text-muted-foreground">
-          Nhập vị trí và vài thông số, AI của KGS cho bạn một khoảng giá và cho biết nó chắc chắn
+          Nhập vị trí và vài thông số, AI của BigFortune cho bạn một khoảng giá và cho biết nó chắc chắn
           tới đâu.
           {mdape != null && (
             <>
@@ -354,7 +354,7 @@ function EmptyResult() {
           <span className="font-medium text-foreground">Giá ước tính</span> — điểm giữa của khoảng.
         </li>
         <li>
-          <span className="font-medium text-foreground">Khoảng tham khảo</span> — hẹp khi KGS chắc
+          <span className="font-medium text-foreground">Khoảng tham khảo</span> — hẹp khi BigFortune chắc
           chắn, rộng khi khu vực ít tin đăng hoặc bạn nhập ít thông tin.
         </li>
         <li>
@@ -480,7 +480,7 @@ function ResultCard({
             <p className="mt-1 text-muted-foreground">
               {dev.huong === "cao"
                 ? dev.manh
-                  ? "Lệch khá xa mặt bằng khu vực. Nếu đây là giá rao bạn đang cân nhắc mua, có dư địa để thương lượng — hoặc căn nhà có điểm đặc biệt mà KGS chưa biết."
+                  ? "Lệch khá xa mặt bằng khu vực. Nếu đây là giá rao bạn đang cân nhắc mua, có dư địa để thương lượng — hoặc căn nhà có điểm đặc biệt mà BigFortune chưa biết."
                   : "Nhỉnh hơn khoảng tham khảo một chút — chưa đủ để kết luận là đắt."
                 : dev.manh
                   ? "Thấp hơn hẳn mặt bằng. Đáng kiểm tra kỹ pháp lý và hiện trạng trước khi coi đây là món hời — hoặc kiểm tra lại đơn vị giá."
@@ -489,7 +489,7 @@ function ResultCard({
           </div>
         ) : r.confidence === "thấp" ? (
           <p className="rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
-            Ở khu vực này KGS chưa đủ chắc chắn, nên chưa so mức giá bạn nhập — kết luận dựa trên
+            Ở khu vực này BigFortune chưa đủ chắc chắn, nên chưa so mức giá bạn nhập — kết luận dựa trên
             một ước tính không chắc chắn còn tệ hơn không kết luận.
           </p>
         ) : (
@@ -535,12 +535,12 @@ function ResultCard({
         </p>
         <HowCalculated>
           <p>
-            AI của KGS đã học từ hơn 600.000 tin rao bán: nó xem những căn giống căn của bạn — cùng
+            AI của BigFortune đã học từ hơn 600.000 tin rao bán: nó xem những căn giống căn của bạn — cùng
             khu vực, diện tích, loại nhà, số phòng — được rao bao nhiêu, rồi suy ra khoảng giá.
           </p>
           {mdape != null && (
             <p>
-              Khi thử đoán giá những tin KGS chưa từng thấy, kết quả thường lệch khoảng{" "}
+              Khi thử đoán giá những tin BigFortune chưa từng thấy, kết quả thường lệch khoảng{" "}
               {Math.round(mdape)}% so với giá rao thật: một nửa số lần lệch ít hơn, một nửa lệch
               nhiều hơn.
             </p>

@@ -34,7 +34,7 @@ import { Progress } from "@/components/ui/progress";
 const LISTING_PAGE_SIZE = 15;
 
 export const Route = createFileRoute("/thong-ke-tin")({
-  head: () => ({ meta: [{ title: "Thống kê tin đăng — KGS" }] }),
+  head: () => ({ meta: [{ title: "Thống kê tin đăng — BigFortune" }] }),
   component: () => (
     <ProtectedRoute>
       <ListingAnalyticsPage />

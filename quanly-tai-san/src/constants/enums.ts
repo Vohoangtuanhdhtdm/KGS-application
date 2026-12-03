@@ -83,7 +83,7 @@ export type PosterTypeCode = keyof typeof POSTER_TYPE;
 
 /** Vì sao tin đã đóng — khớp enum ListingCloseReason ở backend. 1–3 người đăng tự chọn. */
 export const LISTING_CLOSE_REASON = {
-  1: "Đã có khách qua KGS",
+  1: "Đã có khách qua BigFortune",
   2: "Đã có khách qua kênh khác",
   3: "Không cho thuê/bán nữa",
   4: "Hết hạn hiển thị",
@@ -95,8 +95,8 @@ export const OWNER_CLOSE_REASONS: { value: ListingCloseReasonCode; label: string
   [
     {
       value: 1,
-      label: "Đã cho thuê / bán — khách tìm thấy trên KGS",
-      hint: "Khách liên hệ hoặc gửi yêu cầu xem nhà qua KGS",
+      label: "Đã cho thuê / bán — khách tìm thấy trên BigFortune",
+      hint: "Khách liên hệ hoặc gửi yêu cầu xem nhà qua BigFortune",
     },
     {
       value: 2,

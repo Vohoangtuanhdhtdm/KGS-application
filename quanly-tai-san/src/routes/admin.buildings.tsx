@@ -30,7 +30,7 @@ import {
  * và ẩn mô hình sai khỏi trang công khai (kèm lý do gửi chủ nhà) — tin của các căn vẫn hiện.
  */
 export const Route = createFileRoute("/admin/buildings")({
-  head: () => ({ meta: [{ title: "Toà nhà 3D — Quản trị KGS" }] }),
+  head: () => ({ meta: [{ title: "Toà nhà 3D — Quản trị BigFortune" }] }),
   component: AdminBuildingsPage,
 });
 

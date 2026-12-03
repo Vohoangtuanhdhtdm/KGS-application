@@ -50,7 +50,7 @@ export function PublicHeader() {
             <Building className="h-4.5 w-4.5" />
           </div>
           <span className="flex flex-col leading-none">
-            <span className="text-sm font-semibold">KGS</span>
+            <span className="text-sm font-semibold">BigFortune</span>
             <span className="hidden text-[11px] text-muted-foreground sm:block">
               Tìm nhà theo tổng chi phí
             </span>
