@@ -35,9 +35,13 @@
 | `Hình 2.20a Mô hình dữ liệu khái niệm` | Hình 3.13 Mô hình dữ liệu khái niệm | Hình 3.13 | 3.4.1 | Thân bài | đổi số hình/bảng được nhắc trong chú thích sang số mới |
 | `Hình 2.20 ERD` | Hình 3.14 ERD | Hình 3.14 | 3.4.2 | Thân bài | 15 bảng miền + `AspNetUsers` đã khớp snapshot (6 bảng Identity phụ không vẽ theo chú thích); thêm thực thể độc lập `DataProtectionKeys` (Id, FriendlyName, Xml) và câu chú thích |
 | `Hình 2.21 Sitemap` | Hình 3.15 Sitemap | Hình 3.15 | 3.7 | Thân bài | đối chiếu 30 tệp route: thiếu `/403`, đã thêm nút `/403 · Không có quyền` vào nhóm Tài khoản (không có nút thừa) |
+| `(mới)` | Hình 3.16 UML Deployment | Hình 3.16 | 3.8.1 | Thân bài | vẽ mới: node/artifact/«device»/«executionEnvironment», đối chiếu `deploy/docker-compose.prod.yml` và `deploy/terraform/app` |
 | `Hình 2.23 Triển khai AWS` | Hình 3.17 Triển khai AWS | Hình 3.17 | 3.8.2 | Thân bài | thay toàn bộ nội dung bằng sơ đồ kiến trúc AWS mới từ `deploy/kien-truc-aws.drawio` (90 ô, id duy nhất) |
 | `Bảng 2.y1 Lược đồ quan hệ` | Bảng 3.2 Lược đồ quan hệ | Bảng 3.2 | 3.4.2 | Thân bài | — |
 | `Bảng 2.y6 Chỉ mục & ràng buộc` | Bảng 3.3 Chỉ mục & ràng buộc | Bảng 3.3 | 3.4.3 | Thân bài | — |
+| `(mới)` | Hình 4.1 Một bộ lọc – năm nơi dùng | Hình 4.1 | 4.1 | Thân bài | vẽ mới từ `ListingSearchFilter.Apply` và các nơi gọi; ghi chú thêm `SavedSearchService.ToDtoAsync`, `ShowcaseSeeder` |
+| `(mới)` | Hình 4.3 Quy trình AVM | Hình 4.3 | 4.4 | Thân bài | vẽ mới từ `ml-service/training/*.py`, `app/*.py`, `ValuationService.cs` |
+| `(mới)` | Hình 5.1 Pipeline CI/CD | Hình 5.1 | 5.4 | Thân bài | vẽ mới từ `ci.yml`, `deploy.yml`; không vẽ trạng thái vận hành |
 | `Bảng 2.x Ma trận truy vết ca sử dụng` | Bảng 6.5 Ma trận truy vết ca sử dụng | Bảng 6.5 | 6.6 | Thân bài | — |
 | `Hình 2.15a Tuần tự đăng & duyệt nhu cầu` | Hình B.1 Tuần tự đăng & duyệt nhu cầu | Hình B.1 | Phụ lục B | Phụ lục | — |
 | `Hình 2.15b Tuần tự đăng tin & tải ảnh` | Hình B.2 Tuần tự đăng tin & tải ảnh | Hình B.2 | Phụ lục B | Phụ lục | đổi số hình/bảng được nhắc trong chú thích sang số mới |
@@ -54,4 +58,4 @@
 | `Bảng 2.y4 Từ điển dữ liệu — Tương tác` | Bảng C.3 Từ điển dữ liệu — Tương tác | Bảng C.3 | Phụ lục C | Phụ lục | — |
 | `Bảng 2.y5 Từ điển dữ liệu — Kiểm duyệt & vận hành` | Bảng C.4 Từ điển dữ liệu — Kiểm duyệt & vận hành | Bảng C.4 | Phụ lục C | Phụ lục | — |
 
-Ghi chú: v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (49 trang, xếp theo số mới). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Số dành sẵn cho hình vẽ mới: Hình 3.1 (kiến trúc tổng thể), Hình 3.16 (UML Deployment), Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
+Ghi chú: v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (53 trang, xếp theo số mới). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Số dành sẵn cho hình vẽ mới: Hình 3.1 (kiến trúc tổng thể), Hình 3.16 (UML Deployment), Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
