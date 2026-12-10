@@ -151,6 +151,27 @@ function clipToRect(subject: XY[], r: { x0: number; x1: number; y0: number; y1: 
   return out;
 }
 
+/**
+ * Bỏ các đỉnh gần như trùng đỉnh liền trước (kể cả đỉnh cuối trùng đỉnh đầu). Sutherland–Hodgman
+ * sinh ra chúng khi đường cắt đi sát qua một đỉnh của khung, và sai số làm tròn khi xoay đi xoay
+ * lại để lại các cạnh dài cỡ phần mười milimét. Một cạnh ngắn hơn bán kính bo mép
+ * (`fill-extrusion-edge-radius`) làm Mapbox kéo một đỉnh của khối ra rất xa ngoài toà nhà.
+ */
+function dropNearDuplicates(poly: XY[], eps = 0.05): XY[] {
+  const out: XY[] = [];
+  for (const p of poly) {
+    const q = out[out.length - 1];
+    if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > eps) out.push(p);
+  }
+  while (out.length > 1) {
+    const a = out[0];
+    const z = out[out.length - 1];
+    if (Math.hypot(a[0] - z[0], a[1] - z[1]) > eps) break;
+    out.pop();
+  }
+  return out;
+}
+
 function lerpX(a: XY, b: XY, x: number): XY {
   const t = (x - a[0]) / (b[0] - a[0]);
   return [x, a[1] + t * (b[1] - a[1])];
@@ -193,7 +214,7 @@ export function subdivide(ring: LngLat[], n: number): LngLat[][] {
         y0: y0 + (ri > 0 ? gap : 0),
         y1: y0 + rowH - (ri < rows.length - 1 ? gap : 0),
       };
-      const clipped = clipToRect(local, rect);
+      const clipped = dropNearDuplicates(clipToRect(local, rect));
       if (clipped.length < 3 || Math.abs(signedArea(clipped)) < 0.5) {
         cells.push([]); // khung lõm quá: ô này rơi ra ngoài — căn vẫn có trong danh sách
         continue;
