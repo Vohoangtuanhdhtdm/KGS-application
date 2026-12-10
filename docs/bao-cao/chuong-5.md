@@ -10,10 +10,10 @@ Kiểm thử nhằm hai mục tiêu: chứng minh mỗi yêu cầu chức năng 
 
 | Mức kiểm thử | Đối tượng | Công cụ | Môi trường, minh chứng |
 |---|---|---|---|
-| Đơn vị | Lớp quy tắc tĩnh, dịch vụ với phụ thuộc giả, hàm thuần phía giao diện và dịch vụ học máy | xUnit, Vitest, pytest | Máy phát triển và CI; `so-lieu/test-*-2026-12-10b.log` |
-| Tích hợp API | Điểm cuối REST, kênh SignalR, cơ sở dữ liệu PostgreSQL + PostGIS | Kịch bản Python `do_truy_van.py`, `kiem_thu_nfr.py` | `bigfortune_eval`, API bản Release cổng 5298 |
-| Chức năng theo ca sử dụng | Luồng chính và luồng âm tính của các UC trọng tâm | Gọi API; Playwright trên Microsoft Edge cho bước giao diện | `so-lieu/kiem-thu-chuc-nang.md` |
-| Phi chức năng | NFR-01 đến NFR-13 | Đo độ trễ, `EXPLAIN`, kịch bản kiểm thử, kiểm tra mã | `so-lieu/do-truy-van.md`, `so-lieu/kiem-thu-nfr.md` |
+| Đơn vị | Lớp quy tắc tĩnh, dịch vụ với phụ thuộc giả, hàm thuần phía giao diện và dịch vụ học máy | xUnit, Vitest, pytest | Máy phát triển và CI; mục 5.2 |
+| Tích hợp API | Điểm cuối REST, kênh SignalR, cơ sở dữ liệu PostgreSQL + PostGIS | Kịch bản Python đo truy vấn và kiểm thử yêu cầu phi chức năng | `bigfortune_eval`, API bản Release cổng 5298; mục 4.1, 5.4 |
+| Chức năng theo ca sử dụng | Luồng chính và luồng âm tính của các UC trọng tâm | Gọi API; Playwright trên Microsoft Edge cho bước giao diện | `bigfortune_eval`; mục 5.3 và mục E.1 Phụ lục E |
+| Phi chức năng | NFR-01 đến NFR-13 | Đo độ trễ, `EXPLAIN`, kịch bản kiểm thử, kiểm tra mã | `bigfortune_eval`; mục 5.4 và mục E.2 Phụ lục E |
 
 *(Nguồn: Tác giả, 2026)*
 
@@ -32,7 +32,7 @@ Ba bộ kiểm thử tự động được chạy lại hai lần ngày 10/12/20
 | Dịch vụ học máy (`ml-service`) | pytest | 2 tệp: chuẩn hoá dữ liệu vào, chỉ số giá và dự báo | 49 | 49 <!-- nguon: TEST_ML_TONG_1012B, TEST_ML_TEP_1012 --> |
 | Tổng | | | 381 | 381 <!-- nguon: TEST_TONG_1012B --> |
 
-*(Nguồn: `docs/bao-cao/so-lieu/test-backend-2026-12-10b.log`, `test-frontend-2026-12-10b.log`, `test-ml-2026-12-10b.log`)*
+*(Nguồn: Tác giả, 2026, nhật ký chạy kiểm thử lần hai ngày 10/12/2026)*
 
 Toàn bộ 381 ca đạt. <!-- nguon: TEST_TONG_1012B --> Lần chạy đầu cùng ngày có 360 ca, cũng đạt hết. <!-- nguon: TEST_TONG_1012 --> So với ngày 03/12/2026, phía máy chủ tăng 5 ca và phía giao diện tăng 4 ca nhờ PR #82, #85; <!-- nguon: TEST_BE_TANG_1012, TEST_FE_TANG_1012 --> giữa hai lần chạy ngày 10/12/2026 tăng thêm 14 ca của PR #87 và 7 ca của PR #86. <!-- nguon: TEST_BE_TANG_1012B, TEST_FE_TANG_1012B --> Các ca tăng thêm đều là kiểm thử hồi quy viết kèm bản sửa lỗi ở mục 5.3, 5.4.
 
@@ -53,7 +53,7 @@ Bộ kiểm thử chức năng gồm 20 ca, chạy ngày 03/12/2026 trên môi t
 | Nhu cầu và ghép đôi (UC07, UC09, UC17, UC21) | TC-12 đến TC-17 | 6 | 6 | Gồm ẩn danh, trả lời hai lần, lời mời hết hạn <!-- nguon: KTCN_NHOM_NC --> |
 | Tương tác (UC08, UC10) | TC-18, TC-19 | 2 | 2 | Gồm gửi trùng, tự gửi cho tin của mình <!-- nguon: KTCN_NHOM_TT --> |
 
-*(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md`)*
+*(Nguồn: Tác giả, 2026, chi tiết ở mục E.1 Phụ lục E)*
 
 Hai ca không đạt có bản chất khác nhau. TC-03 dịch đúng câu "phòng trọ dưới 4 triệu ở Bình Thạnh cho nuôi mèo" thành bộ lọc, nhưng dữ liệu mô phỏng không có tin nào dưới ngưỡng đó; kỳ vọng "có ít nhất một tin" là sai sót của người thiết kế ca, nên ca được giữ là không đạt và TC-04 lặp lại với ngưỡng có dữ liệu. TC-07 là lỗi sản phẩm thật: khi gửi thư xác nhận thất bại, đăng ký trả HTTP 500 dù tài khoản đã được lưu. PR #82 sửa `AuthService.RegisterAsync` để bắt lỗi gửi thư mà vẫn trả phản hồi đăng ký, kèm kiểm thử `RegisterEmailFailureTests`. Ca được chạy lại ngày 10/12/2026 với máy chủ thư vẫn bị chặn và đạt, nên sau lần chạy lại có 19 trên 20 ca đạt. <!-- nguon: KTCN_CHAY_LAI_NGAY, KTCN_DAT_SAU, KTCN_TONG -->
 
@@ -61,7 +61,7 @@ Ngoài bộ ca trên, các lỗi khác được phát hiện trong quá trình �
 
 ## 5.4. ĐÁNH GIÁ YÊU CẦU PHI CHỨC NĂNG
 
-Các tiêu chí đo ở mục 2.2.3 được kiểm bằng ba nguồn: số đo truy vấn ở mục 4.1, đánh giá trợ lý AI ở mục 4.2, và một bộ kiểm thử bổ sung chạy hai lần ngày 10/12/2026 bằng `docs/bao-cao/tools/kiem_thu_nfr.py` trên môi trường đánh giá. Kịch bản trỏ dịch vụ định giá tới một máy chủ cục bộ chỉ nhận kết nối mà không trả lời, kết nối SignalR bằng WebSocket, và chèn ảnh của tin kiểm thử bằng SQL. Lần chạy 1 có 8 trên 10 ca bổ sung đạt. <!-- nguon: NFR_CA_TONG, NFR_CA_DAT --> Xét theo yêu cầu, lần này NFR-03 đạt một phần và NFR-11 không đạt; cả hai được sửa ở PR #87, và lần chạy 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Bảng 5.4 tổng hợp kết quả hiện tại, tức lần chạy 2.
+Các tiêu chí đo ở mục 2.2.3 được kiểm bằng ba nguồn: số đo truy vấn ở mục 4.1, đánh giá trợ lý AI ở mục 4.2, và một bộ kiểm thử bổ sung chạy hai lần ngày 10/12/2026 bằng một kịch bản Python trên môi trường đánh giá (mục E.2 Phụ lục E). Kịch bản trỏ dịch vụ định giá tới một máy chủ cục bộ chỉ nhận kết nối mà không trả lời, kết nối SignalR bằng WebSocket, và chèn ảnh của tin kiểm thử bằng SQL. Lần chạy 1 có 8 trên 10 ca bổ sung đạt. <!-- nguon: NFR_CA_TONG, NFR_CA_DAT --> Xét theo yêu cầu, lần này NFR-03 đạt một phần và NFR-11 không đạt; cả hai được sửa ở PR #87, và lần chạy 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Bảng 5.4 tổng hợp kết quả hiện tại, tức lần chạy 2.
 
 **Bảng 5.4.** Kết quả đánh giá yêu cầu phi chức năng
 
@@ -81,7 +81,7 @@ Các tiêu chí đo ở mục 2.2.3 được kiểm bằng ba nguồn: số đo 
 | NFR-12 | Kiểm thử tự động khi tích hợp; 100% ca đạt | Mục 5.2 | 381/381 đạt trên máy phát triển và trong CI <!-- nguon: TEST_TONG_1012B, CI_KIEM_THU --> | Đạt |
 | NFR-13 | Thông điệp lỗi rõ; phiên khác cập nhật không tải lại | Kịch bản API và SignalR; kiểm tra mã giao diện | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt."; sự kiện tới phiên quản trị và chủ tin | Một phần |
 
-*(Nguồn: `docs/bao-cao/so-lieu/do-truy-van.md`, `kiem-thu-nfr.md`, `kiem-thu-chuc-nang.md`)*
+*(Nguồn: Tác giả, 2026, chi tiết ở mục 4.1 và mục E.1, E.2 Phụ lục E)*
 
 **Tranh chấp khi gửi duyệt (NFR-11).** Ở lần chạy 1, hai yêu cầu gửi duyệt tin cho cả bất động sản đến gần như cùng lúc đều được nhận ở 3/4 lần, <!-- nguon: NFR11A_VI_PHAM --> vì cả hai cùng qua bước kiểm tra ở tầng dịch vụ và chỉ mục duy nhất `UX_Listings_OneLivePerSlot` coi các giá trị căn rỗng là khác nhau. PR #87 tạo lại chỉ mục với `NULLS NOT DISTINCT`; lần chạy 2 không còn lần nào có hai tin sống. <!-- nguon: NFR2_11A_VI_PHAM --> Trước lần chạy 2, ba tin trùng do lần chạy 1 để lại phải được đóng thì chỉ mục mới tạo được (mục E.2 Phụ lục E). <!-- nguon: NFR2_DONG_TIN -->
 

@@ -1,6 +1,6 @@
 # CHƯƠNG 2. PHÂN TÍCH YÊU CẦU
 
-Chương này chuyển bài toán ở Chương 1 thành các yêu cầu có mã định danh và mô hình phân tích hướng đối tượng (Larman, 2005), dùng ký pháp ngôn ngữ mô hình hoá thống nhất UML (Unified Modeling Language) phiên bản 2.5.1 (Object Management Group, 2017). Thiết kế thuộc Chương 3; các mô hình phụ trợ ở Phụ lục A.
+Chương này chuyển bài toán ở Chương 1 thành các yêu cầu có mã định danh và mô hình phân tích hướng đối tượng (Larman, 2005), dùng ký pháp ngôn ngữ mô hình hoá thống nhất UML (Unified Modeling Language) phiên bản 2.5.1 (Object Management Group, 2017). Thiết kế thuộc Chương 3; các mô hình phụ trợ ở Phụ lục A, trong đó có bảng truy vết yêu cầu (mục A.4), lớp phân tích (mục A.5) và sơ đồ hoạt động (mục A.6).
 
 ## 2.1. NGHIỆP VỤ VÀ QUY TRÌNH ĐỀ XUẤT
 

@@ -758,7 +758,7 @@ Hình D.22 là độ phủ khoảng giá 80% trước và sau hiệu chỉnh the
 
 **Hình D.22.** Độ phủ khoảng giá trước và sau hiệu chỉnh (sổ tay 01)
 
-Hình D.23 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số chỉ phản ánh cơ cấu tin, còn tỷ lệ tin từ Hà Nội và TP.HCM đổi theo tuần. Hình D.24 là chỉ số hedonic của một số quận.
+Hình D.23 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số chỉ phản ánh cơ cấu tin, còn tỷ lệ tin từ Hà Nội và Thành phố Hồ Chí Minh đổi theo tuần. Hình D.24 là chỉ số hedonic của một số quận.
 
 ![](hinh/nb02-1.png)
 
@@ -770,7 +770,7 @@ Hình D.23 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số ch
 
 ### D.3. Hướng dẫn cài đặt và chạy
 
-Hướng dẫn tóm tắt từ `ml-service/README.md` và `deploy/README.md`; mọi khoá và mật khẩu đặt qua biến môi trường hoặc kho bí mật, không ghi trong mã nguồn. Bảng D.1 liệt kê các bước chạy trên máy phát triển.
+Hướng dẫn tóm tắt từ `ml-service/README.md` và `deploy/README.md`; mọi khoá và mật khẩu đặt qua biến môi trường hoặc kho bí mật, không ghi trong mã nguồn. Trong tên thư mục `kgs-api`, `KGS` là tên nội bộ trước đây của dự án, còn giữ trong định danh mã nguồn. Bảng D.1 liệt kê các bước chạy trên máy phát triển.
 
 **Bảng D.1.** Các bước chạy hệ thống trên máy phát triển
 
@@ -783,7 +783,7 @@ Hướng dẫn tóm tắt từ `ml-service/README.md` và `deploy/README.md`; m�
 | Chạy dịch vụ định giá | `ml-service` | `python -m uvicorn app.main:app --port 8000` |
 | Chạy máy chủ API | `kgs-api/kgs-api` | Khai báo chuỗi kết nối PostgreSQL/PostGIS và khoá dịch vụ ngoài bằng user-secrets, rồi `dotnet run` |
 | Chạy giao diện web | `quanly-tai-san` | `npm install`, rồi `npm run dev` |
-| Chạy kiểm thử | gốc kho mã | `dotnet test kgs-api/kgs-api.sln`; `pytest -q` trong `ml-service`; `npm run build` trong `quanly-tai-san` |
+| Chạy kiểm thử | gốc kho mã | `dotnet test kgs-api/kgs-api.sln`; `pytest -q` trong `ml-service`; `npm test` và `npm run build` trong `quanly-tai-san` |
 
 Để chạy bằng container, `deploy/docker-compose.prod.yml` ghép ba dịch vụ web, api, ml; thư mục mô hình được gắn chỉ đọc vào dịch vụ ml, bí mật truyền qua biến môi trường.
 
@@ -791,11 +791,11 @@ Quy trình dựng hạ tầng AWS theo mã (mục 4.9) gồm các bước theo t
 
 ## Phụ lục E. Kết quả kiểm thử chi tiết
 
-Phụ lục này bổ sung cho Chương 5: bảng ca kiểm thử chức năng đầy đủ, kết quả kiểm thử phi chức năng bổ sung, ma trận truy vết yêu cầu chức năng và bộ câu đánh giá trợ lý AI. Mọi ca chạy trên cơ sở dữ liệu đánh giá `bigfortune_eval` chứa dữ liệu mô phỏng; bằng chứng gốc nằm trong `docs/bao-cao/so-lieu/`.
+Phụ lục này bổ sung cho Chương 5: bảng ca kiểm thử chức năng đầy đủ, kết quả kiểm thử phi chức năng bổ sung, ma trận truy vết yêu cầu chức năng và bộ câu đánh giá trợ lý AI. Mọi ca chạy trên cơ sở dữ liệu đánh giá `bigfortune_eval` chứa dữ liệu mô phỏng.
 
 ### E.1. Ca kiểm thử chức năng theo ca sử dụng
 
-Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07 ngày 10/12/2026; cột Bước và Kết quả thực tế được rút gọn từ `kiem-thu-chuc-nang.md`, nơi ghi đủ tiền điều kiện, thân phản hồi và thứ tự chạy thực tế. <!-- nguon: KTCN_TONG -->
+Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07 ngày 10/12/2026; cột Bước chính và Kết quả thực tế được rút gọn từ nhật ký kiểm thử của đồ án. <!-- nguon: KTCN_TONG -->
 
 **Bảng E.1.** Ca kiểm thử chức năng
 
@@ -823,15 +823,15 @@ Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07
 | TC-19 | UC10, UC22, FR-22, FR-32 | Báo vi phạm, báo lại; chủ tin tự báo tin của mình | 204 hai lần, quản trị viên thấy đúng 1 báo cáo; tự báo 400 | Như mong đợi | Đạt |
 | TC-20 | UC03, FR-24 | Định giá căn hộ Quận 7 trên giao diện và API; diện tích 0 | Giá kèm khoảng thấp – cao và mức tin cậy; diện tích 0 bị từ chối 400 | Có giá, khoảng và độ tin cậy "trung bình"; diện tích 0 trả 400 | Đạt |
 
-*(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md`, `kiem-thu-nfr.json`)*
+*(Nguồn: Tác giả, 2026)*
 
 ### E.2. Kết quả kiểm thử phi chức năng bổ sung
 
-Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026: lần 1 từ 21:37 đến 21:38 trên commit `431a1fd`, lần 2 lúc 22:22 trên commit `751d59e`, sau khi hợp nhất PR #87. Kết quả mỗi ca được so với mong đợi viết trước khi chạy, trừ NFR-11a ở lần 1 và NFR-11c là ca thăm dò, chỉ "ghi nhận kết quả thật" rồi đối chiếu với BR-01. Lần 1 có 8 trên 10 ca đạt; <!-- nguon: NFR_CA_DAT, NFR_CA_TONG --> lần 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Với NFR-11a, lần 2 đòi một yêu cầu 200, yêu cầu còn lại 409. Với NFR-11b, lần 2 đòi yêu cầu bị chặn nhận 409 thay vì chỉ cần khác 200. Trước lần 2, ba tin trùng do NFR-11a lần 1 tạo ra được đóng để chỉ mục mới áp dụng được (`so-lieu/kiem-thu-nfr.md`). <!-- nguon: NFR2_DONG_TIN -->
+Bảng E.2 là kết quả hai lần chạy kịch bản kiểm thử ngày 10/12/2026: lần 1 từ 21:37 đến 21:38 trên commit `431a1fd`, lần 2 lúc 22:22 trên commit `751d59e`, sau khi hợp nhất PR #87. Kết quả mỗi ca được so với mong đợi viết trước khi chạy, trừ NFR-11a ở lần 1 và NFR-11c là ca thăm dò, chỉ "ghi nhận kết quả thật" rồi đối chiếu với BR-01. Lần 1 có 8 trên 10 ca đạt; <!-- nguon: NFR_CA_DAT, NFR_CA_TONG --> lần 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Với NFR-11a, lần 2 đòi một yêu cầu 200, yêu cầu còn lại 409. Với NFR-11b, lần 2 đòi yêu cầu bị chặn nhận 409 thay vì chỉ cần khác 200. Trước lần 2, ba tin trùng do NFR-11a lần 1 tạo ra được đóng để chỉ mục mới áp dụng được. <!-- nguon: NFR2_DONG_TIN -->
 
 **Bảng E.2.** Kết quả kiểm thử phi chức năng bổ sung
 
-| Mã | Thao tác | Mong đợi | Lần 1 | KQ 1 | Lần 2 | KQ 2 |
+| Mã | Thao tác | Mong đợi | Lần 1 | Kết quả 1 | Lần 2 | Kết quả 2 |
 |---|---|---|---|---|---|---|
 | NFR-03 | Một người dùng tạo 11 tin liên tiếp, rồi tìm kiếm có và không có token | 10 lần đầu 200; lần 11 nhận 429 kèm `Retry-After`; tìm kiếm 200 | 10 lần 200, lần 11 nhận 429 "Bạn thao tác quá nhanh…", không có `Retry-After`; tìm kiếm 200 cả hai | Không đạt | Lần 11 nhận 429 kèm `Retry-After` 100 giây; tìm kiếm 200 <!-- nguon: NFR2_RETRY_AFTER --> | Đạt |
 | NFR-04a | Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1 | Lần đầu 200 với token mới; dùng lại R0 bị từ chối; R1 bị thu hồi theo | 200; 400 "Phiên đăng nhập không hợp lệ…"; 400 | Đạt | Như lần 1 | Đạt |
@@ -844,7 +844,7 @@ Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py`
 | NFR-13a | Gửi duyệt bản nháp chưa có ảnh | 400 với thông điệp tiếng Việt rõ lỗi | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt | Như lần 1 | Đạt |
 | NFR-13b | Hai kết nối SignalR (phiên quản trị 2, chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt | Phiên 2 nhận `admin-queue` khi gửi duyệt và khi duyệt; chủ tin nhận `notification` | Nhận sau 22,0 ms; sau 2.132,5 ms; chủ tin sau 82,0 ms <!-- nguon: NFR13_GUI, NFR13_AD, NFR13_CHU --> | Đạt | Sau 26,9 ms; sau 2.119,1 ms; chủ tin sau 59,7 ms <!-- nguon: NFR2_13_GUI, NFR2_13_AD, NFR2_13_CHU --> | Đạt |
 
-*(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-nfr.md`, `kiem-thu-nfr.json`)*
+*(Nguồn: Tác giả, 2026)*
 
 Ca NFR-11c chỉ là một lần thăm dò mỗi lần chạy nên không chứng minh bước kiểm tra lúc tạo tin luôn an toàn khi đồng thời; dù vậy, sau PR #87 chỉ mục duy nhất vẫn chặn ở bước gửi duyệt. Ở NFR-13b, yêu cầu duyệt mất khoảng 2,1 giây vì bước gửi thư tới máy chủ thư bị chặn của môi trường đánh giá, và sự kiện hàng đợi chỉ phát sau khi yêu cầu kết thúc.
 
@@ -892,7 +892,7 @@ Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử d�
 | FR-34 | UC24 | Tổng quan trong `AdminManagementController` | `Controllers/AdminManagementController.cs` | AdminOverview (tỷ lệ ghép đôi, phân vị); NFR-05 (chỉ mã trả về); các số liệu khác chưa kiểm | Một phần |
 | FR-35 | UC19 | Tác vụ Hangfire (3.1.1) | `Program.cs`, `Services/ListingExpiryJob.cs`, `Services/SavedSearchAlertJob.cs` | DemandExpiry (nhắc gia hạn); lịch chạy chỉ kiểm tra mã | Một phần |
 
-*(Nguồn: Tác giả, 2026, đối chiếu mã nguồn và các tệp trong `docs/bao-cao/so-lieu/`)*
+*(Nguồn: Tác giả, 2026, đối chiếu mã nguồn, kết quả kiểm thử tự động và kiểm thử chức năng)*
 
 ### E.4. Bộ câu đánh giá trợ lý AI
 

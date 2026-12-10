@@ -44,7 +44,7 @@ Vùng đi lại (isochrone) là tập điểm đến được trong một thời
 | Bình Thạnh | 3.327 | 4.004 | 4.357 | 3.813 | 191 | 544 <!-- nguon: ISO_BT_BK, ISO_BT_VT, ISO_BT_ISO, ISO_BT_CHUNG, ISO_BT_CHI_VT, ISO_BT_CHI_ISO --> |
 | Thủ Đức | 4.654 | 1.993 | 1.993 | 1.993 | 0 | 0 <!-- nguon: ISO_TD_BK, ISO_TD_SO_TIN, ISO_TD_LECH --> |
 
-*(Nguồn: `docs/bao-cao/so-lieu/so-sanh-isochrone.md`)*
+*(Nguồn: Tác giả, 2026, đếm trên cơ sở dữ liệu `bigfortune_eval`)*
 
 Ở Trung tâm Quận 1, 14,0% số tin trong vòng tròn không tới được trong thời gian đã chọn, 7,3% số tin tới được lại nằm ngoài vòng tròn; ở Bình Thạnh là 4,8% và 12,5%. <!-- nguon: ISO_Q1_TL_VT, ISO_Q1_TL_ISO, ISO_BT_TL_VT, ISO_BT_TL_ISO --> Ở Thủ Đức hai tập trùng nhau do dữ liệu mô phỏng chỉ rải quanh tâm quận. Trên 23.926 tin, truy vấn bán kính 2 km đạt p50 48,2 ms, p95 68,9 ms, có dùng chỉ mục GiST; <!-- nguon: EVAL_SO_TIN, DO_BANKINH_P50, DO_BANKINH_P95 --> vùng đi lại kèm vòng tròn bao đạt p95 348,9 ms, lớp giá/m² đạt p95 77,8 ms, đều dưới một giây (NFR-01). <!-- nguon: DO_VUNGVONG_P95, DO_LUOIGIA_P95 -->
 
@@ -58,7 +58,7 @@ Vùng đi lại (isochrone) là tập điểm đến được trong một thời
 
 KiGi dùng Gemini Live API (Google, n.d.), cũng là dịch vụ bên thứ ba: máy chủ chỉ cấp token tạm dùng một lần, phiên tối đa 3 phút (NFR-06), trình duyệt gửi âm thanh PCM 16 kHz thẳng tới Gemini nên máy chủ không giữ âm thanh. <!-- nguon: PHIEN_GIONG_NOI, VOICE_PCM_VAO --> Khi Gemini gọi hàm (function calling) `cap_nhat_nhu_cau`, trình duyệt chuyển mô tả qua đúng điểm cuối của trợ lý gõ, đếm tin khớp và tính bằng mã điều kiện còn thiếu (`lib/voice/kigiTools.ts`) để KiGi đọc lên.
 
-**Kết quả.** Bộ đánh giá 43 câu tự gán nhãn chạy qua đúng điểm cuối thật, số tiền chấm với sai số 3%; "khớp hoàn toàn" là mọi điều kiện cứng đúng và không thêm điều kiện nào, precision thấp nghĩa là trợ lý tự thêm điều kiện (Bảng 4.2). <!-- nguon: EVAL_TRO_LY_SO_CAU, EVAL_SAI_SO_TIEN -->
+**Kết quả.** Bộ đánh giá 43 câu tự gán nhãn (mục E.4 Phụ lục E) chạy qua đúng điểm cuối thật, số tiền chấm với sai số 3%; "khớp hoàn toàn" là mọi điều kiện cứng đúng và không thêm điều kiện nào, precision thấp nghĩa là trợ lý tự thêm điều kiện (Bảng 4.2). <!-- nguon: EVAL_TRO_LY_SO_CAU, EVAL_SAI_SO_TIEN -->
 
 **Bảng 4.2.** Kết quả đánh giá trợ lý AI trước và sau khi bổ sung quy tắc kiểm tra
 
@@ -100,7 +100,7 @@ Mô hình định giá tự động AVM (Automated Valuation Model) phục vụ 
 
 Dữ liệu là bộ công khai `tinixai/vietnam-real-estates` trên Hugging Face, 1.050.225 dòng thô theo lần chạy sổ tay đã lưu; `training/prepare_data.py` chuẩn hoá địa danh, loại dòng có giá, diện tích, giá/m² ngoài ngưỡng hoặc thiếu tỉnh, quận và bỏ tin trùng. <!-- nguon: NB01_DONG_THO --> Còn 637.598 tin với 15 đặc trưng về vị trí, quy mô, cấu trúc, mặt tiền, tháng đăng. <!-- nguon: AVM_ROWS_TOTAL, AVM_SO_DAC_TRUNG --> Dữ liệu chia theo thời gian để mô phỏng định giá tin tương lai: 15% tin mới nhất làm tập kiểm tra (95.532 mẫu), 10% cuối phần còn lại làm tập kiểm định. <!-- nguon: AVM_TEST_FRAC, AVM_TEST, AVM_VALID_FRAC -->
 
-Ba mô hình nền làm mốc: trung vị giá/m² toàn quốc, trung vị theo quận, hồi quy Ridge (Hoerl & Kennard, 1970). Mô hình chính là LightGBM, cây tăng cường độ dốc dùng histogram để huấn luyện nhanh trên dữ liệu lớn (Ke et al., 2017), học log giá; tốc độ học 0,05, trần 3.000 vòng, dừng sớm sau 100 vòng không cải thiện. <!-- nguon: AVM_LR, AVM_TRAN_VONG, AVM_ES --> Theo chuẩn AVM của International Association of Assessing Officers (2018), MdAPE là trung vị sai số phần trăm tuyệt đối, PPE10, PPE20 là tỷ lệ dự đoán lệch không quá 10%, 20%; RMSLE là căn trung bình bình phương sai số trên thang log. Bảng 4.3 so sánh bốn mô hình.
+Ba mô hình nền làm mốc: trung vị giá/m² toàn quốc, trung vị theo quận, hồi quy Ridge (Hoerl & Kennard, 1970). Mô hình chính là LightGBM, cây tăng cường độ dốc dùng histogram để huấn luyện nhanh trên dữ liệu lớn (Ke & nnk., 2017), học log giá; tốc độ học 0,05, trần 3.000 vòng, dừng sớm sau 100 vòng không cải thiện. <!-- nguon: AVM_LR, AVM_TRAN_VONG, AVM_ES --> Theo chuẩn AVM của International Association of Assessing Officers (2018), MdAPE là trung vị sai số phần trăm tuyệt đối, PPE10, PPE20 là tỷ lệ dự đoán lệch không quá 10%, 20%; RMSLE là căn trung bình bình phương sai số trên thang log. Bảng 4.3 so sánh bốn mô hình.
 
 **Bảng 4.3.** So sánh các mô hình định giá trên tập kiểm tra
 
@@ -117,7 +117,7 @@ Ba mô hình nền làm mốc: trung vị giá/m² toàn quốc, trung vị theo
 
 ### 4.4.2. Khoảng dự đoán và tích hợp
 
-Độ rộng khoảng giá ban đầu được đặt tay; đo trên tập kiểm tra, "khoảng 80%" chỉ chứa giá rao từ 34,2% đến 53,1% số lần. <!-- nguon: AVM_PHU_CU_THAP, AVM_PHU_CU_TB --> Đồ án thay bằng dự đoán phù hợp chia tách (split conformal prediction), cho khoảng có bảo đảm độ phủ mà không cần giả định phân phối sai số, chỉ cần dữ liệu hiệu chỉnh và dữ liệu mới hoán đổi được (Vovk, Gammerman, & Shafer, 2005; Lei, G'Sell, Rinaldo, Tibshirani, & Wasserman, 2018). Với mỗi mức tin cậy, gọi $r_1 \le \dots \le r_n$ là phần dư $|\log y - \log \hat y|$ trên tập kiểm định (tập này dùng cả cho dừng sớm, nhưng dừng sớm chưa kích hoạt nên không làm lệch hiệu chỉnh):
+Độ rộng khoảng giá ban đầu được đặt tay; đo trên tập kiểm tra, "khoảng 80%" chỉ chứa giá rao từ 34,2% đến 53,1% số lần. <!-- nguon: AVM_PHU_CU_THAP, AVM_PHU_CU_TB --> Đồ án thay bằng dự đoán phù hợp chia tách (split conformal prediction), cho khoảng có bảo đảm độ phủ mà không cần giả định phân phối sai số, chỉ cần dữ liệu hiệu chỉnh và dữ liệu mới hoán đổi được (Lei & nnk., 2018; Vovk & nnk., 2005). Với mỗi mức tin cậy, gọi $r_1 \le \dots \le r_n$ là phần dư $|\log y - \log \hat y|$ trên tập kiểm định (tập này dùng cả cho dừng sớm, nhưng dừng sớm chưa kích hoạt nên không làm lệch hiệu chỉnh):
 
 $$\hat q = r_{\lceil (n+1)(1-\alpha) \rceil}, \qquad [\,\hat y\, e^{-\hat q},\ \hat y\, e^{\hat q}\,] \qquad (4.1)$$
 
@@ -141,7 +141,7 @@ Cả ba nhóm đều hơi dưới mục tiêu, nhóm cao 78,7%, nhóm thấp ít
 
 **Vấn đề.** FR-26 cần cho biết giá khu vực lên hay xuống, nhưng trung vị giá/m² theo tuần đổi theo cơ cấu tin: tuần nhiều tin ở khu đắt thì trung vị tăng dù không căn nào đổi giá. Sổ tay `02_chi_so_gia_hedonic.ipynb` (lần chạy Colab đã lưu) cho thấy biến động trung vị thô tương quan 0,81 với một chỉ số chỉ phản ánh thay đổi cơ cấu. <!-- nguon: NB02_TUONG_QUAN -->
 
-**Giải pháp.** Phương pháp hedonic coi giá là tổng giá ngầm của các đặc điểm (Rosen, 1974); hồi quy log giá trên đặc điểm cùng biến giả tuần thì hệ số tuần đo thay đổi giá khi giữ cố định đặc điểm (Eurostat et al., 2013). `training/build_index.py` giải ma trận thưa 633.385 × 1.520 bằng Ridge, chỉ giữ tuần có từ 3.000 tin, và tính riêng cho 20 quận đủ tin; tuần gốc bằng 100, chỉ số tuần $t$ là $100 \cdot e^{\beta_t - \beta_0}$. <!-- nguon: NB02_MA_TRAN, NB02_NGUONG_MAU, NB02_SO_QUAN --> `app/price_index.py` dự báo một tuần tới bằng ba cách, chọn cách có sai số kiểm tra lùi nhỏ nhất trên 4 tuần cuối và chỉ gắn cờ `reliable` khi sai số dưới 2%. <!-- nguon: PI_KIEM_TRA_LUI, PI_NGUONG_TIN_CAY -->
+**Giải pháp.** Phương pháp hedonic coi giá là tổng giá ngầm của các đặc điểm (Rosen, 1974); hồi quy log giá trên đặc điểm cùng biến giả tuần thì hệ số tuần đo thay đổi giá khi giữ cố định đặc điểm (Eurostat & nnk., 2013). `training/build_index.py` giải ma trận thưa 633.385 × 1.520 bằng Ridge, chỉ giữ tuần có từ 3.000 tin, và tính riêng cho 20 quận đủ tin; tuần gốc bằng 100, chỉ số tuần $t$ là $100 \cdot e^{\beta_t - \beta_0}$. <!-- nguon: NB02_MA_TRAN, NB02_NGUONG_MAU, NB02_SO_QUAN --> `app/price_index.py` dự báo một tuần tới bằng ba cách, chọn cách có sai số kiểm tra lùi nhỏ nhất trên 4 tuần cuối và chỉ gắn cờ `reliable` khi sai số dưới 2%. <!-- nguon: PI_KIEM_TRA_LUI, PI_NGUONG_TIN_CAY -->
 
 **Kết quả.** Hình 4.3 so chỉ số hedonic với trung vị thô toàn quốc: dao động 2,36 điểm/tuần so với 4,23 điểm/tuần, <!-- nguon: NB02_DAO_DONG_HEDONIC, NB02_DAO_DONG_THO --> thay đổi cả kỳ +6,02 điểm so với +8,02 điểm. <!-- nguon: NB02_DOI_HEDONIC, NB02_DOI_THO --> Dự báo tốt nhất có sai số kiểm tra lùi 2,723%, trên ngưỡng, nên trang chỉ số giá không đưa ra dự báo. <!-- nguon: NB02_SAI_SO_LUI -->
 
@@ -197,13 +197,13 @@ Mục D.1 Phụ lục D có thêm trang chi tiết tin với vùng đi bộ, ti�
 
 **Đóng gói.** Mỗi thành phần có một Dockerfile (Docker Inc., n.d.): ảnh API và web dựng nhiều giai đoạn, ảnh API và học máy chạy bằng người dùng không phải root, cả ba có `HEALTHCHECK`; ảnh học máy không chứa mô hình mà gắn tệp mô hình chỉ đọc lúc chạy. `deploy/docker-compose.prod.yml` ghép ba container như mục 3.6.1.
 
-**Tích hợp và triển khai liên tục.** Hình 4.9 mô tả quy trình CI/CD (Continuous Integration / Continuous Delivery) trên GitHub Actions (GitHub, n.d.). `ci.yml` chạy 5 job song song: kiểm thử API, kiểm tra kiểu, kiểm thử Vitest và dựng web, pytest cho dịch vụ học máy, `terraform fmt` và `validate` cho hạ tầng, dựng thử ảnh Nginx; lần chạy gần nhất trên nhánh của đồ án có cả 5 job đạt (`so-lieu/ci-final.md`). <!-- nguon: CI_JOB -->
+**Tích hợp và triển khai liên tục.** Hình 4.9 mô tả quy trình CI/CD (Continuous Integration / Continuous Delivery) trên GitHub Actions (GitHub, n.d.). `ci.yml` chạy 5 job song song: kiểm thử API, kiểm tra kiểu, kiểm thử Vitest và dựng web, pytest cho dịch vụ học máy, `terraform fmt` và `validate` cho hạ tầng, dựng thử ảnh Nginx; lần chạy gần nhất trên nhánh của đồ án có cả 5 job đạt. <!-- nguon: CI_JOB -->
 
 ![](hinh/so-do-4-9.png)
 
 **Hình 4.9.** Quy trình tích hợp và triển khai liên tục
 
-**Mã hạ tầng và quy trình.** Hạ tầng AWS ở mục 3.6.2 được viết bằng Terraform (HashiCorp, n.d.), tách theo vòng đời: `terraform/bootstrap` cho tài nguyên lâu dài (DNS, chứng chỉ, ECR, bucket, vai trò OIDC), `terraform/app` cho phần dựng, xoá theo nhu cầu (mạng, ALB, ASG, RDS). Máy mới chạy `user-data.sh.tftpl` rồi `start.sh` đọc thẻ phiên bản và bí mật từ Parameter Store, tải mô hình, chạy Docker Compose. Theo `deploy.yml`, ảnh được đẩy lên ECR với thẻ là mã commit, xác thực bằng OIDC thay cho khoá dài hạn, rồi ASG được làm mới máy (instance refresh) (Amazon Web Services, n.d.-a), giữ tối thiểu 50% máy khoẻ; quay lui là chạy lại với thẻ của bản cũ. <!-- nguon: DEP_MIN_KHOE -->
+**Mã hạ tầng và quy trình.** Hạ tầng AWS ở mục 3.6.2 được viết bằng Terraform (HashiCorp, n.d.), tách theo vòng đời: `terraform/bootstrap` cho tài nguyên lâu dài (DNS, chứng chỉ, ECR, bucket, vai trò OIDC), `terraform/app` cho phần dựng, xoá theo nhu cầu (mạng, ALB, ASG, RDS). Máy mới chạy `user-data.sh.tftpl` rồi `start.sh` đọc thẻ phiên bản và bí mật từ Parameter Store, tải mô hình, chạy Docker Compose. Theo `deploy.yml`, ảnh được đẩy lên ECR với thẻ là mã commit, xác thực bằng OIDC thay cho khoá dài hạn, rồi ASG được làm mới máy (instance refresh) (Amazon Web Services, n.d.-a), giữ tối thiểu 50% máy khoẻ; quay lui là chạy lại với thẻ của bản cũ. Các bước cài đặt và dựng hạ tầng ở mục D.3 Phụ lục D. <!-- nguon: DEP_MIN_KHOE -->
 
 ## 4.10. TIỂU KẾT
 
