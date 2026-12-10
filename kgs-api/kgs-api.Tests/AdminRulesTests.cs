@@ -54,9 +54,36 @@ public class AdminLockRestoreTests
     public void MoKhoa_TinChuaDuyet_VeHangDoi_KhongLenThang()
     {
         Assert.Equal(ListingStatus.Pending,
-            AdminRules.StatusAfterUnlock(AdminRules.LockTakedownNote("lừa đảo", wasPending: true)));
+            AdminRules.StatusAfterRestore(AdminRules.LockTakedownNote("lừa đảo", wasPending: true)));
         Assert.Equal(ListingStatus.Approved,
-            AdminRules.StatusAfterUnlock(AdminRules.LockTakedownNote("lừa đảo", wasPending: false)));
+            AdminRules.StatusAfterRestore(AdminRules.LockTakedownNote("lừa đảo", wasPending: false)));
         Assert.StartsWith(AdminRules.LockTakedownPrefix, AdminRules.LockTakedownNote("x", true));
     }
+}
+
+public class AdminManualRestoreTests
+{
+    // Lỗi cũ: quản trị viên gỡ tay một tin đang chờ duyệt rồi khôi phục thì tin lên thẳng
+    // trang công khai mà chưa ai duyệt — ghi chú gỡ tay không giữ dấu "đang chờ duyệt".
+    [Fact]
+    public void GoTay_TinChuaDuyet_KhoiPhucVeHangDoi()
+        => Assert.Equal(ListingStatus.Pending,
+            AdminRules.StatusAfterRestore(AdminRules.ManualTakedownNote("Nội dung bị cấm.", wasPending: true)));
+
+    [Fact]
+    public void GoTay_TinDangHienThi_KhoiPhucLaiHienThi()
+        => Assert.Equal(ListingStatus.Approved,
+            AdminRules.StatusAfterRestore(AdminRules.ManualTakedownNote("Nội dung bị cấm.", wasPending: false)));
+
+    [Fact]
+    public void GoTay_GhiChuGiuNguyenTienToChoChuTin()
+    {
+        Assert.Equal("Quản trị viên gỡ tin: Nội dung bị cấm.", AdminRules.ManualTakedownNote("Nội dung bị cấm.", wasPending: false));
+        Assert.StartsWith(AdminRules.ManualTakedownPrefix, AdminRules.ManualTakedownNote("x", wasPending: true));
+    }
+
+    [Fact]
+    public void DongTheoPhanAnh_KhoiPhucLaiHienThi()   // báo vi phạm chỉ xử lý tin đang hiển thị
+        => Assert.Equal(ListingStatus.Approved,
+            AdminRules.StatusAfterRestore("Theo phản ánh của người dùng: Đã cho thuê."));
 }

@@ -10,16 +10,26 @@ namespace kgs_api.Domain.Rules
         /// nào được khôi phục theo, tin nào bị gỡ vì lý do riêng thì giữ nguyên.</summary>
         public const string LockTakedownPrefix = "Tài khoản người đăng bị khoá";
 
-        /// <summary>Đánh dấu tin bị gỡ lúc khoá khi nó CHƯA được duyệt — mở khoá thì trả về hàng
-        /// đợi duyệt, không được đi tắt lên trang công khai.</summary>
+        /// <summary>Ghi chú đánh dấu tin do quản trị viên gỡ tay (không qua báo vi phạm, không vì khoá).</summary>
+        public const string ManualTakedownPrefix = "Quản trị viên gỡ tin";
+
+        /// <summary>Đánh dấu tin bị gỡ (khi khoá tài khoản hoặc gỡ tay) lúc nó CHƯA được duyệt —
+        /// khôi phục thì trả về hàng đợi duyệt, không được đi tắt lên trang công khai.</summary>
         public const string LockWhilePendingMarker = " (khi đang chờ duyệt)";
 
         public static string LockTakedownNote(string reason, bool wasPending)
             => $"{LockTakedownPrefix}{(wasPending ? LockWhilePendingMarker : "")}: {reason}";
 
-        /// <summary>Trạng thái trả về khi mở khoá, đọc từ ghi chú lúc gỡ.</summary>
-        public static ListingStatus StatusAfterUnlock(string moderationNote)
-            => moderationNote.StartsWith(LockTakedownPrefix + LockWhilePendingMarker)
+        public static string ManualTakedownNote(string detail, bool wasPending)
+            => $"{ManualTakedownPrefix}{(wasPending ? LockWhilePendingMarker : "")}: {detail}";
+
+        /// <summary>Trạng thái trả về khi khôi phục (thủ công hoặc khi mở khoá), đọc từ ghi chú lúc
+        /// gỡ: tin bị gỡ khi đang chờ duyệt về Chờ duyệt, còn lại về Đang hiển thị. Tin bị gỡ/đóng
+        /// theo báo vi phạm luôn đang hiển thị lúc bị xử lý (ListingReportService).</summary>
+        public static ListingStatus StatusAfterRestore(string? moderationNote)
+            => moderationNote is not null
+               && (moderationNote.StartsWith(LockTakedownPrefix + LockWhilePendingMarker)
+                   || moderationNote.StartsWith(ManualTakedownPrefix + LockWhilePendingMarker))
                 ? ListingStatus.Pending
                 : ListingStatus.Approved;
 

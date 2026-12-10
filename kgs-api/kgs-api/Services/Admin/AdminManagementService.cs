@@ -90,8 +90,10 @@ namespace kgs_api.Services.Admin
             if (reasons.Contains(ModerationReason.Other) && note is null)
                 throw new ValidationFailedException("Chọn \"Lý do khác\" thì cần ghi chú cụ thể.");
 
+            var wasPending = listing.Status == ListingStatus.Pending;
             listing.Status = ListingStatus.Rejected;
-            listing.ModerationNote = "Quản trị viên gỡ tin: " + string.Join("; ", reasons.Select(Describe)) + "." + (note is null ? "" : $" {note}");
+            listing.ModerationNote = AdminRules.ManualTakedownNote(
+                string.Join("; ", reasons.Select(Describe)) + "." + (note is null ? "" : $" {note}"), wasPending);
             await LogAsync(listing, ModerationAction.TakenDown, reasons, listing.ModerationNote, ct);
             await _db.SaveChangesAsync(ct);
 
@@ -362,8 +364,7 @@ namespace kgs_api.Services.Admin
 
         private async Task RestoreCoreAsync(Listing listing, string? note, CancellationToken ct)
         {
-            if (listing.ModerationNote is not null
-                && AdminRules.StatusAfterUnlock(listing.ModerationNote) == ListingStatus.Pending)
+            if (AdminRules.StatusAfterRestore(listing.ModerationNote) == ListingStatus.Pending)
             {
                 // Bị gỡ lúc còn chờ duyệt → về hàng đợi, không lên sóng thẳng mà chưa ai duyệt.
                 listing.Status = ListingStatus.Pending;
