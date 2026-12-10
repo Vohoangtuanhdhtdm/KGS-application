@@ -370,11 +370,12 @@ def ca_nfr11_ca_bds(tok, ts, so_lan=4):
         song = sql(f"select count(*) from \"Listings\" where \"AssetId\"='{aid}' and \"AssetUnitId\" is null and \"Status\" in (1,2)")
         chi_tiet_lan.append({"lan": k + 1, "cung_tai_san": tai_san == "1", "ma": [r[0] for r in kq], "tin_song": int(song)})
     so_vi_pham = sum(1 for x in chi_tiet_lan if x["tin_song"] > 1)
+    dat = all(x["tin_song"] == 1 and sorted(x["ma"]) == [200, 409] for x in chi_tiet_lan)
     ghi_ca("NFR-11a", "NFR-11", f"Cả bất động sản (không căn): {so_lan} lần, mỗi lần hai bản nháp cùng địa chỉ (cùng tài sản) gửi duyệt đồng thời",
-           "Ghi nhận kết quả thật: chỉ tầng dịch vụ kiểm BR-01, không có ràng buộc lưu trữ (chỉ mục duy nhất coi AssetUnitId rỗng là khác nhau)",
+           "Một yêu cầu 200, yêu cầu còn lại 409; đúng một tin Chờ duyệt/Đã duyệt cho tài sản (chỉ mục duy nhất NULLS NOT DISTINCT, PR #87)",
            "; ".join(f"lần {x['lan']}: mã {x['ma']}, số tin Chờ duyệt/Đã duyệt của tài sản={x['tin_song']}" for x in chi_tiet_lan)
            + f"; số lần có hai tin sống cùng tài sản: {so_vi_pham}/{so_lan}",
-           "Không đạt" if so_vi_pham else "Đạt")
+           "Đạt" if dat else "Không đạt")
     return chi_tiet_lan
 
 
@@ -418,10 +419,10 @@ def ca_nfr11_can(tok, ts, so_lan=4):
         song = sql(f"select count(*) from \"Listings\" where \"AssetUnitId\"='{x}' and \"Status\" in (1,2)")
         lan_kq.append({"lan": k + 1, "ma": [r[0] for r in kq], "chi_tiet": [str(chi_tiet(r[2]))[:80] for r in kq],
                        "tin_song": int(song)})
-    dat = all(x["tin_song"] == 1 and sorted(x["ma"])[0] == 200 and sorted(x["ma"])[1] != 200 for x in lan_kq)
+    dat = all(x["tin_song"] == 1 and sorted(x["ma"]) == [200, 409] for x in lan_kq)
     ma_loi = sorted({m for x in lan_kq for m in x["ma"] if m != 200})
     ghi_ca("NFR-11b", "NFR-11", f"Tin cho căn: {so_lan} lần, mỗi lần hai bản nháp của cùng một căn (bản thứ hai được chuyển về căn bằng SQL) gửi duyệt đồng thời",
-           "Một yêu cầu thành công, yêu cầu còn lại bị chặn (bởi kiểm tra dịch vụ hoặc chỉ mục duy nhất UX_Listings_OneLivePerSlot); đúng một tin sống",
+           "Một yêu cầu 200, yêu cầu còn lại bị chặn với 409 (bởi kiểm tra dịch vụ hoặc chỉ mục duy nhất UX_Listings_OneLivePerSlot), không bao giờ 500; đúng một tin sống",
            "; ".join(f"lần {x['lan']}: mã {x['ma']}, tin sống={x['tin_song']}" for x in lan_kq)
            + f"; mã của yêu cầu bị chặn: {ma_loi}",
            "Đạt" if dat else "Không đạt")
@@ -530,39 +531,44 @@ def main():
     meta = {"bat_dau": bat_dau, "ket_thuc": bay_gio(), "commit": commit, "csdl": DB, "cong_api": CONG,
             "so_tin_truoc": int(so_tin_dau), "so_tin_sau": int(sql('select count(*) from "Listings"')),
             "ghi_chu": "SMTP trỏ 127.0.0.1:1; Valuation:BaseUrl trỏ máy chủ cục bộ không trả lời; ảnh tin chèn bằng SQL; đã loại token và mật khẩu"}
-    (SO_LIEU / "kiem-thu-nfr.json").write_text(json.dumps({"moi_truong": meta, "ca": KET_QUA, "nfr11_ca_bds": nfr11a,
-                                                           "nfr11_can": nfr11b, "cac_buoc": NHAT_KY},
-                                                          ensure_ascii=False, indent=1), encoding="utf-8")
-    viet_md(meta)
+    if len(sys.argv) > 1:
+        meta["dieu_chinh_truoc_khi_chay"] = sys.argv[1]
+    tep = SO_LIEU / "kiem-thu-nfr.json"
+    cu = json.loads(tep.read_text(encoding="utf-8")) if tep.exists() else {"lan_chay": []}
+    if "lan_chay" not in cu:          # định dạng của lần chạy 1: một lần chạy duy nhất
+        cu = {"lan_chay": [dict(cu, lan=1)]}
+    cu["lan_chay"].append({"lan": len(cu["lan_chay"]) + 1, "moi_truong": meta, "ca": KET_QUA, "nfr11_ca_bds": nfr11a,
+                           "nfr11_can": nfr11b, "cac_buoc": NHAT_KY})
+    tep.write_text(json.dumps(cu, ensure_ascii=False, indent=1), encoding="utf-8")
+    viet_md(cu["lan_chay"])
 
 
-def viet_md(meta):
-    dat = sum(1 for x in KET_QUA if x["ket_qua"] == "Đạt")
-    d = [
-        "# Kết quả kiểm thử bổ sung yêu cầu phi chức năng",
-        "",
-        f"Thời gian chạy: {meta['bat_dau']} đến {meta['ket_thuc']} (giờ máy, +0700). Commit: `{meta['commit']}`. "
-        f"Môi trường: CSDL đánh giá `{meta['csdl']}` (dữ liệu mô phỏng, xem `do-truy-van.md`), API bản Release trên cổng "
-        f"{meta['cong_api']} do `docs/bao-cao/tools/kiem_thu_nfr.py` khởi động và dừng. SMTP trỏ về `127.0.0.1:1` nên mọi thư "
-        "gửi đi thất bại tại chỗ; `Valuation:BaseUrl` trỏ về một máy chủ cục bộ chỉ nhận kết nối mà không trả lời; không chạy "
-        "dịch vụ ML. Tài khoản kiểm thử `nfr-*@bigfortune.test` tạo qua điểm cuối đăng ký; quản trị viên tự sinh qua `SeedAdmin`; "
-        "mật khẩu ngẫu nhiên, không ghi. Ảnh của tin kiểm thử được chèn bằng SQL (chỉ trên `bigfortune_eval`) thay vì tải lên "
-        "Cloudinary. Số tin trong CSDL trước/sau: "
-        f"{meta['so_tin_truoc']}/{meta['so_tin_sau']}.",
-        "",
-        f"Tổng số ca: {len(KET_QUA)}. Đạt: {dat}.",
-        "",
-        "| Mã | Yêu cầu | Thời điểm | Thao tác | Mong đợi | Thực tế | Kết quả |",
-        "|---|---|---|---|---|---|---|",
-    ]
-    for x in KET_QUA:
-        d.append(f"| {x['ma']} | {x['nfr']} | {x['thoi_diem']} | {x['yeu_cau']} | {x['mong_doi']} | {x['thuc_te']} | {x['ket_qua']} |")
-    d += ["", "Bằng chứng từng bước (thời điểm, phương thức, đường dẫn, mã HTTP, thời gian, `Retry-After`, thân phản hồi đã ẩn token) "
-          "nằm trong `kiem-thu-nfr.json`.", "",
-          "## Cách chạy lại", "",
+def viet_md(cac_lan):
+    d = ["# Kết quả kiểm thử bổ sung yêu cầu phi chức năng", "",
+         "Môi trường chung: CSDL đánh giá `bigfortune_eval` (dữ liệu mô phỏng, xem `do-truy-van.md`), API bản Release trên cổng "
+         "5298 do `docs/bao-cao/tools/kiem_thu_nfr.py` khởi động và dừng. SMTP trỏ về `127.0.0.1:1` nên mọi thư gửi đi thất bại tại "
+         "chỗ; `Valuation:BaseUrl` trỏ về một máy chủ cục bộ chỉ nhận kết nối mà không trả lời; không chạy dịch vụ ML. Tài khoản "
+         "kiểm thử `nfr-*@bigfortune.test` tạo qua điểm cuối đăng ký; quản trị viên tự sinh qua `SeedAdmin`; mật khẩu ngẫu nhiên, "
+         "không ghi. Ảnh của tin kiểm thử được chèn bằng SQL (chỉ trên `bigfortune_eval`) thay vì tải lên Cloudinary. Mỗi lần chạy "
+         "giữ nguyên làm lịch sử; bằng chứng từng bước (thời điểm, phương thức, đường dẫn, mã HTTP, thời gian, `Retry-After`, thân "
+         "phản hồi đã ẩn token) nằm trong `kiem-thu-nfr.json` (khoá `lan_chay`).", ""]
+    for r in cac_lan:
+        meta, ca = r["moi_truong"], r["ca"]
+        dat = sum(1 for x in ca if x["ket_qua"] == "Đạt")
+        d += [f"## Lần chạy {r['lan']}", "",
+              f"Thời gian: {meta['bat_dau']} đến {meta['ket_thuc']} (giờ máy, +0700). Commit: `{meta['commit']}`. "
+              f"Số tin trong CSDL trước/sau: {meta['so_tin_truoc']}/{meta['so_tin_sau']}. Tổng số ca: {len(ca)}. Đạt: {dat}.", ""]
+        if meta.get("dieu_chinh_truoc_khi_chay"):
+            d += ["Điều chỉnh dữ liệu trước lần chạy: " + meta["dieu_chinh_truoc_khi_chay"], ""]
+        d += ["| Mã | Yêu cầu | Thời điểm | Thao tác | Mong đợi | Thực tế | Kết quả |", "|---|---|---|---|---|---|---|"]
+        for x in ca:
+            d.append(f"| {x['ma']} | {x['nfr']} | {x['thoi_diem']} | {x['yeu_cau']} | {x['mong_doi']} | {x['thuc_te']} | {x['ket_qua']} |")
+        d.append("")
+    d += ["## Cách chạy lại", "",
           "1. Dựng `bigfortune_eval` bằng `docs/bao-cao/tools/dung_csdl_danh_gia.py` (một lần), dừng API mà script đó để lại.",
           "2. `dotnet build -c Release kgs-api/kgs-api/kgs-api.csproj`.",
-          "3. `python docs/bao-cao/tools/kiem_thu_nfr.py` (cổng 5298 phải trống). Mỗi lần chạy tạo tài khoản và tin kiểm thử mới.",
+          "3. `python docs/bao-cao/tools/kiem_thu_nfr.py [\"ghi chú điều chỉnh dữ liệu\"]` (cổng 5298 phải trống). Mỗi lần chạy tạo "
+          "tài khoản và tin kiểm thử mới và thêm một lần chạy vào `kiem-thu-nfr.json`, `kiem-thu-nfr.md`.",
           ""]
     (SO_LIEU / "kiem-thu-nfr.md").write_text("\n".join(d), encoding="utf-8")
 

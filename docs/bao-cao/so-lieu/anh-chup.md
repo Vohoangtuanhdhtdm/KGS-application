@@ -20,7 +20,7 @@
 | `hinh/gd-08-so-sanh.png` | `/so-sanh` | Hỗ trợ quyết định | Bảng so sánh ba tin: giá, tổng chi phí tháng, giá mỗi m², diện tích | 03/12/2026 |
 | `hinh/gd-09-chi-tiet-tong-chi-phi.png` | trang chi tiết tin (`/tin-dang/<slug>`) | Hỗ trợ quyết định | Chi tiết tin, mục chi phí và điều kiện thuê: tổng chi phí cố định mỗi tháng. Ảnh cắt cột trái để không lộ khối liên hệ | 03/12/2026 |
 | `hinh/gd-10-chi-tiet-tien-ich-xung-quanh.png` | trang chi tiết tin (`/tin-dang/<slug>`) | Hỗ trợ quyết định | Chi tiết tin, mục vị trí: vùng đi bộ 15 phút, sáu nhóm tiện ích quanh đây, thẻ toà nhà 3D | 03/12/2026 |
-| `hinh/gd-11-toa-nha-3d.png` | trang chi tiết tin (`/tin-dang/<slug>`), hộp thoại 3D | Kết nối | Toà nhà 3D: chọn tầng, trạng thái từng căn, thẻ tin của căn đang chọn | 03/12/2026 |
+| `hinh/gd-11-toa-nha-3d.png` | trang chi tiết tin (`/tin-dang/<slug>`), hộp thoại 3D | Kết nối | Toà nhà 3D: chọn tầng, trạng thái từng căn, thẻ tin của căn đang chọn. Chụp lại sau PR #86 ở môi trường đánh giá (xem ghi chú cuối bảng): khối sàn tầng 2 nằm gọn trong khung toà nhà | 10/12/2026 |
 | `hinh/gd-12-dang-nhu-cau.png` | `/nhu-cau` (hộp thoại) | Kết nối | Biểu mẫu đăng nhu cầu tìm nhà, chưa gửi | 03/12/2026 |
 | `hinh/gd-13-nhu-cau-loi-moi.png` | `/nhu-cau` | Kết nối | Trang nhu cầu của tôi và lời mời xem nhà, ở trạng thái trống vì tài khoản quản trị không có nhu cầu | 03/12/2026 |
 | `hinh/gd-14-dinh-gia.png` | `/dinh-gia` | Hỗ trợ quyết định | Định giá: khoảng giá ước tính, độ tin cậy, mặt bằng quận (Bình Thạnh, 60 m²) | 03/12/2026 |
@@ -29,8 +29,10 @@
 | `hinh/gd-16-kiem-duyet.png` | `/admin/listings` | Quản trị | Hàng đợi duyệt tin đăng với số tin theo trạng thái; tên người đăng được che | 03/12/2026 |
 | `hinh/gd-17-dang-tin-goi-y-gia.png` | `/dang-tin` (bước 2) | Hỗ trợ quyết định | Biểu mẫu đăng tin loại Bán (căn hộ 70 m², 2 phòng ngủ, Quận 7) với ô giá tham khảo AVM đã tính: khoảng giá, độ tin cậy, mặt bằng khu vực. Chưa gửi tin. Dữ liệu mô phỏng | 03/12/2026 |
 | `hinh/gd-18-yeu-cau-xem-nha.png` | `/yeu-cau` | Kết nối | Trang yêu cầu xem nhà của chủ nhà, có 1 yêu cầu từ người tìm nhà thử nghiệm; dòng thư điện tử của người gửi được che. Dữ liệu mô phỏng | 03/12/2026 |
-| `hinh/gd-19-loi-moi-co-du-lieu.png` | `/nhu-cau` | Kết nối | Trang nhu cầu của người tìm nhà: 1 nhu cầu đang mở (khớp 459 căn của 6 chủ nhà) và 1 lời mời xem nhà từ chủ nhà. Dữ liệu mô phỏng | 03/12/2026 |
+| `hinh/gd-19-loi-moi-co-du-lieu.png` | `/nhu-cau` | Kết nối | Trang nhu cầu của người tìm nhà: 1 nhu cầu đang mở (khớp 267 căn của 9 chủ nhà) và 1 lời mời xem nhà từ chủ nhà; thanh đầu trang chỉ còn một mục "Tìm nhà" (PR #86). Dữ liệu mô phỏng | 10/12/2026 |
 | `hinh/gd-20-quan-ly-toa-nha.png` | `/toa-nha` | Kết nối | Trang quản lý toà nhà của chủ nhà, có 1 khu trọ (5 tầng, 16 căn) tạo bằng giao diện. Dữ liệu mô phỏng | 03/12/2026 |
+
+Ghi chú chụp lại ngày 10/12/2026 (sau PR #86): `gd-11` và `gd-19` chụp lại ở môi trường đánh giá (web 8082, API 5298, `bigfortune_eval`), cùng khổ 1440×900, Playwright. Dữ liệu dựng qua API bằng tài khoản thử nghiệm `anh-*@bigfortune.test` mới: một toà văn phòng 12 tầng, 2 sàn mỗi tầng từ tầng 2, khung chữ nhật 30 × 20 m xoay −12° như toà Lê Thánh Tôn của bộ trình diễn, 3 tin căn đã duyệt; trạng thái đang dùng/đang sửa của một số căn đặt bằng SQL trên `bigfortune_eval`; một tin phòng trọ Quận 7, một nhu cầu mở và một lời mời. Ô "Căn trống" trong ảnh hiện 22/22, chưa phản ánh trạng thái đặt bằng SQL ngay trước khi chụp (nhiều khả năng do phản hồi được lưu đệm; không kiểm thêm). Tên trong ảnh là tên tài khoản thử nghiệm ("Người tìm thử nghiệm", "Chủ nhà thử nghiệm"), không có tên người thật; ảnh tin là ảnh chuyển màu sinh bằng mã.
 
 ### Màn hình chưa chụp
 

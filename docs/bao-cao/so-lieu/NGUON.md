@@ -242,3 +242,24 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | TRUY_CHI_MA | 3 | Số FR chưa có ca kiểm thử, chỉ kiểm tra mã (FR-10, FR-25, FR-27) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
 | EVAL_120B_TRUOC_SO | 34 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` trước khi sửa (34/43) | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.json` (tính lại theo từng câu) | 2026-12-10 |
 | EVAL_120B_SAU_SO | 39 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` sau khi sửa (39/43) | `kgs-api/eval/assistant/results.json` (tính lại theo từng câu) | 2026-12-10 |
+| TEST_BE_TONG_1012B | 272 | Tổng số ca kiểm thử backend (xUnit), lần chạy lại thứ hai ngày 10/12/2026 trên commit `751d59e` (đã gồm PR #86, #87), tất cả đạt | `docs/bao-cao/so-lieu/test-backend-2026-12-10b.log` | 2026-12-10 |
+| TEST_BE_LOP_1012B | 33 lớp | Số lớp kiểm thử backend có ca chạy, lần chạy lại thứ hai | `docs/bao-cao/so-lieu/test-backend-2026-12-10b.log` | 2026-12-10 |
+| TEST_BE_TANG_1012B | 14 ca | Số ca backend tăng so với lần chạy đầu ngày 10/12/2026 (258 lên 272): `ListingSlotConstraintTests` 4 ca, `RateLimitRetryAfterTests` 10 ca của PR #87 | `test-backend-2026-12-10.log`, `test-backend-2026-12-10b.log` | 2026-12-10 |
+| TEST_FE_TONG_1012B | 60 | Tổng số ca kiểm thử frontend (Vitest), lần chạy lại thứ hai, tất cả đạt | `docs/bao-cao/so-lieu/test-frontend-2026-12-10b.log` | 2026-12-10 |
+| TEST_FE_TEP_1012B | 11 tệp | Số tệp kiểm thử frontend, lần chạy lại thứ hai | `docs/bao-cao/so-lieu/test-frontend-2026-12-10b.log` | 2026-12-10 |
+| TEST_FE_TANG_1012B | 7 ca | Số ca frontend tăng (53 lên 60): `buildingGeometry.test.ts` 2 ca, `publicNav.test.ts` 5 ca của PR #86 | `test-frontend-2026-12-10.log`, `test-frontend-2026-12-10b.log` | 2026-12-10 |
+| TEST_ML_TONG_1012B | 49 | Tổng số ca kiểm thử dịch vụ ML (pytest), lần chạy lại thứ hai, tất cả đạt | `docs/bao-cao/so-lieu/test-ml-2026-12-10b.log` | 2026-12-10 |
+| TEST_TONG_1012B | 381 | Tổng ca kiểm thử tự động ba thành phần, lần chạy lại thứ hai (272 + 60 + 49), tất cả đạt | tính từ TEST_BE_TONG_1012B, TEST_FE_TONG_1012B, TEST_ML_TONG_1012B | 2026-12-10 |
+| RL_RETRY_AFTER_10P | 100 giây | `Retry-After` của các chính sách cửa sổ 10 phút: độ dài một phân đoạn, làm tròn lên (600 / 6) | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` (`RetryAfterSeconds`) | 2026-12-10 |
+| RL_RETRY_AFTER_XT | 50 giây | `Retry-After` của chính sách xác thực (cửa sổ 5 phút, 6 phân đoạn) | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` (`RetryAfterSeconds`) | 2026-12-10 |
+| NFR2_CA_DAT | 10 | Số ca NFR bổ sung đạt ở lần chạy 2 (trên 10 ca), sau PR #87 | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` (Lần chạy 2) | 2026-12-10 |
+| NFR2_RETRY_AFTER | 100 giây | `Retry-After` đo được ở lần tạo tin thứ 11 bị từ chối 429, lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_11A_VI_PHAM | 0/4 | Số lần (trên 4) có hai tin sống cho cùng một bất động sản, lần chạy 2; mọi yêu cầu thua nhận 409 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_409 | 8/8 | Số yêu cầu thua cuộc nhận 409 (4 lần cả bất động sản, 4 lần căn), lần chạy 2; không có 500 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_08_LAN1 | 5.056,3 ms | Thời gian lần định giá đầu khi dịch vụ ML không trả lời (503), lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_08_LAN2 | 3,0 ms | Thời gian lần định giá thứ hai (ngắt mạch, 503 ngay), lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_13_GUI | 26,9 ms | Gửi duyệt tới khi phiên quản trị thứ hai nhận `admin-queue`, lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_13_CHU | 59,7 ms | Duyệt tới khi chủ tin nhận `notification`, lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_13_AD | 2.119,1 ms | Duyệt tới khi phiên quản trị thứ hai nhận `admin-queue` (yêu cầu duyệt mất 2.121,5 ms vì gửi thư thất bại), lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
+| NFR2_DONG_TIN | 3 tin | Số tin kiểm thử trùng của lần chạy 1 được đóng (Status 4, Withdrawn) trên `bigfortune_eval` để migration PR #87 áp dụng được | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` (Lần chạy 2) | 2026-12-10 |
+| CHUP_LAI_NGAY | 10/12/2026 | Ngày chụp lại `gd-11` và `gd-19` sau PR #86 | `docs/bao-cao/so-lieu/anh-chup.md` | 2026-12-10 |

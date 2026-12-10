@@ -1,0 +1,65 @@
+Ngày giờ: 2026-12-10 22:20:30 +0700
+Commit: 751d59e204ce5d601f477fb409fb60bb2b5366d1
+Lệnh: cd ml-service && .venv/Scripts/python.exe -m pytest -v
+------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-8.3.4, pluggy-1.6.0 -- D:\KGS-application\ml-service\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\KGS-application\ml-service
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1
+collecting ... collected 49 items
+
+tests/test_normalize.py::TestStripAccents::test_bo_dau[Th\u1ee7 \u0110\u1ee9c-Thu Duc] PASSED [  2%]
+tests/test_normalize.py::TestStripAccents::test_bo_dau[B\xe0 R\u1ecba - V\u0169ng T\xe0u-Ba Ria - Vung Tau] PASSED [  4%]
+tests/test_normalize.py::TestStripAccents::test_bo_dau[\u0110\u1ed1ng \u0110a-Dong Da] PASSED [  6%]
+tests/test_normalize.py::TestStripAccents::test_bo_dau[H\u1ed3 Ch\xed Minh-Ho Chi Minh] PASSED [  8%]
+tests/test_normalize.py::TestStripAccents::test_bo_dau[T\xe2n Ph\xfa-Tan Phu] PASSED [ 10%]
+tests/test_normalize.py::TestStripAccents::test_chu_d_gach_ngang PASSED  [ 12%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[Qu\u1eadn 8] PASSED [ 14%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[qu\u1eadn 8] PASSED [ 16%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[Q.8] PASSED [ 18%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[Q 8] PASSED [ 20%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[8] PASSED [ 22%]
+tests/test_normalize.py::TestDistrict::test_moi_cach_viet_quan_8_ra_cung_khoa[  Qu\u1eadn  8  ] PASSED [ 24%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[TP. Th\u1ee7 \u0110\u1ee9c-thu duc] PASSED [ 26%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[Th\xe0nh ph\u1ed1 Th\u1ee7 \u0110\u1ee9c-thu duc] PASSED [ 28%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[Th\u1ee7 \u0110\u1ee9c-thu duc] PASSED [ 30%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[Qu\u1eadn B\xecnh Th\u1ea1nh-binh thanh] PASSED [ 32%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[B\xecnh Th\u1ea1nh-binh thanh] PASSED [ 34%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[Huy\u1ec7n C\u1ee7 Chi-cu chi] PASSED [ 36%]
+tests/test_normalize.py::TestDistrict::test_cat_tien_to_don_vi_hanh_chinh[B\u1eafc T\u1eeb Li\xeam-bac tu liem] PASSED [ 38%]
+tests/test_normalize.py::TestDistrict::test_chi_co_moi_tien_to PASSED    [ 40%]
+tests/test_normalize.py::TestDistrict::test_gia_tri_rong PASSED          [ 42%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[TP. H\u1ed3 Ch\xed Minh-ho chi minh] PASSED [ 44%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[Th\xe0nh ph\u1ed1 H\u1ed3 Ch\xed Minh-ho chi minh] PASSED [ 46%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[H\u1ed3 Ch\xed Minh-ho chi minh] PASSED [ 48%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[HCM-ho chi minh] PASSED [ 51%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[TPHCM-ho chi minh] PASSED [ 53%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[H\xe0 N\u1ed9i-ha noi] PASSED [ 55%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[\u0110\xe0 N\u1eb5ng-da nang] PASSED [ 57%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[T\u1ec9nh Kh\xe1nh H\xf2a-khanh hoa] PASSED [ 59%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[T\u1ec9nh B\xecnh D\u01b0\u01a1ng-binh duong] PASSED [ 61%]
+tests/test_normalize.py::TestProvince::test_cac_bien_the[T\u1ec9nh B\xe0 R\u1ecba - V\u0169ng T\xe0u-ba ria vung tau] PASSED [ 63%]
+tests/test_normalize.py::TestProvince::test_tien_to_tinh_khong_cat_nham_ten_huyen PASSED [ 65%]
+tests/test_normalize.py::TestWard::test_phuong_xa[Ph\u01b0\u1eddng 12-12] PASSED [ 67%]
+tests/test_normalize.py::TestWard::test_phuong_xa[P.12-12] PASSED        [ 69%]
+tests/test_normalize.py::TestWard::test_phuong_xa[X\xe3 T\xe2n Th\xf4ng H\u1ed9i-tan thong hoi] PASSED [ 71%]
+tests/test_normalize.py::TestAreaKey::test_ghep_ca_tinh PASSED           [ 73%]
+tests/test_normalize.py::TestAreaKey::test_hai_tinh_cung_ten_huyen_khong_bi_gop PASSED [ 75%]
+tests/test_normalize.py::TestAreaKey::test_khop_giua_hai_nguon_du_lieu PASSED [ 77%]
+tests/test_price_index.py::TestPhuongPhapDuBao::test_ngay_tho_lap_lai_gia_tri_cuoi PASSED [ 79%]
+tests/test_price_index.py::TestPhuongPhapDuBao::test_xu_huong_keo_dai_duong_thang PASSED [ 81%]
+tests/test_price_index.py::TestPhuongPhapDuBao::test_xu_huong_voi_chuoi_mot_diem PASSED [ 83%]
+tests/test_price_index.py::TestPhuongPhapDuBao::test_lam_muot_nam_giua_dau_va_cuoi PASSED [ 85%]
+tests/test_price_index.py::TestKiemTraLui::test_chuoi_phang_cho_sai_so_bang_khong PASSED [ 87%]
+tests/test_price_index.py::TestKiemTraLui::test_chuoi_tang_deu_thi_xu_huong_thang_ngay_tho PASSED [ 89%]
+tests/test_price_index.py::TestForecast::test_chuoi_qua_ngan_tra_ve_none PASSED [ 91%]
+tests/test_price_index.py::TestForecast::test_chuoi_du_dai_tra_ve_ket_qua PASSED [ 93%]
+tests/test_price_index.py::TestForecast::test_chuoi_nhieu_manh_bi_danh_dau_khong_dang_tin PASSED [ 95%]
+tests/test_price_index.py::TestForecast::test_luon_kem_ghi_chu PASSED    [ 97%]
+tests/test_price_index.py::TestForecast::test_chuoi_phang_thi_ngay_tho_thang_va_noi_ro PASSED [100%]
+
+============================= 49 passed in 0.25s ==============================
+Mã thoát: 0

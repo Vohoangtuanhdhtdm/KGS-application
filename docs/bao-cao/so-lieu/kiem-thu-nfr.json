@@ -1,2237 +1,4516 @@
 {
- "moi_truong": {
-  "bat_dau": "2026-12-10 21:37:48",
-  "ket_thuc": "2026-12-10 21:38:25",
-  "commit": "431a1fd",
-  "csdl": "bigfortune_eval",
-  "cong_api": 5298,
-  "so_tin_truoc": 23934,
-  "so_tin_sau": 23962,
-  "ghi_chu": "SMTP trỏ 127.0.0.1:1; Valuation:BaseUrl trỏ máy chủ cục bộ không trả lời; ảnh tin chèn bằng SQL; đã loại token và mật khẩu"
- },
- "ca": [
+ "lan_chay": [
   {
-   "ma": "TC-07 (chạy lại)",
-   "nfr": "FR-28",
-   "thoi_diem": "2026-12-10 21:38:02",
-   "yeu_cau": "Đăng ký khi SMTP trỏ về 127.0.0.1:1 (gửi thư thất bại), rồi đăng nhập (API)",
-   "mong_doi": "200 kèm token truy cập; tài khoản đăng nhập được",
-   "thuc_te": "đăng ký 200, có token truy cập=True; đăng nhập 200; EmailConfirmed trong CSDL=f",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-03",
-   "nfr": "NFR-03",
-   "thoi_diem": "2026-12-10 21:38:09",
-   "yeu_cau": "Một người dùng tạo 11 tin liên tiếp (ngưỡng 10 lần/10 phút); sau đó tìm kiếm",
-   "mong_doi": "10 lần đầu 200; lần 11 nhận 429 kèm Retry-After; tìm kiếm cùng cửa sổ vẫn 200",
-   "thuc_te": "mã trả về: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429]; Retry-After=None giây; thông điệp: \"Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.\"; tìm kiếm (cùng token) 200, ẩn danh 200",
-   "ket_qua": "Không đạt"
-  },
-  {
-   "ma": "NFR-04a",
-   "nfr": "NFR-04",
-   "thoi_diem": "2026-12-10 21:38:09",
-   "yeu_cau": "Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1",
-   "mong_doi": "R0 dùng lần đầu 200 và nhận token mới khác R0; dùng lại R0 bị từ chối; theo mã (AuthService.RefreshAsync) toàn bộ token của người dùng bị thu hồi nên R1 cũng bị từ chối",
-   "thuc_te": "lần 1: 200, token mới khác token cũ=True; dùng lại R0: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; dùng R1: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-04b",
-   "nfr": "NFR-04",
-   "thoi_diem": "2026-12-10 21:38:09",
-   "yeu_cau": "Đăng nhập (nhận R2), đăng xuất mọi thiết bị, rồi làm mới bằng R2; gọi /me bằng token truy cập cũ",
-   "mong_doi": "Làm mới bằng R2 bị từ chối",
-   "thuc_te": "đăng xuất mọi thiết bị: 204; làm mới bằng R2: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; /me bằng token truy cập cũ: 200 (token truy cập không bị thu hồi, sống tới khi hết hạn)",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-05",
-   "nfr": "NFR-05",
-   "thoi_diem": "2026-12-10 21:38:10",
-   "yeu_cau": "Gọi một điểm cuối GET của mỗi bộ điều khiển quản trị: không token, token tài khoản thường, token quản trị",
-   "mong_doi": "không token 401; tài khoản thường 403; quản trị viên 200",
-   "thuc_te": "/api/admin/listings/pending: 401/403/200; /api/admin/demands/pending: 401/403/200; /api/admin/listing-reports: 401/403/200; /api/admin/buildings: 401/403/200; /api/admin/overview: 401/403/200",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-08",
-   "nfr": "NFR-08",
-   "thoi_diem": "2026-12-10 21:38:16",
-   "yeu_cau": "Trỏ dịch vụ định giá tới máy chủ nhận kết nối nhưng không trả lời; gọi định giá hai lần rồi tìm kiếm",
-   "mong_doi": "Định giá kết thúc trong khoảng thời gian chờ 5 giây với 503 \"chưa sẵn sàng\"; tìm kiếm vẫn 200",
-   "thuc_te": "lần 1: 503 sau 5088.1 ms \"Dịch vụ định giá hiện chưa sẵn sàng.\"; lần 2: 503 sau 26.6 ms; tìm kiếm: 200 sau 67.3 ms",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-11a",
-   "nfr": "NFR-11",
-   "thoi_diem": "2026-12-10 21:38:19",
-   "yeu_cau": "Cả bất động sản (không căn): 4 lần, mỗi lần hai bản nháp cùng địa chỉ (cùng tài sản) gửi duyệt đồng thời",
-   "mong_doi": "Ghi nhận kết quả thật: chỉ tầng dịch vụ kiểm BR-01, không có ràng buộc lưu trữ (chỉ mục duy nhất coi AssetUnitId rỗng là khác nhau)",
-   "thuc_te": "lần 1: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; lần 2: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; lần 3: mã [409, 200], số tin Chờ duyệt/Đã duyệt của tài sản=1; lần 4: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; số lần có hai tin sống cùng tài sản: 3/4",
-   "ket_qua": "Không đạt"
-  },
-  {
-   "ma": "NFR-11c",
-   "nfr": "NFR-11",
-   "thoi_diem": "2026-12-10 21:38:19",
-   "yeu_cau": "Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn",
-   "mong_doi": "Ghi nhận kết quả thật (BR-01: mỗi căn một tin chưa đóng, kiểm ở tầng dịch vụ khi tạo)",
-   "thuc_te": "mã: [200, 409]; số tin chưa đóng của căn sau đó: 1",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-11b",
-   "nfr": "NFR-11",
-   "thoi_diem": "2026-12-10 21:38:23",
-   "yeu_cau": "Tin cho căn: 4 lần, mỗi lần hai bản nháp của cùng một căn (bản thứ hai được chuyển về căn bằng SQL) gửi duyệt đồng thời",
-   "mong_doi": "Một yêu cầu thành công, yêu cầu còn lại bị chặn (bởi kiểm tra dịch vụ hoặc chỉ mục duy nhất UX_Listings_OneLivePerSlot); đúng một tin sống",
-   "thuc_te": "lần 1: mã [500, 200], tin sống=1; lần 2: mã [200, 500], tin sống=1; lần 3: mã [409, 200], tin sống=1; lần 4: mã [500, 200], tin sống=1; mã của yêu cầu bị chặn: [409, 500]",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-13a",
-   "nfr": "NFR-13",
-   "thoi_diem": "2026-12-10 21:38:23",
-   "yeu_cau": "Gửi duyệt bản nháp chưa có ảnh (API); giao diện hiện `detail` qua `getErrorMessage` (`quanly-tai-san/src/lib/api/errors.ts`)",
-   "mong_doi": "400 với thông điệp tiếng Việt nêu rõ lỗi",
-   "thuc_te": "400: \"Cần ít nhất 1 ảnh trước khi gửi duyệt.\" (phần hiển thị trên giao diện: chỉ kiểm tra mã)",
-   "ket_qua": "Đạt"
-  },
-  {
-   "ma": "NFR-13b",
-   "nfr": "NFR-13",
-   "thoi_diem": "2026-12-10 21:38:25",
-   "yeu_cau": "Hai kết nối SignalR WebSocket tới /hubs/notifications (phiên quản trị 2 và chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt qua API",
-   "mong_doi": "Phiên quản trị 2 nhận sự kiện `admin-queue` khi có tin gửi duyệt và khi phiên 1 duyệt; chủ tin nhận `notification` khi tin được duyệt, không cần tải lại",
-   "thuc_te": "bắt tay hub: quản trị 2=True, chủ tin=True; gửi duyệt 200 → quản trị 2 nhận `admin-queue` sau 22.0 ms; duyệt 200 → quản trị 2 nhận `admin-queue` sau 2132.5 ms, chủ tin nhận `notification` sau 82.0 ms (tính từ lúc gửi yêu cầu)",
-   "ket_qua": "Đạt"
-  }
- ],
- "nfr11_ca_bds": [
-  {
-   "lan": 1,
-   "cung_tai_san": true,
-   "ma": [
-    200,
-    200
-   ],
-   "tin_song": 2
-  },
-  {
-   "lan": 2,
-   "cung_tai_san": true,
-   "ma": [
-    200,
-    200
-   ],
-   "tin_song": 2
-  },
-  {
-   "lan": 3,
-   "cung_tai_san": true,
-   "ma": [
-    409,
-    200
-   ],
-   "tin_song": 1
-  },
-  {
-   "lan": 4,
-   "cung_tai_san": true,
-   "ma": [
-    200,
-    200
-   ],
-   "tin_song": 2
-  }
- ],
- "nfr11_can": [
-  {
-   "lan": 1,
-   "ma": [
-    500,
-    200
-   ],
-   "chi_tiet": [
-    "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving ",
-    "NFR-11 căn lần 1"
-   ],
-   "tin_song": 1
-  },
-  {
-   "lan": 2,
-   "ma": [
-    200,
-    500
-   ],
-   "chi_tiet": [
-    "NFR-11 căn lần 2",
-    "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving "
-   ],
-   "tin_song": 1
-  },
-  {
-   "lan": 3,
-   "ma": [
-    409,
-    200
-   ],
-   "chi_tiet": [
-    "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì ",
-    "NFR-11 căn lần 3"
-   ],
-   "tin_song": 1
-  },
-  {
-   "lan": 4,
-   "ma": [
-    500,
-    200
-   ],
-   "chi_tiet": [
-    "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving ",
-    "NFR-11 căn lần 4"
-   ],
-   "tin_song": 1
-  }
- ],
- "cac_buoc": [
-  {
-   "thoi_diem": "2026-12-10 21:38:01",
-   "buoc": "TC-07 đăng ký",
-   "method": "POST",
-   "path": "/api/account/register",
-   "http": 200,
-   "ms": 2628.5,
-   "retry_after": null,
-   "body": {
-    "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
-    "email": "nfr-u4-20261210213748@bigfortune.test",
-    "name": "NFR U4",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:01.7752735Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:01.7318611Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:01",
-   "buoc": "TC-07 đăng nhập",
-   "method": "POST",
-   "path": "/api/account/login",
-   "http": 200,
-   "ms": 102.3,
-   "retry_after": null,
-   "body": {
-    "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
-    "email": "nfr-u4-20261210213748@bigfortune.test",
-    "name": "NFR U4",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:01.890403Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:01.8737312Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:04",
-   "buoc": "đăng ký u1",
-   "method": "POST",
-   "path": "/api/account/register",
-   "http": 200,
-   "ms": 2185.9,
-   "retry_after": null,
-   "body": {
-    "userId": "6cbf5b5d-cdb0-4d8b-96c1-e269128ad1ba",
-    "email": "nfr-u1-20261210213748@bigfortune.test",
-    "name": "NFR u1",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:04.2893217Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:04.2847088Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:06",
-   "buoc": "đăng ký u2",
-   "method": "POST",
-   "path": "/api/account/register",
-   "http": 200,
-   "ms": 2149.5,
-   "retry_after": null,
-   "body": {
-    "userId": "a650fca2-b7a9-4c79-917a-7deb09adea4e",
-    "email": "nfr-u2-20261210213748@bigfortune.test",
-    "name": "NFR u2",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:06.4390539Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:06.43509Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:08",
-   "buoc": "đăng ký u3",
-   "method": "POST",
-   "path": "/api/account/register",
-   "http": 200,
-   "ms": 2186.3,
-   "retry_after": null,
-   "body": {
-    "userId": "c9bb9b59-5c90-417a-9e0d-20fe5b70bced",
-    "email": "nfr-u3-20261210213748@bigfortune.test",
-    "name": "NFR u3",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:08.6250339Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:08.6164186Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:08",
-   "buoc": "quản trị đăng nhập phiên 1",
-   "method": "POST",
-   "path": "/api/account/login",
-   "http": 200,
-   "ms": 92.9,
-   "retry_after": null,
-   "body": {
-    "userId": "a89ea450-a103-4cef-9dc8-78bf9ea7b055",
-    "email": "nfr-admin-20261210213748@bigfortune.test",
-    "name": "NFR",
-    "avatarUrl": null,
-    "roles": [
-     "Admin",
-     "User"
-    ],
-    "emailConfirmed": true,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:08.7185436Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:08.7162845Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:08",
-   "buoc": "quản trị đăng nhập phiên 2",
-   "method": "POST",
-   "path": "/api/account/login",
-   "http": 200,
-   "ms": 86.4,
-   "retry_after": null,
-   "body": {
-    "userId": "a89ea450-a103-4cef-9dc8-78bf9ea7b055",
-    "email": "nfr-admin-20261210213748@bigfortune.test",
-    "name": "NFR",
-    "avatarUrl": null,
-    "roles": [
-     "Admin",
-     "User"
-    ],
-    "emailConfirmed": true,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:08.8048791Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:08.7997217Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 1",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 310.2,
-   "retry_after": null,
-   "body": {
-    "id": "fef87efb-cdf4-4a80-a07f-26a14eacd1eb",
-    "slug": "nfr-03-tin-1-2ddbfc",
-    "title": "NFR-03 tin 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:08.960451Z",
-    "publishedAt": null,
-    "assetId": "3f087219-b555-416a-a9c7-75f1ac1cd7bb",
-    "assetName": "NFR-03 số 1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 2",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 79.8,
-   "retry_after": null,
-   "body": {
-    "id": "9426122d-0d23-4929-98e6-50493a9a0030",
-    "slug": "nfr-03-tin-2-d0ce00",
-    "title": "NFR-03 tin 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.168031Z",
-    "publishedAt": null,
-    "assetId": "1e64ffb5-dca2-4e3f-96e7-c0d01f9f8d49",
-    "assetName": "NFR-03 số 2, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 3",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 32.1,
-   "retry_after": null,
-   "body": {
-    "id": "b369e3d8-cd02-4188-a1f4-d762a1f6449f",
-    "slug": "nfr-03-tin-3-9712bd",
-    "title": "NFR-03 tin 3",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.214209Z",
-    "publishedAt": null,
-    "assetId": "feaa5201-65cd-4f92-ba87-5ea6816dd45c",
-    "assetName": "NFR-03 số 3, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 4",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 36.3,
-   "retry_after": null,
-   "body": {
-    "id": "915694e7-6807-413e-bfba-012c6bc01a26",
-    "slug": "nfr-03-tin-4-002150",
-    "title": "NFR-03 tin 4",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.239989Z",
-    "publishedAt": null,
-    "assetId": "ac667284-0b58-4aff-8e85-19fbb5477678",
-    "assetName": "NFR-03 số 4, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 5",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 37.1,
-   "retry_after": null,
-   "body": {
-    "id": "8b484c80-42b6-4ab9-a70b-561d8940669b",
-    "slug": "nfr-03-tin-5-7c56a1",
-    "title": "NFR-03 tin 5",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.276964Z",
-    "publishedAt": null,
-    "assetId": "7dde6f8a-dc59-4a25-90b2-74097072ce4f",
-    "assetName": "NFR-03 số 5, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 6",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 73.8,
-   "retry_after": null,
-   "body": {
-    "id": "9ee0284d-b496-4925-9619-f80e5f162e48",
-    "slug": "nfr-03-tin-6-72685a",
-    "title": "NFR-03 tin 6",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.345961Z",
-    "publishedAt": null,
-    "assetId": "1eb52940-5afd-4c00-9c22-2b5b377b0a18",
-    "assetName": "NFR-03 số 6, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 7",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 11.6,
-   "retry_after": null,
-   "body": {
-    "id": "3742a9fe-57e9-46dc-9ac7-7e5fbcd0535a",
-    "slug": "nfr-03-tin-7-59010a",
-    "title": "NFR-03 tin 7",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.379716Z",
-    "publishedAt": null,
-    "assetId": "dae26273-5fda-437b-a065-4e31f3b1699f",
-    "assetName": "NFR-03 số 7, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 8",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 8.7,
-   "retry_after": null,
-   "body": {
-    "id": "c1ec22ea-162c-4e02-8314-bdbe87cf8a30",
-    "slug": "nfr-03-tin-8-624a5a",
-    "title": "NFR-03 tin 8",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.391554Z",
-    "publishedAt": null,
-    "assetId": "e7dd718a-0ce2-4cf3-8271-967c758acab9",
-    "assetName": "NFR-03 số 8, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 9",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 22.6,
-   "retry_after": null,
-   "body": {
-    "id": "bc4d9f82-98e0-432f-8728-3c7f7665e098",
-    "slug": "nfr-03-tin-9-369889",
-    "title": "NFR-03 tin 9",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.414155Z",
-    "publishedAt": null,
-    "assetId": "8aadadd5-ac14-40ca-b4ad-ef44f906ab2e",
-    "assetName": "NFR-03 số 9, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 10",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 18.8,
-   "retry_after": null,
-   "body": {
-    "id": "4135aeb0-e7b1-47fc-a832-3f76841557cd",
-    "slug": "nfr-03-tin-10-475eb3",
-    "title": "NFR-03 tin 10",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:09.433465Z",
-    "publishedAt": null,
-    "assetId": "1dc0c5fe-e526-4099-ab60-5359af108db2",
-    "assetName": "NFR-03 số 10, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tạo tin lần 11",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 429,
-   "ms": 15.0,
-   "retry_after": null,
-   "body": {
-    "message": "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tìm kiếm cùng người dùng",
-   "method": "GET",
-   "path": "/api/listings/search",
-   "http": 200,
-   "ms": 198.3,
-   "retry_after": null,
-   "body": {
-    "items": [
-     {
-      "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
-      "slug": "phong-tro-quan-7-gan-cho-bf935e",
-      "title": "Phòng trọ Quận 7 gần chợ",
-      "type": 2,
-      "price": 4500000.0,
-      "rentPaymentCycle": 1,
-      "city": "Thành phố Hồ Chí Minh",
-      "district": "Quận 7",
-      "bedrooms": 1,
-      "bathrooms": 1,
-      "area": 22,
-      "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
-      "latitude": 10.739,
-      "longitude": 106.711,
-      "distanceMeters": null,
-      "unitName": null,
-      "publishedAt": "2026-12-03T09:50:04.16537Z",
-      "totalMonthlyCost": 4600000.0,
-      "depositMonths": 1,
-      "petsAllowed": true,
-      "amenities": [
-       "wifi"
-      ],
-      "matchedPreferences": null,
-      "hasBuildingModel": false,
-      "imageUrls": [
-       "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
-      ],
-      "imageCount": 1,
-      "assetType": 7,
-      "posterType": 1
-     }
-    ],
-    "page": 1,
-    "pageSize": 1,
-    "totalCount": 14032,
-    "totalPages": 14032
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-03 tìm kiếm ẩn danh",
-   "method": "GET",
-   "path": "/api/listings/search",
-   "http": 200,
-   "ms": 68.3,
-   "retry_after": null,
-   "body": {
-    "items": [
-     {
-      "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
-      "slug": "phong-tro-quan-7-gan-cho-bf935e",
-      "title": "Phòng trọ Quận 7 gần chợ",
-      "type": 2,
-      "price": 4500000.0,
-      "rentPaymentCycle": 1,
-      "city": "Thành phố Hồ Chí Minh",
-      "district": "Quận 7",
-      "bedrooms": 1,
-      "bathrooms": 1,
-      "area": 22,
-      "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
-      "latitude": 10.739,
-      "longitude": 106.711,
-      "distanceMeters": null,
-      "unitName": null,
-      "publishedAt": "2026-12-03T09:50:04.16537Z",
-      "totalMonthlyCost": 4600000.0,
-      "depositMonths": 1,
-      "petsAllowed": true,
-      "amenities": [
-       "wifi"
-      ],
-      "matchedPreferences": null,
-      "hasBuildingModel": false,
-      "imageUrls": [
-       "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
-      ],
-      "imageCount": 1,
-      "assetType": 7,
-      "posterType": 1
-     }
-    ],
-    "page": 1,
-    "pageSize": 1,
-    "totalCount": 14032,
-    "totalPages": 14032
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 làm mới lần 1",
-   "method": "POST",
-   "path": "/api/account/refresh",
-   "http": 200,
-   "ms": 44.4,
-   "retry_after": null,
-   "body": {
-    "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
-    "email": "nfr-u4-20261210213748@bigfortune.test",
-    "name": "NFR U4",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:09.7633171Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:09.7584707Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 dùng lại token cũ",
-   "method": "POST",
-   "path": "/api/account/refresh",
-   "http": 400,
-   "ms": 53.1,
-   "retry_after": null,
-   "body": {
-    "title": "Bad Request",
-    "status": 400,
-    "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 dùng token mới sau khi phát hiện dùng lại",
-   "method": "POST",
-   "path": "/api/account/refresh",
-   "http": 400,
-   "ms": 19.0,
-   "retry_after": null,
-   "body": {
-    "title": "Bad Request",
-    "status": 400,
-    "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 đăng nhập lại",
-   "method": "POST",
-   "path": "/api/account/login",
-   "http": 200,
-   "ms": 73.9,
-   "retry_after": null,
-   "body": {
-    "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
-    "email": "nfr-u4-20261210213748@bigfortune.test",
-    "name": "NFR U4",
-    "avatarUrl": null,
-    "roles": [
-     "User"
-    ],
-    "emailConfirmed": false,
-    "accessToken": "<đã ẩn>",
-    "accessTokenExpiresAt": "2026-12-10T15:38:09.9098916Z",
-    "refreshToken": "<đã ẩn>",
-    "refreshTokenExpiresAt": "2026-12-17T14:38:09.9082414Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 đăng xuất mọi thiết bị",
-   "method": "POST",
-   "path": "/api/account/logout-all",
-   "http": 204,
-   "ms": 16.9,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 làm mới sau đăng xuất mọi thiết bị",
-   "method": "POST",
-   "path": "/api/account/refresh",
-   "http": 400,
-   "ms": 25.9,
-   "retry_after": null,
-   "body": {
-    "title": "Bad Request",
-    "status": 400,
-    "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-04 token truy cập cũ sau đăng xuất mọi thiết bị",
-   "method": "GET",
-   "path": "/api/account/me",
-   "http": 200,
-   "ms": 14.8,
-   "retry_after": null,
-   "body": {
-    "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
-    "email": "nfr-u4-20261210213748@bigfortune.test",
-    "name": "NFR U4",
-    "avatarUrl": null,
-    "bio": null,
-    "phoneNumber": null,
-    "emailConfirmed": false,
-    "roles": [
-     "User"
-    ],
-    "createdAt": "2026-12-10T14:37:59.231091Z"
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:09",
-   "buoc": "NFR-05 không token",
-   "method": "GET",
-   "path": "/api/admin/listings/pending",
-   "http": 401,
-   "ms": 22.0,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 tài khoản thường",
-   "method": "GET",
-   "path": "/api/admin/listings/pending",
-   "http": 403,
-   "ms": 25.0,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 quản trị viên",
-   "method": "GET",
-   "path": "/api/admin/listings/pending",
-   "http": 200,
-   "ms": 28.3,
-   "retry_after": null,
-   "body": {
-    "items": [],
-    "page": 1,
-    "pageSize": 20,
-    "totalCount": 0
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 không token",
-   "method": "GET",
-   "path": "/api/admin/demands/pending",
-   "http": 401,
-   "ms": 13.9,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 tài khoản thường",
-   "method": "GET",
-   "path": "/api/admin/demands/pending",
-   "http": 403,
-   "ms": 15.8,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 quản trị viên",
-   "method": "GET",
-   "path": "/api/admin/demands/pending",
-   "http": 200,
-   "ms": 23.8,
-   "retry_after": null,
-   "body": "<danh sách 0 phần tử>"
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 không token",
-   "method": "GET",
-   "path": "/api/admin/listing-reports",
-   "http": 401,
-   "ms": 1.4,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 tài khoản thường",
-   "method": "GET",
-   "path": "/api/admin/listing-reports",
-   "http": 403,
-   "ms": 1.7,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 quản trị viên",
-   "method": "GET",
-   "path": "/api/admin/listing-reports",
-   "http": 200,
-   "ms": 67.4,
-   "retry_after": null,
-   "body": "<danh sách 1 phần tử>"
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 không token",
-   "method": "GET",
-   "path": "/api/admin/buildings",
-   "http": 401,
-   "ms": 12.9,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 tài khoản thường",
-   "method": "GET",
-   "path": "/api/admin/buildings",
-   "http": 403,
-   "ms": 24.3,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 quản trị viên",
-   "method": "GET",
-   "path": "/api/admin/buildings",
-   "http": 200,
-   "ms": 311.6,
-   "retry_after": null,
-   "body": "<danh sách 4001 phần tử>"
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 không token",
-   "method": "GET",
-   "path": "/api/admin/overview",
-   "http": 401,
-   "ms": 1.9,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 tài khoản thường",
-   "method": "GET",
-   "path": "/api/admin/overview",
-   "http": 403,
-   "ms": 1.6,
-   "retry_after": null,
-   "body": null
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:10",
-   "buoc": "NFR-05 quản trị viên",
-   "method": "GET",
-   "path": "/api/admin/overview",
-   "http": 200,
-   "ms": 310.2,
-   "retry_after": null,
-   "body": {
-    "days": 30,
-    "kpis": {
-     "usersTotal": 22,
-     "usersNew": 22,
-     "listingsLive": 14032,
-     "listingsNew": 23944,
-     "pendingQueue": 0,
-     "pendingReports": 1,
-     "lockedUsers": 0,
-     "inquiriesNew": 5,
-     "invitationsNew": 6,
-     "oldestPendingHours": null
+   "moi_truong": {
+    "bat_dau": "2026-12-10 21:37:48",
+    "ket_thuc": "2026-12-10 21:38:25",
+    "commit": "431a1fd",
+    "csdl": "bigfortune_eval",
+    "cong_api": 5298,
+    "so_tin_truoc": 23934,
+    "so_tin_sau": 23962,
+    "ghi_chu": "SMTP trỏ 127.0.0.1:1; Valuation:BaseUrl trỏ máy chủ cục bộ không trả lời; ảnh tin chèn bằng SQL; đã loại token và mật khẩu"
+   },
+   "ca": [
+    {
+     "ma": "TC-07 (chạy lại)",
+     "nfr": "FR-28",
+     "thoi_diem": "2026-12-10 21:38:02",
+     "yeu_cau": "Đăng ký khi SMTP trỏ về 127.0.0.1:1 (gửi thư thất bại), rồi đăng nhập (API)",
+     "mong_doi": "200 kèm token truy cập; tài khoản đăng nhập được",
+     "thuc_te": "đăng ký 200, có token truy cập=True; đăng nhập 200; EmailConfirmed trong CSDL=f",
+     "ket_qua": "Đạt"
     },
-    "daily": [
-     {
-      "date": "2026-11-11",
-      "newListings": 0,
-      "newUsers": 0,
-      "inquiries": 0
-     },
-     {
-      "date": "2026-11-12",
-      "newListings": 0,
-      "newUsers": 0,
-      "inquiries": 0
-     },
-     {
-      "date": "2026-11-13",
-      "newListings": 0,
-      "newUsers": 0,
-      "inquiries": 0
-     },
-     {
-      "date": "2026-11-14",
-      "newListings": 0,
-      "newUsers": 0,
-      "inquiries": 0
-     },
-     {
-      "date": "2026-11-15",
-      "newListings": 0,
-      "newUsers": 0,
-      "inquiries": 0
-     }
-    ],
-    "moderation": {
-     "decisions": 9,
-     "approved": 8,
-     "changesRequested": 1,
-     "rejected": 0,
-     "takenDown": 0,
-     "firstRoundApprovalPercent": 87.5,
-     "medianHoursToDecision": 0,
-     "p90HoursToDecision": 0,
-     "topReasons": [
-      {
-       "key": "1",
-       "count": 1
-      }
-     ]
+    {
+     "ma": "NFR-03",
+     "nfr": "NFR-03",
+     "thoi_diem": "2026-12-10 21:38:09",
+     "yeu_cau": "Một người dùng tạo 11 tin liên tiếp (ngưỡng 10 lần/10 phút); sau đó tìm kiếm",
+     "mong_doi": "10 lần đầu 200; lần 11 nhận 429 kèm Retry-After; tìm kiếm cùng cửa sổ vẫn 200",
+     "thuc_te": "mã trả về: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429]; Retry-After=None giây; thông điệp: \"Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.\"; tìm kiếm (cùng token) 200, ẩn danh 200",
+     "ket_qua": "Không đạt"
     },
-    "reports": {
-     "received": 1,
-     "pending": 1,
-     "resolved": 0,
-     "dismissed": 0,
-     "medianHoursToHandle": null,
-     "byReason": [
-      {
-       "key": "2",
-       "count": 1
-      }
-     ]
+    {
+     "ma": "NFR-04a",
+     "nfr": "NFR-04",
+     "thoi_diem": "2026-12-10 21:38:09",
+     "yeu_cau": "Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1",
+     "mong_doi": "R0 dùng lần đầu 200 và nhận token mới khác R0; dùng lại R0 bị từ chối; theo mã (AuthService.RefreshAsync) toàn bộ token của người dùng bị thu hồi nên R1 cũng bị từ chối",
+     "thuc_te": "lần 1: 200, token mới khác token cũ=True; dùng lại R0: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; dùng R1: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"",
+     "ket_qua": "Đạt"
     },
-    "liveByType": [
-     {
-      "key": "7",
-      "count": 14032
-     }
-    ],
-    "liveByCity": [
-     {
-      "key": "Thành phố Hồ Chí Minh",
-      "count": 14032
-     }
-    ],
-    "buildings": {
-     "buildings": 4001,
-     "modeled": 0,
-     "published": 0,
-     "units": 23942,
-     "vacantUnits": 23942,
-     "vacantWithoutListing": 9918,
-     "unitListingsLive": 0,
-     "liveListings": 14032
+    {
+     "ma": "NFR-04b",
+     "nfr": "NFR-04",
+     "thoi_diem": "2026-12-10 21:38:09",
+     "yeu_cau": "Đăng nhập (nhận R2), đăng xuất mọi thiết bị, rồi làm mới bằng R2; gọi /me bằng token truy cập cũ",
+     "mong_doi": "Làm mới bằng R2 bị từ chối",
+     "thuc_te": "đăng xuất mọi thiết bị: 204; làm mới bằng R2: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; /me bằng token truy cập cũ: 200 (token truy cập không bị thu hồi, sống tới khi hết hạn)",
+     "ket_qua": "Đạt"
     },
-    "closes": {
-     "viaKgs": 0,
-     "elsewhere": 0,
-     "withdrawn": 0,
-     "expired": 9902,
-     "reportedTaken": 0,
-     "unknown": 0,
-     "viaKgsShare": null
+    {
+     "ma": "NFR-05",
+     "nfr": "NFR-05",
+     "thoi_diem": "2026-12-10 21:38:10",
+     "yeu_cau": "Gọi một điểm cuối GET của mỗi bộ điều khiển quản trị: không token, token tài khoản thường, token quản trị",
+     "mong_doi": "không token 401; tài khoản thường 403; quản trị viên 200",
+     "thuc_te": "/api/admin/listings/pending: 401/403/200; /api/admin/demands/pending: 401/403/200; /api/admin/listing-reports: 401/403/200; /api/admin/buildings: 401/403/200; /api/admin/overview: 401/403/200",
+     "ket_qua": "Đạt"
     },
-    "matchmaking": {
-     "openDemands": 5,
-     "invitationsSent": 6,
-     "accepted": 3,
-     "withOffer": 0,
-     "acceptRate": 0.5,
-     "offerRate": 0,
-     "pendingReview": 0
+    {
+     "ma": "NFR-08",
+     "nfr": "NFR-08",
+     "thoi_diem": "2026-12-10 21:38:16",
+     "yeu_cau": "Trỏ dịch vụ định giá tới máy chủ nhận kết nối nhưng không trả lời; gọi định giá hai lần rồi tìm kiếm",
+     "mong_doi": "Định giá kết thúc trong khoảng thời gian chờ 5 giây với 503 \"chưa sẵn sàng\"; tìm kiếm vẫn 200",
+     "thuc_te": "lần 1: 503 sau 5088.1 ms \"Dịch vụ định giá hiện chưa sẵn sàng.\"; lần 2: 503 sau 26.6 ms; tìm kiếm: 200 sau 67.3 ms",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-11a",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 21:38:19",
+     "yeu_cau": "Cả bất động sản (không căn): 4 lần, mỗi lần hai bản nháp cùng địa chỉ (cùng tài sản) gửi duyệt đồng thời",
+     "mong_doi": "Ghi nhận kết quả thật: chỉ tầng dịch vụ kiểm BR-01, không có ràng buộc lưu trữ (chỉ mục duy nhất coi AssetUnitId rỗng là khác nhau)",
+     "thuc_te": "lần 1: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; lần 2: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; lần 3: mã [409, 200], số tin Chờ duyệt/Đã duyệt của tài sản=1; lần 4: mã [200, 200], số tin Chờ duyệt/Đã duyệt của tài sản=2; số lần có hai tin sống cùng tài sản: 3/4",
+     "ket_qua": "Không đạt"
+    },
+    {
+     "ma": "NFR-11c",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 21:38:19",
+     "yeu_cau": "Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn",
+     "mong_doi": "Ghi nhận kết quả thật (BR-01: mỗi căn một tin chưa đóng, kiểm ở tầng dịch vụ khi tạo)",
+     "thuc_te": "mã: [200, 409]; số tin chưa đóng của căn sau đó: 1",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-11b",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 21:38:23",
+     "yeu_cau": "Tin cho căn: 4 lần, mỗi lần hai bản nháp của cùng một căn (bản thứ hai được chuyển về căn bằng SQL) gửi duyệt đồng thời",
+     "mong_doi": "Một yêu cầu thành công, yêu cầu còn lại bị chặn (bởi kiểm tra dịch vụ hoặc chỉ mục duy nhất UX_Listings_OneLivePerSlot); đúng một tin sống",
+     "thuc_te": "lần 1: mã [500, 200], tin sống=1; lần 2: mã [200, 500], tin sống=1; lần 3: mã [409, 200], tin sống=1; lần 4: mã [500, 200], tin sống=1; mã của yêu cầu bị chặn: [409, 500]",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-13a",
+     "nfr": "NFR-13",
+     "thoi_diem": "2026-12-10 21:38:23",
+     "yeu_cau": "Gửi duyệt bản nháp chưa có ảnh (API); giao diện hiện `detail` qua `getErrorMessage` (`quanly-tai-san/src/lib/api/errors.ts`)",
+     "mong_doi": "400 với thông điệp tiếng Việt nêu rõ lỗi",
+     "thuc_te": "400: \"Cần ít nhất 1 ảnh trước khi gửi duyệt.\" (phần hiển thị trên giao diện: chỉ kiểm tra mã)",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-13b",
+     "nfr": "NFR-13",
+     "thoi_diem": "2026-12-10 21:38:25",
+     "yeu_cau": "Hai kết nối SignalR WebSocket tới /hubs/notifications (phiên quản trị 2 và chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt qua API",
+     "mong_doi": "Phiên quản trị 2 nhận sự kiện `admin-queue` khi có tin gửi duyệt và khi phiên 1 duyệt; chủ tin nhận `notification` khi tin được duyệt, không cần tải lại",
+     "thuc_te": "bắt tay hub: quản trị 2=True, chủ tin=True; gửi duyệt 200 → quản trị 2 nhận `admin-queue` sau 22.0 ms; duyệt 200 → quản trị 2 nhận `admin-queue` sau 2132.5 ms, chủ tin nhận `notification` sau 82.0 ms (tính từ lúc gửi yêu cầu)",
+     "ket_qua": "Đạt"
     }
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:15",
-   "buoc": "NFR-08 định giá lần 1 (máy chủ không trả lời)",
-   "method": "POST",
-   "path": "/api/valuation/estimate",
-   "http": 503,
-   "ms": 5088.1,
-   "retry_after": null,
-   "body": {
-    "message": "Dịch vụ định giá hiện chưa sẵn sàng."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:15",
-   "buoc": "NFR-08 định giá lần 2",
-   "method": "POST",
-   "path": "/api/valuation/estimate",
-   "http": 503,
-   "ms": 26.6,
-   "retry_after": null,
-   "body": {
-    "message": "Dịch vụ định giá hiện chưa sẵn sàng."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "NFR-08 tìm kiếm trong lúc định giá lỗi",
-   "method": "GET",
-   "path": "/api/listings/search",
-   "http": 200,
-   "ms": 67.3,
-   "retry_after": null,
-   "body": {
-    "items": [
-     {
-      "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
-      "slug": "phong-tro-quan-7-gan-cho-bf935e",
-      "title": "Phòng trọ Quận 7 gần chợ",
+   ],
+   "nfr11_ca_bds": [
+    {
+     "lan": 1,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      200
+     ],
+     "tin_song": 2
+    },
+    {
+     "lan": 2,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      200
+     ],
+     "tin_song": 2
+    },
+    {
+     "lan": 3,
+     "cung_tai_san": true,
+     "ma": [
+      409,
+      200
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 4,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      200
+     ],
+     "tin_song": 2
+    }
+   ],
+   "nfr11_can": [
+    {
+     "lan": 1,
+     "ma": [
+      500,
+      200
+     ],
+     "chi_tiet": [
+      "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving ",
+      "NFR-11 căn lần 1"
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 2,
+     "ma": [
+      200,
+      500
+     ],
+     "chi_tiet": [
+      "NFR-11 căn lần 2",
+      "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving "
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 3,
+     "ma": [
+      409,
+      200
+     ],
+     "chi_tiet": [
+      "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì ",
+      "NFR-11 căn lần 3"
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 4,
+     "ma": [
+      500,
+      200
+     ],
+     "chi_tiet": [
+      "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving ",
+      "NFR-11 căn lần 4"
+     ],
+     "tin_song": 1
+    }
+   ],
+   "cac_buoc": [
+    {
+     "thoi_diem": "2026-12-10 21:38:01",
+     "buoc": "TC-07 đăng ký",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2628.5,
+     "retry_after": null,
+     "body": {
+      "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
+      "email": "nfr-u4-20261210213748@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:01.7752735Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:01.7318611Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:01",
+     "buoc": "TC-07 đăng nhập",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 102.3,
+     "retry_after": null,
+     "body": {
+      "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
+      "email": "nfr-u4-20261210213748@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:01.890403Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:01.8737312Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:04",
+     "buoc": "đăng ký u1",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2185.9,
+     "retry_after": null,
+     "body": {
+      "userId": "6cbf5b5d-cdb0-4d8b-96c1-e269128ad1ba",
+      "email": "nfr-u1-20261210213748@bigfortune.test",
+      "name": "NFR u1",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:04.2893217Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:04.2847088Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:06",
+     "buoc": "đăng ký u2",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2149.5,
+     "retry_after": null,
+     "body": {
+      "userId": "a650fca2-b7a9-4c79-917a-7deb09adea4e",
+      "email": "nfr-u2-20261210213748@bigfortune.test",
+      "name": "NFR u2",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:06.4390539Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:06.43509Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:08",
+     "buoc": "đăng ký u3",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2186.3,
+     "retry_after": null,
+     "body": {
+      "userId": "c9bb9b59-5c90-417a-9e0d-20fe5b70bced",
+      "email": "nfr-u3-20261210213748@bigfortune.test",
+      "name": "NFR u3",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:08.6250339Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:08.6164186Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:08",
+     "buoc": "quản trị đăng nhập phiên 1",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 92.9,
+     "retry_after": null,
+     "body": {
+      "userId": "a89ea450-a103-4cef-9dc8-78bf9ea7b055",
+      "email": "nfr-admin-20261210213748@bigfortune.test",
+      "name": "NFR",
+      "avatarUrl": null,
+      "roles": [
+       "Admin",
+       "User"
+      ],
+      "emailConfirmed": true,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:08.7185436Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:08.7162845Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:08",
+     "buoc": "quản trị đăng nhập phiên 2",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 86.4,
+     "retry_after": null,
+     "body": {
+      "userId": "a89ea450-a103-4cef-9dc8-78bf9ea7b055",
+      "email": "nfr-admin-20261210213748@bigfortune.test",
+      "name": "NFR",
+      "avatarUrl": null,
+      "roles": [
+       "Admin",
+       "User"
+      ],
+      "emailConfirmed": true,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:08.8048791Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:08.7997217Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 1",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 310.2,
+     "retry_after": null,
+     "body": {
+      "id": "fef87efb-cdf4-4a80-a07f-26a14eacd1eb",
+      "slug": "nfr-03-tin-1-2ddbfc",
+      "title": "NFR-03 tin 1",
       "type": 2,
-      "price": 4500000.0,
+      "status": 5,
+      "price": 5000000.0,
       "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:08.960451Z",
+      "publishedAt": null,
+      "assetId": "3f087219-b555-416a-a9c7-75f1ac1cd7bb",
+      "assetName": "NFR-03 số 1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 2",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 79.8,
+     "retry_after": null,
+     "body": {
+      "id": "9426122d-0d23-4929-98e6-50493a9a0030",
+      "slug": "nfr-03-tin-2-d0ce00",
+      "title": "NFR-03 tin 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.168031Z",
+      "publishedAt": null,
+      "assetId": "1e64ffb5-dca2-4e3f-96e7-c0d01f9f8d49",
+      "assetName": "NFR-03 số 2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 3",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 32.1,
+     "retry_after": null,
+     "body": {
+      "id": "b369e3d8-cd02-4188-a1f4-d762a1f6449f",
+      "slug": "nfr-03-tin-3-9712bd",
+      "title": "NFR-03 tin 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.214209Z",
+      "publishedAt": null,
+      "assetId": "feaa5201-65cd-4f92-ba87-5ea6816dd45c",
+      "assetName": "NFR-03 số 3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 4",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 36.3,
+     "retry_after": null,
+     "body": {
+      "id": "915694e7-6807-413e-bfba-012c6bc01a26",
+      "slug": "nfr-03-tin-4-002150",
+      "title": "NFR-03 tin 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.239989Z",
+      "publishedAt": null,
+      "assetId": "ac667284-0b58-4aff-8e85-19fbb5477678",
+      "assetName": "NFR-03 số 4, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 5",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 37.1,
+     "retry_after": null,
+     "body": {
+      "id": "8b484c80-42b6-4ab9-a70b-561d8940669b",
+      "slug": "nfr-03-tin-5-7c56a1",
+      "title": "NFR-03 tin 5",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.276964Z",
+      "publishedAt": null,
+      "assetId": "7dde6f8a-dc59-4a25-90b2-74097072ce4f",
+      "assetName": "NFR-03 số 5, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 6",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 73.8,
+     "retry_after": null,
+     "body": {
+      "id": "9ee0284d-b496-4925-9619-f80e5f162e48",
+      "slug": "nfr-03-tin-6-72685a",
+      "title": "NFR-03 tin 6",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.345961Z",
+      "publishedAt": null,
+      "assetId": "1eb52940-5afd-4c00-9c22-2b5b377b0a18",
+      "assetName": "NFR-03 số 6, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 7",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 11.6,
+     "retry_after": null,
+     "body": {
+      "id": "3742a9fe-57e9-46dc-9ac7-7e5fbcd0535a",
+      "slug": "nfr-03-tin-7-59010a",
+      "title": "NFR-03 tin 7",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.379716Z",
+      "publishedAt": null,
+      "assetId": "dae26273-5fda-437b-a065-4e31f3b1699f",
+      "assetName": "NFR-03 số 7, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 8",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 8.7,
+     "retry_after": null,
+     "body": {
+      "id": "c1ec22ea-162c-4e02-8314-bdbe87cf8a30",
+      "slug": "nfr-03-tin-8-624a5a",
+      "title": "NFR-03 tin 8",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.391554Z",
+      "publishedAt": null,
+      "assetId": "e7dd718a-0ce2-4cf3-8271-967c758acab9",
+      "assetName": "NFR-03 số 8, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 9",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 22.6,
+     "retry_after": null,
+     "body": {
+      "id": "bc4d9f82-98e0-432f-8728-3c7f7665e098",
+      "slug": "nfr-03-tin-9-369889",
+      "title": "NFR-03 tin 9",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.414155Z",
+      "publishedAt": null,
+      "assetId": "8aadadd5-ac14-40ca-b4ad-ef44f906ab2e",
+      "assetName": "NFR-03 số 9, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 10",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 18.8,
+     "retry_after": null,
+     "body": {
+      "id": "4135aeb0-e7b1-47fc-a832-3f76841557cd",
+      "slug": "nfr-03-tin-10-475eb3",
+      "title": "NFR-03 tin 10",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:09.433465Z",
+      "publishedAt": null,
+      "assetId": "1dc0c5fe-e526-4099-ab60-5359af108db2",
+      "assetName": "NFR-03 số 10, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tạo tin lần 11",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 429,
+     "ms": 15.0,
+     "retry_after": null,
+     "body": {
+      "message": "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tìm kiếm cùng người dùng",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 198.3,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
+        "slug": "phong-tro-quan-7-gan-cho-bf935e",
+        "title": "Phòng trọ Quận 7 gần chợ",
+        "type": 2,
+        "price": 4500000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 22,
+        "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
+        "latitude": 10.739,
+        "longitude": 106.711,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-03T09:50:04.16537Z",
+        "totalMonthlyCost": 4600000.0,
+        "depositMonths": 1,
+        "petsAllowed": true,
+        "amenities": [
+         "wifi"
+        ],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14032,
+      "totalPages": 14032
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-03 tìm kiếm ẩn danh",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 68.3,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
+        "slug": "phong-tro-quan-7-gan-cho-bf935e",
+        "title": "Phòng trọ Quận 7 gần chợ",
+        "type": 2,
+        "price": 4500000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 22,
+        "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
+        "latitude": 10.739,
+        "longitude": 106.711,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-03T09:50:04.16537Z",
+        "totalMonthlyCost": 4600000.0,
+        "depositMonths": 1,
+        "petsAllowed": true,
+        "amenities": [
+         "wifi"
+        ],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14032,
+      "totalPages": 14032
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 làm mới lần 1",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 200,
+     "ms": 44.4,
+     "retry_after": null,
+     "body": {
+      "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
+      "email": "nfr-u4-20261210213748@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:09.7633171Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:09.7584707Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 dùng lại token cũ",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 53.1,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 dùng token mới sau khi phát hiện dùng lại",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 19.0,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 đăng nhập lại",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 73.9,
+     "retry_after": null,
+     "body": {
+      "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
+      "email": "nfr-u4-20261210213748@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T15:38:09.9098916Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T14:38:09.9082414Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 đăng xuất mọi thiết bị",
+     "method": "POST",
+     "path": "/api/account/logout-all",
+     "http": 204,
+     "ms": 16.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 làm mới sau đăng xuất mọi thiết bị",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 25.9,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-04 token truy cập cũ sau đăng xuất mọi thiết bị",
+     "method": "GET",
+     "path": "/api/account/me",
+     "http": 200,
+     "ms": 14.8,
+     "retry_after": null,
+     "body": {
+      "userId": "3e0304b7-2a8a-4d5f-8e38-410c9f9cc6cc",
+      "email": "nfr-u4-20261210213748@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "bio": null,
+      "phoneNumber": null,
+      "emailConfirmed": false,
+      "roles": [
+       "User"
+      ],
+      "createdAt": "2026-12-10T14:37:59.231091Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:09",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 401,
+     "ms": 22.0,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 403,
+     "ms": 25.0,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 200,
+     "ms": 28.3,
+     "retry_after": null,
+     "body": {
+      "items": [],
+      "page": 1,
+      "pageSize": 20,
+      "totalCount": 0
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 401,
+     "ms": 13.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 403,
+     "ms": 15.8,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 200,
+     "ms": 23.8,
+     "retry_after": null,
+     "body": "<danh sách 0 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 401,
+     "ms": 1.4,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 403,
+     "ms": 1.7,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 200,
+     "ms": 67.4,
+     "retry_after": null,
+     "body": "<danh sách 1 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 401,
+     "ms": 12.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 403,
+     "ms": 24.3,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 200,
+     "ms": 311.6,
+     "retry_after": null,
+     "body": "<danh sách 4001 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 401,
+     "ms": 1.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 403,
+     "ms": 1.6,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:10",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 200,
+     "ms": 310.2,
+     "retry_after": null,
+     "body": {
+      "days": 30,
+      "kpis": {
+       "usersTotal": 22,
+       "usersNew": 22,
+       "listingsLive": 14032,
+       "listingsNew": 23944,
+       "pendingQueue": 0,
+       "pendingReports": 1,
+       "lockedUsers": 0,
+       "inquiriesNew": 5,
+       "invitationsNew": 6,
+       "oldestPendingHours": null
+      },
+      "daily": [
+       {
+        "date": "2026-11-11",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-12",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-13",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-14",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-15",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       }
+      ],
+      "moderation": {
+       "decisions": 9,
+       "approved": 8,
+       "changesRequested": 1,
+       "rejected": 0,
+       "takenDown": 0,
+       "firstRoundApprovalPercent": 87.5,
+       "medianHoursToDecision": 0,
+       "p90HoursToDecision": 0,
+       "topReasons": [
+        {
+         "key": "1",
+         "count": 1
+        }
+       ]
+      },
+      "reports": {
+       "received": 1,
+       "pending": 1,
+       "resolved": 0,
+       "dismissed": 0,
+       "medianHoursToHandle": null,
+       "byReason": [
+        {
+         "key": "2",
+         "count": 1
+        }
+       ]
+      },
+      "liveByType": [
+       {
+        "key": "7",
+        "count": 14032
+       }
+      ],
+      "liveByCity": [
+       {
+        "key": "Thành phố Hồ Chí Minh",
+        "count": 14032
+       }
+      ],
+      "buildings": {
+       "buildings": 4001,
+       "modeled": 0,
+       "published": 0,
+       "units": 23942,
+       "vacantUnits": 23942,
+       "vacantWithoutListing": 9918,
+       "unitListingsLive": 0,
+       "liveListings": 14032
+      },
+      "closes": {
+       "viaKgs": 0,
+       "elsewhere": 0,
+       "withdrawn": 0,
+       "expired": 9902,
+       "reportedTaken": 0,
+       "unknown": 0,
+       "viaKgsShare": null
+      },
+      "matchmaking": {
+       "openDemands": 5,
+       "invitationsSent": 6,
+       "accepted": 3,
+       "withOffer": 0,
+       "acceptRate": 0.5,
+       "offerRate": 0,
+       "pendingReview": 0
+      }
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:15",
+     "buoc": "NFR-08 định giá lần 1 (máy chủ không trả lời)",
+     "method": "POST",
+     "path": "/api/valuation/estimate",
+     "http": 503,
+     "ms": 5088.1,
+     "retry_after": null,
+     "body": {
+      "message": "Dịch vụ định giá hiện chưa sẵn sàng."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:15",
+     "buoc": "NFR-08 định giá lần 2",
+     "method": "POST",
+     "path": "/api/valuation/estimate",
+     "http": 503,
+     "ms": 26.6,
+     "retry_after": null,
+     "body": {
+      "message": "Dịch vụ định giá hiện chưa sẵn sàng."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "NFR-08 tìm kiếm trong lúc định giá lỗi",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 67.3,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "d7e58cee-12ea-4a29-9c13-6c42291f84b0",
+        "slug": "phong-tro-quan-7-gan-cho-bf935e",
+        "title": "Phòng trọ Quận 7 gần chợ",
+        "type": 2,
+        "price": 4500000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "area": 22,
+        "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
+        "latitude": 10.739,
+        "longitude": 106.711,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-03T09:50:04.16537Z",
+        "totalMonthlyCost": 4600000.0,
+        "depositMonths": 1,
+        "petsAllowed": true,
+        "amenities": [
+         "wifi"
+        ],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14032,
+      "totalPages": 14032
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 31.3,
+     "retry_after": null,
+     "body": {
+      "id": "e181fa85-dee5-4517-aca5-dc97b0d8d48c",
+      "slug": "nfr-11-ca-nha-lan-1-ban-1-cdfbaa",
+      "title": "NFR-11 cả nhà lần 1 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.045201Z",
+      "publishedAt": null,
+      "assetId": "37510de8-e929-4aed-9669-593d08114e72",
+      "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 22.9,
+     "retry_after": null,
+     "body": {
+      "id": "a1cfec23-a5eb-456d-a7c4-e3f4a54bf409",
+      "slug": "nfr-11-ca-nha-lan-1-ban-2-541609",
+      "title": "NFR-11 cả nhà lần 1 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.073354Z",
+      "publishedAt": null,
+      "assetId": "37510de8-e929-4aed-9669-593d08114e72",
+      "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/e181fa85-dee5-4517-aca5-dc97b0d8d48c/submit",
+     "http": 200,
+     "ms": 57.2,
+     "retry_after": null,
+     "body": {
+      "id": "e181fa85-dee5-4517-aca5-dc97b0d8d48c",
+      "slug": "nfr-11-ca-nha-lan-1-ban-1-cdfbaa",
+      "title": "NFR-11 cả nhà lần 1 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.045201Z",
+      "publishedAt": null,
+      "assetId": "37510de8-e929-4aed-9669-593d08114e72",
+      "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/a1cfec23-a5eb-456d-a7c4-e3f4a54bf409/submit",
+     "http": 200,
+     "ms": 59.2,
+     "retry_after": null,
+     "body": {
+      "id": "a1cfec23-a5eb-456d-a7c4-e3f4a54bf409",
+      "slug": "nfr-11-ca-nha-lan-1-ban-2-541609",
+      "title": "NFR-11 cả nhà lần 1 bản 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.073354Z",
+      "publishedAt": null,
+      "assetId": "37510de8-e929-4aed-9669-593d08114e72",
+      "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 9.7,
+     "retry_after": null,
+     "body": {
+      "id": "f4ffef81-13f9-4c72-a27f-d900eb3ae859",
+      "slug": "nfr-11-ca-nha-lan-2-ban-1-2903e4",
+      "title": "NFR-11 cả nhà lần 2 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.885838Z",
+      "publishedAt": null,
+      "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
+      "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:16",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 10.2,
+     "retry_after": null,
+     "body": {
+      "id": "c4a9a475-3003-4a55-8c0b-041c73dde2c5",
+      "slug": "nfr-11-ca-nha-lan-2-ban-2-5a3c9b",
+      "title": "NFR-11 cả nhà lần 2 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.898378Z",
+      "publishedAt": null,
+      "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
+      "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:17",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/f4ffef81-13f9-4c72-a27f-d900eb3ae859/submit",
+     "http": 200,
+     "ms": 18.5,
+     "retry_after": null,
+     "body": {
+      "id": "f4ffef81-13f9-4c72-a27f-d900eb3ae859",
+      "slug": "nfr-11-ca-nha-lan-2-ban-1-2903e4",
+      "title": "NFR-11 cả nhà lần 2 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.885838Z",
+      "publishedAt": null,
+      "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
+      "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:17",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/c4a9a475-3003-4a55-8c0b-041c73dde2c5/submit",
+     "http": 200,
+     "ms": 22.4,
+     "retry_after": null,
+     "body": {
+      "id": "c4a9a475-3003-4a55-8c0b-041c73dde2c5",
+      "slug": "nfr-11-ca-nha-lan-2-ban-2-5a3c9b",
+      "title": "NFR-11 cả nhà lần 2 bản 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:16.898378Z",
+      "publishedAt": null,
+      "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
+      "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:17",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 12.4,
+     "retry_after": null,
+     "body": {
+      "id": "df2a8707-6395-4fb9-b5e2-c442b07cdfa8",
+      "slug": "nfr-11-ca-nha-lan-3-ban-1-d971ff",
+      "title": "NFR-11 cả nhà lần 3 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:17.78286Z",
+      "publishedAt": null,
+      "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
+      "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:17",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 10.3,
+     "retry_after": null,
+     "body": {
+      "id": "6f03eaca-9084-4b6e-985a-ac46e7058768",
+      "slug": "nfr-11-ca-nha-lan-3-ban-2-c2f606",
+      "title": "NFR-11 cả nhà lần 3 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:17.798445Z",
+      "publishedAt": null,
+      "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
+      "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/df2a8707-6395-4fb9-b5e2-c442b07cdfa8/submit",
+     "http": 409,
+     "ms": 17.0,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/6f03eaca-9084-4b6e-985a-ac46e7058768/submit",
+     "http": 200,
+     "ms": 18.9,
+     "retry_after": null,
+     "body": {
+      "id": "6f03eaca-9084-4b6e-985a-ac46e7058768",
+      "slug": "nfr-11-ca-nha-lan-3-ban-2-c2f606",
+      "title": "NFR-11 cả nhà lần 3 bản 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:17.798445Z",
+      "publishedAt": null,
+      "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
+      "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 13.2,
+     "retry_after": null,
+     "body": {
+      "id": "7b883078-37ab-499d-8596-831c404a5f3a",
+      "slug": "nfr-11-ca-nha-lan-4-ban-1-7fbfd5",
+      "title": "NFR-11 cả nhà lần 4 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:18.427371Z",
+      "publishedAt": null,
+      "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
+      "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 9.1,
+     "retry_after": null,
+     "body": {
+      "id": "98f0728a-022a-4a8e-86b0-9b0cd6dce58d",
+      "slug": "nfr-11-ca-nha-lan-4-ban-2-c822a0",
+      "title": "NFR-11 cả nhà lần 4 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:18.443245Z",
+      "publishedAt": null,
+      "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
+      "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/98f0728a-022a-4a8e-86b0-9b0cd6dce58d/submit",
+     "http": 200,
+     "ms": 13.7,
+     "retry_after": null,
+     "body": {
+      "id": "98f0728a-022a-4a8e-86b0-9b0cd6dce58d",
+      "slug": "nfr-11-ca-nha-lan-4-ban-2-c822a0",
+      "title": "NFR-11 cả nhà lần 4 bản 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:18.443245Z",
+      "publishedAt": null,
+      "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
+      "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:18",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/7b883078-37ab-499d-8596-831c404a5f3a/submit",
+     "http": 200,
+     "ms": 15.4,
+     "retry_after": null,
+     "body": {
+      "id": "7b883078-37ab-499d-8596-831c404a5f3a",
+      "slug": "nfr-11-ca-nha-lan-4-ban-1-7fbfd5",
+      "title": "NFR-11 cả nhà lần 4 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:18.427371Z",
+      "publishedAt": null,
+      "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
+      "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:19",
+     "buoc": "NFR-11 tạo toà nhà",
+     "method": "POST",
+     "path": "/api/buildings",
+     "http": 200,
+     "ms": 187.7,
+     "retry_after": null,
+     "body": {
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "name": "NFR-11 toà 20261210213748",
+      "propertyType": 2,
       "city": "Thành phố Hồ Chí Minh",
       "district": "Quận 7",
-      "bedrooms": 1,
-      "bathrooms": 1,
-      "area": 22,
-      "thumbnailUrl": "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png",
-      "latitude": 10.739,
-      "longitude": 106.711,
-      "distanceMeters": null,
+      "ward": "Phường Tân Phong",
+      "addressDetail": "NFR-11 toà 20261210213748",
+      "latitude": 10.731,
+      "longitude": 106.722,
+      "floors": 3,
+      "hasModel": false,
+      "published": false,
+      "units": [
+       {
+        "id": "e558d086-6ad1-4518-b78f-89127a2af66d",
+        "name": "P.101",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "a694dee5-7b80-4bc7-90b6-221939556e8e",
+        "name": "P.102",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "50b7f181-a871-4d0c-905d-900e96854665",
+        "name": "P.103",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "fd811fd9-1a60-4f83-a134-e0470e3887c6",
+        "name": "P.104",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "231565df-507a-4371-b687-b459c1872bad",
+        "name": "P.201",
+        "floor": 2,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       }
+      ]
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:19",
+     "buoc": "NFR-11 tạo đồng thời cho cùng căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 20.6,
+     "retry_after": null,
+     "body": {
+      "id": "1dec0a25-5e37-45f7-88a5-e13421d70fed",
+      "slug": "nfr-11-tham-do-tao-1-86bcd6",
+      "title": "NFR-11 thăm dò tạo 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:19.364058Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.101",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:19",
+     "buoc": "NFR-11 tạo đồng thời cho cùng căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 409,
+     "ms": 51.2,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Căn P.101 đã có tin chưa đóng — mở tin đó ở \"Tin của tôi\" để sửa thay vì tạo mới."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:19",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 18.1,
+     "retry_after": null,
+     "body": {
+      "id": "e7dbf4cc-0e32-4c75-a610-d6c0a82de072",
+      "slug": "nfr-11-can-lan-1-9a9a78",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:19.496857Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.102",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:19",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 50.2,
+     "retry_after": null,
+     "body": {
+      "id": "d6e66e4b-8338-4017-b56b-ead15117af97",
+      "slug": "nfr-11-can-lan-1-c5329b",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:19.545117Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.103",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:20",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/d6e66e4b-8338-4017-b56b-ead15117af97/submit",
+     "http": 200,
+     "ms": 10.4,
+     "retry_after": null,
+     "body": {
+      "id": "d6e66e4b-8338-4017-b56b-ead15117af97",
+      "slug": "nfr-11-can-lan-1-c5329b",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:19.545117Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.102",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:20",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/e7dbf4cc-0e32-4c75-a610-d6c0a82de072/submit",
+     "http": 500,
+     "ms": 36.2,
+     "retry_after": null,
+     "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:20",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 26.8,
+     "retry_after": null,
+     "body": {
+      "id": "93226e1a-850e-4341-8daa-7a5253f9877b",
+      "slug": "nfr-11-can-lan-2-c49119",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:20.53453Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.104",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:20",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 18.0,
+     "retry_after": null,
+     "body": {
+      "id": "9fe5d0fc-ce29-4dae-bb5f-e80ff8034715",
+      "slug": "nfr-11-can-lan-2-0735fb",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:20.546711Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.201",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/93226e1a-850e-4341-8daa-7a5253f9877b/submit",
+     "http": 200,
+     "ms": 9.3,
+     "retry_after": null,
+     "body": {
+      "id": "93226e1a-850e-4341-8daa-7a5253f9877b",
+      "slug": "nfr-11-can-lan-2-c49119",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:20.53453Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.104",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/9fe5d0fc-ce29-4dae-bb5f-e80ff8034715/submit",
+     "http": 500,
+     "ms": 16.9,
+     "retry_after": null,
+     "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 59.7,
+     "retry_after": null,
+     "body": {
+      "id": "b3f92649-b4ea-46bf-9b6c-01dd7036d0fd",
+      "slug": "nfr-11-can-lan-3-395a73",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:21.186407Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.202",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 18.7,
+     "retry_after": null,
+     "body": {
+      "id": "8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65",
+      "slug": "nfr-11-can-lan-3-a31a81",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:21.219454Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.203",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65/submit",
+     "http": 200,
+     "ms": 10.1,
+     "retry_after": null,
+     "body": {
+      "id": "8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65",
+      "slug": "nfr-11-can-lan-3-a31a81",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:21.219454Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.202",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:21",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/b3f92649-b4ea-46bf-9b6c-01dd7036d0fd/submit",
+     "http": 409,
+     "ms": 19.3,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:22",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 28.9,
+     "retry_after": null,
+     "body": {
+      "id": "71787a2a-942c-4720-8847-9bd28b6b4804",
+      "slug": "nfr-11-can-lan-4-cf988b",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:22.06908Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.204",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:22",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 7.3,
+     "retry_after": null,
+     "body": {
+      "id": "3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0",
+      "slug": "nfr-11-can-lan-4-5b0255",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:22.079871Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.301",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:22",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0/submit",
+     "http": 200,
+     "ms": 8.2,
+     "retry_after": null,
+     "body": {
+      "id": "3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0",
+      "slug": "nfr-11-can-lan-4-5b0255",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:22.079871Z",
+      "publishedAt": null,
+      "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
+      "assetName": "NFR-11 toà 20261210213748",
+      "unitName": "P.204",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:22",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/71787a2a-942c-4720-8847-9bd28b6b4804/submit",
+     "http": 500,
+     "ms": 13.8,
+     "retry_after": null,
+     "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:23",
+     "buoc": "NFR-13 tạo bản nháp",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 48.2,
+     "retry_after": null,
+     "body": {
+      "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+      "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
+      "title": "NFR-13 tin thời gian thực",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:23.106742Z",
+      "publishedAt": null,
+      "assetId": "a1cce82c-e7a7-4ce5-9f9b-9a4daf39b60f",
+      "assetName": "NFR-13 số 1, Quận 7",
       "unitName": null,
-      "publishedAt": "2026-12-03T09:50:04.16537Z",
-      "totalMonthlyCost": 4600000.0,
-      "depositMonths": 1,
-      "petsAllowed": true,
-      "amenities": [
-       "wifi"
-      ],
-      "matchedPreferences": null,
-      "hasBuildingModel": false,
-      "imageUrls": [
-       "https://res.cloudinary.com/dqwxudyzu/image/upload/v1796291403/listings/d7e58cee-12ea-4a29-9c13-6c42291f84b0/a35v5nmjoyxuxanjfktq.png"
-      ],
-      "imageCount": 1,
-      "assetType": 7,
-      "posterType": 1
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
      }
-    ],
-    "page": 1,
-    "pageSize": 1,
-    "totalCount": 14032,
-    "totalPages": 14032
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 31.3,
-   "retry_after": null,
-   "body": {
-    "id": "e181fa85-dee5-4517-aca5-dc97b0d8d48c",
-    "slug": "nfr-11-ca-nha-lan-1-ban-1-cdfbaa",
-    "title": "NFR-11 cả nhà lần 1 bản 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.045201Z",
-    "publishedAt": null,
-    "assetId": "37510de8-e929-4aed-9669-593d08114e72",
-    "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 22.9,
-   "retry_after": null,
-   "body": {
-    "id": "a1cfec23-a5eb-456d-a7c4-e3f4a54bf409",
-    "slug": "nfr-11-ca-nha-lan-1-ban-2-541609",
-    "title": "NFR-11 cả nhà lần 1 bản 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.073354Z",
-    "publishedAt": null,
-    "assetId": "37510de8-e929-4aed-9669-593d08114e72",
-    "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/e181fa85-dee5-4517-aca5-dc97b0d8d48c/submit",
-   "http": 200,
-   "ms": 57.2,
-   "retry_after": null,
-   "body": {
-    "id": "e181fa85-dee5-4517-aca5-dc97b0d8d48c",
-    "slug": "nfr-11-ca-nha-lan-1-ban-1-cdfbaa",
-    "title": "NFR-11 cả nhà lần 1 bản 1",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.045201Z",
-    "publishedAt": null,
-    "assetId": "37510de8-e929-4aed-9669-593d08114e72",
-    "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/a1cfec23-a5eb-456d-a7c4-e3f4a54bf409/submit",
-   "http": 200,
-   "ms": 59.2,
-   "retry_after": null,
-   "body": {
-    "id": "a1cfec23-a5eb-456d-a7c4-e3f4a54bf409",
-    "slug": "nfr-11-ca-nha-lan-1-ban-2-541609",
-    "title": "NFR-11 cả nhà lần 1 bản 2",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.073354Z",
-    "publishedAt": null,
-    "assetId": "37510de8-e929-4aed-9669-593d08114e72",
-    "assetName": "NFR-11 nhà 20261210213748-0, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 9.7,
-   "retry_after": null,
-   "body": {
-    "id": "f4ffef81-13f9-4c72-a27f-d900eb3ae859",
-    "slug": "nfr-11-ca-nha-lan-2-ban-1-2903e4",
-    "title": "NFR-11 cả nhà lần 2 bản 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.885838Z",
-    "publishedAt": null,
-    "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
-    "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:16",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 10.2,
-   "retry_after": null,
-   "body": {
-    "id": "c4a9a475-3003-4a55-8c0b-041c73dde2c5",
-    "slug": "nfr-11-ca-nha-lan-2-ban-2-5a3c9b",
-    "title": "NFR-11 cả nhà lần 2 bản 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.898378Z",
-    "publishedAt": null,
-    "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
-    "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:17",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/f4ffef81-13f9-4c72-a27f-d900eb3ae859/submit",
-   "http": 200,
-   "ms": 18.5,
-   "retry_after": null,
-   "body": {
-    "id": "f4ffef81-13f9-4c72-a27f-d900eb3ae859",
-    "slug": "nfr-11-ca-nha-lan-2-ban-1-2903e4",
-    "title": "NFR-11 cả nhà lần 2 bản 1",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.885838Z",
-    "publishedAt": null,
-    "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
-    "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:17",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/c4a9a475-3003-4a55-8c0b-041c73dde2c5/submit",
-   "http": 200,
-   "ms": 22.4,
-   "retry_after": null,
-   "body": {
-    "id": "c4a9a475-3003-4a55-8c0b-041c73dde2c5",
-    "slug": "nfr-11-ca-nha-lan-2-ban-2-5a3c9b",
-    "title": "NFR-11 cả nhà lần 2 bản 2",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:16.898378Z",
-    "publishedAt": null,
-    "assetId": "697d05fc-556a-4418-a1b0-255746887d60",
-    "assetName": "NFR-11 nhà 20261210213748-1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:17",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 12.4,
-   "retry_after": null,
-   "body": {
-    "id": "df2a8707-6395-4fb9-b5e2-c442b07cdfa8",
-    "slug": "nfr-11-ca-nha-lan-3-ban-1-d971ff",
-    "title": "NFR-11 cả nhà lần 3 bản 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:17.78286Z",
-    "publishedAt": null,
-    "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
-    "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:17",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 10.3,
-   "retry_after": null,
-   "body": {
-    "id": "6f03eaca-9084-4b6e-985a-ac46e7058768",
-    "slug": "nfr-11-ca-nha-lan-3-ban-2-c2f606",
-    "title": "NFR-11 cả nhà lần 3 bản 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:17.798445Z",
-    "publishedAt": null,
-    "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
-    "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/df2a8707-6395-4fb9-b5e2-c442b07cdfa8/submit",
-   "http": 409,
-   "ms": 17.0,
-   "retry_after": null,
-   "body": {
-    "title": "Conflict",
-    "status": 409,
-    "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/6f03eaca-9084-4b6e-985a-ac46e7058768/submit",
-   "http": 200,
-   "ms": 18.9,
-   "retry_after": null,
-   "body": {
-    "id": "6f03eaca-9084-4b6e-985a-ac46e7058768",
-    "slug": "nfr-11-ca-nha-lan-3-ban-2-c2f606",
-    "title": "NFR-11 cả nhà lần 3 bản 2",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:17.798445Z",
-    "publishedAt": null,
-    "assetId": "5fc5678b-d526-4f74-9516-3662fac96e0a",
-    "assetName": "NFR-11 nhà 20261210213748-2, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 13.2,
-   "retry_after": null,
-   "body": {
-    "id": "7b883078-37ab-499d-8596-831c404a5f3a",
-    "slug": "nfr-11-ca-nha-lan-4-ban-1-7fbfd5",
-    "title": "NFR-11 cả nhà lần 4 bản 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:18.427371Z",
-    "publishedAt": null,
-    "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
-    "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 9.1,
-   "retry_after": null,
-   "body": {
-    "id": "98f0728a-022a-4a8e-86b0-9b0cd6dce58d",
-    "slug": "nfr-11-ca-nha-lan-4-ban-2-c822a0",
-    "title": "NFR-11 cả nhà lần 4 bản 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:18.443245Z",
-    "publishedAt": null,
-    "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
-    "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/98f0728a-022a-4a8e-86b0-9b0cd6dce58d/submit",
-   "http": 200,
-   "ms": 13.7,
-   "retry_after": null,
-   "body": {
-    "id": "98f0728a-022a-4a8e-86b0-9b0cd6dce58d",
-    "slug": "nfr-11-ca-nha-lan-4-ban-2-c822a0",
-    "title": "NFR-11 cả nhà lần 4 bản 2",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:18.443245Z",
-    "publishedAt": null,
-    "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
-    "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:18",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/7b883078-37ab-499d-8596-831c404a5f3a/submit",
-   "http": 200,
-   "ms": 15.4,
-   "retry_after": null,
-   "body": {
-    "id": "7b883078-37ab-499d-8596-831c404a5f3a",
-    "slug": "nfr-11-ca-nha-lan-4-ban-1-7fbfd5",
-    "title": "NFR-11 cả nhà lần 4 bản 1",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:18.427371Z",
-    "publishedAt": null,
-    "assetId": "1524ab25-d6a0-4a73-9fdd-d6e4dc8f04b5",
-    "assetName": "NFR-11 nhà 20261210213748-3, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:19",
-   "buoc": "NFR-11 tạo toà nhà",
-   "method": "POST",
-   "path": "/api/buildings",
-   "http": 200,
-   "ms": 187.7,
-   "retry_after": null,
-   "body": {
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "name": "NFR-11 toà 20261210213748",
-    "propertyType": 2,
-    "city": "Thành phố Hồ Chí Minh",
-    "district": "Quận 7",
-    "ward": "Phường Tân Phong",
-    "addressDetail": "NFR-11 toà 20261210213748",
-    "latitude": 10.731,
-    "longitude": 106.722,
-    "floors": 3,
-    "hasModel": false,
-    "published": false,
-    "units": [
-     {
-      "id": "e558d086-6ad1-4518-b78f-89127a2af66d",
-      "name": "P.101",
-      "floor": 1,
-      "area": 25,
-      "status": 1,
-      "listingId": null,
-      "listingStatus": null,
-      "listingSlug": null
-     },
-     {
-      "id": "a694dee5-7b80-4bc7-90b6-221939556e8e",
-      "name": "P.102",
-      "floor": 1,
-      "area": 25,
-      "status": 1,
-      "listingId": null,
-      "listingStatus": null,
-      "listingSlug": null
-     },
-     {
-      "id": "50b7f181-a871-4d0c-905d-900e96854665",
-      "name": "P.103",
-      "floor": 1,
-      "area": 25,
-      "status": 1,
-      "listingId": null,
-      "listingStatus": null,
-      "listingSlug": null
-     },
-     {
-      "id": "fd811fd9-1a60-4f83-a134-e0470e3887c6",
-      "name": "P.104",
-      "floor": 1,
-      "area": 25,
-      "status": 1,
-      "listingId": null,
-      "listingStatus": null,
-      "listingSlug": null
-     },
-     {
-      "id": "231565df-507a-4371-b687-b459c1872bad",
-      "name": "P.201",
-      "floor": 2,
-      "area": 25,
-      "status": 1,
-      "listingId": null,
-      "listingStatus": null,
-      "listingSlug": null
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:23",
+     "buoc": "NFR-13 gửi duyệt khi chưa có ảnh",
+     "method": "POST",
+     "path": "/api/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/submit",
+     "http": 400,
+     "ms": 5.3,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Cần ít nhất 1 ảnh trước khi gửi duyệt."
      }
-    ]
-   }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:23",
+     "buoc": "NFR-13 gửi duyệt (có ảnh)",
+     "method": "POST",
+     "path": "/api/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/submit",
+     "http": 200,
+     "ms": 22.2,
+     "retry_after": null,
+     "body": {
+      "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+      "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
+      "title": "NFR-13 tin thời gian thực",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T14:38:23.106742Z",
+      "publishedAt": null,
+      "assetId": "a1cce82c-e7a7-4ce5-9f9b-9a4daf39b60f",
+      "assetName": "NFR-13 số 1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 21:38:25",
+     "buoc": "NFR-13 quản trị 1 duyệt tin",
+     "method": "POST",
+     "path": "/api/admin/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/approve",
+     "http": 200,
+     "ms": 2134.2,
+     "retry_after": null,
+     "body": {
+      "message": "Đã duyệt tin đăng.",
+      "listingId": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+      "status": "Approved"
+     }
+    }
+   ],
+   "lan": 1
   },
   {
-   "thoi_diem": "2026-12-10 21:38:19",
-   "buoc": "NFR-11 tạo đồng thời cho cùng căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 20.6,
-   "retry_after": null,
-   "body": {
-    "id": "1dec0a25-5e37-45f7-88a5-e13421d70fed",
-    "slug": "nfr-11-tham-do-tao-1-86bcd6",
-    "title": "NFR-11 thăm dò tạo 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:19.364058Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.101",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:19",
-   "buoc": "NFR-11 tạo đồng thời cho cùng căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 409,
-   "ms": 51.2,
-   "retry_after": null,
-   "body": {
-    "title": "Conflict",
-    "status": 409,
-    "detail": "Căn P.101 đã có tin chưa đóng — mở tin đó ở \"Tin của tôi\" để sửa thay vì tạo mới."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:19",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 18.1,
-   "retry_after": null,
-   "body": {
-    "id": "e7dbf4cc-0e32-4c75-a610-d6c0a82de072",
-    "slug": "nfr-11-can-lan-1-9a9a78",
-    "title": "NFR-11 căn lần 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:19.496857Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.102",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:19",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 50.2,
-   "retry_after": null,
-   "body": {
-    "id": "d6e66e4b-8338-4017-b56b-ead15117af97",
-    "slug": "nfr-11-can-lan-1-c5329b",
-    "title": "NFR-11 căn lần 1",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:19.545117Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.103",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:20",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/d6e66e4b-8338-4017-b56b-ead15117af97/submit",
-   "http": 200,
-   "ms": 10.4,
-   "retry_after": null,
-   "body": {
-    "id": "d6e66e4b-8338-4017-b56b-ead15117af97",
-    "slug": "nfr-11-can-lan-1-c5329b",
-    "title": "NFR-11 căn lần 1",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:19.545117Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.102",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:20",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/e7dbf4cc-0e32-4c75-a610-d6c0a82de072/submit",
-   "http": 500,
-   "ms": 36.2,
-   "retry_after": null,
-   "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:20",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 26.8,
-   "retry_after": null,
-   "body": {
-    "id": "93226e1a-850e-4341-8daa-7a5253f9877b",
-    "slug": "nfr-11-can-lan-2-c49119",
-    "title": "NFR-11 căn lần 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:20.53453Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.104",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:20",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 18.0,
-   "retry_after": null,
-   "body": {
-    "id": "9fe5d0fc-ce29-4dae-bb5f-e80ff8034715",
-    "slug": "nfr-11-can-lan-2-0735fb",
-    "title": "NFR-11 căn lần 2",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:20.546711Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.201",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/93226e1a-850e-4341-8daa-7a5253f9877b/submit",
-   "http": 200,
-   "ms": 9.3,
-   "retry_after": null,
-   "body": {
-    "id": "93226e1a-850e-4341-8daa-7a5253f9877b",
-    "slug": "nfr-11-can-lan-2-c49119",
-    "title": "NFR-11 căn lần 2",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:20.53453Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.104",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/9fe5d0fc-ce29-4dae-bb5f-e80ff8034715/submit",
-   "http": 500,
-   "ms": 16.9,
-   "retry_after": null,
-   "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 59.7,
-   "retry_after": null,
-   "body": {
-    "id": "b3f92649-b4ea-46bf-9b6c-01dd7036d0fd",
-    "slug": "nfr-11-can-lan-3-395a73",
-    "title": "NFR-11 căn lần 3",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:21.186407Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.202",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 18.7,
-   "retry_after": null,
-   "body": {
-    "id": "8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65",
-    "slug": "nfr-11-can-lan-3-a31a81",
-    "title": "NFR-11 căn lần 3",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:21.219454Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.203",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65/submit",
-   "http": 200,
-   "ms": 10.1,
-   "retry_after": null,
-   "body": {
-    "id": "8fb4a39a-1f9e-4c0e-b00a-6eb4e9296a65",
-    "slug": "nfr-11-can-lan-3-a31a81",
-    "title": "NFR-11 căn lần 3",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:21.219454Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.202",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:21",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/b3f92649-b4ea-46bf-9b6c-01dd7036d0fd/submit",
-   "http": 409,
-   "ms": 19.3,
-   "retry_after": null,
-   "body": {
-    "title": "Conflict",
-    "status": 409,
-    "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:22",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 28.9,
-   "retry_after": null,
-   "body": {
-    "id": "71787a2a-942c-4720-8847-9bd28b6b4804",
-    "slug": "nfr-11-can-lan-4-cf988b",
-    "title": "NFR-11 căn lần 4",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:22.06908Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.204",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:22",
-   "buoc": "NFR-11 tạo bản nháp cho căn",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 7.3,
-   "retry_after": null,
-   "body": {
-    "id": "3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0",
-    "slug": "nfr-11-can-lan-4-5b0255",
-    "title": "NFR-11 căn lần 4",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:22.079871Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.301",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:22",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0/submit",
-   "http": 200,
-   "ms": 8.2,
-   "retry_after": null,
-   "body": {
-    "id": "3f7a173d-b697-4e7d-88e5-f46fc5dfc8f0",
-    "slug": "nfr-11-can-lan-4-5b0255",
-    "title": "NFR-11 căn lần 4",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:22.079871Z",
-    "publishedAt": null,
-    "assetId": "c26b9c10-95be-4325-903e-6320e36b1993",
-    "assetName": "NFR-11 toà 20261210213748",
-    "unitName": "P.204",
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:22",
-   "buoc": "gửi duyệt đồng thời",
-   "method": "POST",
-   "path": "/api/listings/71787a2a-942c-4720-8847-9bd28b6b4804/submit",
-   "http": 500,
-   "ms": 13.8,
-   "retry_after": null,
-   "body": "Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.\r\n ---> Npgsql.PostgresException (0x80004005): 23505: duplicate "
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:23",
-   "buoc": "NFR-13 tạo bản nháp",
-   "method": "POST",
-   "path": "/api/listings",
-   "http": 200,
-   "ms": 48.2,
-   "retry_after": null,
-   "body": {
-    "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
-    "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
-    "title": "NFR-13 tin thời gian thực",
-    "type": 2,
-    "status": 5,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:23.106742Z",
-    "publishedAt": null,
-    "assetId": "a1cce82c-e7a7-4ce5-9f9b-9a4daf39b60f",
-    "assetName": "NFR-13 số 1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:23",
-   "buoc": "NFR-13 gửi duyệt khi chưa có ảnh",
-   "method": "POST",
-   "path": "/api/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/submit",
-   "http": 400,
-   "ms": 5.3,
-   "retry_after": null,
-   "body": {
-    "title": "Bad Request",
-    "status": 400,
-    "detail": "Cần ít nhất 1 ảnh trước khi gửi duyệt."
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:23",
-   "buoc": "NFR-13 gửi duyệt (có ảnh)",
-   "method": "POST",
-   "path": "/api/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/submit",
-   "http": 200,
-   "ms": 22.2,
-   "retry_after": null,
-   "body": {
-    "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
-    "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
-    "title": "NFR-13 tin thời gian thực",
-    "type": 2,
-    "status": 1,
-    "price": 5000000.0,
-    "rentPaymentCycle": 1,
-    "viewCount": 0,
-    "createdAt": "2026-12-10T14:38:23.106742Z",
-    "publishedAt": null,
-    "assetId": "a1cce82c-e7a7-4ce5-9f9b-9a4daf39b60f",
-    "assetName": "NFR-13 số 1, Quận 7",
-    "unitName": null,
-    "moderationNote": null,
-    "completenessPercent": 0,
-    "closeReason": null,
-    "closedAt": null
-   }
-  },
-  {
-   "thoi_diem": "2026-12-10 21:38:25",
-   "buoc": "NFR-13 quản trị 1 duyệt tin",
-   "method": "POST",
-   "path": "/api/admin/listings/8caf822c-c6ea-4751-a340-af7d34ae8bcc/approve",
-   "http": 200,
-   "ms": 2134.2,
-   "retry_after": null,
-   "body": {
-    "message": "Đã duyệt tin đăng.",
-    "listingId": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
-    "status": "Approved"
-   }
+   "lan": 2,
+   "moi_truong": {
+    "bat_dau": "2026-12-10 22:22:05",
+    "ket_thuc": "2026-12-10 22:22:38",
+    "commit": "751d59e",
+    "csdl": "bigfortune_eval",
+    "cong_api": 5298,
+    "so_tin_truoc": 23962,
+    "so_tin_sau": 23990,
+    "ghi_chu": "SMTP trỏ 127.0.0.1:1; Valuation:BaseUrl trỏ máy chủ cục bộ không trả lời; ảnh tin chèn bằng SQL; đã loại token và mật khẩu",
+    "dieu_chinh_truoc_khi_chay": "Trước khi khởi động API với migration 20261210151341_OneLiveListingPerWholeProperty (PR #87), ngày 10/12/2026 kiểm bằng SQL chỉ đọc thấy 3 tài sản có hai tin sống cho cả bất động sản, đều là cặp tin kiểm thử do NFR-11a lần chạy 1 tạo ra (`NFR-11 cả nhà lần 1/2/4`). Ba bản thứ hai (`a1cfec23-…`, `c4a9a475-…`, `98f0728a-…`) được đóng bằng một lệnh UPDATE chỉ trên `bigfortune_eval` theo đúng cách `ListingClosing.Close` đóng tin: `Status`=4 (Closed), `CloseReason`=3 (Withdrawn), `ClosedAt`=thời điểm chạy (UPDATE 3). Sau đó không còn cặp (tài sản, căn) nào có hơn một tin sống, migration áp dụng được."
+   },
+   "ca": [
+    {
+     "ma": "TC-07 (chạy lại)",
+     "nfr": "FR-28",
+     "thoi_diem": "2026-12-10 22:22:14",
+     "yeu_cau": "Đăng ký khi SMTP trỏ về 127.0.0.1:1 (gửi thư thất bại), rồi đăng nhập (API)",
+     "mong_doi": "200 kèm token truy cập; tài khoản đăng nhập được",
+     "thuc_te": "đăng ký 200, có token truy cập=True; đăng nhập 200; EmailConfirmed trong CSDL=f",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-03",
+     "nfr": "NFR-03",
+     "thoi_diem": "2026-12-10 22:22:21",
+     "yeu_cau": "Một người dùng tạo 11 tin liên tiếp (ngưỡng 10 lần/10 phút); sau đó tìm kiếm",
+     "mong_doi": "10 lần đầu 200; lần 11 nhận 429 kèm Retry-After; tìm kiếm cùng cửa sổ vẫn 200",
+     "thuc_te": "mã trả về: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429]; Retry-After=100 giây; thông điệp: \"Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.\"; tìm kiếm (cùng token) 200, ẩn danh 200",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-04a",
+     "nfr": "NFR-04",
+     "thoi_diem": "2026-12-10 22:22:21",
+     "yeu_cau": "Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1",
+     "mong_doi": "R0 dùng lần đầu 200 và nhận token mới khác R0; dùng lại R0 bị từ chối; theo mã (AuthService.RefreshAsync) toàn bộ token của người dùng bị thu hồi nên R1 cũng bị từ chối",
+     "thuc_te": "lần 1: 200, token mới khác token cũ=True; dùng lại R0: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; dùng R1: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-04b",
+     "nfr": "NFR-04",
+     "thoi_diem": "2026-12-10 22:22:21",
+     "yeu_cau": "Đăng nhập (nhận R2), đăng xuất mọi thiết bị, rồi làm mới bằng R2; gọi /me bằng token truy cập cũ",
+     "mong_doi": "Làm mới bằng R2 bị từ chối",
+     "thuc_te": "đăng xuất mọi thiết bị: 204; làm mới bằng R2: 400 \"Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.\"; /me bằng token truy cập cũ: 200 (token truy cập không bị thu hồi, sống tới khi hết hạn)",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-05",
+     "nfr": "NFR-05",
+     "thoi_diem": "2026-12-10 22:22:22",
+     "yeu_cau": "Gọi một điểm cuối GET của mỗi bộ điều khiển quản trị: không token, token tài khoản thường, token quản trị",
+     "mong_doi": "không token 401; tài khoản thường 403; quản trị viên 200",
+     "thuc_te": "/api/admin/listings/pending: 401/403/200; /api/admin/demands/pending: 401/403/200; /api/admin/listing-reports: 401/403/200; /api/admin/buildings: 401/403/200; /api/admin/overview: 401/403/200",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-08",
+     "nfr": "NFR-08",
+     "thoi_diem": "2026-12-10 22:22:27",
+     "yeu_cau": "Trỏ dịch vụ định giá tới máy chủ nhận kết nối nhưng không trả lời; gọi định giá hai lần rồi tìm kiếm",
+     "mong_doi": "Định giá kết thúc trong khoảng thời gian chờ 5 giây với 503 \"chưa sẵn sàng\"; tìm kiếm vẫn 200",
+     "thuc_te": "lần 1: 503 sau 5056.3 ms \"Dịch vụ định giá hiện chưa sẵn sàng.\"; lần 2: 503 sau 3.0 ms; tìm kiếm: 200 sau 73.5 ms",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-11a",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 22:22:30",
+     "yeu_cau": "Cả bất động sản (không căn): 4 lần, mỗi lần hai bản nháp cùng địa chỉ (cùng tài sản) gửi duyệt đồng thời",
+     "mong_doi": "Một yêu cầu 200, yêu cầu còn lại 409; đúng một tin Chờ duyệt/Đã duyệt cho tài sản (chỉ mục duy nhất NULLS NOT DISTINCT, PR #87)",
+     "thuc_te": "lần 1: mã [200, 409], số tin Chờ duyệt/Đã duyệt của tài sản=1; lần 2: mã [200, 409], số tin Chờ duyệt/Đã duyệt của tài sản=1; lần 3: mã [409, 200], số tin Chờ duyệt/Đã duyệt của tài sản=1; lần 4: mã [200, 409], số tin Chờ duyệt/Đã duyệt của tài sản=1; số lần có hai tin sống cùng tài sản: 0/4",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-11c",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 22:22:31",
+     "yeu_cau": "Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn",
+     "mong_doi": "Ghi nhận kết quả thật (BR-01: mỗi căn một tin chưa đóng, kiểm ở tầng dịch vụ khi tạo)",
+     "thuc_te": "mã: [200, 409]; số tin chưa đóng của căn sau đó: 1",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-11b",
+     "nfr": "NFR-11",
+     "thoi_diem": "2026-12-10 22:22:35",
+     "yeu_cau": "Tin cho căn: 4 lần, mỗi lần hai bản nháp của cùng một căn (bản thứ hai được chuyển về căn bằng SQL) gửi duyệt đồng thời",
+     "mong_doi": "Một yêu cầu 200, yêu cầu còn lại bị chặn với 409 (bởi kiểm tra dịch vụ hoặc chỉ mục duy nhất UX_Listings_OneLivePerSlot), không bao giờ 500; đúng một tin sống",
+     "thuc_te": "lần 1: mã [409, 200], tin sống=1; lần 2: mã [200, 409], tin sống=1; lần 3: mã [200, 409], tin sống=1; lần 4: mã [200, 409], tin sống=1; mã của yêu cầu bị chặn: [409]",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-13a",
+     "nfr": "NFR-13",
+     "thoi_diem": "2026-12-10 22:22:35",
+     "yeu_cau": "Gửi duyệt bản nháp chưa có ảnh (API); giao diện hiện `detail` qua `getErrorMessage` (`quanly-tai-san/src/lib/api/errors.ts`)",
+     "mong_doi": "400 với thông điệp tiếng Việt nêu rõ lỗi",
+     "thuc_te": "400: \"Cần ít nhất 1 ảnh trước khi gửi duyệt.\" (phần hiển thị trên giao diện: chỉ kiểm tra mã)",
+     "ket_qua": "Đạt"
+    },
+    {
+     "ma": "NFR-13b",
+     "nfr": "NFR-13",
+     "thoi_diem": "2026-12-10 22:22:37",
+     "yeu_cau": "Hai kết nối SignalR WebSocket tới /hubs/notifications (phiên quản trị 2 và chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt qua API",
+     "mong_doi": "Phiên quản trị 2 nhận sự kiện `admin-queue` khi có tin gửi duyệt và khi phiên 1 duyệt; chủ tin nhận `notification` khi tin được duyệt, không cần tải lại",
+     "thuc_te": "bắt tay hub: quản trị 2=True, chủ tin=True; gửi duyệt 200 → quản trị 2 nhận `admin-queue` sau 26.9 ms; duyệt 200 → quản trị 2 nhận `admin-queue` sau 2119.1 ms, chủ tin nhận `notification` sau 59.7 ms (tính từ lúc gửi yêu cầu)",
+     "ket_qua": "Đạt"
+    }
+   ],
+   "nfr11_ca_bds": [
+    {
+     "lan": 1,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      409
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 2,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      409
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 3,
+     "cung_tai_san": true,
+     "ma": [
+      409,
+      200
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 4,
+     "cung_tai_san": true,
+     "ma": [
+      200,
+      409
+     ],
+     "tin_song": 1
+    }
+   ],
+   "nfr11_can": [
+    {
+     "lan": 1,
+     "ma": [
+      409,
+      200
+     ],
+     "chi_tiet": [
+      "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì ",
+      "NFR-11 căn lần 1"
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 2,
+     "ma": [
+      200,
+      409
+     ],
+     "chi_tiet": [
+      "NFR-11 căn lần 2",
+      "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì "
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 3,
+     "ma": [
+      200,
+      409
+     ],
+     "chi_tiet": [
+      "NFR-11 căn lần 3",
+      "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì "
+     ],
+     "tin_song": 1
+    },
+    {
+     "lan": 4,
+     "ma": [
+      200,
+      409
+     ],
+     "chi_tiet": [
+      "NFR-11 căn lần 4",
+      "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì "
+     ],
+     "tin_song": 1
+    }
+   ],
+   "cac_buoc": [
+    {
+     "thoi_diem": "2026-12-10 22:22:13",
+     "buoc": "TC-07 đăng ký",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2302.2,
+     "retry_after": null,
+     "body": {
+      "userId": "850ed70f-f883-4d78-bc49-d2490e3562be",
+      "email": "nfr-u4-20261210222205@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:13.828579Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:13.7968493Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:13",
+     "buoc": "TC-07 đăng nhập",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 88.0,
+     "retry_after": null,
+     "body": {
+      "userId": "850ed70f-f883-4d78-bc49-d2490e3562be",
+      "email": "nfr-u4-20261210222205@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:13.9265072Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:13.9218349Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:16",
+     "buoc": "đăng ký u1",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2199.2,
+     "retry_after": null,
+     "body": {
+      "userId": "24478629-6d9c-4a9a-9a84-683e13600cbf",
+      "email": "nfr-u1-20261210222205@bigfortune.test",
+      "name": "NFR u1",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:16.2085043Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:16.1859692Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:18",
+     "buoc": "đăng ký u2",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2145.3,
+     "retry_after": null,
+     "body": {
+      "userId": "0e3574ed-de29-4ccf-8126-58285c9f5597",
+      "email": "nfr-u2-20261210222205@bigfortune.test",
+      "name": "NFR u2",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:18.3540056Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:18.3422768Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:20",
+     "buoc": "đăng ký u3",
+     "method": "POST",
+     "path": "/api/account/register",
+     "http": 200,
+     "ms": 2109.5,
+     "retry_after": null,
+     "body": {
+      "userId": "45badf3c-20de-4064-97cf-38b2b0cea0a7",
+      "email": "nfr-u3-20261210222205@bigfortune.test",
+      "name": "NFR u3",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:20.4637155Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:20.451232Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:20",
+     "buoc": "quản trị đăng nhập phiên 1",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 73.1,
+     "retry_after": null,
+     "body": {
+      "userId": "67728a3e-af28-45c2-afcf-5b25d8d0f66e",
+      "email": "nfr-admin-20261210222205@bigfortune.test",
+      "name": "NFR",
+      "avatarUrl": null,
+      "roles": [
+       "Admin",
+       "User"
+      ],
+      "emailConfirmed": true,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:20.5370951Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:20.5310831Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:20",
+     "buoc": "quản trị đăng nhập phiên 2",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 65.6,
+     "retry_after": null,
+     "body": {
+      "userId": "67728a3e-af28-45c2-afcf-5b25d8d0f66e",
+      "email": "nfr-admin-20261210222205@bigfortune.test",
+      "name": "NFR",
+      "avatarUrl": null,
+      "roles": [
+       "Admin",
+       "User"
+      ],
+      "emailConfirmed": true,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:20.6028536Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:20.5990433Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:20",
+     "buoc": "NFR-03 tạo tin lần 1",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 312.6,
+     "retry_after": null,
+     "body": {
+      "id": "3c29b3b1-e3c0-41bb-a02b-4137125c36a8",
+      "slug": "nfr-03-tin-1-2e0aa4",
+      "title": "NFR-03 tin 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:20.81483Z",
+      "publishedAt": null,
+      "assetId": "022875ac-c2f3-4406-9e7c-8c09c2e268b5",
+      "assetName": "NFR-03 số 1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:20",
+     "buoc": "NFR-03 tạo tin lần 2",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 43.8,
+     "retry_after": null,
+     "body": {
+      "id": "c14c7413-11eb-437b-94a6-31bb1c12a874",
+      "slug": "nfr-03-tin-2-e9ef1a",
+      "title": "NFR-03 tin 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:20.945287Z",
+      "publishedAt": null,
+      "assetId": "118a327c-1bea-47e7-9b6a-cce2bca4f774",
+      "assetName": "NFR-03 số 2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 3",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 67.2,
+     "retry_after": null,
+     "body": {
+      "id": "edce0a2b-b56c-4cfc-a70f-b977a62696b2",
+      "slug": "nfr-03-tin-3-bcaa2e",
+      "title": "NFR-03 tin 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:20.99844Z",
+      "publishedAt": null,
+      "assetId": "f42b7f7d-2e93-4047-90ac-0838b3c61deb",
+      "assetName": "NFR-03 số 3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 4",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 38.2,
+     "retry_after": null,
+     "body": {
+      "id": "4700a7fd-77f5-40a0-bf10-f688f3f9b95e",
+      "slug": "nfr-03-tin-4-ef37b9",
+      "title": "NFR-03 tin 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.040644Z",
+      "publishedAt": null,
+      "assetId": "979fc980-30c3-4e90-b0cb-1297b824cf3b",
+      "assetName": "NFR-03 số 4, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 5",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 39.2,
+     "retry_after": null,
+     "body": {
+      "id": "5361c3b6-8026-427c-b562-4af89ff9af60",
+      "slug": "nfr-03-tin-5-d4a864",
+      "title": "NFR-03 tin 5",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.078482Z",
+      "publishedAt": null,
+      "assetId": "cd8526c5-a10f-4255-8524-31c35fb2e26a",
+      "assetName": "NFR-03 số 5, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 6",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 46.3,
+     "retry_after": null,
+     "body": {
+      "id": "1bb2b077-6f91-46bf-9866-bc7c129538d9",
+      "slug": "nfr-03-tin-6-45b7fc",
+      "title": "NFR-03 tin 6",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.136343Z",
+      "publishedAt": null,
+      "assetId": "8c27b9b9-715c-4f26-bcda-4a384e5b1e6c",
+      "assetName": "NFR-03 số 6, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 7",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 9.3,
+     "retry_after": null,
+     "body": {
+      "id": "2692d331-8145-4089-a493-84852ff9c159",
+      "slug": "nfr-03-tin-7-14bed0",
+      "title": "NFR-03 tin 7",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.155969Z",
+      "publishedAt": null,
+      "assetId": "216f64f6-e3b1-4a43-b294-6d7ba0e89709",
+      "assetName": "NFR-03 số 7, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 8",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 21.2,
+     "retry_after": null,
+     "body": {
+      "id": "e04419e9-1ed4-4d78-b03f-22dfe4449b4b",
+      "slug": "nfr-03-tin-8-32db1f",
+      "title": "NFR-03 tin 8",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.17792Z",
+      "publishedAt": null,
+      "assetId": "bb86e943-1351-4182-a71f-3d0d464ea53c",
+      "assetName": "NFR-03 số 8, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 9",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 8.9,
+     "retry_after": null,
+     "body": {
+      "id": "cba37c85-6580-47fe-a82f-4fe6b68ffdba",
+      "slug": "nfr-03-tin-9-4bdd9c",
+      "title": "NFR-03 tin 9",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.186388Z",
+      "publishedAt": null,
+      "assetId": "3be09ad3-0999-47c9-8aa5-ddad70b4063d",
+      "assetName": "NFR-03 số 9, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 10",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 8.3,
+     "retry_after": null,
+     "body": {
+      "id": "1e02093b-04e1-4bec-9c7b-a11a3392d9f0",
+      "slug": "nfr-03-tin-10-63c6ed",
+      "title": "NFR-03 tin 10",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:21.195349Z",
+      "publishedAt": null,
+      "assetId": "cff0ba17-9936-489f-b085-fb79f3a39051",
+      "assetName": "NFR-03 số 10, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tạo tin lần 11",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 429,
+     "ms": 19.6,
+     "retry_after": "100",
+     "body": {
+      "message": "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tìm kiếm cùng người dùng",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 145.6,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+        "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
+        "title": "NFR-13 tin thời gian thực",
+        "type": 2,
+        "price": 5000000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": null,
+        "bathrooms": null,
+        "area": 25,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "latitude": 10.7305,
+        "longitude": 106.7215,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-10T14:38:23.481379Z",
+        "totalMonthlyCost": 5000000.0,
+        "depositMonths": null,
+        "petsAllowed": null,
+        "amenities": [],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://example.invalid/kiem-thu-nfr.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14033,
+      "totalPages": 14033
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-03 tìm kiếm ẩn danh",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 53.6,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+        "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
+        "title": "NFR-13 tin thời gian thực",
+        "type": 2,
+        "price": 5000000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": null,
+        "bathrooms": null,
+        "area": 25,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "latitude": 10.7305,
+        "longitude": 106.7215,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-10T14:38:23.481379Z",
+        "totalMonthlyCost": 5000000.0,
+        "depositMonths": null,
+        "petsAllowed": null,
+        "amenities": [],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://example.invalid/kiem-thu-nfr.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14033,
+      "totalPages": 14033
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 làm mới lần 1",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 200,
+     "ms": 25.5,
+     "retry_after": null,
+     "body": {
+      "userId": "850ed70f-f883-4d78-bc49-d2490e3562be",
+      "email": "nfr-u4-20261210222205@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:21.4434079Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:21.4385793Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 dùng lại token cũ",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 46.0,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 dùng token mới sau khi phát hiện dùng lại",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 8.3,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 đăng nhập lại",
+     "method": "POST",
+     "path": "/api/account/login",
+     "http": 200,
+     "ms": 84.4,
+     "retry_after": null,
+     "body": {
+      "userId": "850ed70f-f883-4d78-bc49-d2490e3562be",
+      "email": "nfr-u4-20261210222205@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "roles": [
+       "User"
+      ],
+      "emailConfirmed": false,
+      "accessToken": "<đã ẩn>",
+      "accessTokenExpiresAt": "2026-12-10T16:22:21.5826882Z",
+      "refreshToken": "<đã ẩn>",
+      "refreshTokenExpiresAt": "2026-12-17T15:22:21.5808123Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 đăng xuất mọi thiết bị",
+     "method": "POST",
+     "path": "/api/account/logout-all",
+     "http": 204,
+     "ms": 17.6,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 làm mới sau đăng xuất mọi thiết bị",
+     "method": "POST",
+     "path": "/api/account/refresh",
+     "http": 400,
+     "ms": 22.5,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-04 token truy cập cũ sau đăng xuất mọi thiết bị",
+     "method": "GET",
+     "path": "/api/account/me",
+     "http": 200,
+     "ms": 13.7,
+     "retry_after": null,
+     "body": {
+      "userId": "850ed70f-f883-4d78-bc49-d2490e3562be",
+      "email": "nfr-u4-20261210222205@bigfortune.test",
+      "name": "NFR U4",
+      "avatarUrl": null,
+      "bio": null,
+      "phoneNumber": null,
+      "emailConfirmed": false,
+      "roles": [
+       "User"
+      ],
+      "createdAt": "2026-12-10T15:22:11.584358Z"
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 401,
+     "ms": 4.3,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 403,
+     "ms": 7.5,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/listings/pending",
+     "http": 200,
+     "ms": 33.6,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "e181fa85-dee5-4517-aca5-dc97b0d8d48c",
+        "title": "NFR-11 cả nhà lần 1 bản 1",
+        "price": 5000000.0,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "unitName": null,
+        "ownerName": "NFR u2",
+        "ownerEmail": "nfr-u2-20261210213748@bigfortune.test",
+        "createdAt": "2026-12-10T14:38:16.045201Z",
+        "imageCount": 1,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "buildingName": null
+       },
+       {
+        "id": "f4ffef81-13f9-4c72-a27f-d900eb3ae859",
+        "title": "NFR-11 cả nhà lần 2 bản 1",
+        "price": 5000000.0,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "unitName": null,
+        "ownerName": "NFR u2",
+        "ownerEmail": "nfr-u2-20261210213748@bigfortune.test",
+        "createdAt": "2026-12-10T14:38:16.885838Z",
+        "imageCount": 1,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "buildingName": null
+       },
+       {
+        "id": "6f03eaca-9084-4b6e-985a-ac46e7058768",
+        "title": "NFR-11 cả nhà lần 3 bản 2",
+        "price": 5000000.0,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "unitName": null,
+        "ownerName": "NFR u2",
+        "ownerEmail": "nfr-u2-20261210213748@bigfortune.test",
+        "createdAt": "2026-12-10T14:38:17.798445Z",
+        "imageCount": 1,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "buildingName": null
+       },
+       {
+        "id": "7b883078-37ab-499d-8596-831c404a5f3a",
+        "title": "NFR-11 cả nhà lần 4 bản 1",
+        "price": 5000000.0,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "unitName": null,
+        "ownerName": "NFR u2",
+        "ownerEmail": "nfr-u2-20261210213748@bigfortune.test",
+        "createdAt": "2026-12-10T14:38:18.427371Z",
+        "imageCount": 1,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "buildingName": null
+       },
+       {
+        "id": "d6e66e4b-8338-4017-b56b-ead15117af97",
+        "title": "NFR-11 căn lần 1",
+        "price": 5000000.0,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "unitName": "P.102",
+        "ownerName": "NFR u3",
+        "ownerEmail": "nfr-u3-20261210213748@bigfortune.test",
+        "createdAt": "2026-12-10T14:38:19.545117Z",
+        "imageCount": 1,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "buildingName": "NFR-11 toà 20261210213748"
+       }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "totalCount": 8
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 401,
+     "ms": 1.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 403,
+     "ms": 2.2,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/demands/pending",
+     "http": 200,
+     "ms": 36.7,
+     "retry_after": null,
+     "body": "<danh sách 0 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 401,
+     "ms": 1.6,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 403,
+     "ms": 1.6,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/listing-reports",
+     "http": 200,
+     "ms": 70.4,
+     "retry_after": null,
+     "body": "<danh sách 1 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 401,
+     "ms": 12.5,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:21",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 403,
+     "ms": 15.9,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:22",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/buildings",
+     "http": 200,
+     "ms": 222.0,
+     "retry_after": null,
+     "body": "<danh sách 4002 phần tử>"
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:22",
+     "buoc": "NFR-05 không token",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 401,
+     "ms": 24.2,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:22",
+     "buoc": "NFR-05 tài khoản thường",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 403,
+     "ms": 20.4,
+     "retry_after": null,
+     "body": null
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:22",
+     "buoc": "NFR-05 quản trị viên",
+     "method": "GET",
+     "path": "/api/admin/overview",
+     "http": 200,
+     "ms": 305.5,
+     "retry_after": null,
+     "body": {
+      "days": 30,
+      "kpis": {
+       "usersTotal": 27,
+       "usersNew": 27,
+       "listingsLive": 14033,
+       "listingsNew": 23972,
+       "pendingQueue": 8,
+       "pendingReports": 1,
+       "lockedUsers": 0,
+       "inquiriesNew": 5,
+       "invitationsNew": 6,
+       "oldestPendingHours": 0.7
+      },
+      "daily": [
+       {
+        "date": "2026-11-11",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-12",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-13",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-14",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       },
+       {
+        "date": "2026-11-15",
+        "newListings": 0,
+        "newUsers": 0,
+        "inquiries": 0
+       }
+      ],
+      "moderation": {
+       "decisions": 10,
+       "approved": 9,
+       "changesRequested": 1,
+       "rejected": 0,
+       "takenDown": 0,
+       "firstRoundApprovalPercent": 88.9,
+       "medianHoursToDecision": 0,
+       "p90HoursToDecision": 0,
+       "topReasons": [
+        {
+         "key": "1",
+         "count": 1
+        }
+       ]
+      },
+      "reports": {
+       "received": 1,
+       "pending": 1,
+       "resolved": 0,
+       "dismissed": 0,
+       "medianHoursToHandle": null,
+       "byReason": [
+        {
+         "key": "2",
+         "count": 1
+        }
+       ]
+      },
+      "liveByType": [
+       {
+        "key": "7",
+        "count": 14033
+       }
+      ],
+      "liveByCity": [
+       {
+        "key": "Thành phố Hồ Chí Minh",
+        "count": 14033
+       }
+      ],
+      "buildings": {
+       "buildings": 4002,
+       "modeled": 0,
+       "published": 0,
+       "units": 23954,
+       "vacantUnits": 23954,
+       "vacantWithoutListing": 9925,
+       "unitListingsLive": 0,
+       "liveListings": 14033
+      },
+      "closes": {
+       "viaKgs": 0,
+       "elsewhere": 0,
+       "withdrawn": 3,
+       "expired": 9902,
+       "reportedTaken": 0,
+       "unknown": 0,
+       "viaKgsShare": null
+      },
+      "matchmaking": {
+       "openDemands": 5,
+       "invitationsSent": 6,
+       "accepted": 3,
+       "withOffer": 0,
+       "acceptRate": 0.5,
+       "offerRate": 0,
+       "pendingReview": 0
+      }
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:27",
+     "buoc": "NFR-08 định giá lần 1 (máy chủ không trả lời)",
+     "method": "POST",
+     "path": "/api/valuation/estimate",
+     "http": 503,
+     "ms": 5056.3,
+     "retry_after": null,
+     "body": {
+      "message": "Dịch vụ định giá hiện chưa sẵn sàng."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:27",
+     "buoc": "NFR-08 định giá lần 2",
+     "method": "POST",
+     "path": "/api/valuation/estimate",
+     "http": 503,
+     "ms": 3.0,
+     "retry_after": null,
+     "body": {
+      "message": "Dịch vụ định giá hiện chưa sẵn sàng."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:27",
+     "buoc": "NFR-08 tìm kiếm trong lúc định giá lỗi",
+     "method": "GET",
+     "path": "/api/listings/search",
+     "http": 200,
+     "ms": 73.5,
+     "retry_after": null,
+     "body": {
+      "items": [
+       {
+        "id": "8caf822c-c6ea-4751-a340-af7d34ae8bcc",
+        "slug": "nfr-13-tin-thoi-gian-thuc-b82810",
+        "title": "NFR-13 tin thời gian thực",
+        "type": 2,
+        "price": 5000000.0,
+        "rentPaymentCycle": 1,
+        "city": "Thành phố Hồ Chí Minh",
+        "district": "Quận 7",
+        "bedrooms": null,
+        "bathrooms": null,
+        "area": 25,
+        "thumbnailUrl": "https://example.invalid/kiem-thu-nfr.png",
+        "latitude": 10.7305,
+        "longitude": 106.7215,
+        "distanceMeters": null,
+        "unitName": null,
+        "publishedAt": "2026-12-10T14:38:23.481379Z",
+        "totalMonthlyCost": 5000000.0,
+        "depositMonths": null,
+        "petsAllowed": null,
+        "amenities": [],
+        "matchedPreferences": null,
+        "hasBuildingModel": false,
+        "imageUrls": [
+         "https://example.invalid/kiem-thu-nfr.png"
+        ],
+        "imageCount": 1,
+        "assetType": 7,
+        "posterType": 1
+       }
+      ],
+      "page": 1,
+      "pageSize": 1,
+      "totalCount": 14033,
+      "totalPages": 14033
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:27",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 9.5,
+     "retry_after": null,
+     "body": {
+      "id": "84d0bc68-b487-4173-917e-ee92a0d162fe",
+      "slug": "nfr-11-ca-nha-lan-1-ban-1-3601b8",
+      "title": "NFR-11 cả nhà lần 1 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:27.553505Z",
+      "publishedAt": null,
+      "assetId": "b2c7d293-e4a3-4bb6-a6fa-e7313a89b377",
+      "assetName": "NFR-11 nhà 20261210222205-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:27",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 19.1,
+     "retry_after": null,
+     "body": {
+      "id": "dc3e2794-3bdf-4f0d-96fa-c3a7fcf9f624",
+      "slug": "nfr-11-ca-nha-lan-1-ban-2-9ac021",
+      "title": "NFR-11 cả nhà lần 1 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:27.565509Z",
+      "publishedAt": null,
+      "assetId": "b2c7d293-e4a3-4bb6-a6fa-e7313a89b377",
+      "assetName": "NFR-11 nhà 20261210222205-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:28",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/84d0bc68-b487-4173-917e-ee92a0d162fe/submit",
+     "http": 200,
+     "ms": 68.8,
+     "retry_after": null,
+     "body": {
+      "id": "84d0bc68-b487-4173-917e-ee92a0d162fe",
+      "slug": "nfr-11-ca-nha-lan-1-ban-1-3601b8",
+      "title": "NFR-11 cả nhà lần 1 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:27.553505Z",
+      "publishedAt": null,
+      "assetId": "b2c7d293-e4a3-4bb6-a6fa-e7313a89b377",
+      "assetName": "NFR-11 nhà 20261210222205-0, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:28",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/dc3e2794-3bdf-4f0d-96fa-c3a7fcf9f624/submit",
+     "http": 409,
+     "ms": 81.9,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:28",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 24.3,
+     "retry_after": null,
+     "body": {
+      "id": "1bc01638-e094-4078-9ca8-364396b7d853",
+      "slug": "nfr-11-ca-nha-lan-2-ban-1-5cff14",
+      "title": "NFR-11 cả nhà lần 2 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:28.499145Z",
+      "publishedAt": null,
+      "assetId": "ad73d7b2-2fa5-4e36-808a-b8e5ca8ee56c",
+      "assetName": "NFR-11 nhà 20261210222205-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:28",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 25.2,
+     "retry_after": null,
+     "body": {
+      "id": "7b232e83-6f3a-4c6f-b969-ea0d7fd50612",
+      "slug": "nfr-11-ca-nha-lan-2-ban-2-006510",
+      "title": "NFR-11 cả nhà lần 2 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:28.522376Z",
+      "publishedAt": null,
+      "assetId": "ad73d7b2-2fa5-4e36-808a-b8e5ca8ee56c",
+      "assetName": "NFR-11 nhà 20261210222205-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/1bc01638-e094-4078-9ca8-364396b7d853/submit",
+     "http": 200,
+     "ms": 16.6,
+     "retry_after": null,
+     "body": {
+      "id": "1bc01638-e094-4078-9ca8-364396b7d853",
+      "slug": "nfr-11-ca-nha-lan-2-ban-1-5cff14",
+      "title": "NFR-11 cả nhà lần 2 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:28.499145Z",
+      "publishedAt": null,
+      "assetId": "ad73d7b2-2fa5-4e36-808a-b8e5ca8ee56c",
+      "assetName": "NFR-11 nhà 20261210222205-1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/7b232e83-6f3a-4c6f-b969-ea0d7fd50612/submit",
+     "http": 409,
+     "ms": 20.8,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 14.2,
+     "retry_after": null,
+     "body": {
+      "id": "faa3e097-053b-4bfd-b280-303ebc8b16e6",
+      "slug": "nfr-11-ca-nha-lan-3-ban-1-2701de",
+      "title": "NFR-11 cả nhà lần 3 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:29.357475Z",
+      "publishedAt": null,
+      "assetId": "2b08701a-8d29-4892-aaf2-197ff8c62d0d",
+      "assetName": "NFR-11 nhà 20261210222205-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 7.4,
+     "retry_after": null,
+     "body": {
+      "id": "2558fa07-daa1-499c-a848-e8b4c380f05e",
+      "slug": "nfr-11-ca-nha-lan-3-ban-2-52082d",
+      "title": "NFR-11 cả nhà lần 3 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:29.370535Z",
+      "publishedAt": null,
+      "assetId": "2b08701a-8d29-4892-aaf2-197ff8c62d0d",
+      "assetName": "NFR-11 nhà 20261210222205-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/2558fa07-daa1-499c-a848-e8b4c380f05e/submit",
+     "http": 200,
+     "ms": 14.8,
+     "retry_after": null,
+     "body": {
+      "id": "2558fa07-daa1-499c-a848-e8b4c380f05e",
+      "slug": "nfr-11-ca-nha-lan-3-ban-2-52082d",
+      "title": "NFR-11 cả nhà lần 3 bản 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:29.370535Z",
+      "publishedAt": null,
+      "assetId": "2b08701a-8d29-4892-aaf2-197ff8c62d0d",
+      "assetName": "NFR-11 nhà 20261210222205-2, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:29",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/faa3e097-053b-4bfd-b280-303ebc8b16e6/submit",
+     "http": 409,
+     "ms": 17.5,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:30",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 26.0,
+     "retry_after": null,
+     "body": {
+      "id": "f803b52f-bf90-4497-886a-6272d2f58b54",
+      "slug": "nfr-11-ca-nha-lan-4-ban-1-036609",
+      "title": "NFR-11 cả nhà lần 4 bản 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:30.306218Z",
+      "publishedAt": null,
+      "assetId": "81b96263-119f-4e6d-b637-8de95d7e4026",
+      "assetName": "NFR-11 nhà 20261210222205-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:30",
+     "buoc": "NFR-11 tạo bản nháp (cả bất động sản)",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 15.9,
+     "retry_after": null,
+     "body": {
+      "id": "fe7756c5-2f18-44c0-be82-b9c1dbaf0a5d",
+      "slug": "nfr-11-ca-nha-lan-4-ban-2-f44e50",
+      "title": "NFR-11 cả nhà lần 4 bản 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:30.337161Z",
+      "publishedAt": null,
+      "assetId": "81b96263-119f-4e6d-b637-8de95d7e4026",
+      "assetName": "NFR-11 nhà 20261210222205-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:30",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/f803b52f-bf90-4497-886a-6272d2f58b54/submit",
+     "http": 200,
+     "ms": 15.6,
+     "retry_after": null,
+     "body": {
+      "id": "f803b52f-bf90-4497-886a-6272d2f58b54",
+      "slug": "nfr-11-ca-nha-lan-4-ban-1-036609",
+      "title": "NFR-11 cả nhà lần 4 bản 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:30.306218Z",
+      "publishedAt": null,
+      "assetId": "81b96263-119f-4e6d-b637-8de95d7e4026",
+      "assetName": "NFR-11 nhà 20261210222205-3, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:30",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/fe7756c5-2f18-44c0-be82-b9c1dbaf0a5d/submit",
+     "http": 409,
+     "ms": 17.4,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:31",
+     "buoc": "NFR-11 tạo toà nhà",
+     "method": "POST",
+     "path": "/api/buildings",
+     "http": 200,
+     "ms": 118.5,
+     "retry_after": null,
+     "body": {
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "name": "NFR-11 toà 20261210222205",
+      "propertyType": 2,
+      "city": "Thành phố Hồ Chí Minh",
+      "district": "Quận 7",
+      "ward": "Phường Tân Phong",
+      "addressDetail": "NFR-11 toà 20261210222205",
+      "latitude": 10.731,
+      "longitude": 106.722,
+      "floors": 3,
+      "hasModel": false,
+      "published": false,
+      "units": [
+       {
+        "id": "172d605e-790d-4d5c-aefd-005f59770607",
+        "name": "P.101",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "d9288803-8330-4361-abb6-dc02b249b846",
+        "name": "P.102",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "527dfdbe-6c10-4ccb-a75a-63c3c55ded8f",
+        "name": "P.103",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "79e65c35-6eff-4040-b7cd-9a2b2b2ffe31",
+        "name": "P.104",
+        "floor": 1,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       },
+       {
+        "id": "426f559b-44ec-4cb3-8935-44d0aa65c2b5",
+        "name": "P.201",
+        "floor": 2,
+        "area": 25,
+        "status": 1,
+        "listingId": null,
+        "listingStatus": null,
+        "listingSlug": null
+       }
+      ]
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:31",
+     "buoc": "NFR-11 tạo đồng thời cho cùng căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 24.0,
+     "retry_after": null,
+     "body": {
+      "id": "b3f03e1e-9dcf-4903-bca2-207eb0616a79",
+      "slug": "nfr-11-tham-do-tao-1-232301",
+      "title": "NFR-11 thăm dò tạo 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:31.124437Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.101",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:31",
+     "buoc": "NFR-11 tạo đồng thời cho cùng căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 409,
+     "ms": 24.7,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Căn P.101 đã có tin chưa đóng — mở tin đó ở \"Tin của tôi\" để sửa thay vì tạo mới."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:31",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 15.7,
+     "retry_after": null,
+     "body": {
+      "id": "948f0058-9d4d-4fbf-a761-a567aae9c783",
+      "slug": "nfr-11-can-lan-1-38649b",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:31.225513Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.102",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:31",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 10.2,
+     "retry_after": null,
+     "body": {
+      "id": "45096515-b88c-4a1a-8a99-af2e00cee68e",
+      "slug": "nfr-11-can-lan-1-5d0fc8",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:31.239189Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.103",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/45096515-b88c-4a1a-8a99-af2e00cee68e/submit",
+     "http": 200,
+     "ms": 11.6,
+     "retry_after": null,
+     "body": {
+      "id": "45096515-b88c-4a1a-8a99-af2e00cee68e",
+      "slug": "nfr-11-can-lan-1-5d0fc8",
+      "title": "NFR-11 căn lần 1",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:31.239189Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.102",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/948f0058-9d4d-4fbf-a761-a567aae9c783/submit",
+     "http": 409,
+     "ms": 15.9,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 10.3,
+     "retry_after": null,
+     "body": {
+      "id": "4fdd4760-f2aa-4d07-86a6-3eef5256fef3",
+      "slug": "nfr-11-can-lan-2-495c9a",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.224303Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.104",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 10.4,
+     "retry_after": null,
+     "body": {
+      "id": "ee349019-a44d-4a32-a12d-fedb8323bf73",
+      "slug": "nfr-11-can-lan-2-b3aeb2",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.237176Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.201",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/4fdd4760-f2aa-4d07-86a6-3eef5256fef3/submit",
+     "http": 200,
+     "ms": 9.0,
+     "retry_after": null,
+     "body": {
+      "id": "4fdd4760-f2aa-4d07-86a6-3eef5256fef3",
+      "slug": "nfr-11-can-lan-2-495c9a",
+      "title": "NFR-11 căn lần 2",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.224303Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.104",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/ee349019-a44d-4a32-a12d-fedb8323bf73/submit",
+     "http": 409,
+     "ms": 11.5,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:32",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 25.9,
+     "retry_after": null,
+     "body": {
+      "id": "36e4e7fb-2ef9-4117-9272-09e732c67f5e",
+      "slug": "nfr-11-can-lan-3-69661b",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.963288Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.202",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:33",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 35.9,
+     "retry_after": null,
+     "body": {
+      "id": "942c154a-ac28-4411-ab03-0e7d9331f1ce",
+      "slug": "nfr-11-can-lan-3-89f3ac",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.997425Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.203",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:34",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/36e4e7fb-2ef9-4117-9272-09e732c67f5e/submit",
+     "http": 200,
+     "ms": 15.2,
+     "retry_after": null,
+     "body": {
+      "id": "36e4e7fb-2ef9-4117-9272-09e732c67f5e",
+      "slug": "nfr-11-can-lan-3-69661b",
+      "title": "NFR-11 căn lần 3",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:32.963288Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.202",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:34",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/942c154a-ac28-4411-ab03-0e7d9331f1ce/submit",
+     "http": 409,
+     "ms": 20.9,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:34",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 36.9,
+     "retry_after": null,
+     "body": {
+      "id": "75852c47-3219-41f7-a088-351a54ab8ea1",
+      "slug": "nfr-11-can-lan-4-162b62",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:34.323702Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.204",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:34",
+     "buoc": "NFR-11 tạo bản nháp cho căn",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 11.8,
+     "retry_after": null,
+     "body": {
+      "id": "140d1808-3e3e-4d4a-8ef5-811ec11619b3",
+      "slug": "nfr-11-can-lan-4-ef75df",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:34.338101Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.301",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:35",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/75852c47-3219-41f7-a088-351a54ab8ea1/submit",
+     "http": 200,
+     "ms": 8.9,
+     "retry_after": null,
+     "body": {
+      "id": "75852c47-3219-41f7-a088-351a54ab8ea1",
+      "slug": "nfr-11-can-lan-4-162b62",
+      "title": "NFR-11 căn lần 4",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:34.323702Z",
+      "publishedAt": null,
+      "assetId": "f5f77196-c835-4937-ac61-2992e193af1f",
+      "assetName": "NFR-11 toà 20261210222205",
+      "unitName": "P.204",
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:35",
+     "buoc": "gửi duyệt đồng thời",
+     "method": "POST",
+     "path": "/api/listings/140d1808-3e3e-4d4a-8ef5-811ec11619b3/submit",
+     "http": 409,
+     "ms": 11.7,
+     "retry_after": null,
+     "body": {
+      "title": "Conflict",
+      "status": 409,
+      "detail": "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:35",
+     "buoc": "NFR-13 tạo bản nháp",
+     "method": "POST",
+     "path": "/api/listings",
+     "http": 200,
+     "ms": 32.6,
+     "retry_after": null,
+     "body": {
+      "id": "046b71d1-9dde-41a7-abd3-9171769c6be4",
+      "slug": "nfr-13-tin-thoi-gian-thuc-ce993e",
+      "title": "NFR-13 tin thời gian thực",
+      "type": 2,
+      "status": 5,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:35.34657Z",
+      "publishedAt": null,
+      "assetId": "b7f5875e-f753-49fd-868a-46a5d6208167",
+      "assetName": "NFR-13 số 1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:35",
+     "buoc": "NFR-13 gửi duyệt khi chưa có ảnh",
+     "method": "POST",
+     "path": "/api/listings/046b71d1-9dde-41a7-abd3-9171769c6be4/submit",
+     "http": 400,
+     "ms": 6.3,
+     "retry_after": null,
+     "body": {
+      "title": "Bad Request",
+      "status": 400,
+      "detail": "Cần ít nhất 1 ảnh trước khi gửi duyệt."
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:35",
+     "buoc": "NFR-13 gửi duyệt (có ảnh)",
+     "method": "POST",
+     "path": "/api/listings/046b71d1-9dde-41a7-abd3-9171769c6be4/submit",
+     "http": 200,
+     "ms": 27.2,
+     "retry_after": null,
+     "body": {
+      "id": "046b71d1-9dde-41a7-abd3-9171769c6be4",
+      "slug": "nfr-13-tin-thoi-gian-thuc-ce993e",
+      "title": "NFR-13 tin thời gian thực",
+      "type": 2,
+      "status": 1,
+      "price": 5000000.0,
+      "rentPaymentCycle": 1,
+      "viewCount": 0,
+      "createdAt": "2026-12-10T15:22:35.34657Z",
+      "publishedAt": null,
+      "assetId": "b7f5875e-f753-49fd-868a-46a5d6208167",
+      "assetName": "NFR-13 số 1, Quận 7",
+      "unitName": null,
+      "moderationNote": null,
+      "completenessPercent": 0,
+      "closeReason": null,
+      "closedAt": null
+     }
+    },
+    {
+     "thoi_diem": "2026-12-10 22:22:37",
+     "buoc": "NFR-13 quản trị 1 duyệt tin",
+     "method": "POST",
+     "path": "/api/admin/listings/046b71d1-9dde-41a7-abd3-9171769c6be4/approve",
+     "http": 200,
+     "ms": 2121.5,
+     "retry_after": null,
+     "body": {
+      "message": "Đã duyệt tin đăng.",
+      "listingId": "046b71d1-9dde-41a7-abd3-9171769c6be4",
+      "status": "Approved"
+     }
+    }
+   ]
   }
  ]
 }
