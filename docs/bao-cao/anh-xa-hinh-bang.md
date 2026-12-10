@@ -59,7 +59,7 @@
 | `Bảng 2.y4 Từ điển dữ liệu — Tương tác` | Bảng C.3 Từ điển dữ liệu — Tương tác | Bảng C.3 | Bảng C.3 (`hinh/pl-c-3.png`) | Phụ lục C | Phụ lục C | — |
 | `Bảng 2.y5 Từ điển dữ liệu — Kiểm duyệt & vận hành` | Bảng C.4 Từ điển dữ liệu — Kiểm duyệt & vận hành | Bảng C.4 | Bảng C.4 (`hinh/pl-c-4.png`) | Phụ lục C | Phụ lục C | — |
 
-Ghi chú: cột "Số (5 chương)" là số theo cấu trúc 5 chương (sửa đổi 0A, 10/12/2026), cột "Số mới" là số của khung 6 chương cũ, giữ để đối chiếu; hình Chương 2 không còn ở thân bài chuyển sang Phụ lục A (`hinh/pl-a-<n>.png`). Bảng Chương 2 (Bảng 2.1 đến 2.7) và phụ lục (Bảng A.1 đến A.20) không vẽ bằng draw.io nên không có dòng ở đây. v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (54 trang, xếp theo số mới; trang 1 là Hình 2.1 thêm ngày 10/12/2026, các trang khác lùi một vị trí). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Chương 3 đã chốt số (10/12/2026): thân bài Hình 3.1–3.10 (`hinh/so-do-3-<n>.png`), Bảng 3.1–3.3 viết bằng markdown; Phụ lục B gồm Hình B.1–B.16 (`hinh/pl-b-<n>.png`) và Bảng B.1 (`hinh/pl-b-bang-1.png`); Phụ lục C gồm Bảng C.1–C.4 (`hinh/pl-c-<n>.png`). Tên trang trong v5 vẫn giữ số cũ. Số dành sẵn cho hình vẽ mới: Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
+Ghi chú: cột "Số (5 chương)" là số theo cấu trúc 5 chương (sửa đổi 0A, 10/12/2026), cột "Số mới" là số của khung 6 chương cũ, giữ để đối chiếu; hình Chương 2 không còn ở thân bài chuyển sang Phụ lục A (`hinh/pl-a-<n>.png`). Bảng Chương 2 (Bảng 2.1 đến 2.7) và phụ lục (Bảng A.1 đến A.22) không vẽ bằng draw.io nên không có dòng ở đây. v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (54 trang, xếp theo số mới; trang 1 là Hình 2.1 thêm ngày 10/12/2026, các trang khác lùi một vị trí). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Chương 3 đã chốt số (10/12/2026): thân bài Hình 3.1–3.10 (`hinh/so-do-3-<n>.png`), Bảng 3.1–3.3 viết bằng markdown; Phụ lục B gồm Hình B.1–B.16 (`hinh/pl-b-<n>.png`) và Bảng B.1 (`hinh/pl-b-bang-1.png`); Phụ lục C gồm Bảng C.1–C.4 (`hinh/pl-c-<n>.png`). Tên trang trong v5 vẫn giữ số cũ. Số dành sẵn cho hình vẽ mới: Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
 
 ## Chương 4 và Phụ lục D (sửa theo review vòng 1, 10/12/2026)
 
@@ -84,6 +84,6 @@ Ba sơ đồ của Chương 4 được đối chiếu lại với mã (`ListingS
 
 Chương 5 không có hình; Bảng 5.1 đến Bảng 5.6 và Phụ lục E (Bảng E.1 đến Bảng E.4) viết bằng markdown, không vẽ bằng draw.io. Số hình dành sẵn "Hình 5.x (pipeline CI/CD)" không còn dùng vì sơ đồ CI/CD đã là Hình 4.9.
 
-## Chương 1 (bản thảo vòng 1, 11/12/2026)
+## Chương 1 và mục A.8 (bản thảo vòng 2, 11/12/2026)
 
-Chương 1 không có hình; Bảng 1.1 (khảo sát nền tảng) và Bảng 1.2 (công nghệ sử dụng) viết bằng markdown.
+Chương 1 không có hình; Bảng 1.1 (khảo sát nền tảng) và Bảng 1.2 (công nghệ sử dụng) viết bằng markdown. Bằng chứng khảo sát thêm vào cuối Phụ lục A: mục A.8, Bảng A.21, Bảng A.22; số cũ không đổi.

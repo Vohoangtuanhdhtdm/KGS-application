@@ -26,10 +26,10 @@ python docs/bao-cao/tools/kiem_tra.py <tệp.md ...>
 | Chương | Nội dung | Trạng thái |
 |---|---|---|
 | Mở đầu | | chưa viết |
-| Chương 1 | Tổng quan bài toán và công nghệ sử dụng (`chuong-1.md`): bài toán, khảo sát nền tảng, hướng tiếp cận, công nghệ | bản thảo vòng 1 — chờ duyệt |
+| Chương 1 | Tổng quan bài toán và công nghệ sử dụng (`chuong-1.md`): bài toán, khảo sát nền tảng, hướng tiếp cận, công nghệ | bản thảo vòng 2 — chờ duyệt |
 | Chương 2 | Phân tích yêu cầu (`chuong-2.md`), rút gọn theo cấu trúc 5 chương | bản thảo vòng 2 — chờ duyệt |
 | Chương 3 | Thiết kế hệ thống (`chuong-3.md`): kiến trúc, tương tác, lớp, CSDL, API và bảo mật, triển khai | bản thảo vòng 1 — chờ duyệt |
 | Chương 4 | Hiện thực giải pháp và triển khai (`chuong-4.md`): tìm kiếm hợp nhất, trợ lý AI và KiGi, ghép đôi, định giá, chỉ số giá, toà nhà 3D, kiểm soát chất lượng, sản phẩm, CI/CD và mã hạ tầng | bản thảo vòng 1 — chờ duyệt |
 | Chương 5 | Kiểm thử và đánh giá (`chuong-5.md`): phương pháp và môi trường, kiểm thử tự động, kiểm thử chức năng, đánh giá NFR, tổng hợp giải pháp, mức độ hoàn thành mục tiêu | bản thảo vòng 1 — chờ duyệt |
 | Kết luận | | chưa viết |
-| Phụ lục | `phu-luc.md`: Phụ lục A (bổ sung phân tích yêu cầu: A.1–A.7); Phụ lục B (sơ đồ thiết kế bổ sung: B.1–B.4); Phụ lục C (từ điển dữ liệu); Phụ lục D (bổ sung hiện thực: D.1–D.3); Phụ lục E (kết quả kiểm thử chi tiết: E.1–E.4) | Phụ lục A: bản thảo vòng 2 — chờ duyệt; Phụ lục B, C, D, E: bản thảo vòng 1 — chờ duyệt |
+| Phụ lục | `phu-luc.md`: Phụ lục A (bổ sung phân tích yêu cầu: A.1–A.8); Phụ lục B (sơ đồ thiết kế bổ sung: B.1–B.4); Phụ lục C (từ điển dữ liệu); Phụ lục D (bổ sung hiện thực: D.1–D.3); Phụ lục E (kết quả kiểm thử chi tiết: E.1–E.4) | Phụ lục A: bản thảo vòng 2 — chờ duyệt; Phụ lục B, C, D, E: bản thảo vòng 1 — chờ duyệt |

@@ -4,7 +4,7 @@ Chương này chuyển bài toán ở Chương 1 thành các yêu cầu có mã 
 
 ## 2.1. NGHIỆP VỤ VÀ QUY TRÌNH ĐỀ XUẤT
 
-BigFortune phục vụ người tìm nhà (thuê hoặc mua) và người đăng tin (chủ nhà, môi giới). Hiện nay (as-is), người tìm nhà lọc tin rao vặt theo tỉnh, quận, khoảng giá, tự ước lượng chi phí và đường đi rồi gọi người đăng; người đăng chờ được liên hệ. Đối chiếu khảo sát ở mục 1.2, quy trình có ba điểm nghẽn: tìm theo vị trí chỉ dừng ở đơn vị hành chính hoặc bán kính đường chim bay, không phản ánh thời gian đi lại thực tế; giá niêm yết thiếu phí dịch vụ, gửi xe, cọc, nội quy nên không so sánh được chi phí, người mua thiếu mốc giá tham khảo; kết nối chỉ đi một chiều, nhu cầu của người tìm nhà không được ghi nhận.
+BigFortune phục vụ người tìm nhà (thuê hoặc mua) và người đăng tin (chủ nhà, môi giới). Hiện nay (as-is), người tìm nhà lọc tin rao vặt theo tỉnh, quận, khoảng giá, tự ước lượng chi phí và đường đi rồi gọi người đăng; người đăng chờ được liên hệ. Đối chiếu khảo sát ở mục 1.2, quy trình có ba điểm nghẽn: tìm theo vị trí chủ yếu dựa vào đơn vị hành chính hoặc bản đồ, không thấy lựa chọn theo thời gian đi lại; danh sách tin cho thuê chỉ hiện giá thuê, không có tổng chi phí nên khó so sánh, và không thấy mốc giá tham khảo cho người mua ở các nền tảng trong nước; kết nối chủ yếu một chiều, nhu cầu của người tìm nhà thường không đến được người có nhà.
 
 Quy trình đề xuất (to-be) ở Hình 2.1 gồm hai trụ cột và hoạt động kiểm duyệt, với bốn làn: Người tìm nhà, Người đăng tin, Hệ thống BigFortune, Quản trị viên.
 

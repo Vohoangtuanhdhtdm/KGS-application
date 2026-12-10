@@ -284,3 +284,4 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | PB_LGBM | LightGBM 4.5 | Phiên bản LightGBM (4.5.0) | `ml-service/requirements.txt` | 2026-12-11 |
 | PB_SKLEARN | scikit-learn 1.5 | Phiên bản scikit-learn (1.5.2) | `ml-service/requirements.txt` | 2026-12-11 |
 | PB_TERRAFORM | từ 1.10 | Phiên bản Terraform tối thiểu (`required_version >= 1.10`) | `deploy/terraform/app/main.tf`, `deploy/terraform/bootstrap/main.tf` | 2026-12-11 |
+| MAY_PG | PostgreSQL 18 | Phiên bản máy chủ cơ sở dữ liệu cục bộ dùng để đo | `docs/bao-cao/so-lieu/do-truy-van.md` (Cách chạy lại) | 2026-12-11 |

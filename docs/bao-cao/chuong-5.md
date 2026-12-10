@@ -17,7 +17,7 @@ Kiểm thử nhằm hai mục tiêu: chứng minh mỗi yêu cầu chức năng 
 
 *(Nguồn: Tác giả, 2026)*
 
-Môi trường đánh giá là cơ sở dữ liệu riêng `bigfortune_eval`, tách khỏi cơ sở dữ liệu phát triển, chứa 23.926 tin cho thuê là **dữ liệu mô phỏng** do `SeedCorpusController` sinh và được duyệt hàng loạt; <!-- nguon: EVAL_SO_TIN --> số đo tìm kiếm vì vậy phản ánh cách sinh dữ liệu, không phản ánh thị trường thật. Máy chủ thư được trỏ về `127.0.0.1:1` nên mọi thư gửi đi đều thất bại tại chỗ. Kết quả ở mục 5.3 và 5.4 lấy từ môi trường cục bộ này; độ trễ đo với một người dùng, trên một máy cài cả API và PostgreSQL (Intel Core i5-10300H, RAM 23,8 GB), nên không phải thông lượng dưới tải. <!-- nguon: MAY_CPU, MAY_RAM --> Số liệu của các giải pháp ở mục 5.5 có nguồn riêng: tập kiểm tra của mô hình định giá, lần chạy Colab đã lưu của chỉ số giá và bộ câu đánh giá trợ lý AI.
+Môi trường đánh giá là cơ sở dữ liệu `bigfortune_eval`, tách khỏi bản phát triển, chứa 23.926 tin cho thuê là **dữ liệu mô phỏng** do `SeedCorpusController` sinh và được duyệt hàng loạt; <!-- nguon: EVAL_SO_TIN --> số đo tìm kiếm vì vậy phản ánh cách sinh dữ liệu, không phản ánh thị trường thật. Máy chủ thư được trỏ về `127.0.0.1:1` nên mọi thư gửi đi đều thất bại tại chỗ. Kết quả ở mục 5.3 và 5.4 lấy từ môi trường cục bộ này; độ trễ đo với một người dùng, trên một máy cài cả API và PostgreSQL 18 (Intel Core i5-10300H, RAM 23,8 GB; thiết kế triển khai dùng PostgreSQL 16), nên không phải thông lượng dưới tải. <!-- nguon: MAY_PG, AWS_PG, MAY_CPU, MAY_RAM --> Số liệu của các giải pháp ở mục 5.5 có nguồn riêng: tập kiểm tra của mô hình định giá, lần chạy Colab đã lưu của chỉ số giá và bộ câu đánh giá trợ lý AI.
 
 ## 5.2. KIỂM THỬ TỰ ĐỘNG
 

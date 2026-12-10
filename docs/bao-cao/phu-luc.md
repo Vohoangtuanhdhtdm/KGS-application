@@ -2,7 +2,7 @@
 
 ## Phụ lục A. Bổ sung phân tích yêu cầu
 
-Phụ lục này chứa các mô hình và bảng phân tích đã được rút khỏi Chương 2 để thân đồ án tập trung vào các yêu cầu và ca sử dụng chính. Mã yêu cầu (FR), quy tắc (BR) và ca sử dụng (UC) dùng thống nhất với Chương 2.
+Phụ lục này chứa các mô hình và bảng phân tích đã được rút khỏi Chương 2 để thân đồ án tập trung vào các yêu cầu và ca sử dụng chính, cùng bằng chứng khảo sát nền tảng của Chương 1 (mục A.8). Mã yêu cầu (FR), quy tắc (BR) và ca sử dụng (UC) dùng thống nhất với Chương 2.
 
 ### A.1. Sơ đồ ca sử dụng theo phân hệ
 
@@ -452,6 +452,35 @@ Hình A.14 là phần lớp lĩnh vực về người dùng, tài sản và tin 
 ![](hinh/pl-a-14.png)
 
 **Hình A.14.** Sơ đồ lớp lĩnh vực: người dùng, tài sản và tin đăng
+
+### A.8. Bằng chứng khảo sát các nền tảng bất động sản
+
+Khảo sát ở mục 1.2 thực hiện ngày 03/12/2026, không đăng nhập, không gửi biểu mẫu. <!-- nguon: KS_NGAY --> Bảng A.21 liệt kê các trang đã xem; Bảng A.22 ghi bằng chứng cho từng ô của bảng so sánh ở Chương 1. "Không thấy" chỉ đúng với các trang này.
+
+**Bảng A.21.** Các trang đã xem khi khảo sát nền tảng
+
+| Nền tảng | Trang đã xem | Ghi chú |
+|---|---|---|
+| batdongsan.com.vn | `https://batdongsan.com.vn/`; `https://batdongsan.com.vn/nha-dat-cho-thue-tp-hcm` | Lượt đầu bằng trình duyệt tự động bị chặn (mã 403); xem lại bằng phiên trình duyệt thông thường |
+| nhatot.com | `https://www.nhatot.com/thue-bat-dong-san-tp-ho-chi-minh` | Như trên |
+| alonhadat.com.vn | `https://alonhadat.com.vn/`; `https://alonhadat.com.vn/nha-dat/can-ban.html`; `https://alonhadat.com.vn/nha-dat/cho-thue.html` | Không mở trang chi tiết tin |
+| zillow.com | `https://www.zillow.com/homes/for_rent/` | Lượt đầu bị chặn, xem lại như trên; trang không hiện tin nào cho khu vực mặc định; trang mô tả Zestimate vẫn bị chặn |
+| rightmove.co.uk | `https://www.rightmove.co.uk/`; `https://www.rightmove.co.uk/property-to-rent.html`; `https://www.rightmove.co.uk/property-to-rent/find.html` (kết quả thuê tại London) | Không thao tác bộ lọc, không mở tin |
+
+**Bảng A.22.** Bằng chứng quan sát theo tiêu chí
+
+| Tiêu chí | batdongsan.com.vn | nhatot.com | alonhadat.com.vn | zillow.com | rightmove.co.uk |
+|---|---|---|---|---|---|
+| 1. Lọc đa tiêu chí | Nút "Lọc"; "Loại nhà đất", "Khoảng giá", "Diện tích" | Nút "Lọc"; "Loại hình BĐS", "Giá thuê", "Đăng bởi", quận/huyện | Ô loại tin, loại nhà đất, địa bàn tới đường/phố, hướng, diện tích, giá | "Price", "Beds & baths", "Filters" | "Filters", giá, số phòng ngủ |
+| 2. Tìm trên bản đồ | Mục "Bản đồ", "Xem bản đồ" | Không thấy mục bản đồ | Không thấy nút, liên kết bản đồ | Bản đồ có nút phóng to, thu nhỏ | Nút "Map view" |
+| 3. Vùng hoặc thời gian di chuyển | Không thấy | Không thấy; lọc theo đơn vị hành chính | Không thấy; lọc theo đơn vị hành chính | Nút "Draw", chưa thao tác; không thấy thời gian di chuyển | Không thấy |
+| 4. Định giá tự động | Không thấy | Không thấy | Không thấy | Liên kết "About Zestimates", chưa xác nhận | "Instant online valuation", dành cho chủ nhà |
+| 5. Trợ lý AI, hội thoại | Không thấy | Chỉ có trò chuyện với người đăng | Không thấy | Không thấy | Thẻ "AI Search", chưa mở |
+| 6. Đăng nhu cầu | Chỉ có "Nhận email tin mới" | Chỉ có "Lưu tìm kiếm" | Loại tin "Cần mua", "Cần thuê"; chưa mở trang đăng tin | Chỉ có "Save search" | Chỉ có lưu tìm kiếm, tạo cảnh báo |
+| 7. Tổng chi phí thuê | Danh sách chỉ có giá thuê, diện tích | Danh sách chỉ có giá thuê | Danh sách chỉ có giá thuê, diện tích | Không quan sát được ở mức tin | Giá theo tháng hoặc tuần; hướng dẫn chi phí là bài viết riêng |
+| 8. Toà nhà 3D | Không thấy | Không thấy | Không thấy | Không quan sát được ở mức tin | Biểu tượng "Property has virtual tour", chưa xác định loại |
+
+*(Nguồn: Tác giả khảo sát, 2026)*
 
 ## Phụ lục B. Sơ đồ tuần tự và sơ đồ lớp thiết kế bổ sung
 
