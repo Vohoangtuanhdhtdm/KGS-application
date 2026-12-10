@@ -91,3 +91,4 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | TO_DINH_GIA | 5 giây | Thời gian chờ tối đa khi gọi dịch vụ định giá | `kgs-api/kgs-api/Services/ValuationService.cs`, `appsettings.json` | 2026-12-10 |
 | CB_DINH_GIA | 30 giây | Thời gian ngắt mạch sau lỗi kết nối tới dịch vụ định giá | `kgs-api/kgs-api/Services/ValuationService.cs` (`CoolDown`) | 2026-12-10 |
 | PHIEN_GIONG_NOI | 3 phút | Độ dài tối đa một phiên giọng nói | `kgs-api/kgs-api/Services/Voice/GeminiSettings.cs`, `appsettings.json` (`SessionMinutes`) | 2026-12-10 |
+| EVAL_TRO_LY_SO_CAU | 43 câu | Số câu trong bộ đánh giá trợ lý AI (tự gán nhãn) | `kgs-api/eval/assistant/results.md`, `cases.json` | 2026-12-10 |

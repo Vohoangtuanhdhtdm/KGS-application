@@ -65,7 +65,7 @@ Ca UC08 được đặc tả ở Bảng A.4.
 | Hậu điều kiện | Yêu cầu ở trạng thái Mới; chủ tin nhận thông báo kèm thông tin liên hệ của người gửi |
 | Luồng chính | (1) Người dùng mở tin, bấm gửi yêu cầu. (2) Nhập lời nhắn, thời gian xem, tuỳ chọn đề xuất giá. (3) Hệ thống kiểm tra và tạo yêu cầu. (4) Thông báo chủ tin |
 | Luồng thay thế, ngoại lệ | (3a) Đã có yêu cầu chưa xử lý xong cho tin này: từ chối. (3b) Tin của chính mình: từ chối |
-| Quy tắc liên quan | BR-26 |
+| Quy tắc liên quan | BR-25 |
 | Yêu cầu liên quan | FR-17 |
 
 Ca UC10 được đặc tả ở Bảng A.5.
@@ -158,10 +158,10 @@ Ca UC16 được đặc tả ở Bảng A.10.
 | Tác nhân | Người đăng tin |
 | Mô tả | Xem các yêu cầu nhận được và cập nhật trạng thái xử lý |
 | Tiền điều kiện | Đã đăng nhập; có yêu cầu cho tin của mình |
-| Hậu điều kiện | Trạng thái yêu cầu được cập nhật; người hỏi được thông báo |
+| Hậu điều kiện | Trạng thái yêu cầu được cập nhật; người hỏi được thông báo khi trạng thái mới là Đã liên hệ, Đã xem hoặc Đã đóng |
 | Luồng chính | (1) Mở danh sách yêu cầu nhận được. (2) Liên hệ người hỏi. (3) Cập nhật trạng thái Đã liên hệ, Đã xem hoặc Đã đóng. (4) Hệ thống thông báo người hỏi |
-| Luồng thay thế, ngoại lệ | (3a) Huỷ yêu cầu từ trạng thái Mới hoặc Đã liên hệ |
-| Quy tắc liên quan | BR-26 |
+| Luồng thay thế, ngoại lệ | (3a) Đặt lại một trạng thái bất kỳ trong bốn trạng thái, không ràng buộc thứ tự; chuyển về Mới thì không gửi thông báo |
+| Quy tắc liên quan | BR-25 |
 | Yêu cầu liên quan | FR-17 |
 
 Ca UC18 được đặc tả ở Bảng A.11.
@@ -275,3 +275,38 @@ Ca UC24 được đặc tả ở Bảng A.16.
 ## Phụ lục E. Hướng dẫn cài đặt và triển khai
 
 (bổ sung ở chương tương ứng)
+
+## Phụ lục F. Truy vết quy tắc nghiệp vụ tới mã nguồn
+
+Bảng F.1 ghi nơi hiện thực mỗi quy tắc nghiệp vụ đã xác định ở mục 2.2.5 trong mã nguồn phía máy chủ, dùng khi kiểm tra quy tắc ở Chương 6. Tên lớp giữ nguyên như trong mã nguồn.
+
+**Bảng F.1.** Truy vết quy tắc nghiệp vụ tới mã nguồn
+
+| Quy tắc | Nơi hiện thực |
+|---|---|
+| BR-01 | `ListingService.SubmitAsync` (cả bất động sản); `ListingService` khi tạo tin cho căn; chỉ mục `UX_Listings_OneLivePerSlot` (`ListingConfiguration`) |
+| BR-02 | `ListingService.SubmitAsync` |
+| BR-03 | `ListingService` (cập nhật tin) |
+| BR-04 | `ListingService.ReopenAsync`, `DeleteDraftAsync`; `ListingClosing` |
+| BR-05 | `ListingClosing.OwnerReasons` |
+| BR-06 | `ListingExpiryJob` |
+| BR-07 | `ListingService.BumpAsync` |
+| BR-08 | `ListingService.MaxImagesPerListing` |
+| BR-09 | `AdminListingsController` |
+| BR-10 | `ReportOutcomes` |
+| BR-11 | `ListingReportService` |
+| BR-12 | `AdminRules.CanRestore`, `AdminRules.StatusAfterRestore`; `AdminManagementService` (gỡ tin, khoá, khôi phục) |
+| BR-13 | `AdminRules.CannotLock`, `CannotChangeAdmin` |
+| BR-14 | `SavedSearchService.MaxPerUser` |
+| BR-15 | `DemandExpiry.HasArea` |
+| BR-16 | `DemandExpiry` |
+| BR-17 | `DemandScreening.Screen`, `Decide` |
+| BR-18 | `DemandScreening.Decide`, `NeedsRescreen` |
+| BR-19 | `DemandExpiry.OpenAt` |
+| BR-20 | `ListingSearchFilter` |
+| BR-21 | `NearMatch` |
+| BR-22 | `MatchmakingService` |
+| BR-23 | `InvitationOffer` |
+| BR-24 | `MatchmakingService` |
+| BR-25 | `MarketplaceEngagementService` |
+| BR-26 | `SoftPreferences` |

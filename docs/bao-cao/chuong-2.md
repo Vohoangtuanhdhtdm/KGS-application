@@ -8,7 +8,7 @@ Chương này chuyển bài toán đã nêu ở Chương 1 thành một tập y�
 
 BigFortune phục vụ hai nhóm có lợi ích đối xứng: người tìm nhà (thuê hoặc mua) cần tìm bất động sản hợp vị trí, ngân sách, điều kiện sống và đủ thông tin để so sánh; người đăng tin (chủ nhà, môi giới) cần đưa tin tới đúng người đang có nhu cầu. Quản trị viên kiểm soát chất lượng thông tin trước khi công khai; khách chưa có tài khoản chỉ xem và tìm kiếm.
 
-Các việc phải xảy ra theo thời gian mà không ai khởi phát (đóng tin quá hạn, nhắc gia hạn nhu cầu, thư báo tin mới) được gán cho tác nhân bộ hẹn giờ. Các dịch vụ bên ngoài (bản đồ, mô hình ngôn ngữ lớn, hội thoại giọng nói, thư điện tử, đăng nhập Google, dịch vụ định giá) xuất hiện trong mô hình ca sử dụng dưới dạng tác nhân «hệ thống».
+Các việc phải xảy ra theo thời gian mà không ai khởi phát (đóng tin quá hạn, nhắc gia hạn nhu cầu, thư báo tin mới) được gán cho tác nhân Hệ thống hẹn giờ, mang khuôn mẫu «hệ thống». Các dịch vụ bên ngoài (bản đồ, mô hình ngôn ngữ lớn, hội thoại giọng nói, thư điện tử, đăng nhập Google, dịch vụ định giá) cũng là tác nhân «hệ thống», đóng vai tác nhân phụ trong các ca dùng đến chúng.
 
 ### 2.1.2. Quy trình hiện tại và điểm nghẽn
 
@@ -24,9 +24,9 @@ Quy trình đề xuất (to-be) ở Hình 2.1 tổ chức hoạt động thành 
 
 **Hình 2.1.** Quy trình nghiệp vụ đề xuất của BigFortune
 
-Ở trụ cột tìm kiếm, người tìm nhà chọn bộ lọc có cấu trúc (khu vực, giá, tổng chi phí, bán kính hoặc vùng đi lại) hoặc mô tả bằng lời; câu mô tả được dịch thành chính bộ lọc đó. Hai nhánh hội tụ tại một bước: truy vấn các tin đã duyệt khớp bộ lọc. Người tìm nhà xem kết quả trên bản đồ, so sánh, xem tổng chi phí, giá tham khảo và mô hình toà nhà ba chiều.
+Ở trụ cột tìm kiếm, người tìm nhà chọn bộ lọc có cấu trúc (khu vực, giá, tổng chi phí, bán kính hoặc vùng đi lại) hoặc mô tả bằng lời; câu mô tả được dịch thành chính bộ lọc đó. Hai nhánh hội tụ tại một bước: truy vấn các tin đã duyệt khớp bộ lọc. Người tìm nhà xem kết quả trên bản đồ, so sánh, xem tổng chi phí, giá tham khảo và mô hình toà nhà ba chiều (3D).
 
-Ở trụ cột kết nối hai chiều, khi chưa tìm được tin phù hợp, người tìm nhà đăng nhu cầu: mở bộ lọc cho chủ nhà có tin phù hợp nhìn thấy ở dạng ẩn danh. Nhu cầu sạch hiển thị ngay, nhu cầu có dấu hiệu lạm dụng chờ quản trị viên. Người đăng tin gửi lời mời, có thể kèm giá ưu đãi; khi người tìm nhận lời, hệ thống tạo yêu cầu xem nhà và mới mở tên, số điện thoại của họ. Tự gửi yêu cầu và nhận lời mời hội tụ tại cùng một yêu cầu xem nhà; cuối cùng người đăng đóng tin kèm lý do, trong đó lý do "đã có khách qua BigFortune" là căn cứ đo hiệu quả kết nối.
+Ở trụ cột kết nối hai chiều, khi chưa tìm được tin phù hợp, người tìm nhà đăng nhu cầu: mở bộ lọc cho chủ nhà có tin phù hợp nhìn thấy ở dạng ẩn danh. Nhu cầu không có dấu hiệu bất thường hiển thị ngay, nhu cầu có dấu hiệu lạm dụng chờ quản trị viên. Người đăng tin gửi lời mời, có thể kèm giá ưu đãi; khi người tìm nhận lời, hệ thống tạo yêu cầu xem nhà và mới mở tên, số điện thoại của họ. Tự gửi yêu cầu và nhận lời mời hội tụ tại cùng một yêu cầu xem nhà; cuối cùng người đăng đóng tin kèm lý do, trong đó lý do "đã có khách qua BigFortune" là căn cứ đo hiệu quả kết nối.
 
 Kiểm duyệt bao quanh hai trụ cột: tin được kiểm quy tắc một tin đang sống cho mỗi bất động sản rồi vào hàng đợi quản trị; tin bị yêu cầu sửa hoặc từ chối quay về người đăng kèm lý do. Tin đã duyệt là dữ liệu chung của tìm kiếm và ghép đôi, với một định nghĩa "khớp" duy nhất: tin khớp nhu cầu khi và chỉ khi tin xuất hiện trong kết quả tìm kiếm với đúng bộ lọc của nhu cầu.
 
@@ -38,7 +38,7 @@ Hệ thống gồm tìm kiếm, đăng và quản lý tin, nhu cầu và ghép �
 
 ### 2.2.2. Tác nhân
 
-Mô hình có bốn vai người dùng và một tác nhân hệ thống. Thành viên là Khách đã đăng nhập; Người tìm nhà và Người đăng tin là hai chuyên biệt của Thành viên, thừa hưởng mọi ca sử dụng của tác nhân cha. Bảng 2.1 tóm tắt vai trò từng tác nhân.
+Bảng 2.1 liệt kê các tác nhân chính: năm vai người dùng, trong đó Thành viên là vai trừu tượng, và tác nhân «hệ thống» Hệ thống hẹn giờ; các dịch vụ bên ngoài là tác nhân «hệ thống» phụ nên không liệt kê riêng. Thành viên là Khách đã đăng nhập; Người tìm nhà và Người đăng tin là hai chuyên biệt của Thành viên, thừa hưởng mọi ca sử dụng của tác nhân cha.
 
 **Bảng 2.1.** Các tác nhân của hệ thống
 
@@ -101,7 +101,7 @@ Yêu cầu chức năng (functional requirement, FR) được đánh mã FR-01 �
 
 ### 2.2.4. Yêu cầu phi chức năng
 
-Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) có một tiêu chí đo hoặc kiểm tra được, để Chương 6 đánh giá bằng minh chứng. Hiệu năng được đo trên dữ liệu mô phỏng quy mô 23.926 tin <!-- nguon: EVAL_SO_TIN --> vì cơ sở dữ liệu phát triển quá nhỏ. Bảng 2.3 trình bày các yêu cầu; ngưỡng giới hạn tần suất của NFR-03 được nêu ngay sau bảng.
+Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) có một tiêu chí kiểm chứng được: đo, kiểm tra mã hoặc cấu hình ở tệp được nêu, hoặc một kiểm thử cụ thể chạy ở Chương 6. Bảng 2.3 trình bày các yêu cầu; ngưỡng giới hạn tần suất của NFR-03 được nêu ngay sau bảng.
 
 **Bảng 2.3.** Yêu cầu phi chức năng và tiêu chí đo
 
@@ -109,55 +109,54 @@ Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) có một ti
 |---|---|---|---|
 | NFR-01 | Hiệu năng | Tìm theo bán kính, vùng đi lại và lớp giá phản hồi đủ nhanh cho thao tác kéo bản đồ | Độ trễ phản hồi HTTP (giao thức truyền siêu văn bản) phân vị 95 dưới 1 giây, mỗi loại truy vấn đo ít nhất 50 lần |
 | NFR-02 | Hiệu năng | Truy vấn theo vị trí không quét toàn bộ tin đăng | Kế hoạch thực thi truy vấn bán kính, và vùng đi lại có vòng bao ngoài, dùng chỉ mục không gian |
-| NFR-03 | Chống lạm dụng | Giới hạn tần suất thao tác tạo nội dung cho người khác đọc hoặc tốn tài nguyên; không giới hạn tìm và xem tin | Vượt hạn mức trả mã 429 kèm thời gian chờ |
-| NFR-04 | Bảo mật | Token truy cập ngắn hạn, token làm mới có xoay vòng và thu hồi được | Token truy cập hết hạn sau 60 phút <!-- nguon: TOKEN_TRUY_CAP -->, token làm mới sau 7 ngày <!-- nguon: TOKEN_LAM_MOI -->; token làm mới đã dùng bị từ chối |
-| NFR-05 | Bảo mật | Phân quyền theo vai cho điểm cuối quản trị và người đăng tin | Gọi sai vai hoặc chưa đăng nhập nhận 401 hoặc 403 |
+| NFR-03 | Chống lạm dụng | Giới hạn tần suất thao tác tạo nội dung cho người khác đọc hoặc tốn tài nguyên; không giới hạn tìm và xem tin | Kiểm tra cấu hình giới hạn tần suất (`RateLimitingExtensions.cs`) có đủ các nhóm thao tác nêu dưới bảng; kiểm thử ở Chương 6: gửi vượt ngưỡng tạo tin nhận mã 429 kèm thời gian chờ, tìm kiếm cùng lúc vẫn trả 200 |
+| NFR-04 | Bảo mật | Token truy cập ngắn hạn, token làm mới có xoay vòng và thu hồi được | Kiểm tra cấu hình (`appsettings.json`, mục Jwt): token truy cập 60 phút <!-- nguon: TOKEN_TRUY_CAP -->, token làm mới 7 ngày <!-- nguon: TOKEN_LAM_MOI -->; kiểm thử ở Chương 6: dùng lại token làm mới đã xoay vòng hoặc sau khi đăng xuất mọi thiết bị bị từ chối |
+| NFR-05 | Bảo mật | Phân quyền theo vai cho điểm cuối quản trị và người đăng tin | Kiểm tra mã: năm bộ điều khiển quản trị (`AdminListingsController`, `AdminDemandsController`, `AdminListingReportsController`, `AdminManagementController`, `AdminBuildingsController`) gắn ràng buộc vai quản trị; kiểm thử ở Chương 6: gọi điểm cuối quản trị khi chưa đăng nhập nhận 401, bằng tài khoản thường nhận 403 |
 | NFR-06 | Bảo mật | Khoá dịch vụ bên thứ ba không xuống trình duyệt; phiên giọng nói dùng token tạm | Phản hồi tạo phiên chỉ có token tạm; phiên dài tối đa 3 phút <!-- nguon: PHIEN_GIONG_NOI --> |
 | NFR-07 | Riêng tư | Danh tính người tìm nhà ẩn tới khi nhận lời; lượt xem không lưu địa chỉ IP (Internet Protocol) thô | Danh sách nhu cầu khớp không chứa tên, thư, số điện thoại, mã người dùng |
 | NFR-08 | Chịu lỗi | Dịch vụ định giá ngừng không làm chậm hay hỏng chức năng khác | Chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA -->, sau lỗi kết nối ngắt mạch 30 giây <!-- nguon: CB_DINH_GIA --> và trả "chưa có giá tham khảo"; tìm kiếm vẫn bình thường |
 | NFR-09 | Chịu lỗi | Trợ lý AI lỗi hoặc hết hạn mức không làm treo giao diện | Chờ tối đa 20 giây <!-- nguon: TO_TRO_LY -->; khi lỗi đề nghị dùng bộ lọc thường |
-| NFR-10 | Đúng đắn | Trợ lý AI không đưa ra tin do mô hình tự sinh | Mọi tin hiển thị đến từ truy vấn trên dữ liệu đã duyệt |
-| NFR-11 | Toàn vẹn | Quy tắc một tin đang sống đúng cả khi hai yêu cầu gửi duyệt đồng thời | Ràng buộc bảo đảm ở tầng lưu trữ |
+| NFR-10 | Đúng đắn | Trợ lý AI không đưa ra tin do mô hình tự sinh | Kiểm tra mã: kết quả của trợ lý chỉ lấy từ truy vấn tìm kiếm trên tin đã duyệt, mô hình chỉ trả bộ lọc; đối chiếu với bộ đánh giá 43 câu <!-- nguon: EVAL_TRO_LY_SO_CAU --> của trợ lý (Chương 4) |
+| NFR-11 | Toàn vẹn | Quy tắc một tin đang sống (BR-01) đúng cả khi hai yêu cầu gửi duyệt đồng thời | Với tin cho một căn: kiểm tra chỉ mục duy nhất có lọc theo cặp bất động sản – căn ở tầng lưu trữ (`ListingConfiguration.cs`). Với tin cho cả bất động sản (không gắn căn) chỉ mục này không áp dụng, quy tắc do tầng dịch vụ kiểm; kiểm thử ở Chương 6: gửi duyệt đồng thời hai tin cho cùng bất động sản |
 | NFR-12 | Kiểm thử được | Quy tắc nghiệp vụ tách khỏi hạ tầng; kiểm thử chạy tự động khi tích hợp | 100% ca kiểm thử tự động phía máy chủ, giao diện, dịch vụ định giá đạt |
-| NFR-13 | Khả dụng | Giao diện tiếng Việt, lỗi nghiệp vụ có thông điệp cụ thể, hàng đợi và thông báo cập nhật không cần tải lại | Kiểm thử chức năng quan sát được thông điệp và cập nhật thời gian thực |
+| NFR-13 | Khả dụng | Giao diện tiếng Việt, lỗi nghiệp vụ có thông điệp cụ thể, hàng đợi và thông báo cập nhật không cần tải lại | Kiểm thử chức năng ở Chương 6: gửi duyệt tin thiếu ảnh nhận thông điệp tiếng Việt nêu rõ lỗi; mở hàng đợi duyệt ở hai phiên quản trị, duyệt ở phiên thứ nhất thì phiên thứ hai cập nhật và chuông thông báo của người đăng tăng mà không tải lại trang |
 
-Các ngưỡng của NFR-03 áp theo người dùng khi đã đăng nhập, theo địa chỉ IP khi chưa, với cửa sổ trượt: tạo tin 10 lần/10 phút <!-- nguon: RL_DANG_TIN -->; gửi yêu cầu xem nhà và báo vi phạm 20 lần/10 phút <!-- nguon: RL_LIEN_HE -->; đăng ký, đăng nhập, quên mật khẩu 10 lần/5 phút <!-- nguon: RL_XAC_THUC -->; định giá 15 lần/10 phút <!-- nguon: RL_DINH_GIA -->; trợ lý AI mặc định 20 câu/10 phút <!-- nguon: RL_TRO_LY -->; tạo phiên giọng nói mặc định 5 phiên/10 phút <!-- nguon: RL_GIONG_NOI -->.
+Các ngưỡng của NFR-03 áp theo người dùng khi đã đăng nhập, theo địa chỉ IP khi chưa: tạo tin 10 lần/10 phút <!-- nguon: RL_DANG_TIN -->; gửi yêu cầu xem nhà và báo vi phạm 20 lần/10 phút <!-- nguon: RL_LIEN_HE -->; đăng ký, đăng nhập, quên mật khẩu 10 lần/5 phút <!-- nguon: RL_XAC_THUC -->; định giá 15 lần/10 phút <!-- nguon: RL_DINH_GIA -->; trợ lý AI mặc định 20 câu/10 phút <!-- nguon: RL_TRO_LY -->; tạo phiên giọng nói mặc định 5 phiên/10 phút <!-- nguon: RL_GIONG_NOI -->.
 
 ### 2.2.5. Quy tắc nghiệp vụ
 
-Quy tắc nghiệp vụ (business rule, BR) là các ràng buộc mọi chức năng phải tuân theo, bất kể được gọi từ đâu. Mỗi quy tắc trong Bảng 2.4 được đối chiếu với nơi hiện thực trong mã nguồn phía máy chủ (thư mục `kgs-api/`; `KGS` là tên nội bộ trước đây của dự án, còn giữ trong định danh mã nguồn).
+Quy tắc nghiệp vụ (business rule, BR) là các ràng buộc mọi chức năng phải tuân theo, bất kể được gọi từ đâu. Bảng 2.4 liệt kê các quy tắc; truy vết từng quy tắc tới mã nguồn được đặt ở Phụ lục F.
 
 **Bảng 2.4.** Quy tắc nghiệp vụ
 
-| Mã | Quy tắc | Nơi hiện thực |
-|---|---|---|
-| BR-01 | Mỗi bất động sản hoặc căn chỉ có một tin đang sống (Chờ duyệt, Đã duyệt); kiểm lúc gửi duyệt, bản nháp không bị ràng buộc | `ListingService.SubmitAsync` |
-| BR-02 | Chỉ gửi duyệt tin Bản nháp, Cần chỉnh sửa hoặc Bị từ chối; cần ít nhất một ảnh và mô tả tối thiểu 30 ký tự <!-- nguon: BR_MO_TA_MIN --> | `ListingService.SubmitAsync` |
-| BR-03 | Sửa nội dung tin đã duyệt đưa tin về Chờ duyệt | `ListingService` (cập nhật tin) |
-| BR-04 | Mở lại tin đã đóng đưa về Bản nháp, xoá lý do đóng cũ; chỉ bản nháp được xoá hẳn | `ListingService.ReopenAsync`, `DeleteDraftAsync`; `ListingClosing` |
-| BR-05 | Đóng tin luôn ghi lý do; người đăng chỉ chọn: có khách qua BigFortune, có khách qua kênh khác, thôi đăng; hết hạn và đóng theo báo vi phạm do hệ thống ghi | `ListingClosing.OwnerReasons` |
-| BR-06 | Tin đã duyệt tự đóng sau 60 ngày <!-- nguon: BR_HAN_TIN --> hiển thị | `ListingExpiryJob` |
-| BR-07 | Chỉ tin đang hiển thị được đẩy, tối đa 24 giờ <!-- nguon: BR_DAY_TIN --> một lần | `ListingService.BumpAsync` |
-| BR-08 | Một tin có tối đa 20 ảnh <!-- nguon: BR_ANH_TOI_DA --> | `ListingService.MaxImagesPerListing` |
-| BR-09 | Chỉ duyệt, từ chối tin đang Chờ duyệt; yêu cầu sửa với lý do "Khác" bắt buộc ghi chú | `AdminListingsController` |
-| BR-10 | Báo vi phạm được xác nhận đổi trạng thái tin: lừa đảo, rác, không phù hợp thì gỡ; đã cho thuê, đã bán thì đóng; sai thông tin, khác thì yêu cầu sửa; quản trị viên chọn lại được | `ReportOutcomes` |
-| BR-11 | Không báo vi phạm tin của mình; báo lại khi báo cáo cũ còn chờ thì bỏ qua | `ListingReportService` |
-| BR-12 | Chỉ khôi phục tin do quản trị gỡ hoặc đóng theo báo vi phạm; tin bị gỡ khi đang chờ duyệt khôi phục về Chờ duyệt | `AdminRules.CanRestore`, `StatusAfterUnlock` |
-| BR-13 | Không tự khoá mình, không khoá quản trị viên; luôn còn ít nhất một quản trị viên; quản trị viên không có tin chưa đóng | `AdminRules.CannotLock`, `CannotChangeAdmin` |
-| BR-14 | Mỗi người lưu tối đa 20 bộ lọc <!-- nguon: BR_BO_LOC_TOI_DA -->, kể cả bộ lọc đang là nhu cầu | `SavedSearchService.MaxPerUser` |
-| BR-15 | Nhu cầu chỉ được mở khi có khu vực (tỉnh, thành hoặc vòng bán kính) | `DemandExpiry.HasArea` |
-| BR-16 | Nhu cầu mở 30 ngày, nhắc một lần khi còn 3 ngày <!-- nguon: BR_HAN_NHU_CAU, BR_NHAC_NHU_CAU -->; hết hạn chỉ tắt chế độ mở; gia hạn tính từ lúc bấm | `DemandExpiry` |
-| BR-17 | Nhu cầu chờ duyệt khi lời nhắn có liên kết, số điện thoại, thư điện tử, kênh liên lạc riêng, nội dung rao vặt, tài khoản chưa xác thực thư, hoặc mở quá 3 nhu cầu trong 24 giờ <!-- nguon: BR_DANG_DAY, BR_CUA_SO_DANG_DAY -->; không dấu hiệu thì duyệt ngay | `DemandScreening.Screen`, `Decide` |
-| BR-18 | Nhu cầu từng bị từ chối khi gửi lại luôn chờ duyệt; sửa lời nhắn đổi nội dung thì sàng lọc lại | `DemandScreening.Decide`, `NeedsRescreen` |
-| BR-19 | Chỉ nhu cầu đã duyệt, còn hạn mới hiện cho người đăng tin | `DemandExpiry.OpenAt` |
-| BR-20 | Tin khớp bộ lọc hoặc nhu cầu khi và chỉ khi thoả đúng điều kiện tìm kiếm công khai; chỉ xét tin đã duyệt | `ListingSearchFilter` |
-| BR-21 | Gần khớp theo giá chỉ nới trần giá và trần tổng chi phí thêm 10% <!-- nguon: BR_GAN_KHOP -->, điều kiện khác phải khớp đủ | `NearMatch` |
-| BR-22 | Lời mời hết hạn sau 14 ngày <!-- nguon: BR_HAN_LOI_MOI --> (suy ra khi đọc); mỗi người đăng gửi tối đa 30 lời mời <!-- nguon: BR_LOI_MOI_NGAY --> mỗi ngày; không mời lại cùng nhu cầu cho cùng tin, không mời nhu cầu của mình | `MatchmakingService` |
-| BR-23 | Mỗi lần ghép đôi xét tối đa 300 nhu cầu <!-- nguon: BR_QUET_NHU_CAU --> đang mở | `MatchmakingService` |
-| BR-24 | Giá ưu đãi phải dương và thấp hơn giá đang đăng; khi nhận lời chỉ ghi vào yêu cầu xem nhà nếu vẫn thấp hơn giá hiện tại | `InvitationOffer` |
-| BR-25 | Lời mời chỉ trả lời một lần; danh tính người tìm chỉ mở khi họ nhận lời | `MatchmakingService` |
-| BR-26 | Mỗi người một yêu cầu xem nhà đang mở cho mỗi tin; không tự gửi cho tin của mình | `MarketplaceEngagementService` |
-| BR-27 | Trợ lý AI chỉ sinh bộ lọc; điều kiện cứng loại tin, mong muốn mềm chỉ dùng xếp hạng | `SoftPreferences` |
+| Mã | Quy tắc |
+|---|---|
+| BR-01 | Mỗi bất động sản chỉ có một tin đang sống (Chờ duyệt, Đã duyệt), kiểm lúc gửi duyệt; bản nháp cho cả bất động sản không bị ràng buộc. Mỗi căn chỉ có một tin chưa đóng, kể cả bản nháp: tin thứ hai cho cùng căn bị chặn ngay khi tạo |
+| BR-02 | Chỉ gửi duyệt tin Bản nháp, Cần chỉnh sửa hoặc Bị từ chối; cần ít nhất một ảnh và mô tả tối thiểu 30 ký tự <!-- nguon: BR_MO_TA_MIN --> |
+| BR-03 | Sửa nội dung tin đã duyệt đưa tin về Chờ duyệt |
+| BR-04 | Mở lại tin đã đóng đưa về Bản nháp, xoá lý do đóng cũ; chỉ bản nháp được xoá hẳn |
+| BR-05 | Đóng tin luôn ghi lý do; người đăng chỉ chọn: có khách qua BigFortune, có khách qua kênh khác, thôi đăng; hết hạn và đóng theo báo vi phạm do hệ thống ghi |
+| BR-06 | Tin đã duyệt tự đóng sau 60 ngày <!-- nguon: BR_HAN_TIN --> hiển thị |
+| BR-07 | Chỉ tin đang hiển thị được đẩy, tối đa 24 giờ <!-- nguon: BR_DAY_TIN --> một lần |
+| BR-08 | Một tin có tối đa 20 ảnh <!-- nguon: BR_ANH_TOI_DA --> |
+| BR-09 | Chỉ duyệt, từ chối tin đang Chờ duyệt; yêu cầu sửa với lý do "Khác" bắt buộc ghi chú |
+| BR-10 | Báo vi phạm được xác nhận đổi trạng thái tin: lừa đảo, rác, không phù hợp thì gỡ; đã cho thuê, đã bán thì đóng; sai thông tin, khác thì yêu cầu sửa; quản trị viên chọn lại được |
+| BR-11 | Không báo vi phạm tin của mình; báo lại khi báo cáo cũ còn chờ thì bỏ qua |
+| BR-12 | Chỉ khôi phục tin do quản trị viên gỡ hoặc đóng theo báo vi phạm. Tin bị gỡ khi đang chờ duyệt, do quản trị viên gỡ hoặc do khoá tài khoản, được khôi phục về Chờ duyệt; tin bị gỡ khi đang Đã duyệt và tin đóng theo báo vi phạm được khôi phục về Đã duyệt |
+| BR-13 | Không tự khoá mình, không khoá quản trị viên; luôn còn ít nhất một quản trị viên; quản trị viên không có tin chưa đóng |
+| BR-14 | Mỗi người lưu tối đa 20 bộ lọc <!-- nguon: BR_BO_LOC_TOI_DA -->, kể cả bộ lọc đang là nhu cầu |
+| BR-15 | Nhu cầu chỉ được mở khi có khu vực (tỉnh, thành hoặc vòng bán kính) |
+| BR-16 | Nhu cầu mở 30 ngày, nhắc một lần khi còn 3 ngày <!-- nguon: BR_HAN_NHU_CAU, BR_NHAC_NHU_CAU -->; hết hạn chỉ tắt chế độ mở; gia hạn tính từ lúc bấm |
+| BR-17 | Nhu cầu chờ duyệt khi lời nhắn có liên kết, số điện thoại, thư điện tử, kênh liên lạc riêng, nội dung rao vặt, tài khoản chưa xác thực thư, hoặc mở quá 3 nhu cầu trong 24 giờ <!-- nguon: BR_DANG_DAY, BR_CUA_SO_DANG_DAY -->; không dấu hiệu thì duyệt ngay |
+| BR-18 | Nhu cầu từng bị từ chối khi gửi lại luôn chờ duyệt; sửa lời nhắn đổi nội dung thì sàng lọc lại |
+| BR-19 | Chỉ nhu cầu đã duyệt, còn hạn mới hiện cho người đăng tin |
+| BR-20 | Tin khớp bộ lọc hoặc nhu cầu khi và chỉ khi thoả đúng điều kiện tìm kiếm công khai; chỉ xét tin đã duyệt |
+| BR-21 | Gần khớp theo giá chỉ nới trần giá và trần tổng chi phí thêm 10% <!-- nguon: BR_GAN_KHOP -->, điều kiện khác phải khớp đủ |
+| BR-22 | Lời mời hết hạn sau 14 ngày <!-- nguon: BR_HAN_LOI_MOI --> (suy ra khi đọc); mỗi người đăng gửi tối đa 30 lời mời <!-- nguon: BR_LOI_MOI_NGAY --> trong 24 giờ gần nhất; không mời lại cùng nhu cầu cho cùng tin, không mời nhu cầu của mình |
+| BR-23 | Giá ưu đãi phải dương và thấp hơn giá đang đăng; khi nhận lời chỉ ghi vào yêu cầu xem nhà nếu vẫn thấp hơn giá hiện tại |
+| BR-24 | Lời mời chỉ trả lời một lần; danh tính người tìm chỉ mở khi họ nhận lời |
+| BR-25 | Mỗi người một yêu cầu xem nhà đang mở cho mỗi tin; không tự gửi cho tin của mình |
+| BR-26 | Trợ lý AI chỉ sinh bộ lọc; điều kiện cứng loại tin, mong muốn mềm chỉ dùng xếp hạng |
 
 ### 2.2.6. Ràng buộc và giả định
 
@@ -239,7 +238,7 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Hậu điều kiện | Hiển thị đúng các tin đã duyệt thoả bộ lọc; bộ lọc phản ánh trong địa chỉ trang |
 | Luồng chính | (1) Chọn loại giao dịch, khu vực, giá, điều kiện khác. (2) Chọn điểm và bán kính, hoặc phương tiện và số phút để lấy vùng đi lại từ dịch vụ bản đồ. (3) Hệ thống truy vấn tin đã duyệt thoả điều kiện, trong bán kính hoặc vùng. (4) Trả danh sách phân trang, mặc định sắp theo khoảng cách khi có điểm gốc, kèm tổng số. (5) Xem trên bản đồ, bật lớp giá trên mét vuông, mở chi tiết hoặc đưa vào so sánh |
 | Luồng thay thế, ngoại lệ | (3a) Vùng không hợp lệ: báo lỗi, không lọc theo vùng. (2a) Dịch vụ bản đồ không trả vùng: vẫn tìm theo bán kính, khu vực. (4a) Không có kết quả: báo để nới điều kiện |
-| Quy tắc liên quan | BR-20, BR-27 |
+| Quy tắc liên quan | BR-20, BR-26 |
 | Yêu cầu liên quan | FR-01 đến FR-05, FR-09, FR-10 |
 
 **Bảng 2.6.** Đặc tả ca sử dụng UC02 Tìm bằng ngôn ngữ tự nhiên
@@ -251,9 +250,9 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Mô tả | Gõ nhu cầu bằng một câu tiếng Việt; hệ thống dựng bộ lọc, hiển thị điều kiện đã hiểu và kết quả |
 | Tiền điều kiện | Chưa vượt giới hạn tần suất của trợ lý |
 | Hậu điều kiện | Bộ lọc được áp lên trang tìm kiếm; người dùng thấy điều kiện đã hiểu và phần không hiểu |
-| Luồng chính | (1) Gõ câu, ví dụ "phòng trọ dưới 5 triệu ở Bình Thạnh cho nuôi mèo". (2) Hệ thống gửi câu, danh sách khu vực hợp lệ, lược đồ kết quả bắt buộc và bộ lọc lần trước tới mô hình ngôn ngữ. (3) Kiểm tra từng trường, chuẩn hoá, bỏ điều kiện không hợp lệ. (4) Trả bộ lọc cứng, mong muốn mềm, điểm mốc, phần không hiểu. (5) Thực hiện UC01 với bộ lọc; mong muốn mềm chỉ xếp hạng. (6) Người dùng xem thẻ điều kiện và kết quả, sửa từng điều kiện |
-| Luồng thay thế, ngoại lệ | (1a) Câu quá ngắn: từ chối, không gọi mô hình. (2a) Mô hình chính lỗi: thử mô hình dự phòng. (2b) Quá thời gian chờ, hết hạn mức: đề nghị dùng bộ lọc thường. (5a) Không có kết quả: giữ bộ lọc để nới |
-| Quy tắc liên quan | BR-20, BR-27 |
+| Luồng chính | (1) Gõ câu, ví dụ "phòng trọ dưới 5 triệu ở Bình Thạnh cho nuôi mèo". (2) Hệ thống gửi câu, danh sách khu vực hợp lệ và bộ lọc lần trước tới mô hình ngôn ngữ. (3) Kiểm tra từng trường, chuẩn hoá, bỏ điều kiện không hợp lệ. (4) Trả bộ lọc cứng, mong muốn mềm, điểm mốc, phần không hiểu. (5) Thực hiện UC01 với bộ lọc; mong muốn mềm chỉ xếp hạng. (6) Người dùng xem thẻ điều kiện và kết quả, sửa từng điều kiện |
+| Luồng thay thế, ngoại lệ | (1a) Câu quá ngắn: từ chối, không gọi mô hình. (2a) Mô hình lỗi, quá thời gian chờ hoặc hết hạn mức: đề nghị dùng bộ lọc thường. (5a) Không có kết quả: giữ bộ lọc để nới |
+| Quy tắc liên quan | BR-20, BR-26 |
 | Yêu cầu liên quan | FR-06, FR-07 |
 
 **Bảng 2.7.** Đặc tả ca sử dụng UC02.1 Trò chuyện giọng nói với KiGi
@@ -265,9 +264,9 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Mô tả | Nói chuyện với linh vật KiGi; KiGi hỏi lại, đọc số tin khớp và đưa người dùng tới kết quả |
 | Tiền điều kiện | Đã cấp quyền micro; chức năng giọng nói bật; chưa vượt giới hạn tạo phiên |
 | Hậu điều kiện | Bộ lọc dựng từ hội thoại được áp lên trang tìm kiếm khi người dùng chọn xem |
-| Luồng chính | (1) Bấm micro. (2) Hệ thống xin token tạm có hạn, gắn cố định cấu hình hội thoại và công cụ, trả cho trình duyệt. (3) Trình duyệt kết nối trực tiếp dịch vụ giọng nói; KiGi chào. (4) Người dùng nói nhu cầu. (5) Dịch vụ gọi công cụ cập nhật nhu cầu; hệ thống chạy bước dịch câu của UC02 và đếm số tin khớp. (6) KiGi đọc số tin, hỏi bù điều kiện thiếu. (7) Người dùng chọn xem; chuyển sang trang tìm kiếm với bộ lọc đã dựng |
+| Luồng chính | (1) Bấm micro. (2) Hệ thống mở một phiên hội thoại giọng nói có thời hạn. (3) KiGi chào. (4) Người dùng nói nhu cầu. (5) Dịch vụ gọi công cụ cập nhật nhu cầu; hệ thống chạy bước dịch câu của UC02 và đếm số tin khớp. (6) KiGi đọc số tin, hỏi bù điều kiện thiếu. (7) Người dùng chọn xem; chuyển sang trang tìm kiếm với bộ lọc đã dựng |
 | Luồng thay thế, ngoại lệ | (2a) Chức năng tắt hoặc vượt giới hạn: đề nghị dùng trợ lý gõ. (5a) Không có tin khớp: KiGi gợi ý nới điều kiện. (3a) Hết thời lượng phiên: kết nối đóng, mở phiên mới |
-| Quy tắc liên quan | BR-20, BR-27 |
+| Quy tắc liên quan | BR-20, BR-26 |
 | Yêu cầu liên quan | FR-08 |
 
 **Bảng 2.8.** Đặc tả ca sử dụng UC13 Đăng tin
@@ -277,10 +276,10 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Mã, tên | UC13 Đăng tin |
 | Tác nhân | Người đăng tin; dịch vụ định giá, mô hình ngôn ngữ lớn |
 | Mô tả | Khai báo tin theo bốn bước và gửi vào hàng đợi kiểm duyệt |
-| Tiền điều kiện | Đăng nhập với vai người đăng tin; chưa vượt giới hạn tạo tin |
+| Tiền điều kiện | Đăng nhập với vai người đăng tin; chưa vượt giới hạn tạo tin; khi gửi lại, tin đang ở Bản nháp, Cần chỉnh sửa hoặc Bị từ chối |
 | Hậu điều kiện | Tin ở trạng thái Chờ duyệt; sự kiện "Đã gửi" được ghi vào lịch sử; hàng đợi quản trị được cập nhật |
 | Luồng chính | (1) Chọn loại giao dịch, loại hình, địa chỉ, ghim vị trí, khai chính chủ hay môi giới; hệ thống tạo bản nháp. (2) Khai thông số, giá. (3) Tải ảnh, nhập tiêu đề, mô tả. (4) Khai chi phí, cọc, nội quy, xem trước. (5) Gửi duyệt. (6) Hệ thống kiểm trạng thái, số ảnh, độ dài mô tả, quy tắc một tin đang sống. (7) Tin chuyển Chờ duyệt; ghi lịch sử, báo quản trị viên |
-| Luồng thay thế, ngoại lệ | (2a) Tin bán: lấy gợi ý giá; dịch vụ không phản hồi thì ẩn ô gợi ý. (3a) Chọn AI viết: sinh tiêu đề, mô tả từ thông số để chỉnh. (3b) Vượt số ảnh tối đa: từ chối ảnh. (6a) Thiếu ảnh hoặc mô tả ngắn: báo lỗi, giữ Bản nháp. (6b) Đã có tin đang sống cho bất động sản, căn này: báo lỗi, đề nghị sửa tin cũ |
+| Luồng thay thế, ngoại lệ | (1a) Đăng cho một căn đã có tin chưa đóng, kể cả bản nháp: từ chối tạo, đề nghị mở tin đó ở Tin của tôi để sửa. (2a) Tin bán: lấy gợi ý giá; dịch vụ không phản hồi thì ẩn ô gợi ý. (3a) Chọn AI viết: sinh tiêu đề, mô tả từ thông số để chỉnh. (3b) Vượt số ảnh tối đa: từ chối ảnh. (6a) Thiếu ảnh hoặc mô tả ngắn: báo lỗi, tin giữ nguyên trạng thái (Bản nháp, Cần chỉnh sửa hoặc Bị từ chối). (6b) Bất động sản đã có tin đang sống: báo lỗi, đề nghị sửa tin cũ |
 | Quy tắc liên quan | BR-01, BR-02, BR-08 |
 | Yêu cầu liên quan | FR-12, FR-13, FR-25 |
 
@@ -309,7 +308,7 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Hậu điều kiện | Lời mời Đã nhận lời kèm một yêu cầu xem nhà, hoặc Đã từ chối |
 | Luồng chính | (1) Người đăng tin mở danh sách nhu cầu khớp của một tin. (2) Hệ thống kiểm từng nhu cầu đang mở bằng chính điều kiện tìm kiếm của nó, trả danh sách ẩn danh kèm lý do khớp, gồm khớp đủ và gần khớp theo giá. (3) Chọn nhu cầu, viết lời nhắn, tuỳ chọn giá ưu đãi, gửi. (4) Hệ thống kiểm hạn mức và tính hợp lệ, tạo lời mời Chờ trả lời, thông báo người tìm. (5) Người tìm nhận lời kèm lời nhắn, thời gian xem mong muốn. (6) Lời mời chuyển Đã nhận lời, tạo yêu cầu xem nhà, ghi giá ưu đãi nếu còn hiệu lực, thông báo chủ tin; từ đây chủ tin thấy tên, số điện thoại người tìm |
 | Luồng thay thế, ngoại lệ | (4a) Vượt số lời mời trong ngày, mời trùng, nhu cầu của chính mình, tin không còn khớp hoặc giá ưu đãi không thấp hơn giá đăng: từ chối kèm lý do. (5a) Từ chối: lời mời Đã từ chối, danh tính không mở. (5b) Lời mời quá hạn hoặc đã trả lời: từ chối thao tác. (6a) Tin không còn hiển thị: báo chủ nhà có thể đã cho thuê |
-| Quy tắc liên quan | BR-19 đến BR-25 |
+| Quy tắc liên quan | BR-19 đến BR-24 |
 | Yêu cầu liên quan | FR-20, FR-21, FR-23 |
 
 **Bảng 2.11.** Đặc tả ca sử dụng UC20 Kiểm duyệt tin
@@ -336,7 +335,7 @@ Mục này đặc tả tám ca thể hiện rõ nhất hai trụ cột và hoạ
 | Tiền điều kiện | Chưa vượt giới hạn tần suất định giá |
 | Hậu điều kiện | Kết quả hiển thị; không lưu dữ liệu |
 | Luồng chính | (1) Chọn tỉnh, quận, phường, loại hình, nhập diện tích, số phòng, đặc điểm khác. (2) Hệ thống kiểm dữ liệu vào. (3) Gửi yêu cầu tới dịch vụ định giá. (4) Nhận giá ước tính, khoảng thấp – cao, độ tin cậy, giá trên mét vuông, mặt bằng khu vực, cỡ mẫu. (5) Hiển thị kết quả kèm lưu ý giá tham khảo dựa trên giá rao bán |
-| Luồng thay thế, ngoại lệ | (2a) Dữ liệu không hợp lệ: từ chối kèm thông báo. (3a) Dịch vụ quá thời gian chờ hoặc đang ngắt mạch: trả ngay "chưa có giá tham khảo", chức năng khác không bị ảnh hưởng. (1a) Xem chỉ số giá: chọn khu vực, hiển thị chuỗi chỉ số theo thời gian |
+| Luồng thay thế, ngoại lệ | (2a) Dữ liệu không hợp lệ: từ chối kèm thông báo. (3a) Dịch vụ không phản hồi: chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA --> rồi trả "chưa có giá tham khảo"; nếu đang ngắt mạch sau lỗi kết nối thì trả ngay, không gọi dịch vụ; chức năng khác không bị ảnh hưởng. (1a) Xem chỉ số giá: chọn khu vực, hiển thị chuỗi chỉ số theo thời gian |
 | Quy tắc liên quan | Ràng buộc phạm vi ở mục 2.2.6 |
 | Yêu cầu liên quan | FR-24, FR-26 |
 
@@ -350,7 +349,7 @@ Bảng 2.13 ánh xạ mỗi yêu cầu chức năng sang ca sử dụng hiện t
 |---|---|---|---|
 | FR-01 đến FR-05 | UC01 | FR-21 | UC09 |
 | FR-06, FR-07 | UC02 | FR-22 | UC10 |
-| FR-08 | UC02 (UC02.1) | FR-23 | UC12 |
+| FR-08 | UC02 (UC02.1) | FR-23 | UC12; phát sinh trong UC09, UC17, UC20 |
 | FR-09, FR-10 | UC01 | FR-24 | UC03 |
 | FR-11 | UC04 | FR-25 | UC13 |
 | FR-12, FR-13 | UC13 | FR-26 | UC03 |
@@ -368,13 +367,13 @@ Bảng 2.13 ánh xạ mỗi yêu cầu chức năng sang ca sử dụng hiện t
 
 Mô hình lớp lĩnh vực biểu diễn khái niệm nghiệp vụ và quan hệ giữa chúng, chưa quan tâm tới cách hiện thực [2]. Mô hình chia thành nhóm người dùng, tài sản, tin đăng ở Hình 2.9 và nhóm tương tác quanh tin đăng ở Hình 2.10.
 
-Ý tưởng cốt lõi của Hình 2.9 là tách tài sản khỏi tin đăng. Asset là bất động sản thật (căn nhà, toà nhà) với địa chỉ, diện tích, số tầng, vị trí và mặt bằng phục vụ dựng 3D; Listing là một lần rao tài sản đó, mang giá, trạng thái, nội dung, lý do đóng. Một tài sản được rao nhiều lần theo thời gian (bội số `1` – `0..*`), và một tin rao cả tài sản hoặc một căn AssetUnit (bội số `0..1`), vì vậy BR-01 được phát biểu trên "bất động sản hoặc căn" chứ không trên tin. Hai đối tượng giá trị (value object) không có định danh riêng: Address lưu song song địa chỉ cũ và mã đơn vị hành chính mới; ListingTerms gom số tháng cọc, giá điện, nước, phí dịch vụ và nội quy, tạo nên "tổng chi phí thật". Một tin có tối đa 20 ảnh <!-- nguon: BR_ANH_TOI_DA -->, thể hiện bằng bội số `0..20`.
+Ý tưởng cốt lõi của Hình 2.9 là tách tài sản khỏi tin đăng. Asset là bất động sản thật (căn nhà, toà nhà) với địa chỉ, diện tích, số tầng, vị trí và mặt bằng phục vụ dựng 3D; Listing là một lần rao tài sản đó, mang giá, trạng thái, nội dung, lý do đóng. Một tài sản được rao nhiều lần theo thời gian (bội số `1` – `0..*`), và một tin rao cả tài sản hoặc một căn AssetUnit (bội số `0..1`), vì vậy BR-01 được phát biểu trên "bất động sản hoặc căn" chứ không trên tin. Hai đối tượng giá trị (value object) không có định danh riêng: Address lưu song song địa chỉ cũ và mã đơn vị hành chính mới; ListingTerms gom số tháng cọc, giá điện, nước, phí dịch vụ và nội quy, trong đó phí dịch vụ, gửi xe và internet cộng thành chi phí cố định hàng tháng mà FR-04 dùng để lọc. Một tin có tối đa 20 ảnh <!-- nguon: BR_ANH_TOI_DA -->, thể hiện bằng bội số `0..20`.
 
 ![](hinh/so-do-2-9.png)
 
 **Hình 2.9.** Sơ đồ lớp lĩnh vực: người dùng, tài sản và tin đăng
 
-Ở Hình 2.10, mỗi lớp giữa ApplicationUser và Listing là một kiểu tương tác. SavedSearch đóng hai vai: bộ lọc đã lưu khi bật nhận thư, nhu cầu khi bật chế độ mở cho chủ nhà (có lời nhắn, hạn mở, trạng thái duyệt); đây là cơ sở mô hình của định nghĩa "khớp" duy nhất. ListingInvitation gắn với một tin, một nhu cầu và khi được nhận lời thì tạo đúng một ListingInquiry (bội số `0..1` – `0..1`), nối hai lối vào của quy trình xem nhà. ListingModerationEvent ghi từng sự kiện kiểm duyệt cùng số vòng; DemandOpening ghi mỗi lần mở nhu cầu, phục vụ BR-17 kể cả khi nhu cầu đã bị xoá; ListingView ghi lượt xem bằng giá trị băm thay cho địa chỉ IP, đáp ứng NFR-07.
+Ở Hình 2.10, mỗi lớp nằm giữa lớp người dùng và Listing là một kiểu tương tác. SavedSearch đóng hai vai: bộ lọc đã lưu khi bật nhận thư, nhu cầu khi bật chế độ mở cho chủ nhà (có lời nhắn, hạn mở, trạng thái duyệt); đây là cơ sở mô hình của định nghĩa "khớp" duy nhất. ListingInvitation gắn với một tin, một nhu cầu và khi được nhận lời thì tạo đúng một ListingInquiry (bội số `0..1` – `0..1`), nối hai lối vào của quy trình xem nhà. ListingModerationEvent ghi từng sự kiện kiểm duyệt cùng số vòng; DemandOpening ghi mỗi lần mở nhu cầu, phục vụ BR-17 kể cả khi nhu cầu đã bị xoá; ListingView ghi lượt xem bằng giá trị băm thay cho địa chỉ IP, đáp ứng NFR-07.
 
 ![](hinh/so-do-2-10.png)
 
@@ -384,13 +383,13 @@ Mô hình lớp lĩnh vực biểu diễn khái niệm nghiệp vụ và quan h�
 
 Mô hình Boundary – Control – Entity chia trách nhiệm của một nhóm ca sử dụng cho lớp biên (giao tiếp với tác nhân, hệ thống ngoài), lớp điều khiển (điều phối ca, chứa quy tắc) và lớp thực thể (dữ liệu sống lâu) [2]. Tác nhân chỉ nói với lớp biên, lớp biên chỉ gọi lớp điều khiển, chỉ lớp điều khiển chạm tới lớp thực thể.
 
-Hình 2.11 áp dụng cho nhóm đăng tin và kiểm duyệt (UC13, UC14, UC20). Lớp biên gồm Trang Đăng tin bốn bước, Trang Tin của tôi, Trang Duyệt tin, Cổng dịch vụ định giá và Cổng mô hình ngôn ngữ. Lớp điều khiển gồm ĐK gợi ý giá, ĐK viết tin bằng AI, ĐK đăng tin (nháp, gửi duyệt, BR-01), ĐK kiểm duyệt và ĐK thông báo. Lớp thực thể gồm Asset, Listing, ListingImage, ListingModerationEvent, Notification. ĐK thông báo được dùng chung bởi đăng tin và kiểm duyệt; hệ thống ngoài chỉ được chạm tới qua lớp biên riêng.
+Hình 2.11 áp dụng cho nhóm đăng tin và kiểm duyệt (UC13, UC14, UC20). Lớp biên gồm Trang Đăng tin bốn bước, Trang Tin của tôi, Trang Duyệt tin, Cổng dịch vụ định giá và Cổng mô hình ngôn ngữ. Lớp điều khiển (viết tắt ĐK) gồm ĐK gợi ý giá, ĐK viết tin bằng AI, ĐK đăng tin (nháp, gửi duyệt, BR-01), ĐK kiểm duyệt và ĐK thông báo. Lớp thực thể gồm Asset, Listing, ListingImage, ListingModerationEvent, Notification. ĐK thông báo được dùng chung bởi đăng tin và kiểm duyệt; hệ thống ngoài chỉ được chạm tới qua lớp biên riêng.
 
 ![](hinh/so-do-2-11.png)
 
 **Hình 2.11.** Lớp phân tích nhóm Đăng tin và kiểm duyệt
 
-Hình 2.12 áp dụng cho nhóm nhu cầu và ghép đôi (UC07, UC09, UC17, UC21). Lớp biên gồm Trang Nhu cầu và lời mời, Ô ghép đôi ở Tin của tôi, Trang Duyệt nhu cầu. Lớp điều khiển gồm ĐK nhu cầu, ĐK sàng lọc spam, ĐK ghép đôi, ĐK duyệt nhu cầu, ĐK thông báo. Lớp thực thể gồm SavedSearch (vai nhu cầu), DemandOpening, Listing, ListingInvitation, ListingInquiry, Notification. ĐK sàng lọc spam là lớp điều khiển riêng, không phụ thuộc thực thể nào, nên cùng quy tắc BR-17, BR-18 được dùng khi đăng mới, sửa lời nhắn và gia hạn.
+Hình 2.12 áp dụng cho nhóm nhu cầu và ghép đôi (UC07, UC09, UC17, UC21). Lớp biên gồm Trang Nhu cầu và lời mời, Ô ghép đôi ở Tin của tôi, Trang Duyệt nhu cầu. Lớp điều khiển gồm ĐK nhu cầu, ĐK sàng lọc nội dung rác (spam), ĐK ghép đôi, ĐK duyệt nhu cầu, ĐK thông báo. Lớp thực thể gồm SavedSearch (vai nhu cầu), DemandOpening, Listing, ListingInvitation, ListingInquiry, Notification. ĐK sàng lọc nội dung rác là lớp điều khiển riêng, không phụ thuộc thực thể nào, nên cùng quy tắc BR-17, BR-18 được dùng khi đăng mới, sửa lời nhắn và gia hạn.
 
 ![](hinh/so-do-2-12.png)
 
@@ -400,7 +399,7 @@ Hình 2.12 áp dụng cho nhóm nhu cầu và ghép đôi (UC07, UC09, UC17, UC2
 
 Các sơ đồ hoạt động chi tiết hoá những luồng nhiều bước của quy trình ở Hình 2.1.
 
-Hình 2.13 là luồng đăng tin với ba làn Người đăng tin, Hệ thống, Quản trị viên. BR-01 được kiểm lúc gửi duyệt chứ không lúc tạo: bản nháp không hiện ra ngoài nên được có nhiều bản, chỉ khi lên sóng mới cần bảo đảm một tin đang sống.
+Hình 2.13 là luồng đăng tin với ba làn Người đăng tin, Hệ thống, Quản trị viên. Với tin cho cả bất động sản, BR-01 được kiểm lúc gửi duyệt chứ không lúc tạo: bản nháp không hiện ra ngoài nên được có nhiều bản, chỉ khi hiển thị công khai mới cần bảo đảm một tin đang sống. Với tin cho một căn, tin thứ hai bị chặn ngay khi tạo, kể cả ở dạng bản nháp, vì mỗi căn trên mô hình toà nhà chỉ gắn với một tin.
 
 ![](hinh/so-do-2-13.png)
 
@@ -426,13 +425,13 @@ Hình 2.16 là luồng của Hệ thống hẹn giờ. Mỗi sáng, tác vụ th
 
 ## 2.7. Vòng đời đối tượng
 
-Sơ đồ trạng thái giúp kiểm tra mọi chuyển trạng thái đều có sự kiện kích hoạt và không có trạng thái ngõ cụt. Hình 2.17 mô tả vòng đời tin đăng với sáu trạng thái. Sửa tin đã duyệt đưa về Chờ duyệt (BR-03) để không thể qua duyệt bằng nội dung sạch rồi thay nội dung khác; mở lại tin đã đóng đưa về Bản nháp (BR-04) vì giá và ngày trống có thể đã cũ. Cần chỉnh sửa (thiếu chi tiết) khác Bị từ chối (vi phạm), song cả hai đều cho sửa và gửi lại. Báo vi phạm được xác nhận tác động trực tiếp lên tin (BR-10), và khôi phục tin bị gỡ khi đang chờ duyệt đưa về Chờ duyệt (BR-12). Tự chuyển "đẩy tin" trên Đã duyệt bị giới hạn 24 giờ <!-- nguon: BR_DAY_TIN --> một lần.
+Sơ đồ trạng thái giúp kiểm tra mọi chuyển trạng thái đều có sự kiện kích hoạt và không có trạng thái ngõ cụt. Hình 2.17 mô tả vòng đời tin đăng với sáu trạng thái. Sửa tin đã duyệt đưa về Chờ duyệt (BR-03) để không thể qua duyệt bằng nội dung hợp lệ rồi thay nội dung khác; mở lại tin đã đóng đưa về Bản nháp (BR-04) vì giá và ngày trống có thể đã cũ. Cần chỉnh sửa (thiếu chi tiết) khác Bị từ chối (vi phạm), song cả hai đều cho sửa và gửi lại. Quản trị viên gỡ được tin Đã duyệt hoặc Chờ duyệt, và khoá tài khoản cũng gỡ các tin này về Bị từ chối; báo vi phạm được xác nhận tác động trực tiếp lên tin (BR-10). Khôi phục, thủ công hay khi mở khoá tài khoản, đưa tin về trạng thái trước lúc bị gỡ: tin bị gỡ khi đang chờ duyệt quay lại hàng đợi Chờ duyệt để không lên trang công khai khi chưa ai duyệt, tin bị gỡ khi đang hiển thị và tin đóng theo báo vi phạm về Đã duyệt (BR-12). Tự chuyển "đẩy tin" trên Đã duyệt bị giới hạn 24 giờ <!-- nguon: BR_DAY_TIN --> một lần.
 
 ![](hinh/so-do-2-17.png)
 
 **Hình 2.17.** Sơ đồ trạng thái tin đăng
 
-Hình 2.18 gồm bốn máy trạng thái. Yêu cầu xem nhà đi theo luồng Mới, Đã liên hệ, Đã xem, Đã đóng, huỷ được từ hai trạng thái đầu; người hỏi được báo ở mỗi lần đổi. Lời mời có Chờ trả lời, Đã nhận lời, Đã từ chối và Hết hạn; Hết hạn là trạng thái suy ra khi đọc sau 14 ngày <!-- nguon: BR_HAN_LOI_MOI --> không trả lời, không cần lưu hay tác vụ định kỳ. Báo vi phạm đi từ Chờ xử lý sang Đã xử lý hoặc Bị bỏ qua. Duyệt nhu cầu có Đã duyệt, Chờ duyệt, Bị từ chối; nhu cầu sạch vào thẳng Đã duyệt, sửa lời nhắn có dấu hiệu đưa về Chờ duyệt, nhu cầu bị từ chối khi sửa hoặc gia hạn luôn quay về Chờ duyệt.
+Hình 2.18 gồm bốn máy trạng thái. Yêu cầu xem nhà có bốn trạng thái Mới, Đã liên hệ, Đã xem, Đã đóng; chủ tin đặt trạng thái tự do, không ràng buộc thứ tự, mũi tên trên sơ đồ chỉ đường đi thường gặp. Người hỏi được báo khi yêu cầu chuyển sang Đã liên hệ, Đã xem hoặc Đã đóng. Lời mời có Chờ trả lời, Đã nhận lời, Đã từ chối và Hết hạn; Hết hạn là trạng thái suy ra khi đọc sau 14 ngày <!-- nguon: BR_HAN_LOI_MOI --> không trả lời, không cần lưu hay tác vụ định kỳ. Báo vi phạm đi từ Chờ xử lý sang Đã xử lý hoặc Bị bỏ qua. Duyệt nhu cầu có Đã duyệt, Chờ duyệt, Bị từ chối; nhu cầu không có dấu hiệu bất thường vào thẳng Đã duyệt, sửa lời nhắn có dấu hiệu đưa về Chờ duyệt, nhu cầu bị từ chối khi sửa hoặc gia hạn luôn quay về Chờ duyệt.
 
 ![](hinh/so-do-2-18.png)
 
@@ -440,4 +439,4 @@ Hình 2.18 gồm bốn máy trạng thái. Yêu cầu xem nhà đi theo luồng 
 
 ## 2.8. Tiểu kết
 
-Chương 2 đã chỉ ra ba điểm nghẽn của quy trình hiện tại, đề xuất quy trình theo hai trụ cột tìm kiếm và kết nối hai chiều, rồi xác định 35 yêu cầu chức năng, 13 yêu cầu phi chức năng có tiêu chí đo, 27 quy tắc nghiệp vụ đối chiếu được với mã nguồn; mô hình hoá 24 ca sử dụng trong sáu phân hệ, đặc tả tám ca trọng tâm và lập bảng truy vết yêu cầu sang ca sử dụng. Các mô hình lớp lĩnh vực, Boundary – Control – Entity, hoạt động và trạng thái thống nhất ở một nguyên tắc: chỉ có một định nghĩa "khớp" giữa tin đăng và nhu cầu, dùng chung cho tìm kiếm, trợ lý AI, thư báo tin mới và ghép đôi. Chương 3 chuyển các mô hình này thành kiến trúc, thiết kế lớp, dữ liệu và giao diện, kèm các quyết định công nghệ.
+Chương 2 đã chỉ ra ba điểm nghẽn của quy trình hiện tại, đề xuất quy trình theo hai trụ cột tìm kiếm và kết nối hai chiều, rồi xác định 35 yêu cầu chức năng, 13 yêu cầu phi chức năng có tiêu chí đo, 26 quy tắc nghiệp vụ truy vết được tới mã nguồn (Phụ lục F); mô hình hoá 24 ca sử dụng trong sáu phân hệ, đặc tả tám ca trọng tâm và lập bảng truy vết yêu cầu sang ca sử dụng. Các mô hình lớp lĩnh vực, Boundary – Control – Entity, hoạt động và trạng thái thống nhất ở một nguyên tắc: chỉ có một định nghĩa "khớp" giữa tin đăng và nhu cầu, dùng chung cho tìm kiếm, trợ lý AI, thư báo tin mới và ghép đôi. Chương 3 chuyển các mô hình này thành kiến trúc, thiết kế lớp, dữ liệu và giao diện, kèm các quyết định công nghệ.
