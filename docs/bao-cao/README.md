@@ -26,7 +26,7 @@ python docs/bao-cao/tools/kiem_tra.py <tệp.md ...>
 | Chương | Nội dung | Trạng thái |
 |---|---|---|
 | Mở đầu | | chưa viết |
-| Chương 1 | | chưa viết |
+| Chương 1 | Tổng quan bài toán và công nghệ sử dụng (`chuong-1.md`): bài toán, khảo sát nền tảng, hướng tiếp cận, công nghệ | bản thảo vòng 1 — chờ duyệt |
 | Chương 2 | Phân tích yêu cầu (`chuong-2.md`), rút gọn theo cấu trúc 5 chương | bản thảo vòng 2 — chờ duyệt |
 | Chương 3 | Thiết kế hệ thống (`chuong-3.md`): kiến trúc, tương tác, lớp, CSDL, API và bảo mật, triển khai | bản thảo vòng 1 — chờ duyệt |
 | Chương 4 | Hiện thực giải pháp và triển khai (`chuong-4.md`): tìm kiếm hợp nhất, trợ lý AI và KiGi, ghép đôi, định giá, chỉ số giá, toà nhà 3D, kiểm soát chất lượng, sản phẩm, CI/CD và mã hạ tầng | bản thảo vòng 1 — chờ duyệt |

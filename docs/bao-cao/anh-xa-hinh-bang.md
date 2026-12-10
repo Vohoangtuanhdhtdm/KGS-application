@@ -83,3 +83,7 @@ Ba sơ đồ của Chương 4 được đối chiếu lại với mã (`ListingS
 ## Chương 5 và Phụ lục E (bản thảo vòng 1, 10/12/2026)
 
 Chương 5 không có hình; Bảng 5.1 đến Bảng 5.6 và Phụ lục E (Bảng E.1 đến Bảng E.4) viết bằng markdown, không vẽ bằng draw.io. Số hình dành sẵn "Hình 5.x (pipeline CI/CD)" không còn dùng vì sơ đồ CI/CD đã là Hình 4.9.
+
+## Chương 1 (bản thảo vòng 1, 11/12/2026)
+
+Chương 1 không có hình; Bảng 1.1 (khảo sát nền tảng) và Bảng 1.2 (công nghệ sử dụng) viết bằng markdown.

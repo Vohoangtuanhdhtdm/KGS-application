@@ -265,3 +265,21 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | CHUP_LAI_NGAY | 10/12/2026 | Ngày chụp lại `gd-11` và `gd-19` sau PR #86 | `docs/bao-cao/so-lieu/anh-chup.md` | 2026-12-10 |
 | MAY_CPU | i5-10300H | CPU của máy đo độ trễ (Intel Core i5-10300H 2,50 GHz) | `docs/bao-cao/so-lieu/do-truy-van.md` (Cấu hình máy) | 2026-12-11 |
 | MAY_RAM | 23,8 GB | RAM của máy đo độ trễ | `docs/bao-cao/so-lieu/do-truy-van.md` (Cấu hình máy) | 2026-12-11 |
+| KS_NGAY | 03/12/2026 | Ngày khảo sát các nền tảng bất động sản | `docs/bao-cao/so-lieu/khao-sat-nen-tang.md` | 2026-12-11 |
+| KS_SO_NEN_TANG | 5 nền tảng | Số nền tảng khảo sát (3 trong nước, 2 nước ngoài) | `docs/bao-cao/so-lieu/khao-sat-nen-tang.md` | 2026-12-11 |
+| KS_SO_TIEU_CHI | 8 tiêu chí | Số tiêu chí khảo sát nền tảng | `docs/bao-cao/so-lieu/khao-sat-nen-tang.md` | 2026-12-11 |
+| TL_Q4_THAP | 62 | Giá trung bình của vùng giá trị thấp nhất (triệu đồng/m², khoảng), mô hình định giá đất ở Quận 4 năm 2025 | Võ Quốc Khánh và cộng sự (2026), phần tóm tắt, https://journal.vnuf.edu.vn/vi/article/view/2052 | 2026-12-11 |
+| TL_Q4_CAO | 383,44 triệu đồng/m² | Giá trung bình của vùng giá trị cao nhất, cùng mô hình | Võ Quốc Khánh và cộng sự (2026), phần tóm tắt, https://journal.vnuf.edu.vn/vi/article/view/2052 | 2026-12-11 |
+| PB_ASPNET | ASP.NET Core 8 | Phiên bản nền tảng máy chủ API (`net8.0`) | `kgs-api/kgs-api/kgs-api.csproj`, `kgs-api/kgs-api/Dockerfile` | 2026-12-11 |
+| PB_EFCORE | 8.0 | Phiên bản EF Core (gói 8.0.25; Npgsql và NetTopologySuite 8.0.11) | `kgs-api/kgs-api/kgs-api.csproj` | 2026-12-11 |
+| PB_HANGFIRE | Hangfire 1.8 | Phiên bản Hangfire (1.8.23) | `kgs-api/kgs-api/kgs-api.csproj` | 2026-12-11 |
+| PB_SIGNALR | SignalR 8.0 | Phiên bản SignalR (theo .NET 8; máy khách `@microsoft/signalr` 8.0.29) | `kgs-api/kgs-api/kgs-api.csproj`, `quanly-tai-san/package.json`, `package-lock.json` | 2026-12-11 |
+| PB_REACT | React 19.2 | Phiên bản React (khai báo ^19.2.0, khoá 19.2.8) | `quanly-tai-san/package.json`, `package-lock.json` | 2026-12-11 |
+| PB_TS | TypeScript 5.9 | Phiên bản TypeScript (khai báo ^5.8.3, khoá 5.9.3) | `quanly-tai-san/package.json`, `package-lock.json` | 2026-12-11 |
+| PB_MAPBOX | Mapbox GL JS 3.31 | Phiên bản `mapbox-gl` (3.31.0) | `quanly-tai-san/package.json`, `package-lock.json` | 2026-12-11 |
+| PB_LEAFLET | Leaflet 1.9 | Phiên bản `leaflet` (1.9.4) | `quanly-tai-san/package.json`, `package-lock.json` | 2026-12-11 |
+| PB_PYTHON | Python 3.12 | Phiên bản Python của dịch vụ học máy | `ml-service/Dockerfile` | 2026-12-11 |
+| PB_FASTAPI | FastAPI 0.115 | Phiên bản FastAPI (0.115.6) | `ml-service/requirements.txt` | 2026-12-11 |
+| PB_LGBM | LightGBM 4.5 | Phiên bản LightGBM (4.5.0) | `ml-service/requirements.txt` | 2026-12-11 |
+| PB_SKLEARN | scikit-learn 1.5 | Phiên bản scikit-learn (1.5.2) | `ml-service/requirements.txt` | 2026-12-11 |
+| PB_TERRAFORM | từ 1.10 | Phiên bản Terraform tối thiểu (`required_version >= 1.10`) | `deploy/terraform/app/main.tf`, `deploy/terraform/bootstrap/main.tf` | 2026-12-11 |

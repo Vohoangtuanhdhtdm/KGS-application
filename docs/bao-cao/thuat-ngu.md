@@ -53,6 +53,8 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | ĐK | — | Lớp điều khiển (control) trong sơ đồ BCE, ví dụ "ĐK đăng tin" |
 | — | As-is / To-be | Quy trình hiện tại / quy trình đề xuất |
 | — | Circuit breaker | Ngắt mạch: tạm ngừng gọi dịch vụ đang lỗi |
+| — | Full-text search | Tìm kiếm toàn văn: tìm theo từ trong văn bản có chỉ mục |
+| — | Gradient boosting | Cây tăng cường độ dốc: họ mô hình học máy ghép nhiều cây quyết định nối tiếp |
 | — | Hedonic price index | Chỉ số giá hedonic: chỉ số giá giữ cố định đặc điểm bất động sản |
 | — | Isochrone | Vùng đi lại được trong một khoảng thời gian từ một điểm |
 | — | Rate limiting | Giới hạn tần suất yêu cầu |
