@@ -479,6 +479,8 @@ namespace kgs_api.Migrations
                         .HasDatabaseName("UX_Listings_OneLivePerSlot")
                         .HasFilter("\"Status\" IN (1, 2)");
 
+                    NpgsqlIndexBuilderExtensions.AreNullsDistinct(b.HasIndex("AssetId", "AssetUnitId"), false);
+
                     b.HasIndex("Status", "Type");
 
                     b.ToTable("Listings", null, t =>
