@@ -27,8 +27,8 @@ python docs/bao-cao/tools/kiem_tra.py <tệp.md ...>
 |---|---|---|
 | Mở đầu | | chưa viết |
 | Chương 1 | | chưa viết |
-| Chương 2 | Phân tích yêu cầu hệ thống (`chuong-2.md`) | bản thảo — chờ duyệt |
+| Chương 2 | Phân tích yêu cầu (`chuong-2.md`), rút gọn theo cấu trúc 5 chương | bản thảo vòng 2 — chờ duyệt |
 | Chương 3 | | chưa viết |
 | Chương 4 | | chưa viết |
 | Kết luận | | chưa viết |
-| Phụ lục | `phu-luc.md`: Phụ lục A (đặc tả ca sử dụng còn lại); B–E bổ sung sau | Phụ lục A: bản thảo — chờ duyệt |
+| Phụ lục | `phu-luc.md`: Phụ lục A (bổ sung phân tích yêu cầu: A.1–A.7); B–E bổ sung sau | Phụ lục A: bản thảo vòng 2 — chờ duyệt |

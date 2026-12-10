@@ -1,12 +1,70 @@
 # PHỤ LỤC
 
-## Phụ lục A. Đặc tả các ca sử dụng còn lại
+## Phụ lục A. Bổ sung phân tích yêu cầu
 
-Phụ lục này đặc tả mười sáu ca sử dụng không được trình bày chi tiết trong mục 2.3.8, theo cùng khuôn: mã và tên, tác nhân, mô tả, tiền điều kiện, hậu điều kiện, luồng chính, luồng thay thế hoặc ngoại lệ, quy tắc và yêu cầu liên quan. Mã quy tắc (BR) và mã yêu cầu (FR) tham chiếu các bảng quy tắc nghiệp vụ và yêu cầu chức năng ở mục 2.2.
+Phụ lục này chứa các mô hình và bảng phân tích đã được rút khỏi Chương 2 để thân đồ án tập trung vào các yêu cầu và ca sử dụng chính. Mã yêu cầu (FR), quy tắc (BR) và ca sử dụng (UC) dùng thống nhất với Chương 2.
 
-Ca UC04 được đặc tả ở Bảng A.1.
+### A.1. Sơ đồ ca sử dụng theo phân hệ
 
-**Bảng A.1.** Đặc tả ca sử dụng UC04 Xem toà nhà 3D
+Hình A.1 gồm UC05 Đăng ký, đăng nhập, UC11 Quản lý hồ sơ và UC12 Xem thông báo; đăng ký luôn kèm xác thực thư điện tử, đăng nhập được mở rộng bởi đăng nhập Google, đặt lại mật khẩu, làm mới phiên và đăng xuất mọi thiết bị.
+
+![](hinh/pl-a-1.png)
+
+**Hình A.1.** Sơ đồ ca sử dụng phân hệ Tài khoản
+
+Ở Hình A.2, UC01 được mở rộng bởi lọc theo bản đồ và vùng đi lại, so sánh tin, xem tiện ích lân cận; UC02 «include» bước dịch câu thành bộ lọc và «include» chính UC01, KiGi mở rộng UC02; UC03 gồm ước tính giá và chỉ số giá, UC04 là xem toà nhà 3D.
+
+![](hinh/pl-a-2.png)
+
+**Hình A.2.** Sơ đồ ca sử dụng phân hệ Tìm kiếm và trợ lý AI
+
+Hình A.3 có UC13 Đăng tin bốn bước, trong đó bước khai loại và vị trí «include» lưu nháp, gợi ý giá và AI viết tin là hai phần mở rộng; UC14 gồm sửa, đẩy, đóng kèm lý do, mở lại và xem lịch sử kiểm duyệt.
+
+![](hinh/pl-a-3.png)
+
+**Hình A.3.** Sơ đồ ca sử dụng phân hệ Đăng tin
+
+Ở Hình A.4, UC07 «include» bước tự kiểm tra dấu hiệu nội dung rác, được mở rộng bởi sửa lời nhắn và gia hạn; UC17 «include» xem nhu cầu khớp ở dạng ẩn danh; quản trị viên tham gia qua UC21.
+
+![](hinh/pl-a-4.png)
+
+**Hình A.4.** Sơ đồ ca sử dụng phân hệ Nhu cầu và ghép đôi
+
+Hình A.5 gom các tương tác quanh tin: UC06, UC08, UC10, UC15, UC16 và UC18.
+
+![](hinh/pl-a-5.png)
+
+**Hình A.5.** Sơ đồ ca sử dụng phân hệ Tương tác và toà nhà
+
+Ở Hình A.6, UC20 Kiểm duyệt tin «include» xem chi tiết, lịch sử duyệt và ra quyết định có lý do, xử lý hàng loạt là phần mở rộng; UC22 có bốn kết cục mở rộng; UC23 gom thao tác quản lý người dùng và tin, UC24 là trang tổng quan.
+
+![](hinh/pl-a-6.png)
+
+**Hình A.6.** Sơ đồ ca sử dụng phân hệ Quản trị
+
+### A.2. Đặc tả các ca sử dụng còn lại
+
+Mục này đặc tả mười tám ca không được trình bày trong mục 2.3.2, theo cùng khuôn: tác nhân, mô tả, tiền điều kiện, hậu điều kiện, luồng chính, luồng thay thế hoặc ngoại lệ, quy tắc và yêu cầu liên quan.
+
+Ca UC03 được đặc tả ở Bảng A.1.
+
+**Bảng A.1.** Đặc tả ca sử dụng UC03 Định giá
+
+| Mục | Nội dung |
+|---|---|
+| Mã, tên | UC03 Định giá tham khảo, xem chỉ số giá |
+| Tác nhân | Khách (và mọi thành viên); dịch vụ định giá |
+| Mô tả | Nhập thông số bất động sản bán, nhận giá ước tính kèm khoảng giá, độ tin cậy, mặt bằng giá khu vực |
+| Tiền điều kiện | Chưa vượt giới hạn tần suất định giá |
+| Hậu điều kiện | Kết quả hiển thị; không lưu dữ liệu |
+| Luồng chính | (1) Chọn tỉnh, quận, phường, loại hình, nhập diện tích, số phòng, đặc điểm khác. (2) Hệ thống kiểm dữ liệu vào. (3) Gửi yêu cầu tới dịch vụ định giá. (4) Nhận giá ước tính, khoảng thấp – cao, độ tin cậy, giá trên mét vuông, mặt bằng khu vực, cỡ mẫu. (5) Hiển thị kết quả kèm lưu ý giá tham khảo dựa trên giá rao bán |
+| Luồng thay thế, ngoại lệ | (2a) Dữ liệu không hợp lệ: từ chối kèm thông báo. (3a) Dịch vụ không phản hồi: chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA --> rồi trả "chưa có giá tham khảo"; nếu đang ngắt mạch sau lỗi kết nối thì trả ngay, không gọi dịch vụ; chức năng khác không bị ảnh hưởng. (1a) Xem chỉ số giá: chọn khu vực, hiển thị chuỗi chỉ số theo thời gian |
+| Quy tắc liên quan | Ràng buộc phạm vi ở mục 2.2.1 |
+| Yêu cầu liên quan | FR-24, FR-26 |
+
+Ca UC04 được đặc tả ở Bảng A.2.
+
+**Bảng A.2.** Đặc tả ca sử dụng UC04 Xem toà nhà 3D
 
 | Mục | Nội dung |
 |---|---|
@@ -20,9 +78,9 @@ Ca UC04 được đặc tả ở Bảng A.1.
 | Quy tắc liên quan | BR-20 |
 | Yêu cầu liên quan | FR-11 |
 
-Ca UC05 được đặc tả ở Bảng A.2.
+Ca UC05 được đặc tả ở Bảng A.3.
 
-**Bảng A.2.** Đặc tả ca sử dụng UC05 Đăng ký, đăng nhập
+**Bảng A.3.** Đặc tả ca sử dụng UC05 Đăng ký, đăng nhập
 
 | Mục | Nội dung |
 |---|---|
@@ -36,9 +94,9 @@ Ca UC05 được đặc tả ở Bảng A.2.
 | Quy tắc liên quan | — |
 | Yêu cầu liên quan | FR-28 |
 
-Ca UC06 được đặc tả ở Bảng A.3.
+Ca UC06 được đặc tả ở Bảng A.4.
 
-**Bảng A.3.** Đặc tả ca sử dụng UC06 Lưu tin, lưu bộ lọc
+**Bảng A.4.** Đặc tả ca sử dụng UC06 Lưu tin, lưu bộ lọc
 
 | Mục | Nội dung |
 |---|---|
@@ -52,9 +110,9 @@ Ca UC06 được đặc tả ở Bảng A.3.
 | Quy tắc liên quan | BR-14, BR-20 |
 | Yêu cầu liên quan | FR-16 |
 
-Ca UC08 được đặc tả ở Bảng A.4.
+Ca UC08 được đặc tả ở Bảng A.5.
 
-**Bảng A.4.** Đặc tả ca sử dụng UC08 Gửi yêu cầu xem nhà
+**Bảng A.5.** Đặc tả ca sử dụng UC08 Gửi yêu cầu xem nhà
 
 | Mục | Nội dung |
 |---|---|
@@ -68,9 +126,9 @@ Ca UC08 được đặc tả ở Bảng A.4.
 | Quy tắc liên quan | BR-25 |
 | Yêu cầu liên quan | FR-17 |
 
-Ca UC10 được đặc tả ở Bảng A.5.
+Ca UC10 được đặc tả ở Bảng A.6.
 
-**Bảng A.5.** Đặc tả ca sử dụng UC10 Báo vi phạm
+**Bảng A.6.** Đặc tả ca sử dụng UC10 Báo vi phạm
 
 | Mục | Nội dung |
 |---|---|
@@ -84,9 +142,9 @@ Ca UC10 được đặc tả ở Bảng A.5.
 | Quy tắc liên quan | BR-11 |
 | Yêu cầu liên quan | FR-22 |
 
-Ca UC11 được đặc tả ở Bảng A.6.
+Ca UC11 được đặc tả ở Bảng A.7.
 
-**Bảng A.6.** Đặc tả ca sử dụng UC11 Quản lý hồ sơ cá nhân
+**Bảng A.7.** Đặc tả ca sử dụng UC11 Quản lý hồ sơ cá nhân
 
 | Mục | Nội dung |
 |---|---|
@@ -100,9 +158,9 @@ Ca UC11 được đặc tả ở Bảng A.6.
 | Quy tắc liên quan | — |
 | Yêu cầu liên quan | FR-29 |
 
-Ca UC12 được đặc tả ở Bảng A.7.
+Ca UC12 được đặc tả ở Bảng A.8.
 
-**Bảng A.7.** Đặc tả ca sử dụng UC12 Xem thông báo
+**Bảng A.8.** Đặc tả ca sử dụng UC12 Xem thông báo
 
 | Mục | Nội dung |
 |---|---|
@@ -116,9 +174,25 @@ Ca UC12 được đặc tả ở Bảng A.7.
 | Quy tắc liên quan | — |
 | Yêu cầu liên quan | FR-23 |
 
-Ca UC14 được đặc tả ở Bảng A.8.
+Ca UC13 được đặc tả ở Bảng A.9.
 
-**Bảng A.8.** Đặc tả ca sử dụng UC14 Quản lý vòng đời tin
+**Bảng A.9.** Đặc tả ca sử dụng UC13 Đăng tin
+
+| Mục | Nội dung |
+|---|---|
+| Mã, tên | UC13 Đăng tin |
+| Tác nhân | Người đăng tin; dịch vụ định giá, mô hình ngôn ngữ lớn |
+| Mô tả | Khai báo tin theo bốn bước và gửi vào hàng đợi kiểm duyệt |
+| Tiền điều kiện | Đăng nhập với vai người đăng tin; chưa vượt giới hạn tạo tin; khi gửi lại, tin đang ở Bản nháp, Cần chỉnh sửa hoặc Bị từ chối |
+| Hậu điều kiện | Tin ở trạng thái Chờ duyệt; sự kiện "Đã gửi" được ghi vào lịch sử; hàng đợi quản trị được cập nhật |
+| Luồng chính | (1) Chọn loại giao dịch, loại hình, địa chỉ, ghim vị trí, khai chính chủ hay môi giới; hệ thống tạo bản nháp. (2) Khai thông số, giá. (3) Tải ảnh, nhập tiêu đề, mô tả. (4) Khai chi phí, cọc, nội quy, xem trước. (5) Gửi duyệt. (6) Hệ thống kiểm trạng thái, số ảnh, độ dài mô tả, quy tắc một tin đang sống. (7) Tin chuyển Chờ duyệt; ghi lịch sử, báo quản trị viên |
+| Luồng thay thế, ngoại lệ | (1a) Đăng cho một căn đã có tin chưa đóng, kể cả bản nháp: từ chối tạo, đề nghị mở tin đó ở Tin của tôi để sửa. (2a) Tin bán: lấy gợi ý giá; dịch vụ không phản hồi thì ẩn ô gợi ý. (3a) Chọn AI viết: sinh tiêu đề, mô tả từ thông số để chỉnh. (3b) Vượt số ảnh tối đa: từ chối ảnh. (6a) Thiếu ảnh hoặc mô tả ngắn: báo lỗi, tin giữ nguyên trạng thái (Bản nháp, Cần chỉnh sửa hoặc Bị từ chối). (6b) Bất động sản đã có tin đang sống: báo lỗi, đề nghị sửa tin cũ |
+| Quy tắc liên quan | BR-01, BR-02, BR-08 |
+| Yêu cầu liên quan | FR-12, FR-13, FR-25 |
+
+Ca UC14 được đặc tả ở Bảng A.10.
+
+**Bảng A.10.** Đặc tả ca sử dụng UC14 Quản lý vòng đời tin
 
 | Mục | Nội dung |
 |---|---|
@@ -132,9 +206,9 @@ Ca UC14 được đặc tả ở Bảng A.8.
 | Quy tắc liên quan | BR-03, BR-04, BR-05, BR-07 |
 | Yêu cầu liên quan | FR-14 |
 
-Ca UC15 được đặc tả ở Bảng A.9.
+Ca UC15 được đặc tả ở Bảng A.11.
 
-**Bảng A.9.** Đặc tả ca sử dụng UC15 Quản lý toà nhà, dựng 3D
+**Bảng A.11.** Đặc tả ca sử dụng UC15 Quản lý toà nhà, dựng 3D
 
 | Mục | Nội dung |
 |---|---|
@@ -148,9 +222,9 @@ Ca UC15 được đặc tả ở Bảng A.9.
 | Quy tắc liên quan | BR-01 |
 | Yêu cầu liên quan | FR-15 |
 
-Ca UC16 được đặc tả ở Bảng A.10.
+Ca UC16 được đặc tả ở Bảng A.12.
 
-**Bảng A.10.** Đặc tả ca sử dụng UC16 Xử lý yêu cầu xem nhà
+**Bảng A.12.** Đặc tả ca sử dụng UC16 Xử lý yêu cầu xem nhà
 
 | Mục | Nội dung |
 |---|---|
@@ -164,9 +238,9 @@ Ca UC16 được đặc tả ở Bảng A.10.
 | Quy tắc liên quan | BR-25 |
 | Yêu cầu liên quan | FR-17 |
 
-Ca UC18 được đặc tả ở Bảng A.11.
+Ca UC18 được đặc tả ở Bảng A.13.
 
-**Bảng A.11.** Đặc tả ca sử dụng UC18 Xem hiệu quả tin
+**Bảng A.13.** Đặc tả ca sử dụng UC18 Xem hiệu quả tin
 
 | Mục | Nội dung |
 |---|---|
@@ -180,9 +254,9 @@ Ca UC18 được đặc tả ở Bảng A.11.
 | Quy tắc liên quan | — |
 | Yêu cầu liên quan | FR-27 |
 
-Ca UC19 được đặc tả ở Bảng A.12.
+Ca UC19 được đặc tả ở Bảng A.14.
 
-**Bảng A.12.** Đặc tả ca sử dụng UC19 Tác vụ định kỳ
+**Bảng A.14.** Đặc tả ca sử dụng UC19 Tác vụ định kỳ
 
 | Mục | Nội dung |
 |---|---|
@@ -196,9 +270,9 @@ Ca UC19 được đặc tả ở Bảng A.12.
 | Quy tắc liên quan | BR-06, BR-16, BR-20 |
 | Yêu cầu liên quan | FR-16, FR-35 |
 
-Ca UC21 được đặc tả ở Bảng A.13.
+Ca UC21 được đặc tả ở Bảng A.15.
 
-**Bảng A.13.** Đặc tả ca sử dụng UC21 Duyệt nhu cầu
+**Bảng A.15.** Đặc tả ca sử dụng UC21 Duyệt nhu cầu
 
 | Mục | Nội dung |
 |---|---|
@@ -212,9 +286,9 @@ Ca UC21 được đặc tả ở Bảng A.13.
 | Quy tắc liên quan | BR-16, BR-17, BR-18 |
 | Yêu cầu liên quan | FR-19, FR-31 |
 
-Ca UC22 được đặc tả ở Bảng A.14.
+Ca UC22 được đặc tả ở Bảng A.16.
 
-**Bảng A.14.** Đặc tả ca sử dụng UC22 Xử lý báo vi phạm
+**Bảng A.16.** Đặc tả ca sử dụng UC22 Xử lý báo vi phạm
 
 | Mục | Nội dung |
 |---|---|
@@ -228,9 +302,9 @@ Ca UC22 được đặc tả ở Bảng A.14.
 | Quy tắc liên quan | BR-10 |
 | Yêu cầu liên quan | FR-32 |
 
-Ca UC23 được đặc tả ở Bảng A.15.
+Ca UC23 được đặc tả ở Bảng A.17.
 
-**Bảng A.15.** Đặc tả ca sử dụng UC23 Quản lý người dùng, tin
+**Bảng A.17.** Đặc tả ca sử dụng UC23 Quản lý người dùng, tin
 
 | Mục | Nội dung |
 |---|---|
@@ -244,9 +318,9 @@ Ca UC23 được đặc tả ở Bảng A.15.
 | Quy tắc liên quan | BR-12, BR-13 |
 | Yêu cầu liên quan | FR-33 |
 
-Ca UC24 được đặc tả ở Bảng A.16.
+Ca UC24 được đặc tả ở Bảng A.18.
 
-**Bảng A.16.** Đặc tả ca sử dụng UC24 Xem tổng quan
+**Bảng A.18.** Đặc tả ca sử dụng UC24 Xem tổng quan
 
 | Mục | Nội dung |
 |---|---|
@@ -259,6 +333,125 @@ Ca UC24 được đặc tả ở Bảng A.16.
 | Luồng thay thế, ngoại lệ | (2a) Chưa có lời mời nào: các tỉ lệ hiển thị bằng không |
 | Quy tắc liên quan | BR-05 |
 | Yêu cầu liên quan | FR-34 |
+
+### A.3. Danh sách quy tắc nghiệp vụ đầy đủ và truy vết tới mã nguồn
+
+Bảng A.19 liệt kê đủ 26 quy tắc nghiệp vụ, trong đó các quy tắc chính được trích ở mục 2.2.4, kèm nơi hiện thực trong mã nguồn phía máy chủ để kiểm tra ở Chương 5. Tên lớp giữ nguyên như trong mã nguồn. Sau bảng là các ngưỡng giới hạn tần suất mà NFR-03 tham chiếu.
+
+**Bảng A.19.** Quy tắc nghiệp vụ và nơi hiện thực
+
+| Mã | Quy tắc | Nơi hiện thực |
+|---|---|---|
+| BR-01 | Mỗi bất động sản chỉ có một tin đang sống (Chờ duyệt, Đã duyệt), kiểm lúc gửi duyệt; bản nháp cho cả bất động sản không bị ràng buộc. Mỗi căn chỉ có một tin chưa đóng, kể cả bản nháp: tin thứ hai cho cùng căn bị chặn ngay khi tạo | `ListingService.SubmitAsync` (cả bất động sản); `ListingService` khi tạo tin cho căn; chỉ mục `UX_Listings_OneLivePerSlot` (`ListingConfiguration`) |
+| BR-02 | Chỉ gửi duyệt tin Bản nháp, Cần chỉnh sửa hoặc Bị từ chối; cần ít nhất một ảnh và mô tả tối thiểu 30 ký tự <!-- nguon: BR_MO_TA_MIN --> | `ListingService.SubmitAsync` |
+| BR-03 | Sửa nội dung tin đã duyệt đưa tin về Chờ duyệt | `ListingService` (cập nhật tin) |
+| BR-04 | Mở lại tin đã đóng đưa về Bản nháp, xoá lý do đóng cũ; chỉ bản nháp được xoá hẳn | `ListingService.ReopenAsync`, `DeleteDraftAsync`; `ListingClosing` |
+| BR-05 | Đóng tin luôn ghi lý do; người đăng chỉ chọn: có khách qua BigFortune, có khách qua kênh khác, thôi đăng; hết hạn và đóng theo báo vi phạm do hệ thống ghi | `ListingClosing.OwnerReasons` |
+| BR-06 | Tin đã duyệt tự đóng sau 60 ngày <!-- nguon: BR_HAN_TIN --> hiển thị | `ListingExpiryJob` |
+| BR-07 | Chỉ tin đang hiển thị được đẩy, tối đa 24 giờ <!-- nguon: BR_DAY_TIN --> một lần | `ListingService.BumpAsync` |
+| BR-08 | Một tin có tối đa 20 ảnh <!-- nguon: BR_ANH_TOI_DA --> | `ListingService.MaxImagesPerListing` |
+| BR-09 | Chỉ duyệt, từ chối tin đang Chờ duyệt; yêu cầu sửa với lý do "Khác" bắt buộc ghi chú | `AdminListingsController` |
+| BR-10 | Báo vi phạm được xác nhận đổi trạng thái tin: lừa đảo, rác, không phù hợp thì gỡ; đã cho thuê, đã bán thì đóng; sai thông tin, khác thì yêu cầu sửa; quản trị viên chọn lại được | `ReportOutcomes` |
+| BR-11 | Không báo vi phạm tin của mình; báo lại khi báo cáo cũ còn chờ thì bỏ qua | `ListingReportService` |
+| BR-12 | Chỉ khôi phục tin do quản trị viên gỡ hoặc đóng theo báo vi phạm. Tin bị gỡ khi đang chờ duyệt, do quản trị viên gỡ hoặc do khoá tài khoản, được khôi phục về Chờ duyệt; tin bị gỡ khi đang Đã duyệt và tin đóng theo báo vi phạm được khôi phục về Đã duyệt | `AdminRules.CanRestore`, `AdminRules.StatusAfterRestore`; `AdminManagementService` (gỡ tin, khoá, khôi phục) |
+| BR-13 | Không tự khoá mình, không khoá quản trị viên; luôn còn ít nhất một quản trị viên; quản trị viên không có tin chưa đóng | `AdminRules.CannotLock`, `CannotChangeAdmin` |
+| BR-14 | Mỗi người lưu tối đa 20 bộ lọc <!-- nguon: BR_BO_LOC_TOI_DA -->, kể cả bộ lọc đang là nhu cầu | `SavedSearchService.MaxPerUser` |
+| BR-15 | Nhu cầu chỉ được mở khi có khu vực (tỉnh, thành hoặc vòng bán kính) | `DemandExpiry.HasArea` |
+| BR-16 | Nhu cầu mở 30 ngày, nhắc một lần khi còn 3 ngày <!-- nguon: BR_HAN_NHU_CAU, BR_NHAC_NHU_CAU -->; hết hạn chỉ tắt chế độ mở; gia hạn tính từ lúc bấm | `DemandExpiry` |
+| BR-17 | Nhu cầu chờ duyệt khi lời nhắn có liên kết, số điện thoại, thư điện tử, kênh liên lạc riêng, nội dung rao vặt, tài khoản chưa xác thực thư, hoặc mở quá 3 nhu cầu trong 24 giờ <!-- nguon: BR_DANG_DAY, BR_CUA_SO_DANG_DAY -->; không dấu hiệu thì duyệt ngay | `DemandScreening.Screen`, `Decide` |
+| BR-18 | Nhu cầu từng bị từ chối khi gửi lại luôn chờ duyệt; sửa lời nhắn đổi nội dung thì sàng lọc lại | `DemandScreening.Decide`, `NeedsRescreen` |
+| BR-19 | Chỉ nhu cầu đã duyệt, còn hạn mới hiện cho người đăng tin | `DemandExpiry.OpenAt` |
+| BR-20 | Tin khớp bộ lọc hoặc nhu cầu khi và chỉ khi thoả đúng điều kiện tìm kiếm công khai; chỉ xét tin đã duyệt | `ListingSearchFilter` |
+| BR-21 | Gần khớp theo giá chỉ nới trần giá và trần tổng chi phí thêm 10% <!-- nguon: BR_GAN_KHOP -->, điều kiện khác phải khớp đủ | `NearMatch` |
+| BR-22 | Lời mời hết hạn sau 14 ngày <!-- nguon: BR_HAN_LOI_MOI --> (suy ra khi đọc); mỗi người đăng gửi tối đa 30 lời mời <!-- nguon: BR_LOI_MOI_NGAY --> trong 24 giờ gần nhất; không mời lại cùng nhu cầu cho cùng tin, không mời nhu cầu của mình | `MatchmakingService` |
+| BR-23 | Giá ưu đãi phải dương và thấp hơn giá đang đăng; khi nhận lời chỉ ghi vào yêu cầu xem nhà nếu vẫn thấp hơn giá hiện tại | `InvitationOffer` |
+| BR-24 | Lời mời chỉ trả lời một lần; danh tính người tìm chỉ mở khi họ nhận lời | `MatchmakingService` |
+| BR-25 | Mỗi người một yêu cầu xem nhà đang mở cho mỗi tin; không tự gửi cho tin của mình | `MarketplaceEngagementService` |
+| BR-26 | Trợ lý AI chỉ sinh bộ lọc; điều kiện cứng loại tin, mong muốn mềm chỉ dùng xếp hạng | `SoftPreferences` |
+
+Ngưỡng giới hạn tần suất của NFR-03 áp theo người dùng khi đã đăng nhập, theo địa chỉ IP khi chưa: tạo tin 10 lần/10 phút <!-- nguon: RL_DANG_TIN -->; gửi yêu cầu xem nhà và báo vi phạm 20 lần/10 phút <!-- nguon: RL_LIEN_HE -->; đăng ký, đăng nhập, quên mật khẩu 10 lần/5 phút <!-- nguon: RL_XAC_THUC -->; định giá 15 lần/10 phút <!-- nguon: RL_DINH_GIA -->; trợ lý AI mặc định 20 câu/10 phút <!-- nguon: RL_TRO_LY -->; tạo phiên giọng nói mặc định 5 phiên/10 phút <!-- nguon: RL_GIONG_NOI -->.
+
+### A.4. Bảng truy vết yêu cầu chức năng sang ca sử dụng
+
+Bảng A.20 ánh xạ mỗi yêu cầu chức năng sang ca sử dụng hiện thực nó; mọi yêu cầu có ít nhất một ca. Bảng là cột đầu của ma trận truy vết dùng ở Chương 5.
+
+**Bảng A.20.** Truy vết yêu cầu chức năng sang ca sử dụng
+
+| Yêu cầu | Ca sử dụng | Yêu cầu | Ca sử dụng |
+|---|---|---|---|
+| FR-01 đến FR-05 | UC01 | FR-21 | UC09 |
+| FR-06, FR-07 | UC02 | FR-22 | UC10 |
+| FR-08 | UC02 (luồng KiGi) | FR-23 | UC12; phát sinh trong UC09, UC17, UC20 |
+| FR-09, FR-10 | UC01 | FR-24 | UC03 |
+| FR-11 | UC04 | FR-25 | UC13 |
+| FR-12, FR-13 | UC13 | FR-26 | UC03 |
+| FR-14 | UC14 | FR-27 | UC18 |
+| FR-15 | UC15 | FR-28 | UC05 |
+| FR-16 | UC06, UC19 | FR-29 | UC11 |
+| FR-17 | UC08, UC16 | FR-30 | UC20 |
+| FR-18 | UC07 | FR-31 | UC21 |
+| FR-19 | UC07, UC21 | FR-32 | UC22 |
+| FR-20 | UC17 | FR-33 | UC23 |
+| | | FR-34 | UC24 |
+| | | FR-35 | UC19 |
+
+### A.5. Mô hình phân tích Boundary – Control – Entity
+
+Mô hình Boundary – Control – Entity chia trách nhiệm của một nhóm ca sử dụng cho lớp biên (giao tiếp với tác nhân, hệ thống ngoài), lớp điều khiển (viết tắt ĐK, điều phối ca và chứa quy tắc) và lớp thực thể (dữ liệu sống lâu) (Larman, 2005). Tác nhân chỉ nói với lớp biên, lớp biên chỉ gọi lớp điều khiển, chỉ lớp điều khiển chạm tới lớp thực thể.
+
+Hình A.7 áp dụng cho nhóm đăng tin và kiểm duyệt (UC13, UC14, UC20): ĐK thông báo được dùng chung bởi đăng tin và kiểm duyệt, hệ thống ngoài chỉ được chạm tới qua lớp biên riêng.
+
+![](hinh/pl-a-7.png)
+
+**Hình A.7.** Lớp phân tích nhóm Đăng tin và kiểm duyệt
+
+Hình A.8 áp dụng cho nhóm nhu cầu và ghép đôi (UC07, UC09, UC17, UC21): ĐK sàng lọc nội dung rác là lớp điều khiển riêng, nên cùng quy tắc BR-17, BR-18 được dùng khi đăng mới, sửa lời nhắn và gia hạn.
+
+![](hinh/pl-a-8.png)
+
+**Hình A.8.** Lớp phân tích nhóm Nhu cầu và ghép đôi
+
+### A.6. Sơ đồ hoạt động
+
+Các sơ đồ hoạt động chi tiết hoá những luồng nhiều bước của quy trình đề xuất ở mục 2.1.
+
+Hình A.9 là luồng đăng tin với ba làn Người đăng tin, Hệ thống, Quản trị viên; với tin cho cả bất động sản, BR-01 được kiểm lúc gửi duyệt, còn tin thứ hai cho cùng một căn bị chặn ngay khi tạo.
+
+![](hinh/pl-a-9.png)
+
+**Hình A.9.** Sơ đồ hoạt động đăng tin
+
+Hình A.10 là luồng đăng nhu cầu và sàng lọc: điểm rẽ nhánh "có dấu hiệu hoặc từng bị từ chối" quyết định nhu cầu được duyệt ngay hay chờ quản trị viên, nhu cầu bị từ chối khi gửi lại luôn quay về chờ duyệt (BR-18).
+
+![](hinh/pl-a-10.png)
+
+**Hình A.10.** Sơ đồ hoạt động đăng nhu cầu và sàng lọc
+
+Hình A.11 là luồng xử lý báo vi phạm: hệ thống chặn tự báo và báo trùng (BR-11), quản trị viên kết luận theo bốn nhánh của BR-10.
+
+![](hinh/pl-a-11.png)
+
+**Hình A.11.** Sơ đồ hoạt động xử lý báo vi phạm
+
+Hình A.12 là luồng của Hệ thống hẹn giờ: đóng tin quá hạn, xử lý hạn nhu cầu, gửi thư tin mới bằng đúng điều kiện tìm kiếm công khai (BR-20), dọn ảnh và phiên hết hạn.
+
+![](hinh/pl-a-12.png)
+
+**Hình A.12.** Sơ đồ hoạt động tác vụ định kỳ
+
+### A.7. Sơ đồ trạng thái khác và lớp lĩnh vực bổ sung
+
+Hình A.13 gồm bốn máy trạng thái: yêu cầu xem nhà (chủ tin đặt trạng thái tự do, người hỏi được báo khi sang Đã liên hệ, Đã xem hoặc Đã đóng), lời mời (Hết hạn là trạng thái suy ra khi đọc, không lưu), báo vi phạm và duyệt nhu cầu.
+
+![](hinh/pl-a-13.png)
+
+**Hình A.13.** Sơ đồ trạng thái yêu cầu xem nhà, lời mời, báo vi phạm và duyệt nhu cầu
+
+Hình A.14 là phần lớp lĩnh vực về người dùng, tài sản và tin đăng: tài sản (Asset) tách khỏi tin đăng (Listing), một tin rao cả tài sản hoặc một căn (AssetUnit); Address và ListingTerms là đối tượng giá trị (value object), trong đó phí dịch vụ, gửi xe và internet cộng thành chi phí cố định hàng tháng.
+
+![](hinh/pl-a-14.png)
+
+**Hình A.14.** Sơ đồ lớp lĩnh vực: người dùng, tài sản và tin đăng
 
 ## Phụ lục B. Sơ đồ tuần tự và sơ đồ lớp thiết kế bổ sung
 
@@ -275,38 +468,3 @@ Ca UC24 được đặc tả ở Bảng A.16.
 ## Phụ lục E. Hướng dẫn cài đặt và triển khai
 
 (bổ sung ở chương tương ứng)
-
-## Phụ lục F. Truy vết quy tắc nghiệp vụ tới mã nguồn
-
-Bảng F.1 ghi nơi hiện thực mỗi quy tắc nghiệp vụ đã xác định ở mục 2.2.5 trong mã nguồn phía máy chủ, dùng khi kiểm tra quy tắc ở Chương 6. Tên lớp giữ nguyên như trong mã nguồn.
-
-**Bảng F.1.** Truy vết quy tắc nghiệp vụ tới mã nguồn
-
-| Quy tắc | Nơi hiện thực |
-|---|---|
-| BR-01 | `ListingService.SubmitAsync` (cả bất động sản); `ListingService` khi tạo tin cho căn; chỉ mục `UX_Listings_OneLivePerSlot` (`ListingConfiguration`) |
-| BR-02 | `ListingService.SubmitAsync` |
-| BR-03 | `ListingService` (cập nhật tin) |
-| BR-04 | `ListingService.ReopenAsync`, `DeleteDraftAsync`; `ListingClosing` |
-| BR-05 | `ListingClosing.OwnerReasons` |
-| BR-06 | `ListingExpiryJob` |
-| BR-07 | `ListingService.BumpAsync` |
-| BR-08 | `ListingService.MaxImagesPerListing` |
-| BR-09 | `AdminListingsController` |
-| BR-10 | `ReportOutcomes` |
-| BR-11 | `ListingReportService` |
-| BR-12 | `AdminRules.CanRestore`, `AdminRules.StatusAfterRestore`; `AdminManagementService` (gỡ tin, khoá, khôi phục) |
-| BR-13 | `AdminRules.CannotLock`, `CannotChangeAdmin` |
-| BR-14 | `SavedSearchService.MaxPerUser` |
-| BR-15 | `DemandExpiry.HasArea` |
-| BR-16 | `DemandExpiry` |
-| BR-17 | `DemandScreening.Screen`, `Decide` |
-| BR-18 | `DemandScreening.Decide`, `NeedsRescreen` |
-| BR-19 | `DemandExpiry.OpenAt` |
-| BR-20 | `ListingSearchFilter` |
-| BR-21 | `NearMatch` |
-| BR-22 | `MatchmakingService` |
-| BR-23 | `InvitationOffer` |
-| BR-24 | `MatchmakingService` |
-| BR-25 | `MarketplaceEngagementService` |
-| BR-26 | `SoftPreferences` |
