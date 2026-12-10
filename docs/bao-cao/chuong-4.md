@@ -4,7 +4,7 @@ Chương này trình bày hiện thực và kết quả đo của từng giải 
 
 ## 4.1. TÌM KIẾM HỢP NHẤT VÀ TRUY VẤN KHÔNG GIAN
 
-**Vấn đề.** Tìm kiếm (FR-01 đến FR-05), ghép đôi (FR-20), báo tin mới (FR-16) và trợ lý AI (FR-06) phải hiểu "khớp" giống hệt nhau (BR-20), nếu không người dùng có thể nhận thư báo tin mới mà trang tìm kiếm không hiện tin đó.
+**Vấn đề.** Tìm kiếm (FR-01 đến FR-05), ghép đôi (FR-20), báo tin mới (FR-16) và trợ lý AI (FR-06) phải dùng chung một định nghĩa "khớp" (BR-20), nếu không người dùng có thể nhận thư báo tin mới mà trang tìm kiếm không hiện tin đó.
 
 **Giải pháp.** Mọi điều kiện lọc nằm trong lớp tĩnh thuần `ListingSearchFilter` ở tầng miền: nhận `PublicListingSearchQuery`, trả `IQueryable<Listing>` chưa thực thi, để EF Core và NetTopologySuite dịch thành một câu SQL gồm cả điều kiện thuộc tính lẫn không gian. Hình 4.1 cho thấy năm nơi dùng chung bộ lọc; trợ lý AI chỉ sinh bộ lọc rồi gọi đúng điểm cuối tìm kiếm.
 
@@ -12,7 +12,7 @@ Chương này trình bày hiện thực và kết quả đo của từng giải 
 
 **Hình 4.1.** Một bộ lọc dùng chung cho năm nơi trong BigFortune
 
-Trong Đoạn mã 4.1, trần chi phí so trên tổng giá thuê và các phí cố định (FR-04); bán kính dịch thành `ST_DWithin`, vùng đi lại thành `ST_Intersects`, phép PostGIS hỗ trợ cho kiểu `geography` (PostGIS Project Steering Committee & OSGeo, n.d.).
+Trong Đoạn mã 4.1, trần chi phí so trên tổng giá thuê và các phí cố định (FR-04); bán kính dịch thành `ST_DWithin`, vùng đi lại thành `ST_Intersects`, phép PostGIS hỗ trợ cho kiểu `geography` (PostGIS Development Group, n.d.).
 
 ```csharp
 var q = source.Where(l => l.Status == ListingStatus.Approved);
@@ -48,7 +48,7 @@ Vùng đi lại (isochrone) là tập điểm đến được trong một thời
 
 Ở Trung tâm Quận 1, 14,0% số tin trong vòng tròn không tới được trong thời gian đã chọn, 7,3% số tin tới được lại nằm ngoài vòng tròn; ở Bình Thạnh là 4,8% và 12,5%. <!-- nguon: ISO_Q1_TL_VT, ISO_Q1_TL_ISO, ISO_BT_TL_VT, ISO_BT_TL_ISO --> Ở Thủ Đức hai tập trùng nhau do dữ liệu mô phỏng chỉ rải quanh tâm quận. Trên 23.926 tin, truy vấn bán kính 2 km đạt p50 48,2 ms, p95 68,9 ms, có dùng chỉ mục GiST; <!-- nguon: EVAL_SO_TIN, DO_BANKINH_P50, DO_BANKINH_P95 --> vùng đi lại kèm vòng tròn bao đạt p95 348,9 ms, lớp giá/m² đạt p95 77,8 ms, đều dưới một giây (NFR-01). <!-- nguon: DO_VUNGVONG_P95, DO_LUOIGIA_P95 -->
 
-**Hạn chế.** Truy vấn chỉ có `within` không dùng chỉ mục GiST mà quét tuần tự rồi lọc `st_intersects`, p50 367,6 ms, chậm hơn truy vấn bán kính khoảng 7,6 lần; <!-- nguon: DO_VUNG_P50, DO_VUNG_GAP --> dữ liệu mô phỏng không phản ánh phân bố thị trường, và số đo là độ trễ một người dùng, không phải thông lượng dưới tải.
+**Hạn chế.** Truy vấn chỉ có `within` không dùng chỉ mục GiST mà quét tuần tự rồi lọc `st_intersects`, p50 367,6 ms, chậm hơn truy vấn bán kính khoảng 7,6 lần; <!-- nguon: DO_VUNG_P50, DO_VUNG_GAP --> trường hợp này chỉ xảy ra khi gọi thẳng API vì giao diện web luôn gửi kèm vòng tròn bao. Khi lưu bộ lọc hoặc nhu cầu, `SavedSearchService` bỏ vùng đi lại, vì điều khoản Mapbox không cho lưu vùng này để dùng lại, và chỉ giữ vòng tròn bao; thư báo tin mới và ghép đôi vì vậy có thể gồm cả tin ngoài vùng đi lại. Dữ liệu mô phỏng không phản ánh phân bố thị trường, và số đo là độ trễ một người dùng, không phải thông lượng dưới tải.
 
 ## 4.2. TÌM KIẾM BẰNG NGÔN NGỮ TỰ NHIÊN VÀ TRỢ LÝ GIỌNG NÓI KIGI
 
@@ -74,7 +74,7 @@ KiGi dùng Gemini Live API (Google, n.d.), cũng là dịch vụ bên thứ ba: 
 
 Với mô hình chính, khớp hoàn toàn tăng từ 79% lên 91%, nhận ra mong muốn mềm từ 60% lên 100%, độ trễ p50 không đổi; <!-- nguon: EVAL_120B_TRUOC_KHOP, EVAL_120B_SAU_KHOP, EVAL_120B_MONG_MUON_TRUOC, EVAL_120B_MONG_MUON_SAU --> cải thiện đến từ mã kiểm tra phía máy chủ chứ không từ đổi mô hình.
 
-**Hạn chế.** Bộ câu nhỏ, do người viết gán nhãn, mô hình dự phòng cuối chưa chạy lại sau khi sửa; KiGi mới được kiểm thử bước cấp phiên, chưa đánh giá chất lượng nhận dạng giọng nói.
+**Hạn chế.** Cùng 43 câu này vừa dùng để tìm lỗi vừa dùng để đo mức cải thiện, nên tỷ lệ 91% có thể lạc quan hơn khi gặp câu mới. <!-- nguon: EVAL_TRO_LY_SO_CAU, EVAL_120B_SAU_KHOP --> Bộ câu nhỏ, do người viết gán nhãn, mô hình dự phòng cuối chưa chạy lại sau khi sửa; KiGi mới được kiểm thử bước cấp phiên, chưa đánh giá chất lượng nhận dạng giọng nói.
 
 ## 4.3. GHÉP ĐÔI CUNG – CẦU HAI CHIỀU VÀ SÀNG LỌC NHU CẦU
 
@@ -90,7 +90,7 @@ Sàng lọc (FR-19, BR-17) dùng luật trong lớp thuần `DemandScreening`: b
 
 ## 4.4. MÔ HÌNH ĐỊNH GIÁ TỰ ĐỘNG
 
-Mô hình định giá tự động AVM (Automated Valuation Model) phục vụ FR-24 đến FR-26 và một phần mục tiêu 3b, chỉ cho bất động sản bán; giá trong dữ liệu là **giá rao bán**, không phải giá giao dịch, nên kết quả là mốc tham khảo về mặt bằng giá rao. Hình 4.2 tóm tắt quy trình.
+Mô hình định giá tự động AVM (Automated Valuation Model) phục vụ FR-24 đến FR-26, đáp ứng mục tiêu 3a và góp một phần vào mục tiêu 3b, chỉ cho bất động sản bán; giá trong dữ liệu là **giá rao bán**, không phải giá giao dịch, nên kết quả là mốc tham khảo về mặt bằng giá rao. Hình 4.2 tóm tắt quy trình.
 
 ![](hinh/so-do-4-2.png)
 
@@ -98,7 +98,7 @@ Mô hình định giá tự động AVM (Automated Valuation Model) phục vụ 
 
 ### 4.4.1. Dữ liệu và mô hình
 
-Dữ liệu là bộ công khai `tinixai/vietnam-real-estates` trên Hugging Face, 1.050.225 dòng thô theo lần chạy sổ tay đã lưu; `training/prepare_data.py` chuẩn hoá địa danh, loại dòng có giá, diện tích, giá/m² ngoài ngưỡng hoặc thiếu tỉnh, quận và bỏ tin trùng. <!-- nguon: NB01_DONG_THO --> Còn 637.598 tin với 15 đặc trưng về vị trí, quy mô, cấu trúc, mặt tiền, tháng đăng. <!-- nguon: AVM_ROWS_TOTAL, AVM_SO_DAC_TRUNG --> Dữ liệu chia theo thời gian để mô phỏng định giá tin tương lai: 15% tin mới nhất làm tập kiểm tra (95.532 mẫu), 10% cuối phần còn lại làm tập kiểm định. <!-- nguon: AVM_TEST_FRAC, AVM_TEST, AVM_VALID_FRAC -->
+Dữ liệu lấy từ bộ công khai `tinixai/vietnam-real-estates` (TiniX AI, 2026), giấy phép CC BY-NC 4.0 chỉ cho dùng phi thương mại, gồm 3.500.744 dòng trong 10 tệp, đăng từ 01/06/2025 đến 31/03/2026. <!-- nguon: BDL_GIAY_PHEP, BDL_TONG_DONG, BDL_SO_TEP, BDL_KY_DANG --> Đồ án chỉ dùng 3 tệp đầu, 1.050.225 dòng thô, vì lượng này đủ để huấn luyện trên máy cá nhân và rút ngắn mỗi vòng thử nghiệm. <!-- nguon: AVM_SO_TEP, NB01_DONG_THO --> `training/prepare_data.py` chuẩn hoá địa danh, loại dòng có giá, diện tích, giá/m² ngoài ngưỡng hoặc thiếu tỉnh, quận và bỏ tin trùng; còn 637.598 tin, đăng từ 01/06/2025 đến 29/09/2025, với 15 đặc trưng về địa danh, quy mô, cấu trúc, mặt tiền, tháng đăng. <!-- nguon: AVM_ROWS_TOTAL, AVM_KY_DANG, AVM_SO_DAC_TRUNG --> Dữ liệu chia theo thời gian để mô phỏng định giá tin tương lai: 15% tin mới nhất làm tập kiểm tra (95.532 mẫu), 10% cuối phần còn lại làm tập kiểm định. <!-- nguon: AVM_TEST_FRAC, AVM_TEST, AVM_VALID_FRAC -->
 
 Ba mô hình nền làm mốc: trung vị giá/m² toàn quốc, trung vị theo quận, hồi quy Ridge (Hoerl & Kennard, 1970). Mô hình chính là LightGBM, cây tăng cường độ dốc dùng histogram để huấn luyện nhanh trên dữ liệu lớn (Ke & nnk., 2017), học log giá; tốc độ học 0,05, trần 3.000 vòng, dừng sớm sau 100 vòng không cải thiện. <!-- nguon: AVM_LR, AVM_TRAN_VONG, AVM_ES --> Theo chuẩn AVM của International Association of Assessing Officers (2018), MdAPE là trung vị sai số phần trăm tuyệt đối, PPE10, PPE20 là tỷ lệ dự đoán lệch không quá 10%, 20%; RMSLE là căn trung bình bình phương sai số trên thang log. Bảng 4.3 so sánh bốn mô hình.
 
@@ -113,7 +113,7 @@ Ba mô hình nền làm mốc: trung vị giá/m² toàn quốc, trung vị theo
 
 *(Nguồn: `ml-service/models/avm.report.json`, huấn luyện ngày 06/09/2026)* <!-- nguon: AVM_NGAY -->
 
-**Kết quả.** LightGBM giảm MdAPE từ 26,83% của mô hình nền tốt nhất xuống 17,44%, sai số tuyệt đối trung vị khoảng 1,20 tỷ đồng. <!-- nguon: AVM_BASE_RIDGE, AVM_MDAPE, AVM_MEDAE_LGBM --> Theo tổng gain, quận đóng góp 40,47% và diện tích 22,08%. <!-- nguon: AVM_GAIN_DISTRICT, AVM_GAIN_AREA --> Mô hình đang phục vụ có `best_iteration` bằng đúng trần 3.000, <!-- nguon: AVM_BEST_ITER --> tức dừng sớm chưa kích hoạt và mô hình còn có thể cải thiện; đường học và các biểu đồ bổ sung ở mục D.2 Phụ lục D.
+**Kết quả.** LightGBM giảm MdAPE từ 26,83% của mô hình nền tốt nhất xuống 17,44%, sai số tuyệt đối trung vị khoảng 1,20 tỷ đồng. <!-- nguon: AVM_BASE_RIDGE, AVM_MDAPE, AVM_MEDAE_LGBM --> Ridge không dùng cột phường, vì mã hoá hàng nghìn phường làm ma trận quá lớn, nên một phần chênh lệch có thể đến từ thông tin này chứ không chỉ từ thuật toán. Theo tổng gain, quận đóng góp 40,47% và diện tích 22,08%. <!-- nguon: AVM_GAIN_DISTRICT, AVM_GAIN_AREA --> Mô hình đang phục vụ có `best_iteration` bằng đúng trần 3.000, <!-- nguon: AVM_BEST_ITER --> tức dừng sớm chưa kích hoạt và mô hình còn có thể cải thiện; đường học và các biểu đồ bổ sung ở mục D.2 Phụ lục D.
 
 ### 4.4.2. Khoảng dự đoán và tích hợp
 
@@ -135,7 +135,7 @@ trong đó $1-\alpha$ là độ phủ mục tiêu 80% (`training/calibrate_inter
 
 Cả ba nhóm đều hơi dưới mục tiêu, nhóm cao 78,7%, nhóm thấp ít mẫu chỉ 75,2%, có thể do tin kiểm tra mới hơn tin hiệu chỉnh. <!-- nguon: AVM_COVER_CAO, AVM_COVER_THAP --> `ml-service` (FastAPI) nạp mô hình một lần khi khởi động; máy chủ API gọi qua `ValuationService` có thời gian chờ và ngắt mạch (mục 3.2.4); kết quả dùng ở trang định giá, ô giá tham khảo khi đăng tin bán và bảng so sánh tin.
 
-**Hạn chế.** Mô hình học từ giá rao của một đợt dữ liệu ngắn nên phản ánh kỳ vọng người bán, không phải giá chốt; `best_iteration` chạm trần cho thấy chưa hội tụ; độ phủ chỉ được bảo đảm khi dữ liệu mới giống dữ liệu hiệu chỉnh.
+**Hạn chế.** Mô hình học từ giá rao trong khoảng bốn tháng của phần dữ liệu đã chọn, nên phản ánh kỳ vọng người bán, không phải giá chốt; vị trí chỉ vào mô hình qua tên tỉnh, quận, phường, không có toạ độ hay khoảng cách; `best_iteration` chạm trần cho thấy chưa hội tụ; độ phủ chỉ được bảo đảm khi dữ liệu mới giống dữ liệu hiệu chỉnh.
 
 ## 4.5. CHỈ SỐ GIÁ THEO PHƯƠNG PHÁP HEDONIC
 
@@ -149,7 +149,7 @@ Cả ba nhóm đều hơi dưới mục tiêu, nhóm cao 78,7%, nhóm thấp ít
 
 **Hình 4.3.** Chỉ số giá hedonic và trung vị thô theo tuần, toàn quốc (sổ tay 02, lần chạy Colab đã lưu)
 
-**Hạn chế.** Chuỗi chỉ có 17 trong 19 tuần đủ mẫu của một đợt giá rao, quá ngắn cho xu hướng dài hạn hay dự báo; tuần ít tin vẫn gây sụt đột ngột. <!-- nguon: NB02_TUAN_DU_MAU -->
+**Hạn chế.** Chuỗi chỉ có 17 trong 19 tuần đủ mẫu của phần dữ liệu đã chọn, quá ngắn cho xu hướng dài hạn hay dự báo; tuần ít tin vẫn gây sụt đột ngột. <!-- nguon: NB02_TUAN_DU_MAU -->
 
 ## 4.6. TRỰC QUAN HOÁ TOÀ NHÀ VÀ CĂN 3D
 

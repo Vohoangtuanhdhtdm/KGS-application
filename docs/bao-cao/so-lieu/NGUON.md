@@ -39,6 +39,12 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | DO_LUOIGIA_P50 | 53,0 ms | Độ trễ HTTP p50, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
 | DO_LUOIGIA_P95 | 77,8 ms | Độ trễ HTTP p95, `price-grid` loại Thuê zoom 13, dữ liệu mô phỏng (SeedCorpusController), CSDL bigfortune_eval | `docs/bao-cao/so-lieu/do-truy-van.md` | 2026-12-03 |
 | NB01_DONG_THO | 1.050.225 | Số dòng thô tải về từ 3 shard | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| BDL_TONG_DONG | 3.500.744 | Tổng số dòng của cả bộ dữ liệu | Trang bộ dữ liệu https://huggingface.co/datasets/tinixai/vietnam-real-estates (README, bảng Dataset Summary); khớp num_rows của datasets-server | 2026-12-11 |
+| BDL_SO_TEP | 10 tệp | Số tệp Parquet của cả bộ dữ liệu | Trang bộ dữ liệu https://huggingface.co/datasets/tinixai/vietnam-real-estates (README, bảng Dataset Summary) | 2026-12-11 |
+| BDL_KY_DANG | từ 01/06/2025 đến 31/03/2026 | Khoảng ngày đăng tin của cả bộ dữ liệu | Trang bộ dữ liệu https://huggingface.co/datasets/tinixai/vietnam-real-estates (README, bảng Dataset Summary) | 2026-12-11 |
+| BDL_GIAY_PHEP | CC BY-NC 4.0 | Giấy phép của bộ dữ liệu (phi thương mại) | Trang bộ dữ liệu https://huggingface.co/datasets/tinixai/vietnam-real-estates (README, bảng Dataset Summary) | 2026-12-11 |
+| AVM_SO_TEP | 3 tệp đầu | Số tệp đồ án dùng để huấn luyện | `ml-service/training/prepare_data.py` (mặc định và lý do trong docstring); `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, `N_SHARDS = 3` | 2026-12-11 |
+| AVM_KY_DANG | từ 01/06/2025 đến 29/09/2025 | Ngày đăng sớm nhất và muộn nhất của 637.598 tin sau làm sạch | `ml-service/data/prepared.parquet`, cột `published_at`; khớp kết quả đã lưu của sổ tay 01 | 2026-12-11 |
 | NB01_DONG_SAU_LAM_SACH | 637.598 | Số tin bán còn lại sau làm sạch và bỏ trùng | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB01_TRAIN | 487.763 | Số mẫu tập học | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB01_VAL | 54.195 | Số mẫu tập kiểm định | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
@@ -238,8 +244,8 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | YC_FR | 35 | Số yêu cầu chức năng (FR-01 đến FR-35) | `docs/bao-cao/chuong-2.md` (Bảng 2.1) | 2026-12-10 |
 | YC_NFR | 13 | Số yêu cầu phi chức năng (NFR-01 đến NFR-13) | `docs/bao-cao/chuong-2.md` (Bảng 2.2) | 2026-12-10 |
 | YC_UC | 24 | Số ca sử dụng (UC01 đến UC24) | `docs/bao-cao/chuong-2.md`, `phu-luc.md` (A.1, A.4) | 2026-12-10 |
-| TRUY_DA_KIEM | 12 | Số FR có ca kiểm thử tự động hoặc chức năng phủ phần chính của yêu cầu (ma trận truy vết, Phụ lục E) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
-| TRUY_MOT_PHAN | 20 | Số FR chỉ được kiểm thử một phần (còn hành vi nêu trong yêu cầu chưa có ca kiểm) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_DA_KIEM | 10 | Số FR có ca kiểm thử tự động hoặc chức năng phủ phần chính của yêu cầu (ma trận truy vết, Phụ lục E) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_MOT_PHAN | 22 | Số FR chỉ được kiểm thử một phần (còn hành vi nêu trong yêu cầu chưa có ca kiểm) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
 | TRUY_CHI_MA | 3 | Số FR chưa có ca kiểm thử, chỉ kiểm tra mã (FR-10, FR-25, FR-27) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
 | EVAL_120B_TRUOC_SO | 34 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` trước khi sửa (34/43) | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.json` (tính lại theo từng câu) | 2026-12-10 |
 | EVAL_120B_SAU_SO | 39 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` sau khi sửa (39/43) | `kgs-api/eval/assistant/results.json` (tính lại theo từng câu) | 2026-12-10 |

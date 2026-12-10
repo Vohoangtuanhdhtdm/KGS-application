@@ -850,7 +850,7 @@ Ca NFR-11c chỉ là một lần thăm dò mỗi lần chạy nên không chứn
 
 ### E.3. Ma trận truy vết yêu cầu chức năng
 
-Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử dụng (mục A.4 Phụ lục A), thành phần thiết kế ở Chương 3 hoặc Chương 4, tệp mã chính và ca kiểm thử. Đường dẫn máy chủ tính từ `kgs-api/kgs-api/`, giao diện từ `quanly-tai-san/src/`; tên lớp kiểm thử máy chủ bỏ hậu tố `Tests`. Trạng thái: "Đã kiểm thử" khi các ca liệt kê, tự động hoặc chức năng, phủ phần chính của yêu cầu; "Một phần" khi còn hành vi nêu trong yêu cầu chưa có ca kiểm; "Chỉ kiểm tra mã" khi chưa có ca kiểm thử. Kết quả: 12 yêu cầu đã kiểm thử, 20 một phần, 3 chỉ kiểm tra mã. <!-- nguon: TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA -->
+Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử dụng (mục A.4 Phụ lục A), thành phần thiết kế ở Chương 3 hoặc Chương 4, tệp mã chính và ca kiểm thử. Đường dẫn máy chủ tính từ `kgs-api/kgs-api/`, giao diện từ `quanly-tai-san/src/`; tên lớp kiểm thử máy chủ bỏ hậu tố `Tests`. Trạng thái: "Đã kiểm thử" khi các ca liệt kê, tự động hoặc chức năng, phủ phần chính của yêu cầu; "Một phần" khi còn hành vi nêu trong yêu cầu chưa có ca kiểm; "Chỉ kiểm tra mã" khi chưa có ca kiểm thử. Kết quả: 10 yêu cầu đã kiểm thử, 22 một phần, 3 chỉ kiểm tra mã. <!-- nguon: TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA -->
 
 **Bảng E.3.** Ma trận truy vết yêu cầu chức năng
 
@@ -887,8 +887,8 @@ Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử d�
 | FR-29 | UC11 | Hồ sơ trong `AccountController` | `Controllers/AccountController.cs` | NFR-04b chỉ đọc hồ sơ; cập nhật hồ sơ chưa kiểm | Một phần |
 | FR-30 | UC20 | `AdminListingsController`, `[SignalAdmins]` (3.2.3) | `Controllers/AdminListingsController.cs`, `Domain/Rules/AdminRules.cs` | AdminRules; TC-09 đến TC-11 (duyệt, yêu cầu sửa); NFR-13b; từ chối và thao tác hàng loạt chưa kiểm | Một phần |
 | FR-31 | UC21 | `AdminDemandService` | `Services/Admin/AdminDemandService.cs` | TC-12 (hàng chờ, từ chối); duyệt nhu cầu bị giữ lại chưa kiểm | Một phần |
-| FR-32 | UC22 | `ReportOutcomes` | `Domain/Rules/ReportOutcomes.cs` | ReportOutcomes (kết quả xử lý, mức quy tắc); TC-19 | Đã kiểm thử |
-| FR-33 | UC23 | `AdminManagementService`, `AdminRules` | `Services/Admin/AdminManagementService.cs` | AdminRules, AdminLockRestore, AdminManualRestore (mức quy tắc, chưa gọi điểm cuối) | Đã kiểm thử |
+| FR-32 | UC22 | `ReportOutcomes` | `Domain/Rules/ReportOutcomes.cs` | ReportOutcomes (kết quả xử lý, mức quy tắc); TC-19 (quản trị viên xem báo cáo); điểm cuối xử lý báo cáo chưa kiểm | Một phần |
+| FR-33 | UC23 | `AdminManagementService`, `AdminRules` | `Services/Admin/AdminManagementService.cs` | AdminRules, AdminLockRestore, AdminManualRestore (mức quy tắc); điểm cuối khoá, cấp quyền, gỡ tin chưa kiểm | Một phần |
 | FR-34 | UC24 | Tổng quan trong `AdminManagementController` | `Controllers/AdminManagementController.cs` | AdminOverview (tỷ lệ ghép đôi, phân vị); NFR-05 (chỉ mã trả về); các số liệu khác chưa kiểm | Một phần |
 | FR-35 | UC19 | Tác vụ Hangfire (3.1.1) | `Program.cs`, `Services/ListingExpiryJob.cs`, `Services/SavedSearchAlertJob.cs` | DemandExpiry (nhắc gia hạn); lịch chạy chỉ kiểm tra mã | Một phần |
 

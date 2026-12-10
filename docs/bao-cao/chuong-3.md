@@ -8,7 +8,7 @@ Chương này chuyển kết quả phân tích của Chương 2 thành thiết k
 
 ### 3.1.1. Thành phần và quyết định kiến trúc
 
-Hình 3.1 trình bày các thành phần của BigFortune. Ứng dụng web một trang SPA (Single-Page Application) `quanly-tai-san/` gọi máy chủ API ASP.NET Core 8 `kgs-api/` (Microsoft, n.d.-a) qua HTTP và nhận sự kiện qua SignalR (Microsoft, n.d.-b). Máy chủ API lưu dữ liệu trong PostgreSQL có PostGIS, chạy 4 tác vụ định kỳ bằng Hangfire và gọi dịch vụ học máy `ml-service/` (Python, FastAPI) để định giá và lấy chỉ số giá. <!-- nguon: HANGFIRE_JOBS --> Dịch vụ bên ngoài gồm Groq (mô hình ngôn ngữ lớn LLM, Large Language Model), Gemini Live (trợ lý giọng nói KiGi), Mapbox, Cloudinary, đăng nhập Google và máy chủ thư; Groq và Gemini là dịch vụ bên thứ ba, đồ án không huấn luyện các mô hình này.
+Hình 3.1 trình bày các thành phần của BigFortune. Ứng dụng web một trang SPA (Single-Page Application) `quanly-tai-san/` gọi máy chủ API ASP.NET Core 8 `kgs-api/` (Microsoft, n.d.-a) qua HTTP và nhận sự kiện qua SignalR (Microsoft, n.d.-b). Máy chủ API lưu dữ liệu trong PostgreSQL có PostGIS, chạy 4 tác vụ định kỳ bằng Hangfire và gọi dịch vụ học máy `ml-service/` (Python, FastAPI) để định giá và lấy chỉ số giá. <!-- nguon: HANGFIRE_JOBS --> Dịch vụ bên ngoài gồm Groq (cung cấp LLM), Gemini Live (trợ lý giọng nói KiGi), Mapbox, Cloudinary, đăng nhập Google và máy chủ thư; Groq và Gemini là dịch vụ bên thứ ba, đồ án không huấn luyện các mô hình này.
 
 ![](hinh/so-do-3-1.png)
 
@@ -30,7 +30,7 @@ Bảng 3.1 tóm tắt các quyết định kiến trúc chính và đánh đổi
 
 ### 3.1.2. Kiến trúc phân tầng và các thành phần còn lại
 
-Máy chủ API theo kiến trúc phân tầng (Martin, 2018) ở Hình 3.2: tầng trình diễn (`Controllers/`, `Hubs/`, DTO) kiểm tra đầu vào và gọi dịch vụ qua giao diện; tầng nghiệp vụ (`Services/`) điều phối ca sử dụng; tầng miền (`Domain/`) gồm thực thể, đối tượng giá trị và lớp quy tắc tĩnh, thuần như `DemandScreening`, `DemandExpiry`, kiểm thử được độc lập (NFR-12); tầng truy cập dữ liệu gồm `ApplicationDbContext`, `EfRepository<T>`, `EfUnitOfWork`. Phụ thuộc được tiêm qua hàm khởi tạo, đăng ký tập trung ở `Extensions/ApplicationServiceExtensions.cs`.
+Máy chủ API theo kiến trúc phân tầng (Martin, 2018) ở Hình 3.2: tầng trình diễn (`Controllers/`, `Hubs/`, đối tượng truyền dữ liệu DTO, Data Transfer Object) kiểm tra đầu vào và gọi dịch vụ qua giao diện; tầng nghiệp vụ (`Services/`) điều phối ca sử dụng; tầng miền (`Domain/`) gồm thực thể, đối tượng giá trị và lớp quy tắc tĩnh, thuần như `DemandScreening`, `DemandExpiry`, kiểm thử được độc lập (NFR-12); tầng truy cập dữ liệu gồm `ApplicationDbContext`, `EfRepository<T>`, `EfUnitOfWork`. Phụ thuộc được tiêm qua hàm khởi tạo, đăng ký tập trung ở `Extensions/ApplicationServiceExtensions.cs`.
 
 ![](hinh/so-do-3-2.png)
 
@@ -116,7 +116,7 @@ Lược đồ đạt dạng chuẩn ba (3NF) với vài phi chuẩn có chủ ý
 
 ### 3.4.2. Thiết kế vật lý, chỉ mục và ràng buộc
 
-Khoá chính bảng nghiệp vụ là `uuid`, thời điểm là `timestamptz` (UTC); giá tin là `decimal(18,2)`, giá đề xuất trong lời mời và yêu cầu xem nhà là `numeric`. Toạ độ là `geography(Point, 4326)` của PostGIS (PostGIS Project Steering Committee & OSGeo, n.d.), nên khoảng cách tính bằng mét mà không đổi hệ toạ độ; bán kính dùng `ST_DWithin`, vùng đi lại dùng `ST_Intersects` với đa giác từ Mapbox (Mapbox, n.d.-a), còn giải thuật ở Chương 4 và số đo hiệu năng ở Chương 5. Bảng 3.2 liệt kê chỉ mục và ràng buộc chính (PostgreSQL Global Development Group, n.d.), trong đó GiST (Generalized Search Tree) phục vụ dữ liệu không gian và GIN (Generalized Inverted Index) phục vụ mảng, văn bản.
+Khoá chính bảng nghiệp vụ là `uuid`, thời điểm là `timestamptz` (UTC); giá tin là `decimal(18,2)`, giá đề xuất trong lời mời và yêu cầu xem nhà là `numeric`. Toạ độ là `geography(Point, 4326)` của PostGIS (PostGIS Development Group, n.d.), nên khoảng cách tính bằng mét mà không đổi hệ toạ độ; bán kính dùng `ST_DWithin`, vùng đi lại dùng `ST_Intersects` với đa giác từ Mapbox (Mapbox, n.d.-a), còn giải thuật ở Chương 4 và số đo hiệu năng ở Chương 5. Bảng 3.2 liệt kê chỉ mục và ràng buộc chính (PostgreSQL Global Development Group, n.d.), trong đó GiST (Generalized Search Tree) phục vụ dữ liệu không gian và GIN (Generalized Inverted Index) phục vụ mảng, văn bản.
 
 **Bảng 3.2.** Chỉ mục và ràng buộc chính
 
@@ -138,7 +138,7 @@ BR-01 được đặt thành chỉ mục duy nhất có điều kiện vì chỉ
 
 ### 3.5.1. Giao diện lập trình
 
-API theo phong cách REST (Representational State Transfer) gồm 26 bộ điều khiển và 118 điểm cuối, nhóm theo phân hệ ở Bảng 3.3. <!-- nguon: API_CONTROLLERS, API_ENDPOINTS --> Dữ liệu vào ra là đối tượng truyền dữ liệu DTO (Data Transfer Object) tách khỏi thực thể; danh sách trả `PagedResult<T>` (trang, cỡ trang, tổng số); lỗi trả ProblemDetails với 400 dữ liệu sai, 401 chưa xác thực, 404 không tìm thấy hoặc không thuộc quyền, 409 xung đột trạng thái.
+API theo phong cách REST (Representational State Transfer) gồm 26 bộ điều khiển và 118 điểm cuối, nhóm theo phân hệ ở Bảng 3.3. <!-- nguon: API_CONTROLLERS, API_ENDPOINTS --> Dữ liệu vào ra là DTO tách khỏi thực thể; danh sách trả `PagedResult<T>` (trang, cỡ trang, tổng số); lỗi trả ProblemDetails với 400 dữ liệu sai, 401 chưa xác thực, 404 không tìm thấy hoặc không thuộc quyền, 409 xung đột trạng thái.
 
 **Bảng 3.3.** Nhóm điểm cuối API theo phân hệ
 
@@ -176,7 +176,7 @@ Hình 3.9 là sơ đồ triển khai UML theo `deploy/docker-compose.prod.yml` v
 
 ### 3.6.2. Thiết kế triển khai trên AWS
 
-Hình 3.10 là thiết kế triển khai trên AWS (Amazon Web Services) vùng Singapore, mô tả bằng Terraform (HashiCorp, n.d.) trong `deploy/terraform/`. Bộ cân bằng tải ALB (Application Load Balancer) (Amazon Web Services, n.d.-c) được chọn vì kết thúc HTTPS bằng chứng chỉ của ACM (AWS Certificate Manager), định tuyến theo đường dẫn (`/api/*`, `/hubs/*`, `/health` tới `api`, còn lại tới `web`), hỗ trợ WebSocket cho SignalR và cung cấp kiểm tra sức khoẻ để ASG thay máy hỏng. Nhóm tự co giãn ASG (Auto Scaling Group) (Amazon Web Services, n.d.-a) có 2 đến 4 máy t3.small trên 2 vùng sẵn sàng; cơ sở dữ liệu là Amazon RDS (Amazon Web Services, n.d.-b) PostgreSQL 16 trong mạng con riêng. <!-- nguon: AWS_ASG, AWS_AZ, AWS_PG --> Ảnh container ở ECR (Elastic Container Registry), mô hình ở S3 (Simple Storage Service), bí mật ở Parameter Store; GitHub Actions (GitHub, n.d.) xác thực bằng OIDC (OpenID Connect) thay cho khoá dài hạn rồi làm mới lần lượt từng máy.
+Hình 3.10 là thiết kế triển khai trên AWS vùng Singapore, mô tả bằng Terraform (HashiCorp, n.d.) trong `deploy/terraform/`. Bộ cân bằng tải ALB (Application Load Balancer) (Amazon Web Services, n.d.-c) được chọn vì kết thúc HTTPS bằng chứng chỉ của ACM (AWS Certificate Manager), định tuyến theo đường dẫn (`/api/*`, `/hubs/*`, `/health` tới `api`, còn lại tới `web`), hỗ trợ WebSocket cho SignalR và cung cấp kiểm tra sức khoẻ để ASG thay máy hỏng. Nhóm tự co giãn ASG (Auto Scaling Group) (Amazon Web Services, n.d.-a) có 2 đến 4 máy t3.small trên 2 vùng sẵn sàng; cơ sở dữ liệu là Amazon RDS (Amazon Web Services, n.d.-b) PostgreSQL 16 trong mạng con riêng. <!-- nguon: AWS_ASG, AWS_AZ, AWS_PG --> Ảnh container ở ECR (Elastic Container Registry), mô hình ở S3 (Simple Storage Service), bí mật ở Parameter Store; GitHub Actions (GitHub, n.d.) xác thực bằng OIDC (OpenID Connect) thay cho khoá dài hạn rồi làm mới lần lượt từng máy.
 
 ![](hinh/so-do-3-10.png)
 

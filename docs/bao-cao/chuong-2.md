@@ -12,7 +12,7 @@ Quy trình đề xuất (to-be) ở Hình 2.1 gồm hai trụ cột và hoạt �
 
 **Hình 2.1.** Quy trình nghiệp vụ đề xuất của BigFortune
 
-Ở trụ cột tìm kiếm, bộ lọc có cấu trúc (khu vực, giá, chi phí cố định, bán kính hoặc vùng đi lại) và câu mô tả bằng lời hội tụ tại một bước truy vấn tin đã duyệt, vì câu mô tả được dịch thành chính bộ lọc đó; kết quả hiện trên bản đồ kèm so sánh, giá tham khảo và mô hình toà nhà ba chiều (3D). Ở trụ cột kết nối hai chiều, người tìm nhà đăng nhu cầu ẩn danh; người đăng tin gửi lời mời, và chỉ khi người tìm nhận lời hệ thống mới tạo yêu cầu xem nhà, mở tên và số điện thoại. Tin được kiểm duyệt trước khi công khai. Tìm kiếm và ghép đôi dùng một định nghĩa "khớp" duy nhất: tin khớp nhu cầu khi và chỉ khi tin xuất hiện trong kết quả tìm kiếm với đúng bộ lọc của nhu cầu.
+Ở trụ cột tìm kiếm, bộ lọc có cấu trúc (khu vực, giá, chi phí cố định, bán kính hoặc vùng đi lại) và câu mô tả bằng lời hội tụ tại một bước truy vấn tin đã duyệt, vì câu mô tả được dịch thành chính bộ lọc đó; kết quả hiện trên bản đồ kèm so sánh, giá tham khảo và mô hình toà nhà 3D. Ở trụ cột kết nối hai chiều, người tìm nhà đăng nhu cầu ẩn danh; người đăng tin gửi lời mời, và chỉ khi người tìm nhận lời hệ thống mới tạo yêu cầu xem nhà, mở tên và số điện thoại. Tin được kiểm duyệt trước khi công khai. Tìm kiếm và ghép đôi dùng một định nghĩa "khớp" duy nhất: tin khớp nhu cầu khi và chỉ khi tin xuất hiện trong kết quả tìm kiếm với đúng bộ lọc đã lưu của nhu cầu; riêng vùng đi lại được lưu dưới dạng vòng tròn bao ngoài (mục 4.1).
 
 ## 2.2. YÊU CẦU
 
@@ -67,13 +67,13 @@ Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) trong Bảng
 | NFR-08 | Chịu lỗi | Dịch vụ định giá ngừng không ảnh hưởng chức năng khác | Chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA -->, ngắt mạch 30 giây <!-- nguon: CB_DINH_GIA --> sau lỗi kết nối, trả "chưa có giá tham khảo" |
 | NFR-09 | Chịu lỗi | Trợ lý AI lỗi không làm treo giao diện | Chờ tối đa 20 giây <!-- nguon: TO_TRO_LY -->; khi lỗi đề nghị dùng bộ lọc thường |
 | NFR-10 | Đúng đắn | Trợ lý AI không đưa ra tin do mô hình tự sinh | Kiểm tra mã: mô hình chỉ trả bộ lọc; đối chiếu bộ đánh giá 43 câu <!-- nguon: EVAL_TRO_LY_SO_CAU --> ở mục 4.2 |
-| NFR-11 | Toàn vẹn | BR-01 đúng khi hai yêu cầu gửi duyệt đồng thời | Chỉ mục duy nhất có lọc trên cặp tài sản và căn, phủ cả tin cho cả bất động sản (`ListingConfiguration.cs`); yêu cầu bị chặn nhận 409; kiểm thử gửi duyệt đồng thời |
+| NFR-11 | Toàn vẹn | Quy tắc nghiệp vụ BR (business rule) mã BR-01 đúng khi hai yêu cầu gửi duyệt đồng thời | Chỉ mục duy nhất có lọc trên cặp tài sản và căn, phủ cả tin cho cả bất động sản (`ListingConfiguration.cs`); yêu cầu bị chặn nhận 409; kiểm thử gửi duyệt đồng thời |
 | NFR-12 | Kiểm thử được | Quy tắc tách khỏi hạ tầng; kiểm thử tự động khi tích hợp | 100% ca kiểm thử tự động phía máy chủ, giao diện, dịch vụ định giá đạt |
 | NFR-13 | Khả dụng | Lỗi có thông điệp tiếng Việt cụ thể; hàng đợi, thông báo cập nhật không tải lại | Kiểm thử: gửi duyệt tin thiếu ảnh thấy thông điệp rõ lỗi; duyệt ở một phiên quản trị thì phiên khác cập nhật ngay |
 
 ### 2.2.4. Quy tắc nghiệp vụ chính
 
-Đồ án xác định 26 quy tắc nghiệp vụ (business rule, BR). Bảng 2.3 trích các quy tắc chính; danh sách đầy đủ kèm truy vết mã nguồn ở mục A.3 Phụ lục A.
+Đồ án xác định 26 quy tắc nghiệp vụ. Bảng 2.3 trích các quy tắc chính; danh sách đầy đủ kèm truy vết mã nguồn ở mục A.3 Phụ lục A.
 
 **Bảng 2.3.** Các quy tắc nghiệp vụ chính
 
@@ -117,7 +117,7 @@ Bảng 2.4 (UC01), Bảng 2.5 (UC02, gồm luồng KiGi), Bảng 2.6 (UC07, UC17
 
 | Mục | Nội dung |
 |---|---|
-| Tác nhân | Khách (và mọi thành viên); mô hình ngôn ngữ lớn; dịch vụ giọng nói (luồng KiGi) |
+| Tác nhân | Khách (và mọi thành viên); LLM; dịch vụ giọng nói (luồng KiGi) |
 | Tiền, hậu điều kiện | Chưa vượt giới hạn tần suất / Bộ lọc được áp lên trang tìm kiếm, kèm điều kiện đã hiểu và phần không hiểu |
 | Luồng chính | (1) Gõ câu, ví dụ "phòng trọ dưới 5 triệu ở Bình Thạnh cho nuôi mèo". (2) Hệ thống gửi câu, danh sách khu vực hợp lệ và bộ lọc lần trước tới mô hình. (3) Kiểm tra, chuẩn hoá từng trường, bỏ điều kiện không hợp lệ. (4) Trả bộ lọc cứng, mong muốn mềm, điểm mốc, phần không hiểu. (5) Thực hiện UC01; mong muốn mềm chỉ xếp hạng. (6) Người dùng sửa từng điều kiện |
 | Luồng thay thế | (1a) Câu quá ngắn: không gọi mô hình. (1b) KiGi: bấm micro, hệ thống mở phiên giọng nói có thời hạn; mỗi lượt nói chạy bước 2 đến 4 và đếm tin khớp, KiGi đọc số tin, hỏi bù điều kiện; người dùng chọn xem thì sang bước 5. (1c) Giọng nói tắt, vượt giới hạn hoặc hết phiên: dùng trợ lý gõ hoặc mở phiên mới. (2a) Mô hình lỗi, quá thời gian chờ: đề nghị bộ lọc thường |

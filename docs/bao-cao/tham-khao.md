@@ -2,6 +2,10 @@
 
 Danh mục tài liệu tham khảo của đồ án theo **APA (bản 6)**, kiểu tác giả – năm, đúng quy định của trường (xem [`quy-dinh-truong.md`](quy-dinh-truong.md) mục 6–7). Tệp này thay bản IEEE cũ; không còn đánh số thứ tự [n].
 
+<!-- KHÔNG IN: BẮT ĐẦU (quy tắc trình bày nội bộ) -->
+
+> **KHÔNG IN** từ đây đến hết phần quy tắc. Khi đưa vào Word chỉ lấy hai đề mục "Tài liệu tiếng Việt", "Tài liệu tiếng nước ngoài" và cột "Tài liệu (APA)"; ba cột còn lại (Trích trong văn bản, Dùng ở, Đã kiểm) cũng KHÔNG IN.
+
 **Quy tắc trình bày**
 
 - Danh mục chia hai phần: "Tài liệu tiếng Việt" xếp trước, "Tài liệu tiếng nước ngoài" xếp sau; mỗi phần xếp theo thứ tự bảng chữ cái. Người Việt xếp theo **tên**, người nước ngoài xếp theo **họ**; tổ chức xếp theo tên tổ chức, không viết tắt. Tác giả người Việt ghi tên trước rồi chữ cái đầu của họ và tên lót trong danh mục (ví dụ "Thảo, T. T. T."), còn trong văn bản ghi đủ họ tên (ví dụ "Trần Thị Thanh Thảo, 2026") theo mẫu của trường.
@@ -10,6 +14,8 @@ Danh mục tài liệu tham khảo của đồ án theo **APA (bản 6)**, kiể
 - **Trích trong văn bản:** "(Tác giả, năm)" hoặc "Tác giả (năm)" trong câu; trích nguyên văn/trang cụ thể: "(Tác giả, năm, tr. x)" (tài liệu điện tử không có trang thì ghi mục/đoạn). Hai tác giả: "(A & B, năm)", trong câu "A và B (năm)". Từ ba tác giả trở lên (theo mẫu của trường): chỉ nêu tác giả đầu kèm "nnk." ngay từ lần đầu, "(A & nnk., năm)", trong câu "A và nnk. (năm)"; danh mục cuối bài vẫn liệt kê tác giả theo APA. Tổ chức: ghi tên đầy đủ. Nhiều tài liệu trong một ngoặc: xếp theo bảng chữ cái, cách nhau dấu chấm phẩy.
 - Cột "Dự kiến dùng ở" theo cấu trúc 5 chương mới (§0A của đề cương): C1 tổng quan bài toán và công nghệ; C2 phân tích; C3 thiết kế hệ thống; C4 hiện thực giải pháp và triển khai; C5 kiểm thử và đánh giá. Đây là dự kiến; mọi tài liệu phải được trích trong văn bản và ngược lại. Đối chiếu ngày 11/12/2026: mọi mục ở hai bảng "Tài liệu tiếng Việt" và "Tài liệu tiếng nước ngoài" đều được trích, mọi trích dẫn đều có trong hai bảng này; hai bảng này là phần in ra.
 - Cột "Đã kiểm": cách xác minh từng mục (ngày truy cập các trang web: 03/12/2026; tài liệu tiếng Việt: 11/12/2026).
+
+<!-- KHÔNG IN: KẾT THÚC -->
 
 ## Tài liệu tiếng Việt
 
@@ -49,12 +55,17 @@ Danh mục tài liệu tham khảo của đồ án theo **APA (bản 6)**, kiể
 | Microsoft. (n.d.-b). Overview of ASP.NET Core SignalR. In *Microsoft Learn*. Retrieved December 3, 2026, from https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction | Microsoft (n.d.-b) | C1 (1.4); C3 (3.5) | Trang chính thức Microsoft Learn, tiêu đề "Overview of ASP.NET Core SignalR" (03/12/2026) |
 | Microsoft. (n.d.-c). Overview of Entity Framework Core. In *Microsoft Learn*. Retrieved December 3, 2026, from https://learn.microsoft.com/en-us/ef/core/ | Microsoft (n.d.-c) | C1 (1.4); C3 (3.3, 3.4) | Trang chính thức Microsoft Learn, tiêu đề "Overview of Entity Framework Core" (03/12/2026) |
 | Object Management Group. (2017). *Unified Modeling Language (UML), version 2.5.1* (formal/17-12-05). Retrieved December 3, 2026, from https://www.omg.org/spec/UML/2.5.1 | Object Management Group (2017) | C2; C3 | Trang chính thức OMG: tên, phiên bản 2.5.1, 12/2017, số hiệu formal/17-12-05 (03/12/2026) |
-| PostGIS Project Steering Committee, & OSGeo. (n.d.). *PostGIS manual*. Retrieved December 3, 2026, from https://postgis.net/docs/manual-3.4/ | PostGIS Project Steering Committee & OSGeo (n.d.) | C1 (1.4); C3 (3.4); C4 | Trang chính thức postgis.net (tiêu đề trang "PostGIS 3.4.7dev Manual" (bản dựng của nhánh 3.4)), HTTP 200 (03/12/2026) |
+| PostGIS Development Group. (n.d.). *PostGIS manual*. Retrieved December 3, 2026, from https://postgis.net/docs/manual-3.4/ | PostGIS Development Group (n.d.) | C1 (1.4); C3 (3.4); C4 | Trang chính thức postgis.net (tiêu đề trang "PostGIS 3.4.7dev Manual" (bản dựng của nhánh 3.4)), HTTP 200 (03/12/2026); trang tên sách ghi tác giả "The PostGIS Development Group" (11/12/2026) |
 | PostgreSQL Global Development Group. (n.d.). *PostgreSQL documentation*. Retrieved December 3, 2026, from https://www.postgresql.org/docs/current/ | PostgreSQL Global Development Group (n.d.) | C1 (1.4); C3 (3.4) | Trang chính thức postgresql.org, HTTP 200, tiêu đề "PostgreSQL 19.0 Documentation" (03/12/2026) |
 | Rosen, S. (1974). Hedonic prices and implicit markets: Product differentiation in pure competition. *Journal of Political Economy, 82*(1), 34–55. doi:10.1086/260169 | Rosen (1974) | C1; C4 (định giá) | DOI ✓ (Crossref qua doi.org, 03/12/2026): tác giả, tên bài, tạp chí, tập 82, số 1, trang 34–55, năm 1974 khớp |
 | Sommerville, I. (2015). *Software engineering* (10th ed.). Pearson. | Sommerville (2015) | C2 (phương pháp phân tích yêu cầu); C5 (kiểm thử) | Trang Pearson, bản ghi ISBN 978-0-13-394303-0 (bìa cứng): tác giả, tên sách, Pearson, "Published 2015 (2015 update)" khớp; lần xuất bản 10 lấy từ tiêu đề trang sản phẩm "Software Engineering, 10th edition" (bản ghi ISBN này không ghi riêng lần xuất bản). Không dùng bản ISBN 978-0-13-750314-8 (Pearson+, 2021/2022) và không ghi nơi xuất bản vì bản ghi không nêu (03/12/2026) |
 | Sutherland, I. E., & Hodgman, G. W. (1974). Reentrant polygon clipping. *Communications of the ACM, 17*(1), 32–42. doi:10.1145/360767.360802 | Sutherland & Hodgman (1974) | C4 (xử lý đa giác trên bản đồ) | DOI ✓ (Crossref qua doi.org, 03/12/2026): 2 tác giả, tên bài, tạp chí, tập 17, số 1, trang 32–42, năm 1974 khớp |
+| TiniX AI. (2026). *Tinix Vietnam Real Estate Listings 2025-2026* [Data set]. Hugging Face. Retrieved December 11, 2026, from https://huggingface.co/datasets/tinixai/vietnam-real-estates | TiniX AI (2026) | C4 (4.4.1) | README của bộ dữ liệu, mục License & Citation: tác giả, tên, năm, nơi công bố khớp; giấy phép CC BY-NC 4.0 (11/12/2026) |
 | Vovk, V., Gammerman, A., & Shafer, G. (2005). *Algorithmic learning in a random world*. New York, NY: Springer. doi:10.1007/b106715 | Vovk và nnk. (2005) | C4 (định giá) | DOI ✓ (doi.org/Crossref: tên sách, Springer, 2005 khớp; bản ghi bản 2005 không liệt kê tác giả nên tác giả đối chiếu với bản ghi lần xuất bản 2 doi:10.1007/978-3-031-06649-8: Vovk, Gammerman, Shafer) (03/12/2026) |
+
+<!-- KHÔNG IN: BẮT ĐẦU (từ đây đến hết tệp) -->
+
+> **KHÔNG IN** toàn bộ phần còn lại của tệp.
 
 ## Tài liệu đã kiểm nhưng không trích, không in vào danh mục
 
@@ -77,7 +88,7 @@ Dùng để đổi các trích dẫn "[n]" trong bản thảo cũ sang "(Tác gi
 | [5] | Fowler (2003) |
 | [6] | Martin (2018) |
 | [7] | Codd (1970) |
-| [8] | PostGIS Project Steering Committee & OSGeo (n.d.) |
+| [8] | PostGIS Development Group (n.d.) |
 | [9] | PostgreSQL Global Development Group (n.d.) |
 | [10] | Ke và nnk. (2017) |
 | [11] | Vovk và nnk. (2005) |
@@ -102,3 +113,5 @@ Dùng để đổi các trích dẫn "[n]" trong bản thảo cũ sang "(Tác gi
 | [30] | Amazon Web Services (n.d.-b) |
 | [31] | Docker Inc. (n.d.) |
 | [32] | GitHub (n.d.) |
+
+<!-- KHÔNG IN: KẾT THÚC -->

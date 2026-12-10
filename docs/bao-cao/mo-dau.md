@@ -10,15 +10,15 @@ Thuê hay mua nhà là quyết định ảnh hưởng lâu dài tới chi phí v
 
 ### Mục tiêu tổng quát
 
-Xây dựng một nền tảng hỗ trợ việc tìm kiếm và kết nối bất động sản giữa người có nhu cầu mua, thuê và người bán, cho thuê; ứng dụng dữ liệu không gian địa lý và các kỹ thuật trí tuệ nhân tạo AI (Artificial Intelligence) để nâng cao chất lượng tìm kiếm và độ tin cậy của thông tin trên nền tảng.
+Đề tài hướng đến xây dựng một nền tảng công nghệ hỗ trợ quá trình tìm kiếm, kết nối và giao dịch bất động sản giữa người có nhu cầu mua/thuê và người có nhu cầu bán/cho thuê, ứng dụng dữ liệu không gian địa lý và các kỹ thuật trí tuệ nhân tạo AI (Artificial Intelligence) nhằm nâng cao chất lượng trải nghiệm tìm kiếm cũng như độ tin cậy của thông tin trên nền tảng.
 
 ### Mục tiêu cụ thể
 
 Theo đề cương đã đăng ký, đồ án có ba nhóm mục tiêu nghiên cứu và một yêu cầu chung về sản phẩm:
 
-1. Xây dựng hạ tầng thu thập, xử lý, tổ chức dữ liệu bất động sản, phục vụ phân tích và huấn luyện mô hình.
-2. Đề xuất, thử nghiệm phương pháp tìm kiếm theo yếu tố không gian ở mức nâng cao, phản ánh sát hơn nhu cầu đi lại thực tế và có so sánh với tìm kiếm theo khoảng cách thông thường.
-3. Ứng dụng học máy và trí tuệ nhân tạo vào hai bài toán: (a) hỗ trợ định giá tham khảo; (b) đánh giá, nâng cao độ tin cậy của thông tin trong tin đăng.
+1. Nghiên cứu và xây dựng hạ tầng thu thập, xử lý, tổ chức dữ liệu bất động sản từ nhiều nguồn (dữ liệu nội bộ nền tảng và dữ liệu thu thập từ thị trường), tạo nền tảng dữ liệu chung phục vụ các phân tích và huấn luyện mô hình.
+2. Nghiên cứu, đề xuất và thử nghiệm các phương pháp tìm kiếm bất động sản dựa trên yếu tố không gian địa lý ở mức độ nâng cao hơn so với tìm kiếm thông thường, nhằm phản ánh sát hơn nhu cầu tiếp cận thực tế của người tìm kiếm.
+3. Nghiên cứu và ứng dụng các mô hình học máy/trí tuệ nhân tạo phục vụ hai bài toán trọng tâm: (a) hỗ trợ định giá tham khảo bất động sản dựa trên dữ liệu thị trường và đặc trưng không gian, và (b) đánh giá, nâng cao độ tin cậy của thông tin trong các tin đăng công khai trên nền tảng.
 
 Về sản phẩm, đề cương đặt ra một phần mềm có khả năng vận hành thực tế. Mức độ đạt từng mục tiêu được đối chiếu ở mục 5.6.
 
@@ -30,7 +30,7 @@ Về sản phẩm, đề cương đặt ra một phần mềm có khả năng v�
 
 ### Phạm vi nghiên cứu
 
-**Nội dung.** Đồ án xây dựng ứng dụng web gồm tìm kiếm, đăng và kiểm duyệt tin, đăng nhu cầu và ghép đôi, hỗ trợ quyết định, tài khoản và quản trị. Nền tảng dừng ở bước kết nối: thanh toán, đặt cọc và ký hợp đồng diễn ra bên ngoài. Định giá chỉ áp dụng cho tin bán và dựa trên giá rao bán, không phải giá giao dịch. Phần triển khai trên đám mây được trình bày ở mức kiến trúc, mã hạ tầng và quy trình.
+**Nội dung.** Đồ án xây dựng ứng dụng web gồm tìm kiếm, đăng và kiểm duyệt tin, đăng nhu cầu và ghép đôi, hỗ trợ quyết định, tài khoản và quản trị. Nền tảng dừng ở bước kết nối. Định giá chỉ áp dụng cho tin bán và dựa trên giá rao bán, không phải giá giao dịch. Phần triển khai trên đám mây được trình bày ở mức kiến trúc, mã hạ tầng và quy trình.
 
 **Không gian.** Mô hình định giá học từ tin rao bán trên cả nước. Thực nghiệm tìm kiếm không gian thực hiện tại Thành phố Hồ Chí Minh với ba điểm gốc ở Quận 1, Bình Thạnh và Thủ Đức, trên dữ liệu mô phỏng.
 
@@ -40,8 +40,10 @@ Về sản phẩm, đề cương đặt ra một phần mềm có khả năng v�
 
 Đề cương cho phép chọn lại phương pháp và kỹ thuật theo dữ liệu, điều kiện thực tế, miễn là giữ đúng mục tiêu, và ưu tiên chiều sâu thay vì dàn trải. Đồ án có các điều chỉnh sau:
 
-- **Loại ba phân hệ** Đối tác và Giao dịch, Tài chính và Báo cáo, Vận hành. Đây là thay đổi về nội dung, lớn hơn việc chọn lại kỹ thuật. Ba phân hệ này phục vụ quản lý hợp đồng, thu chi và bảo trì tài sản, không thuộc ba nhóm mục tiêu nghiên cứu, nên được bỏ để tập trung vào tìm kiếm và kết nối.
-- **Thu hẹp hạ tầng dữ liệu.** Thay cho kiến trúc dữ liệu nhiều tầng và kho dữ liệu phân tích, đồ án xây dựng quy trình chuẩn bị dữ liệu phục vụ học máy từ một bộ dữ liệu công khai. Mục tiêu 1 vì vậy chỉ đạt một phần.
+- **Loại ba phân hệ** Đối tác và Giao dịch, Tài chính và Báo cáo, Vận hành. Đây là thay đổi về nội dung, lớn hơn việc chọn lại kỹ thuật. Ba phân hệ này phục vụ quản lý hợp đồng, thu chi và bảo trì tài sản, không nằm trong ba mục tiêu cụ thể, nên được bỏ để tập trung vào tìm kiếm và kết nối.
+- **Dừng trước bước giao dịch.** Phân hệ Đối tác và Giao dịch gắn với vế "giao dịch" của mục tiêu tổng quát, nên khi bỏ phân hệ này, mục tiêu tổng quát cũng thu hẹp: nền tảng hỗ trợ tới khi hai bên mở thông tin liên hệ và hẹn xem nhà, không hỗ trợ đặt cọc, ký hợp đồng hay thanh toán.
+- **Thu hẹp hạ tầng dữ liệu.** Thay cho kiến trúc dữ liệu nhiều tầng và kho dữ liệu phân tích, đồ án xây dựng quy trình chuẩn bị dữ liệu phục vụ học máy, và chỉ từ một bộ dữ liệu công khai thay vì nhiều nguồn như mục tiêu 1 nêu. Mục tiêu 1 vì vậy chỉ đạt một phần.
+- **Đặc trưng không gian của mô hình định giá ở mức địa danh.** Vị trí vào mô hình qua tên tỉnh, quận, phường, không có toạ độ hay khoảng cách vì bộ dữ liệu không có các trường này.
 - **Nâng cao độ tin cậy bằng quy tắc và quy trình.** Đồ án dùng kiểm duyệt, báo vi phạm, công khai chi phí và cảnh báo giá lệch; chưa có thành phần học máy phát hiện tin bất thường, trùng lặp và chưa có chỉ báo tin cậy tổng hợp. Mục tiêu 3b cũng chỉ đạt một phần.
 - **Không dùng hai kỹ thuật dự kiến** là biểu diễn vector và học sâu đa phương thức.
 - **Bổ sung các chức năng phục vụ tìm kiếm và kết nối:** trợ lý AI nhận câu gõ hoặc giọng nói, ghép đôi hai chiều giữa nhu cầu và tin đăng, mô hình toà nhà ba chiều và chỉ số giá theo khu vực.

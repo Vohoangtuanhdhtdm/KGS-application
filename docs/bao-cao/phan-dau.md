@@ -93,6 +93,10 @@ Sinh viên thực hiện
 
 (Ký và ghi rõ họ tên)
 
+## XÁC NHẬN CỦA GIẢNG VIÊN HƯỚNG DẪN
+
+[SINH VIÊN BỔ SUNG: xác nhận của giảng viên hướng dẫn đồng ý cho sinh viên nộp đồ án, có chữ ký]
+
 ## LỜI CẢM ƠN
 
 [SINH VIÊN BỔ SUNG: lời cảm ơn do sinh viên tự viết]

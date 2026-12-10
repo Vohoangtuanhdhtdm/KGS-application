@@ -22,7 +22,7 @@ Người thuê hoặc mua nhà trên mạng phải trả lời ba câu hỏi: t�
 
 ### 1.2.2. Kết quả và khoảng trống
 
-Bảng 1.1 tổng hợp kết quả quan sát, trong đó AI (Artificial Intelligence) là trí tuệ nhân tạo và 3D là ba chiều.
+Bảng 1.1 tổng hợp kết quả quan sát, trong đó 3D là ba chiều.
 
 **Bảng 1.1.** Tính năng quan sát được trên các nền tảng
 
@@ -85,7 +85,7 @@ Bảng 1.2 liệt kê công nghệ chính, lý do chọn và đánh đổi; "đ�
 
 ### 1.4.2. Các lựa chọn then chốt
 
-**PostgreSQL và PostGIS.** Câu hỏi đặc trưng của BigFortune trộn điều kiện thuộc tính với không gian, chẳng hạn căn dưới một mức chi phí, cho nuôi thú cưng và nằm trong vùng đến được sau 15 phút. Nhờ PostGIS (PostGIS Project Steering Committee & OSGeo, n.d.) và tìm kiếm toàn văn (full-text search) có sẵn trong PostgreSQL (PostgreSQL Global Development Group, n.d.), một truy vấn trả lời được cả câu, và việc ghép nhu cầu với tin dùng lại đúng truy vấn đó. Đổi lại, tìm từ khoá chỉ ở mức khớp từ.
+**PostgreSQL và PostGIS.** Câu hỏi đặc trưng của BigFortune trộn điều kiện thuộc tính với không gian, chẳng hạn căn dưới một mức chi phí, cho nuôi thú cưng và nằm trong vùng đến được sau 15 phút. Nhờ PostGIS (PostGIS Development Group, n.d.) và tìm kiếm toàn văn (full-text search) có sẵn trong PostgreSQL (PostgreSQL Global Development Group, n.d.), một truy vấn trả lời được cả câu, và việc ghép nhu cầu với tin dùng lại đúng truy vấn đó. Đổi lại, tìm từ khoá chỉ ở mức khớp từ.
 
 **LightGBM.** Dữ liệu định giá có cột địa danh với rất nhiều giá trị và nhiều ô trống do người đăng không khai. LightGBM, thuật toán cây tăng cường độ dốc (gradient boosting) (Ke & nnk., 2017), nhận trực tiếp cột phân loại và ô trống nên không phải điền số liệu giả định. Trần Thị Thanh Thảo (2026) dùng XGBoost, một mô hình cùng họ, trên dữ liệu tương tự; đồ án chưa so sánh trực tiếp hai thư viện.
 

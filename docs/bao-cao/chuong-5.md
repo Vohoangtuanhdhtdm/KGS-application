@@ -117,16 +117,16 @@ Bảng 5.6 đối chiếu các mục tiêu của đề cương với kết quả
 
 | Mục tiêu đề cương | Mức đáp ứng | Minh chứng |
 |---|---|---|
-| 1. Hạ tầng thu thập, xử lý, tổ chức dữ liệu | Một phần: quy trình chuẩn hoá và chia dữ liệu phục vụ định giá, chỉ số giá; chưa có tầng lưu trữ và điều phối dữ liệu riêng | 4.4.1, 4.5 |
+| 1. Hạ tầng thu thập, xử lý, tổ chức dữ liệu | Một phần: quy trình chuẩn hoá và chia dữ liệu từ một nguồn công khai, phục vụ định giá, chỉ số giá; chưa có tầng lưu trữ và điều phối dữ liệu riêng | 4.4.1, 4.5 |
 | 2. Tìm kiếm theo yếu tố không gian nâng cao, so với tìm theo khoảng cách | Đạt: thực nghiệm vùng đi lại so với vòng tròn; độ trễ đạt NFR-01 | 4.1, 5.4 |
-| 3a. Định giá tham khảo | Đạt cho tin bán; có khoảng giá hiệu chỉnh và ngắt mạch | 4.4, 5.4 |
+| 3a. Định giá tham khảo | Đạt cho tin bán; có khoảng giá hiệu chỉnh và ngắt mạch; vị trí mới ở mức tên địa danh | 4.4, 5.4 |
 | 3b. Độ tin cậy thông tin tin đăng | Một phần: kiểm duyệt, báo vi phạm, minh bạch chi phí, cảnh báo giá lệch; không dùng học máy | 4.7, 5.3 |
-| 4. Phân hệ Đối tác và Giao dịch, Tài chính, Vận hành | Điều chỉnh: loại khỏi phạm vi | Mở đầu |
-| 5. Sản phẩm có khả năng vận hành thực tế | Một phần: đóng gói container, CI, mã hạ tầng và quy trình triển khai; kiểm thử trên môi trường cục bộ | 3.6, 4.9, 5.2 |
+| Phân hệ: Đối tác và Giao dịch, Tài chính, Vận hành | Điều chỉnh: loại khỏi phạm vi | Mở đầu |
+| Sản phẩm: có khả năng vận hành thực tế | Một phần: đóng gói container, CI, mã hạ tầng và quy trình triển khai; kiểm thử trên môi trường cục bộ | 3.6, 4.9, 5.2 |
 
 *(Nguồn: Tác giả, 2026)*
 
-Ma trận truy vết đầy đủ ở mục E.3 Phụ lục E nối mỗi yêu cầu chức năng tới ca sử dụng, thành phần thiết kế ở Chương 3, tệp mã và ca kiểm thử. Cả 35 yêu cầu đều có ca sử dụng, thành phần thiết kế và mã hiện thực; 12 yêu cầu có ca kiểm thử phủ phần chính, 20 yêu cầu được kiểm thử một phần vì còn hành vi nêu trong yêu cầu chưa có ca kiểm, 3 yêu cầu chỉ kiểm tra mã là so sánh tin, gợi ý giá khi đăng và thống kê hiệu quả tin. <!-- nguon: YC_FR, TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA --> Phần chưa kiểm thử chủ yếu là các nhánh phụ của vòng đời tin, nhu cầu và kiểm duyệt (đẩy tin, gia hạn, từ chối, duyệt hàng loạt), luồng phụ thuộc dịch vụ ngoài (thư, đăng nhập Google, hội thoại giọng nói) và phần hiển thị.
+Ma trận truy vết đầy đủ ở mục E.3 Phụ lục E nối mỗi yêu cầu chức năng tới ca sử dụng, thành phần thiết kế ở Chương 3, tệp mã và ca kiểm thử. Cả 35 yêu cầu đều có ca sử dụng, thành phần thiết kế và mã hiện thực; 10 yêu cầu có ca kiểm thử phủ phần chính, 22 yêu cầu được kiểm thử một phần vì còn hành vi nêu trong yêu cầu chưa có ca kiểm, 3 yêu cầu chỉ kiểm tra mã là so sánh tin, gợi ý giá khi đăng và thống kê hiệu quả tin. <!-- nguon: YC_FR, TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA --> Phần chưa kiểm thử chủ yếu là các nhánh phụ của vòng đời tin, nhu cầu và kiểm duyệt (đẩy tin, gia hạn, từ chối, duyệt hàng loạt), thao tác xử lý báo vi phạm và khoá tài khoản qua API, luồng phụ thuộc dịch vụ ngoài (thư, đăng nhập Google, hội thoại giọng nói) và phần hiển thị.
 
 ## 5.7. TIỂU KẾT
 
