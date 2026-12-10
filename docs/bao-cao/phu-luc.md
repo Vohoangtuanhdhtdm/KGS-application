@@ -6,7 +6,7 @@ Phụ lục này chứa các mô hình và bảng phân tích đã được rút
 
 ### A.1. Sơ đồ ca sử dụng theo phân hệ
 
-Hình A.1 gồm UC05 Đăng ký, đăng nhập, UC11 Quản lý hồ sơ và UC12 Xem thông báo; đăng ký luôn kèm xác thực thư điện tử, đăng nhập được mở rộng bởi đăng nhập Google, đặt lại mật khẩu, làm mới phiên và đăng xuất mọi thiết bị.
+Hình A.1 gồm UC05 Đăng ký, đăng nhập, UC11 Quản lý hồ sơ cá nhân và UC12 Xem thông báo; đăng ký luôn kèm xác thực thư điện tử, đăng nhập được mở rộng bởi đăng nhập Google, đặt lại mật khẩu, làm mới phiên và đăng xuất mọi thiết bị.
 
 ![](hinh/pl-a-1.png)
 
@@ -48,7 +48,7 @@ Mục này đặc tả mười tám ca không được trình bày trong mục 2
 
 Ca UC03 được đặc tả ở Bảng A.1.
 
-**Bảng A.1.** Đặc tả ca sử dụng UC03 Định giá
+**Bảng A.1.** Đặc tả ca sử dụng UC03 Định giá tham khảo, xem chỉ số giá
 
 | Mục | Nội dung |
 |---|---|
@@ -256,7 +256,7 @@ Ca UC18 được đặc tả ở Bảng A.13.
 
 Ca UC19 được đặc tả ở Bảng A.14.
 
-**Bảng A.14.** Đặc tả ca sử dụng UC19 Tác vụ định kỳ
+**Bảng A.14.** Đặc tả ca sử dụng UC19 Đóng tin hết hạn, báo tin mới khớp, nhắc nhu cầu
 
 | Mục | Nội dung |
 |---|---|
@@ -313,7 +313,7 @@ Ca UC23 được đặc tả ở Bảng A.17.
 | Mô tả | Khoá, mở khoá tài khoản; cấp, thu quyền quản trị; gỡ, khôi phục tin; ẩn, hiện mô hình 3D |
 | Tiền điều kiện | Đăng nhập vai quản trị viên |
 | Hậu điều kiện | Trạng thái tài khoản, quyền hoặc tin được cập nhật kèm lý do |
-| Luồng chính | (1) Tìm người dùng hoặc tin. (2) Chọn thao tác và nhập lý do. (3) Hệ thống kiểm quy tắc và áp thao tác; khoá tài khoản thì gỡ các tin đang hiển thị của người đó |
+| Luồng chính | (1) Tìm người dùng hoặc tin. (2) Chọn thao tác và nhập lý do. (3) Hệ thống kiểm quy tắc và áp thao tác; khoá tài khoản thì gỡ các tin đang hiển thị hoặc chờ duyệt của người đó |
 | Luồng thay thế, ngoại lệ | (3a) Tự khoá mình, khoá quản trị viên, thu quyền quản trị viên cuối cùng, cấp quyền cho người còn tin chưa đóng: từ chối. (3b) Mở khoá: khôi phục các tin bị gỡ theo khoá; tin bị gỡ khi đang chờ duyệt về Chờ duyệt. (3c) Khôi phục tin không do quản trị gỡ: từ chối |
 | Quy tắc liên quan | BR-12, BR-13 |
 | Yêu cầu liên quan | FR-33 |

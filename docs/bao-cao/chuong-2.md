@@ -63,7 +63,7 @@ Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) trong Bảng
 | NFR-04 | Bảo mật | Token truy cập ngắn hạn; token làm mới xoay vòng, thu hồi được | `appsettings.json` (mục Jwt): truy cập 60 phút <!-- nguon: TOKEN_TRUY_CAP -->, làm mới 7 ngày <!-- nguon: TOKEN_LAM_MOI -->; kiểm thử: token làm mới đã xoay vòng bị từ chối |
 | NFR-05 | Bảo mật | Phân quyền theo vai cho điểm cuối quản trị và người đăng tin | Kiểm tra mã: năm bộ điều khiển quản trị gắn ràng buộc vai; kiểm thử: chưa đăng nhập nhận 401, tài khoản thường nhận 403 |
 | NFR-06 | Bảo mật | Khoá dịch vụ ngoài không xuống trình duyệt; giọng nói dùng token tạm | Phản hồi tạo phiên chỉ có token tạm; phiên tối đa 3 phút <!-- nguon: PHIEN_GIONG_NOI --> |
-| NFR-07 | Riêng tư | Danh tính người tìm ẩn tới khi nhận lời; không lưu địa chỉ IP (Internet Protocol) thô | Danh sách nhu cầu khớp không chứa tên, thư, số điện thoại, mã người dùng |
+| NFR-07 | Riêng tư | Danh tính người tìm ẩn tới khi nhận lời; không lưu địa chỉ IP (Internet Protocol) thô | Danh sách nhu cầu khớp không chứa tên, thư, số điện thoại, mã người dùng; đọc mã lớp ghi lượt xem (ListingViewTracker) thấy chỉ lưu giá trị băm SHA-256, không có cột IP thô |
 | NFR-08 | Chịu lỗi | Dịch vụ định giá ngừng không ảnh hưởng chức năng khác | Chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA -->, ngắt mạch 30 giây <!-- nguon: CB_DINH_GIA --> sau lỗi kết nối, trả "chưa có giá tham khảo" |
 | NFR-09 | Chịu lỗi | Trợ lý AI lỗi không làm treo giao diện | Chờ tối đa 20 giây <!-- nguon: TO_TRO_LY -->; khi lỗi đề nghị dùng bộ lọc thường |
 | NFR-10 | Đúng đắn | Trợ lý AI không đưa ra tin do mô hình tự sinh | Kiểm tra mã: mô hình chỉ trả bộ lọc; đối chiếu bộ đánh giá 43 câu <!-- nguon: EVAL_TRO_LY_SO_CAU --> ở mục 4.2 |

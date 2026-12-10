@@ -4,24 +4,24 @@
 
 | Trang v4 | Tên trang v5 | Số mới | Số (5 chương) | Mục | Thân bài/Phụ lục | Đã sửa |
 |---|---|---|---|---|---|---|
-| `(mới)` | Hình 2.1 Quy trình nghiệp vụ đề xuất | Hình 2.1 | Hình 2.1 (`hinh/so-do-2-1.png`) | 2.1 | Thân bài | vẽ mới: sơ đồ hoạt động UML bốn làn bơi (Người tìm nhà, Người đăng tin, Hệ thống BigFortune, Quản trị viên), hai trụ cột tìm kiếm và kết nối hai chiều cùng kiểm duyệt; chèn làm trang đầu của v5; 10/12: thêm nút hợp nhánh; "spam" → "dấu hiệu bất thường" |
-| `Hình 2.3 Use case tổng quát` | Hình 2.2 Use case tổng quát | Hình 2.2 | Hình 2.2 (`hinh/so-do-2-2.png`) | 2.3.1 | Thân bài | — |
-| `Hình 2.4d Use case Tài khoản` | Hình 2.3 Use case Tài khoản | Hình 2.3 | Hình A.1 (`hinh/pl-a-1.png`) | A.1 | Phụ lục A | — |
-| `Hình 2.4a Use case Tìm kiếm & AI` | Hình 2.4 Use case Tìm kiếm & AI | Hình 2.4 | Hình A.2 (`hinh/pl-a-2.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới |
-| `Hình 2.4 Use case Đăng tin` | Hình 2.5 Use case Đăng tin | Hình 2.5 | Hình A.3 (`hinh/pl-a-3.png`) | A.1 | Phụ lục A | — |
-| `Hình 2.4b Use case Nhu cầu & ghép đôi` | Hình 2.6 Use case Nhu cầu & ghép đôi | Hình 2.6 | Hình A.4 (`hinh/pl-a-4.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: "spam" → "nội dung rác"; chú thích trỏ Hình A.13 |
+| `(mới)` | Hình 2.1 Quy trình nghiệp vụ đề xuất | Hình 2.1 | Hình 2.1 (`hinh/so-do-2-1.png`) | 2.1 | Thân bài | vẽ mới: sơ đồ hoạt động UML bốn làn bơi (Người tìm nhà, Người đăng tin, Hệ thống BigFortune, Quản trị viên), hai trụ cột tìm kiếm và kết nối hai chiều cùng kiểm duyệt; chèn làm trang đầu của v5; 10/12: thêm nút hợp nhánh; "spam" → "dấu hiệu bất thường"; polish: "dấu hiệu lạm dụng", "danh tính người tìm được mở" |
+| `Hình 2.3 Use case tổng quát` | Hình 2.2 Use case tổng quát | Hình 2.2 | Hình 2.2 (`hinh/so-do-2-2.png`) | 2.3.1 | Thân bài | polish: tên UC theo bảng đặc tả |
+| `Hình 2.4d Use case Tài khoản` | Hình 2.3 Use case Tài khoản | Hình 2.3 | Hình A.1 (`hinh/pl-a-1.png`) | A.1 | Phụ lục A | polish: tên UC theo bảng đặc tả |
+| `Hình 2.4a Use case Tìm kiếm & AI` | Hình 2.4 Use case Tìm kiếm & AI | Hình 2.4 | Hình A.2 (`hinh/pl-a-2.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; polish: tên UC theo bảng đặc tả |
+| `Hình 2.4 Use case Đăng tin` | Hình 2.5 Use case Đăng tin | Hình 2.5 | Hình A.3 (`hinh/pl-a-3.png`) | A.1 | Phụ lục A | polish: tên UC theo bảng đặc tả |
+| `Hình 2.4b Use case Nhu cầu & ghép đôi` | Hình 2.6 Use case Nhu cầu & ghép đôi | Hình 2.6 | Hình A.4 (`hinh/pl-a-4.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: "spam" → "nội dung rác"; chú thích trỏ Hình A.13; polish: tên UC theo bảng đặc tả; bỏ nhãn DemandScreening và «include» thừa |
 | `Hình 2.4e Use case Tương tác & toà nhà` | Hình 2.7 Use case Tương tác & toà nhà | Hình 2.7 | Hình A.5 (`hinh/pl-a-5.png`) | A.1 | Phụ lục A | — |
-| `Hình 2.4c Use case Quản trị` | Hình 2.8 Use case Quản trị | Hình 2.8 | Hình A.6 (`hinh/pl-a-6.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: chú thích trỏ Hình A.4 |
+| `Hình 2.4c Use case Quản trị` | Hình 2.8 Use case Quản trị | Hình 2.8 | Hình A.6 (`hinh/pl-a-6.png`) | A.1 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: chú thích trỏ Hình A.4; polish: ghi chú trỏ Chương 3 thay số hình cũ |
 | `Hình 2.5 Lớp lĩnh vực 1` | Hình 2.9 Lớp lĩnh vực 1 | Hình 2.9 | Hình A.14 (`hinh/pl-a-14.png`) | A.7 | Phụ lục A | 10/12: ApplicationUser → Người dùng |
-| `Hình 2.6 Lớp lĩnh vực 2` | Hình 2.10 Lớp lĩnh vực 2 | Hình 2.10 | Hình 2.3 (`hinh/so-do-2-3.png`) | 2.4 | Thân bài | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: ApplicationUser → Người dùng; chú thích trỏ Hình A.14 |
-| `Hình 2.6a Lớp phân tích Đăng tin & kiểm duyệt` | Hình 2.11 Lớp phân tích Đăng tin & kiểm duyệt | Hình 2.11 | Hình A.7 (`hinh/pl-a-7.png`) | A.5 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới |
-| `Hình 2.6b Lớp phân tích Nhu cầu & ghép đôi` | Hình 2.12 Lớp phân tích Nhu cầu & ghép đôi | Hình 2.12 | Hình A.8 (`hinh/pl-a-8.png`) | A.5 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: "spam" → "nội dung rác" |
-| `Hình 2.9 Hoạt động đăng tin` | Hình 2.13 Hoạt động đăng tin | Hình 2.13 | Hình A.9 (`hinh/pl-a-9.png`) | A.6 | Phụ lục A | — |
+| `Hình 2.6 Lớp lĩnh vực 2` | Hình 2.10 Lớp lĩnh vực 2 | Hình 2.10 | Hình 2.3 (`hinh/so-do-2-3.png`) | 2.4 | Thân bài | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: ApplicationUser → Người dùng; chú thích trỏ Hình A.14; polish: bỏ kiểu dữ liệu và ghi chú hiện thực, còn mô hình khái niệm |
+| `Hình 2.6a Lớp phân tích Đăng tin & kiểm duyệt` | Hình 2.11 Lớp phân tích Đăng tin & kiểm duyệt | Hình 2.11 | Hình A.7 (`hinh/pl-a-7.png`) | A.5 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; polish: ghi chú trỏ Chương 3 thay số hình cũ |
+| `Hình 2.6b Lớp phân tích Nhu cầu & ghép đôi` | Hình 2.12 Lớp phân tích Nhu cầu & ghép đôi | Hình 2.12 | Hình A.8 (`hinh/pl-a-8.png`) | A.5 | Phụ lục A | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12: "spam" → "nội dung rác"; polish: ghi chú trỏ Chương 3 thay số hình cũ |
+| `Hình 2.9 Hoạt động đăng tin` | Hình 2.13 Hoạt động đăng tin | Hình 2.13 | Hình A.9 (`hinh/pl-a-9.png`) | A.6 | Phụ lục A | polish: chặn trùng căn lúc tạo, gửi lại từ Cần chỉnh sửa / Bị từ chối, tên dịch vụ mức phân tích |
 | `Hình 2.9a Hoạt động đăng nhu cầu` | Hình 2.14 Hoạt động đăng nhu cầu | Hình 2.14 | Hình A.10 (`hinh/pl-a-10.png`) | A.6 | Phụ lục A | — |
 | `Hình 2.9b Hoạt động xử lý báo vi phạm` | Hình 2.15 Hoạt động xử lý báo vi phạm | Hình 2.15 | Hình A.11 (`hinh/pl-a-11.png`) | A.6 | Phụ lục A | — |
 | `Hình 2.9c Hoạt động tác vụ định kỳ` | Hình 2.16 Hoạt động tác vụ định kỳ | Hình 2.16 | Hình A.12 (`hinh/pl-a-12.png`) | A.6 | Phụ lục A | — |
 | `Hình 2.7 Trạng thái tin` | Hình 2.17 Trạng thái tin | Hình 2.17 | Hình 2.4 (`hinh/so-do-2-4.png`) | 2.5 | Thân bài | 10/12: thêm Đã đóng → Đã duyệt, Chờ duyệt → Bị từ chối; nhãn khôi phục theo BR-12 |
-| `Hình 2.8 Trạng thái khác` | Hình 2.18 Trạng thái khác | Hình 2.18 | Hình A.13 (`hinh/pl-a-13.png`) | A.7 | Phụ lục A | 10/12: bỏ huỷ yêu cầu xem nhà, thêm ghi chú; tên trạng thái tiếng Việt kèm tiếng Anh |
+| `Hình 2.8 Trạng thái khác` | Hình 2.18 Trạng thái khác | Hình 2.18 | Hình A.13 (`hinh/pl-a-13.png`) | A.7 | Phụ lục A | 10/12: bỏ huỷ yêu cầu xem nhà, thêm ghi chú; tên trạng thái tiếng Việt kèm tiếng Anh; polish: "dấu hiệu lạm dụng" |
 | `Hình 2.16 Thành phần` | Hình 3.2 Thành phần | Hình 3.2 | chờ chương tương ứng | 3.1.2 | Thân bài | khối Mapbox đã có (`Mapbox GL / Leaflet`, `Mapbox APIs`); bổ sung nhãn Isochrone, Tilequery, Directions vào `Mapbox APIs` và nhãn cạnh; sửa số controller 24 thành 26 (tách `MarketplaceEngagementController` thành ba lớp), giữ 118 điểm cuối |
 | `Hình 2.17 Phân tầng API` | Hình 3.3 Phân tầng API | Hình 3.3 | chờ chương tương ứng | 3.1.3 | Thân bài | — |
 | `Hình 2.12 Tuần tự kiểm duyệt` | Hình 3.4 Tuần tự kiểm duyệt | Hình 3.4 | chờ chương tương ứng | 3.2 | Thân bài | — |
