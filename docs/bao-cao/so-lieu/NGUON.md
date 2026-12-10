@@ -202,3 +202,43 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | DEP_MIN_KHOE | 50% | Tỷ lệ máy khoẻ tối thiểu khi làm mới máy (MinHealthyPercentage) | `.github/workflows/deploy.yml` | 2026-12-10 |
 | AVM_NGAY | 06/09/2026 | Ngày huấn luyện mô hình AVM đang phục vụ (`trained_at`) | `ml-service/models/avm.report.json` | 2026-12-10 |
 | TRO_LY_NGUONG_NHAM | 2 tỷ đồng | Ngưỡng giá thuê mỗi tháng mà trên đó trợ lý coi là nhầm đơn vị nghìn lần và chia lại | `kgs-api/kgs-api/Services/Assistant/SearchAssistantService.cs` (`Validate`) | 2026-12-10 |
+| TEST_BE_TONG_1012 | 258 | Tổng số ca kiểm thử backend (.NET, xUnit), chạy lại trên commit `431a1fd` (đã gồm PR #82, #85) | `docs/bao-cao/so-lieu/test-backend-2026-12-10.log` | 2026-12-10 |
+| TEST_BE_DAT_1012 | 258 | Số ca kiểm thử backend đạt, lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-backend-2026-12-10.log` | 2026-12-10 |
+| TEST_BE_LOP_1012 | 31 lớp | Số lớp kiểm thử backend có ca chạy, lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-backend-2026-12-10.log` | 2026-12-10 |
+| TEST_BE_TANG_1012 | 5 ca | Số ca backend tăng so với lần chạy 03/12/2026 (253 lên 258): kiểm thử hồi quy của PR #82 (1 ca) và PR #85 (4 ca) | `test-backend.log`, `test-backend-2026-12-10.log`; commit `b64e5e9`, `07f4817` | 2026-12-10 |
+| TEST_FE_TONG_1012 | 53 | Tổng số ca kiểm thử frontend (Vitest), lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-frontend-2026-12-10.log` | 2026-12-10 |
+| TEST_FE_DAT_1012 | 53 | Số ca kiểm thử frontend đạt, lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-frontend-2026-12-10.log` | 2026-12-10 |
+| TEST_FE_TEP_1012 | 9 tệp | Số tệp kiểm thử frontend, lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-frontend-2026-12-10.log` | 2026-12-10 |
+| TEST_FE_TANG_1012 | 4 ca | Số ca frontend tăng so với 03/12/2026 (49 lên 53): `priceAxis.test.ts` của PR #82 | `test-frontend.log`, `test-frontend-2026-12-10.log`; commit `1a451f2` | 2026-12-10 |
+| TEST_ML_TONG_1012 | 49 | Tổng số ca kiểm thử dịch vụ ML (pytest), lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-ml-2026-12-10.log` | 2026-12-10 |
+| TEST_ML_DAT_1012 | 49 | Số ca kiểm thử dịch vụ ML đạt, lần chạy 10/12/2026 | `docs/bao-cao/so-lieu/test-ml-2026-12-10.log` | 2026-12-10 |
+| TEST_ML_TEP_1012 | 2 tệp | Số tệp kiểm thử dịch vụ ML (`test_normalize.py` 38 ca, `test_price_index.py` 11 ca) | `docs/bao-cao/so-lieu/test-ml-2026-12-10.log` | 2026-12-10 |
+| TEST_TONG_1012 | 360 | Tổng ca kiểm thử tự động ba thành phần, lần chạy 10/12/2026 (258 + 53 + 49), tất cả đạt | tính từ TEST_BE_TONG_1012, TEST_FE_TONG_1012, TEST_ML_TONG_1012 | 2026-12-10 |
+| TEST_NGAY_1012 | 10/12/2026 | Ngày chạy lại kiểm thử tự động | `docs/bao-cao/so-lieu/test-backend-2026-12-10.log` | 2026-12-10 |
+| KTCN_NHOM_TIM | 7 | Số ca kiểm thử chức năng nhóm Tìm kiếm và AI (TC-01 đến TC-06, TC-20) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_NHOM_TIM_DAT | 6 | Số ca đạt nhóm Tìm kiếm và AI (TC-03 không đạt do thiết kế ca, thay bằng TC-04) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_NHOM_QT | 3 | Số ca nhóm Quản trị, kiểm duyệt tin (TC-09 đến TC-11), đạt hết | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_NHOM_NC | 6 | Số ca nhóm Nhu cầu và ghép đôi (TC-12 đến TC-17), đạt hết | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_NHOM_TT | 2 | Số ca nhóm Tương tác và toà nhà (TC-18, TC-19), đạt hết | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_NHOM_MOT | 1 | Số ca của mỗi nhóm Tài khoản (TC-07) và Đăng tin (TC-08) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-10 |
+| KTCN_CHAY_LAI_NGAY | 10/12/2026 | Ngày chạy lại TC-07 (đăng ký khi gửi thư lỗi) sau bản sửa PR #82, qua API trên `bigfortune_eval` | `docs/bao-cao/so-lieu/kiem-thu-nfr.md`, `kiem-thu-nfr.json` | 2026-12-10 |
+| KTCN_DAT_SAU | 19 | Số ca kiểm thử chức năng đạt sau khi chạy lại TC-07 (đạt); TC-03 vẫn ghi không đạt | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` (mục chạy lại) | 2026-12-10 |
+| NFR_CA_TONG | 10 | Số ca kiểm thử bổ sung yêu cầu phi chức năng (không tính TC-07 chạy lại) | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` | 2026-12-10 |
+| NFR_CA_DAT | 8 | Số ca kiểm thử bổ sung yêu cầu phi chức năng đạt (không đạt: NFR-03 thiếu `Retry-After`, NFR-11a) | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` | 2026-12-10 |
+| NFR03_LAN_CHAN | 11 | Lần tạo tin liên tiếp đầu tiên bị từ chối 429 (10 lần trước đạt 200), không có tiêu đề `Retry-After` | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| NFR08_LAN1 | 5.088,1 ms | Thời gian lần định giá đầu khi dịch vụ ML nhận kết nối nhưng không trả lời (trả 503) | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| NFR08_LAN2 | 26,6 ms | Thời gian lần định giá thứ hai ngay sau đó (ngắt mạch, trả 503 ngay) | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| NFR11_SO_LAN | 4 lần | Số lần thử gửi duyệt đồng thời cho mỗi trường hợp (cả bất động sản; căn) | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` | 2026-12-10 |
+| NFR11A_VI_PHAM | 3/4 | Số lần (trên 4) hai bản nháp của cùng một bất động sản đều được nhận Chờ duyệt khi gửi đồng thời | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` | 2026-12-10 |
+| NFR11B_500 | 3/4 | Số lần (trên 4) yêu cầu thua cuộc ở trường hợp căn bị chỉ mục duy nhất chặn và trả HTTP 500 (lần còn lại 409 do kiểm tra dịch vụ) | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` | 2026-12-10 |
+| NFR13_GUI | 22,0 ms | Thời gian từ lúc gửi yêu cầu gửi duyệt tới khi phiên quản trị thứ hai nhận sự kiện `admin-queue` | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| NFR13_CHU | 82,0 ms | Thời gian từ lúc gửi yêu cầu duyệt tới khi chủ tin nhận sự kiện `notification` | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| NFR13_AD | 2.132,5 ms | Thời gian từ lúc gửi yêu cầu duyệt tới khi phiên quản trị thứ hai nhận `admin-queue` (sự kiện phát sau khi yêu cầu duyệt kết thúc; yêu cầu duyệt mất 2.134,2 ms vì bước gửi thư tới SMTP bị chặn) | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` | 2026-12-10 |
+| YC_FR | 35 | Số yêu cầu chức năng (FR-01 đến FR-35) | `docs/bao-cao/chuong-2.md` (Bảng 2.1) | 2026-12-10 |
+| YC_NFR | 13 | Số yêu cầu phi chức năng (NFR-01 đến NFR-13) | `docs/bao-cao/chuong-2.md` (Bảng 2.2) | 2026-12-10 |
+| YC_UC | 24 | Số ca sử dụng (UC01 đến UC24) | `docs/bao-cao/chuong-2.md`, `phu-luc.md` (A.1, A.4) | 2026-12-10 |
+| TRUY_DA_KIEM | 23 | Số FR có ca kiểm thử tự động hoặc chức năng phủ đủ yêu cầu (ma trận truy vết, Phụ lục E) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_MOT_PHAN | 9 | Số FR chỉ được kiểm thử một phần (phần còn lại chỉ kiểm tra mã) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_CHI_MA | 3 | Số FR chưa có ca kiểm thử, chỉ kiểm tra mã (FR-10, FR-25, FR-27) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| EVAL_120B_TRUOC_SO | 34 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` trước khi sửa (34/43) | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.json` (tính lại theo từng câu) | 2026-12-10 |
+| EVAL_120B_SAU_SO | 39 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` sau khi sửa (39/43) | `kgs-api/eval/assistant/results.json` (tính lại theo từng câu) | 2026-12-10 |

@@ -43,3 +43,13 @@ Thứ tự chạy thực tế (khác thứ tự đánh số ở vài ca): TC-08,
 - Ca KiGi (TC-06) chỉ kiểm bước cấp token phiên; chưa kiểm hội thoại bằng giọng nói vì không có micro thật.
 - Các thông báo qua thư không được kiểm vì SMTP bị vô hiệu hoá; thông báo trong ứng dụng không nằm trong phạm vi bộ ca này.
 - Hạn 14 ngày của lời mời (TC-17) được kiểm bằng cách lùi cột `CreatedAt` 15 ngày bằng SQL chỉ trên `bigfortune_eval`, không chờ thời gian thật.
+
+## Chạy lại sau sửa lỗi (10/12/2026)
+
+Lần chạy ngày 03/12/2026 ở trên giữ nguyên làm lịch sử. Lỗi quan sát ở TC-07 (đăng ký trả 500 khi gửi thư xác nhận lỗi) đã được sửa ở commit `b64e5e9` (PR #82): `AuthService.RegisterAsync` bắt lỗi gửi thư, ghi cảnh báo và vẫn trả phản hồi đăng ký; kèm kiểm thử hồi quy `RegisterEmailFailureTests`. Ngày 10/12/2026 <!-- nguon: KTCN_CHAY_LAI_NGAY --> TC-07 được chạy lại qua API trên `bigfortune_eval` với mã ở commit `431a1fd`, SMTP vẫn trỏ về `127.0.0.1:1`, bằng `docs/bao-cao/tools/kiem_thu_nfr.py` (bằng chứng từng bước trong `kiem-thu-nfr.json`).
+
+| Mã TC | Lần | Bước | Kết quả mong đợi | Kết quả thực tế | Đạt/Không đạt | Ngày |
+|---|---|---|---|---|---|---|
+| TC-07 | 2 (chạy lại sau PR #82) | `POST /api/account/register` với email `nfr-u4-*@bigfortune.test`, mật khẩu ngẫu nhiên; `POST /api/account/login` cùng thông tin (API; không lặp lại bước đăng nhập giao diện của lần 1) | 200 kèm token truy cập; tài khoản đăng nhập được | đăng ký 200 kèm token truy cập (thư xác nhận vẫn không gửi được, `EmailConfirmed`=false); đăng nhập 200 | Đạt | 10/12/2026 |
+
+TC-03 không chạy lại: ca này không đạt vì kỳ vọng "≥1 tin" không phù hợp dữ liệu mô phỏng (không phải lỗi sản phẩm) và đã được thay bằng TC-04 (đạt). Sau lần chạy lại, số ca đạt là 19 trên 20. <!-- nguon: KTCN_DAT_SAU, KTCN_TONG -->
