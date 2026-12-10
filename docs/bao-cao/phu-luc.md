@@ -681,47 +681,63 @@ Hình D.13 là trang yêu cầu xem nhà của chủ nhà (FR-17), Hình D.14 l�
 
 **Hình D.14.** Quản lý toà nhà của chủ nhà
 
+Hình D.15 là mục vị trí trong trang chi tiết tin: vùng đi bộ 15 phút, các nhóm tiện ích lân cận và thẻ toà nhà 3D (FR-09, FR-11). Hình D.16 là hàng đợi kiểm duyệt tin của quản trị viên, tên người đăng được che (FR-30).
+
+![](hinh/gd-10-chi-tiet-tien-ich-xung-quanh.png)
+
+**Hình D.15.** Tiện ích xung quanh và thẻ toà nhà 3D trong trang chi tiết tin
+
+![](hinh/gd-16-kiem-duyet.png)
+
+**Hình D.16.** Hàng đợi kiểm duyệt tin đăng
+
 ### D.2. Biểu đồ sổ tay thực nghiệm bổ sung
 
-Các biểu đồ trích nguyên trạng từ hai sổ tay `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb` và `02_chi_so_gia_hedonic.ipynb`, là kết quả của **lần chạy Colab đã lưu**. Lần chạy này khác lần huấn luyện mô hình đang phục vụ (`avm.report.json`) nên số liệu lệch nhẹ: tập kiểm tra 95.640 mẫu so với 95.532 mẫu, <!-- nguon: NB01_TEST, AVM_TEST --> MdAPE 17,5% so với 17,44%, <!-- nguon: NB01_MDAPE, AVM_MDAPE --> độ phủ nhóm tin cậy thấp 72,8% so với 75,2%. <!-- nguon: NB01_COVER_THAP, AVM_COVER_THAP --> Số liệu trong thân bài lấy theo `avm.report.json`.
+Các biểu đồ trích nguyên trạng từ hai sổ tay `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb` và `02_chi_so_gia_hedonic.ipynb`, là kết quả của **lần chạy Colab đã lưu**. Lần chạy này khác lần huấn luyện mô hình đang phục vụ (`avm.report.json`) nên số liệu lệch nhẹ: tập kiểm tra 95.640 mẫu so với 95.532 mẫu, <!-- nguon: NB01_TEST, AVM_TEST --> MdAPE 17,5% so với 17,44%, <!-- nguon: NB01_MDAPE, AVM_MDAPE --> độ phủ nhóm tin cậy thấp 72,8% so với 75,2%. <!-- nguon: NB01_COVER_THAP, AVM_COVER_THAP --> Số liệu trong thân bài lấy theo `avm.report.json`. Trên nhãn biểu đồ và giao diện, "giá thật" là giá rao bán trong dữ liệu, không phải giá giao dịch.
 
-Hình D.15 khảo sát dữ liệu: phân bố log giá lệch phải, số tin theo tuần giảm mạnh trong tháng 9 và tỷ lệ ô trống của các trường.
+Hình D.17 khảo sát dữ liệu: phân bố log giá lệch phải, số tin theo tuần giảm mạnh trong tháng 9 và tỷ lệ ô trống của các trường.
 
 ![](hinh/nb01-1.png)
 
-**Hình D.15.** Phân bố giá, số tin theo tuần và tỷ lệ ô trống (sổ tay 01)
+**Hình D.17.** Phân bố giá, số tin theo tuần và tỷ lệ ô trống (sổ tay 01)
 
-Hình D.16 cho thấy MdAPE của LightGBM giảm theo số cây và vượt mô hình nền Ridge từ khoảng vài chục cây.
+Hình D.18 là đường học của LightGBM trên tập kiểm định: lần chạy này dừng ở 2.999 vòng với MdAPE 17,5%, đường học vẫn đi xuống ở cuối. <!-- nguon: NB01_LGBM_VONG, NB01_MDAPE -->
+
+![](hinh/nb01-2.png)
+
+**Hình D.18.** Đường học của LightGBM trên tập kiểm định (sổ tay 01)
+
+Hình D.19 cho thấy MdAPE của LightGBM giảm theo số cây và vượt mô hình nền Ridge từ khoảng vài chục cây.
 
 ![](hinh/nb01-3.png)
 
-**Hình D.16.** MdAPE trên tập kiểm tra theo số cây của LightGBM (sổ tay 01)
+**Hình D.19.** MdAPE trên tập kiểm tra theo số cây của LightGBM (sổ tay 01)
 
-Hình D.17 so giá dự đoán với giá rao trên một mẫu tập kiểm tra; Hình D.18 là mức đóng góp gain của các đặc trưng.
+Hình D.20 so giá dự đoán với giá rao trên một mẫu tập kiểm tra; Hình D.21 là mức đóng góp gain của các đặc trưng.
 
 ![](hinh/nb01-4.png)
 
-**Hình D.17.** Giá dự đoán so với giá rao trên mẫu tập kiểm tra (sổ tay 01)
+**Hình D.20.** Giá dự đoán so với giá rao trên mẫu tập kiểm tra (sổ tay 01)
 
 ![](hinh/nb01-5.png)
 
-**Hình D.18.** Mức đóng góp của đặc trưng theo gain (sổ tay 01)
+**Hình D.21.** Mức đóng góp của đặc trưng theo gain (sổ tay 01)
 
-Hình D.19 là độ phủ khoảng giá 80% trước và sau hiệu chỉnh theo mức tin cậy.
+Hình D.22 là độ phủ khoảng giá 80% trước và sau hiệu chỉnh theo mức tin cậy.
 
 ![](hinh/nb01-6.png)
 
-**Hình D.19.** Độ phủ khoảng giá trước và sau hiệu chỉnh (sổ tay 01)
+**Hình D.22.** Độ phủ khoảng giá trước và sau hiệu chỉnh (sổ tay 01)
 
-Hình D.20 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số chỉ phản ánh cơ cấu tin, còn tỷ lệ tin từ Hà Nội và TP.HCM đổi theo tuần. Hình D.21 là chỉ số hedonic của một số quận.
+Hình D.23 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số chỉ phản ánh cơ cấu tin, còn tỷ lệ tin từ Hà Nội và TP.HCM đổi theo tuần. Hình D.24 là chỉ số hedonic của một số quận.
 
 ![](hinh/nb02-1.png)
 
-**Hình D.20.** Trung vị thô theo cơ cấu tin đăng và tỷ lệ tin theo thành phố (sổ tay 02)
+**Hình D.23.** Trung vị thô theo cơ cấu tin đăng và tỷ lệ tin theo thành phố (sổ tay 02)
 
 ![](hinh/nb02-3.png)
 
-**Hình D.21.** Chỉ số giá hedonic của một số quận (sổ tay 02)
+**Hình D.24.** Chỉ số giá hedonic của một số quận (sổ tay 02)
 
 ### D.3. Hướng dẫn cài đặt và chạy
 

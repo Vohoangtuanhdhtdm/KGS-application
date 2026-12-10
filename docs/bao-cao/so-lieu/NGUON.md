@@ -54,7 +54,7 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | NB01_COVER_TB | 79,2% | Độ phủ khoảng dự báo nhóm tin cậy trung bình | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB01_COVER_THAP | 72,8% | Độ phủ khoảng dự báo nhóm tin cậy thấp | `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_SO_TIN | 637.598 | Số tin bán sau làm sạch dùng cho chỉ số giá | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
-| NB02_TUAN_DU_MAU | 17 / 19 tuần | Số tuần đủ mẫu trên tổng số tuần | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
+| NB02_TUAN_DU_MAU | 17 trong 19 tuần | Số tuần đủ mẫu trên tổng số tuần | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_NGUONG_MAU | 3.000 | Ngưỡng tin tối thiểu mỗi tuần | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_TUONG_QUAN | 0,81 | Tương quan giữa biến động thô và biến động cơ cấu | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | NB02_MA_TRAN | 633.385 × 1.520 | Kích thước ma trận hồi quy hedonic (gồm 17 biến giả tuần) | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |

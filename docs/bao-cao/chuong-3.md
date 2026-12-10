@@ -4,7 +4,7 @@ Chương này chuyển kết quả phân tích của Chương 2 thành thiết k
 
 [^kgs]: `KGS` là tên nội bộ trước đây của dự án, còn giữ trong định danh mã nguồn.
 
-## 3.1. Kiến trúc tổng thể
+## 3.1. KIẾN TRÚC TỔNG THỂ
 
 ### 3.1.1. Thành phần và quyết định kiến trúc
 
@@ -42,7 +42,7 @@ Mối quan tâm xuyên suốt nằm ở rìa: `DomainExceptionMiddleware` đổi
 
 Dịch vụ học máy nạp mô hình LightGBM và chuỗi chỉ số giá một lần khi khởi động (`ml-service/app/main.py`), phục vụ định giá và chỉ số giá trong mạng nội bộ; nó ngừng thì các chức năng khác vẫn chạy.
 
-## 3.2. Thiết kế tương tác
+## 3.2. THIẾT KẾ TƯƠNG TÁC
 
 Bốn luồng dưới đây thể hiện rõ nhất các quyết định thiết kế; luồng KiGi, đăng nhập và làm mới phiên cùng sáu luồng khác ở mục B.1 Phụ lục B.
 
@@ -86,7 +86,7 @@ Hình 3.6 mô tả ca UC03: máy chủ API chuyển yêu cầu sang dịch vụ 
 
 `ValuationService` bọc API của dịch vụ học máy sau giao diện `IValuationService`, chờ tối đa 5 giây. <!-- nguon: TO_DINH_GIA --> Gặp lỗi kết nối hoặc quá thời gian, nó ngắt mạch 30 giây: yêu cầu trong khoảng này nhận ngay "chưa có giá tham khảo" thay vì chờ, tránh dồn luồng xử lý (NFR-08). <!-- nguon: CB_DINH_GIA --> Giá trả về là giá rao bán tham khảo.
 
-## 3.3. Thiết kế lớp
+## 3.3. THIẾT KẾ LỚP
 
 ### 3.3.1. Lớp thiết kế nhóm tin đăng
 
@@ -102,7 +102,7 @@ Các mẫu sau đều có trong mã. Repository và Unit of Work (Fowler, 2003) 
 
 Về SOLID (Martin, 2018), bộ điều khiển chỉ chuyển tiếp còn quy tắc nằm ở `Domain/Rules/`, giao diện được tách theo nhóm chức năng như `IListingService`, `IListingRetrievalService`, `IListingViewTracker`. Dịch vụ phụ thuộc trừu tượng được tiêm từ một nơi, nên `SmtpEmailSender` và lớp giả `ThrowingEmailSender` trong kiểm thử thay nhau được qua `IEmailSender`.
 
-## 3.4. Thiết kế cơ sở dữ liệu
+## 3.4. THIẾT KẾ CƠ SỞ DỮ LIỆU
 
 ### 3.4.1. Mô hình quan hệ
 
@@ -134,7 +134,7 @@ Khoá chính bảng nghiệp vụ là `uuid`, thời điểm là `timestamptz` (
 
 Với tin rao một căn, BR-01 được đặt thành chỉ mục duy nhất có điều kiện vì chỉ ràng buộc cơ sở dữ liệu mới loại được hai yêu cầu cùng vượt bước kiểm tra; chỉ mục này không phủ tin rao cả bất động sản (`AssetUnitId` rỗng, PostgreSQL coi các giá trị rỗng là khác nhau), nên trường hợp đó do tầng dịch vụ kiểm tra, khớp với NFR-11 ở Chương 2. Xoá tin xoá dây chuyền ảnh, lượt xem, sự kiện kiểm duyệt; người báo vi phạm và người kiểm duyệt dùng `Restrict` để không mất dấu vết.
 
-## 3.5. Thiết kế giao diện lập trình và bảo mật
+## 3.5. THIẾT KẾ GIAO DIỆN LẬP TRÌNH VÀ BẢO MẬT
 
 ### 3.5.1. Giao diện lập trình
 
@@ -162,7 +162,7 @@ Phân quyền có ba lớp: 5 bộ điều khiển quản trị ràng buộc vai
 
 Giới hạn tần suất (NFR-03) dùng cửa sổ trượt 6 phân đoạn, phân vùng theo người dùng hoặc địa chỉ IP khi ẩn danh, vượt hạn mức trả 429 kèm `Retry-After`. <!-- nguon: RL_PHAN_DOAN --> Hạn mức theo chi phí thao tác, ví dụ đăng tin 10 lần/10 phút, xác thực 10 lần/5 phút; điểm cuối chỉ đọc không bị giới hạn. <!-- nguon: RL_DANG_TIN, RL_XAC_THUC --> Bí mật đọc từ cấu hình môi trường, không nằm trong mã; lượt xem chỉ lưu giá trị băm thay cho địa chỉ IP (NFR-07).
 
-## 3.6. Kiến trúc triển khai
+## 3.6. KIẾN TRÚC TRIỂN KHAI
 
 ### 3.6.1. Triển khai bằng container
 
@@ -184,6 +184,6 @@ Hình 3.10 là thiết kế triển khai trên AWS (Amazon Web Services) vùng S
 
 Thiết kế chịu được mất một máy hoặc một vùng sẵn sàng ở tầng ứng dụng; RDS mặc định một vùng, có tuỳ chọn Multi-AZ, không gồm khôi phục thảm hoạ giữa các vùng. Khi chạy nhiều máy, SignalR không có backplane nên máy khách bù bằng tải lại khi kết nối lại, và giới hạn tần suất đếm riêng từng máy.
 
-## 3.7. Tiểu kết
+## 3.7. TIỂU KẾT
 
 Chương 3 đã thiết kế BigFortune thành một khối API phân tầng cùng ứng dụng web và dịch vụ học máy tách riêng, với bảy quyết định kiến trúc có đánh đổi. Các luồng chính thể hiện nguyên tắc AI chỉ dịch câu thành bộ lọc, một định nghĩa "khớp" dùng chung, kiểm duyệt có kiểm tra trạng thái và định giá có ngắt mạch; cơ sở dữ liệu dùng PostGIS và ràng buộc có điều kiện để giữ quy tắc nghiệp vụ; triển khai được thiết kế cho nhiều bản sao. Chương 4 trình bày hiện thực và thuật toán, Chương 5 trình bày kết quả đánh giá.

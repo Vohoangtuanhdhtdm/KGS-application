@@ -40,9 +40,9 @@
 | `Hình 2.23 Triển khai AWS` | Hình 3.17 Triển khai AWS | Hình 3.17 | Hình 3.10 (`hinh/so-do-3-10.png`) | 3.6 | Thân bài | thay toàn bộ nội dung bằng sơ đồ kiến trúc AWS mới từ `deploy/kien-truc-aws.drawio` (90 ô, id duy nhất) |
 | `Bảng 2.y1 Lược đồ quan hệ` | Bảng 3.2 Lược đồ quan hệ | Bảng 3.2 | Bảng B.1 (`hinh/pl-b-bang-1.png`) | B.3 | Phụ lục B | — |
 | `Bảng 2.y6 Chỉ mục & ràng buộc` | Bảng 3.3 Chỉ mục & ràng buộc | Bảng 3.3 | không dùng ảnh: nội dung thành Bảng 3.2 (markdown, `chuong-3.md`) | 3.4 | Thân bài | — |
-| `(mới)` | Hình 4.1 Một bộ lọc – năm nơi dùng | Hình 4.1 | Hình 4.1 (`hinh/so-do-4-1.png`) | 4.1 | Thân bài | vẽ mới từ `ListingSearchFilter.Apply` và các nơi gọi; ghi chú thêm `SavedSearchService.ToDtoAsync`, `ShowcaseSeeder` |
+| `(mới)` | Hình 4.1 Một bộ lọc dùng chung cho năm nơi trong BigFortune | Hình 4.1 | Hình 4.1 (`hinh/so-do-4-1.png`) | 4.1 | Thân bài | vẽ mới từ `ListingSearchFilter.Apply` và các nơi gọi; ghi chú thêm `SavedSearchService.ToDtoAsync`, `ShowcaseSeeder` |
 | `(mới)` | Hình 4.3 Quy trình AVM | Hình 4.3 | Hình 4.2 (`hinh/so-do-4-2.png`) | 4.4 | Thân bài | vẽ mới từ `ml-service/training/*.py`, `app/*.py`, `ValuationService.cs` |
-| `(mới)` | Hình 5.1 Pipeline CI/CD | Hình 5.1 | Hình 4.12 (`hinh/so-do-4-12.png`) | 4.9 | Thân bài | vẽ mới từ `ci.yml`, `deploy.yml`; không vẽ trạng thái vận hành |
+| `(mới)` | Hình 5.1 Pipeline CI/CD | Hình 5.1 | Hình 4.9 (`hinh/so-do-4-9.png`) | 4.9 | Thân bài | vẽ mới từ `ci.yml`, `deploy.yml`; không vẽ trạng thái vận hành |
 | `Bảng 2.x Ma trận truy vết ca sử dụng` | Bảng 6.5 Ma trận truy vết ca sử dụng | Bảng 6.5 | chờ chương tương ứng | 6.6 | Thân bài | — |
 | `Hình 2.15a Tuần tự đăng & duyệt nhu cầu` | Hình B.1 Tuần tự đăng & duyệt nhu cầu | Hình B.1 | Hình B.3 (`hinh/pl-b-3.png`) | B.1 | Phụ lục B | — |
 | `Hình 2.15b Tuần tự đăng tin & tải ảnh` | Hình B.2 Tuần tự đăng tin & tải ảnh | Hình B.2 | Hình B.4 (`hinh/pl-b-4.png`) | B.1 | Phụ lục B | đổi số hình/bảng được nhắc trong chú thích sang số mới; 10/12 (C3): mã trả về 201/204 → 200 theo `ListingsController`; `UploadAsync` → `UploadImageAsync`; bước 16 trỏ Hình 3.5; dời nhãn điều kiện vòng lặp khỏi nhãn bước 8 |
@@ -61,19 +61,21 @@
 
 Ghi chú: cột "Số (5 chương)" là số theo cấu trúc 5 chương (sửa đổi 0A, 10/12/2026), cột "Số mới" là số của khung 6 chương cũ, giữ để đối chiếu; hình Chương 2 không còn ở thân bài chuyển sang Phụ lục A (`hinh/pl-a-<n>.png`). Bảng Chương 2 (Bảng 2.1 đến 2.7) và phụ lục (Bảng A.1 đến A.20) không vẽ bằng draw.io nên không có dòng ở đây. v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (54 trang, xếp theo số mới; trang 1 là Hình 2.1 thêm ngày 10/12/2026, các trang khác lùi một vị trí). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Chương 3 đã chốt số (10/12/2026): thân bài Hình 3.1–3.10 (`hinh/so-do-3-<n>.png`), Bảng 3.1–3.3 viết bằng markdown; Phụ lục B gồm Hình B.1–B.16 (`hinh/pl-b-<n>.png`) và Bảng B.1 (`hinh/pl-b-bang-1.png`); Phụ lục C gồm Bảng C.1–C.4 (`hinh/pl-c-<n>.png`). Tên trang trong v5 vẫn giữ số cũ. Số dành sẵn cho hình vẽ mới: Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
 
-## Chương 4 và Phụ lục D (bản thảo vòng 1, 10/12/2026)
+## Chương 4 và Phụ lục D (sửa theo review vòng 1, 10/12/2026)
 
-Ba sơ đồ của Chương 4 được đối chiếu lại với mã (`ListingSearchFilter.cs` và các nơi gọi; `ml-service/training/*.py`, `app/*.py`, `ValuationService.cs`; `ci.yml`, `deploy.yml`), không cần sửa bản v5; tệp ảnh đổi tên `so-do-4-3.png` → `so-do-4-2.png`, `so-do-5-1.png` → `so-do-4-12.png` theo số hình mới.
+Ba sơ đồ của Chương 4 được đối chiếu lại với mã (`ListingSearchFilter.cs` và các nơi gọi; `ml-service/training/*.py`, `app/*.py`, `ValuationService.cs`; `ci.yml`, `deploy.yml`), không cần sửa bản v5; tệp ảnh đổi tên `so-do-4-3.png` → `so-do-4-2.png`, `so-do-5-1.png` → `so-do-4-9.png` theo số hình mới.
 
 | Số hình/bảng | Tệp hoặc nội dung | Mục |
 |---|---|---|
-| Hình 4.3 | `hinh/nb01-2.png` (đường học LightGBM) | 4.4.1 |
-| Hình 4.4 | `hinh/nb02-2.png` (hedonic và trung vị thô) | 4.5 |
-| Hình 4.5 | `hinh/gd-11-toa-nha-3d.png` | 4.6 |
-| Hình 4.6 – Hình 4.11 | `gd-04`, `gd-06b`, `gd-19`, `gd-17`, `gd-10`, `gd-16` | 4.8 |
+| Hình 4.1 | `hinh/so-do-4-1.png` (một bộ lọc dùng chung) | 4.1 |
+| Hình 4.2 | `hinh/so-do-4-2.png` (quy trình định giá) | 4.4 |
+| Hình 4.3 | `hinh/nb02-2.png` (hedonic và trung vị thô) | 4.5 |
+| Hình 4.4 | `hinh/gd-11-toa-nha-3d.png` | 4.6 |
+| Hình 4.5 – Hình 4.8 | `gd-04`, `gd-06b`, `gd-19`, `gd-17` | 4.8 |
+| Hình 4.9 | `hinh/so-do-4-9.png` (CI/CD) | 4.9 |
 | Bảng 4.1 – Bảng 4.4 | bảng markdown: vùng đi lại và bán kính; đánh giá trợ lý AI; so sánh mô hình định giá; độ phủ khoảng giá | 4.1, 4.2, 4.4 |
-| Hình D.1 – Hình D.14 | `gd-01`, `02`, `03`, `05`, `06`, `07`, `08`, `09`, `12`, `14`, `15`, `15b`, `18`, `20` | D.1 |
-| Hình D.15 – Hình D.21 | `nb01-1`, `nb01-3`, `nb01-4`, `nb01-5`, `nb01-6`, `nb02-1`, `nb02-3` | D.2 |
+| Hình D.1 – Hình D.16 | `gd-01`, `02`, `03`, `05`, `06`, `07`, `08`, `09`, `12`, `14`, `15`, `15b`, `18`, `20`, `10`, `16` | D.1 |
+| Hình D.17 – Hình D.24 | `nb01-1`, `nb01-2`, `nb01-3`, `nb01-4`, `nb01-5`, `nb01-6`, `nb02-1`, `nb02-3` | D.2 |
 | Bảng D.1 | bảng markdown: các bước chạy trên máy phát triển | D.3 |
 
-`gd-13-nhu-cau-loi-moi.png` (trạng thái trống) không dùng, đã có `gd-19` thay thế. Phụ lục E để dành cho Chương 5.
+`gd-10`, `gd-16` (trước là Hình 4.10, 4.11) và `nb01-2` (trước là Hình 4.3) chuyển sang Phụ lục D theo review. `gd-13-nhu-cau-loi-moi.png` (trạng thái trống) không dùng, đã có `gd-19` thay thế. Phụ lục E để dành cho Chương 5.

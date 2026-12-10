@@ -2,7 +2,7 @@
 
 Chương này chuyển bài toán ở Chương 1 thành các yêu cầu có mã định danh và mô hình phân tích hướng đối tượng (Larman, 2005), dùng ký pháp ngôn ngữ mô hình hoá thống nhất UML (Unified Modeling Language) phiên bản 2.5.1 (Object Management Group, 2017). Thiết kế thuộc Chương 3; các mô hình phụ trợ ở Phụ lục A.
 
-## 2.1. Nghiệp vụ và quy trình đề xuất
+## 2.1. NGHIỆP VỤ VÀ QUY TRÌNH ĐỀ XUẤT
 
 BigFortune phục vụ người tìm nhà (thuê hoặc mua) và người đăng tin (chủ nhà, môi giới). Hiện nay (as-is), người tìm nhà lọc tin rao vặt theo tỉnh, quận, khoảng giá, tự ước lượng chi phí và đường đi rồi gọi người đăng; người đăng chờ được liên hệ. Đối chiếu khảo sát ở mục 1.2, quy trình có ba điểm nghẽn: tìm theo vị trí chỉ dừng ở đơn vị hành chính hoặc bán kính đường chim bay, không phản ánh thời gian đi lại thực tế; giá niêm yết thiếu phí dịch vụ, gửi xe, cọc, nội quy nên không so sánh được chi phí, người mua thiếu mốc giá tham khảo; kết nối chỉ đi một chiều, nhu cầu của người tìm nhà không được ghi nhận.
 
@@ -14,7 +14,7 @@ Quy trình đề xuất (to-be) ở Hình 2.1 gồm hai trụ cột và hoạt �
 
 Ở trụ cột tìm kiếm, bộ lọc có cấu trúc (khu vực, giá, chi phí cố định, bán kính hoặc vùng đi lại) và câu mô tả bằng lời hội tụ tại một bước truy vấn tin đã duyệt, vì câu mô tả được dịch thành chính bộ lọc đó; kết quả hiện trên bản đồ kèm so sánh, giá tham khảo và mô hình toà nhà ba chiều (3D). Ở trụ cột kết nối hai chiều, người tìm nhà đăng nhu cầu ẩn danh; người đăng tin gửi lời mời, và chỉ khi người tìm nhận lời hệ thống mới tạo yêu cầu xem nhà, mở tên và số điện thoại. Tin được kiểm duyệt trước khi công khai. Tìm kiếm và ghép đôi dùng một định nghĩa "khớp" duy nhất: tin khớp nhu cầu khi và chỉ khi tin xuất hiện trong kết quả tìm kiếm với đúng bộ lọc của nhu cầu.
 
-## 2.2. Yêu cầu
+## 2.2. YÊU CẦU
 
 ### 2.2.1. Phạm vi và tác nhân
 
@@ -89,7 +89,7 @@ Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) trong Bảng
 | BR-24 | Lời mời chỉ trả lời một lần; danh tính người tìm chỉ mở khi họ nhận lời |
 | BR-26 | Trợ lý AI chỉ sinh bộ lọc; điều kiện cứng loại tin, mong muốn mềm chỉ xếp hạng |
 
-## 2.3. Ca sử dụng
+## 2.3. CA SỬ DỤNG
 
 ### 2.3.1. Sơ đồ ca sử dụng tổng quát
 
@@ -143,7 +143,7 @@ Bảng 2.4 (UC01), Bảng 2.5 (UC02, gồm luồng KiGi), Bảng 2.6 (UC07, UC17
 | Luồng thay thế | (3a) Yêu cầu sửa hoặc từ chối: chọn lý do, lý do "Khác" bắt buộc ghi chú; người đăng sửa, gửi lại theo UC14. (3b) Xử lý hàng loạt. (4a) Tin đã được người khác xử lý: báo xung đột |
 | Truy vết | BR-03, BR-09; FR-23, FR-30 |
 
-## 2.4. Mô hình lớp lĩnh vực
+## 2.4. MÔ HÌNH LỚP LĨNH VỰC
 
 Hình 2.3 biểu diễn các khái niệm nghiệp vụ quanh tin đăng, chưa quan tâm tới cách hiện thực (Larman, 2005); phần người dùng, tài sản và căn ở mục A.7 Phụ lục A.
 
@@ -153,7 +153,7 @@ Hình 2.3 biểu diễn các khái niệm nghiệp vụ quanh tin đăng, chưa 
 
 SavedSearch đóng hai vai: bộ lọc đã lưu khi bật nhận thư và nhu cầu khi mở cho chủ nhà; đây là cơ sở của định nghĩa "khớp" duy nhất. ListingInvitation khi được nhận lời tạo đúng một ListingInquiry, nối hai lối vào của quy trình xem nhà. DemandOpening ghi mỗi lần mở nhu cầu, phục vụ BR-17; ListingView ghi lượt xem bằng giá trị băm thay cho địa chỉ IP (NFR-07). Bất động sản (Asset) tách khỏi lần rao (Listing), nên BR-01 được phát biểu trên bất động sản và căn chứ không trên tin.
 
-## 2.5. Vòng đời tin đăng
+## 2.5. VÒNG ĐỜI TIN ĐĂNG
 
 Hình 2.4 mô tả sáu trạng thái của tin đăng và sự kiện kích hoạt mỗi chuyển trạng thái.
 
@@ -163,6 +163,6 @@ Hình 2.4 mô tả sáu trạng thái của tin đăng và sự kiện kích ho�
 
 Sửa tin đã duyệt đưa về Chờ duyệt (BR-03) để không thể qua duyệt rồi thay nội dung; mở lại tin đã đóng về Bản nháp vì giá và ngày trống có thể đã cũ. Quản trị viên gỡ tin, hoặc khoá tài khoản, đưa tin Đã duyệt hay Chờ duyệt về Bị từ chối; khôi phục đưa tin về trạng thái trước lúc bị gỡ, nên tin đang chờ duyệt không lên trang công khai khi chưa ai duyệt (BR-12). Đẩy tin bị giới hạn 24 giờ <!-- nguon: BR_DAY_TIN --> một lần.
 
-## 2.6. Tiểu kết
+## 2.6. TIỂU KẾT
 
 Chương 2 đã xác định ba điểm nghẽn, quy trình đề xuất theo hai trụ cột, 35 yêu cầu chức năng, 13 yêu cầu phi chức năng có tiêu chí kiểm chứng, 26 quy tắc nghiệp vụ, 24 ca sử dụng với bốn đặc tả trọng tâm, mô hình lớp lĩnh vực và vòng đời tin đăng. Nguyên tắc xuyên suốt là một định nghĩa "khớp" duy nhất dùng chung cho tìm kiếm, trợ lý AI, thư báo tin mới và ghép đôi; Chương 3 chuyển các mô hình này thành thiết kế.
