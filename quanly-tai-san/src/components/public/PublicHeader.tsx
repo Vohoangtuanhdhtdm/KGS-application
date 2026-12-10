@@ -1,46 +1,23 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  Building,
-  Building2,
-  Calculator,
-  Handshake,
-  Heart,
-  LineChart,
-  LogIn,
-  Plus,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+import { Building, Building2, LogIn, Plus, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { WorkspaceBadge } from "@/components/workspace/WorkspaceBadge";
+import { publicHeaderItems } from "./publicNav";
 
 /**
  * Header của không gian **Tìm nhà** — khung mà khách và người đi tìm nhà nhìn thấy.
  *
  * Trên màn hình hẹp, điều hướng nằm ở thanh nổi dưới đáy. Trên màn hình rộng thì thanh
  * nổi đó vừa che nội dung vừa nằm sai chỗ theo thói quen của người dùng desktop, nên nó
- * bị ẩn — và phần điều hướng chuyển lên đây.
- *
- * Bản trước có "Tin của tôi" nằm chung hàng với "Tìm nhà" và "Đã lưu": việc của người đăng
- * tin trộn vào menu của người đi tìm. Nay nó thuộc không gian Chủ nhà, và chỗ trống đó dành
- * cho hai công cụ tra cứu — thứ người đi tìm nhà thật sự cần: một căn như vầy đáng giá bao
- * nhiêu, và thị trường đang lên hay xuống.
+ * bị ẩn — và phần điều hướng chuyển lên đây. Danh sách mục: xem `publicNav.ts`.
  */
-
-const NAV = [
-  { to: "/tin-dang", label: "Tìm nhà", icon: Search, authOnly: false },
-  { to: "/dinh-gia", label: "Định giá", icon: Calculator, authOnly: false },
-  { to: "/chi-so-gia", label: "Chỉ số giá", icon: LineChart, authOnly: false },
-  { to: "/da-luu", label: "Đã lưu", icon: Heart, authOnly: true },
-  { to: "/nhu-cau", label: "Nhu cầu", icon: Handshake, authOnly: true },
-] as const;
-
 export function PublicHeader() {
   const { isAuthenticated, isAdmin } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { badge, nav } = publicHeaderItems(isAuthenticated);
 
   return (
     <header className="sticky top-0 z-30 border-b bg-card/90 backdrop-blur">
@@ -57,12 +34,11 @@ export function PublicHeader() {
           </span>
         </Link>
 
-        {/* Nhãn không gian chỉ hiện với người đã đăng nhập — họ là người duy nhất có không
-            gian khác để chuyển sang. Với khách, một nhãn "Tìm nhà" chỉ là chữ thừa. */}
-        {isAuthenticated && <WorkspaceBadge ws="seeker" className="hidden lg:inline-flex" />}
+        {/* Không gian Tìm nhà không hiện nhãn — lý do ở `publicHeaderItems`. */}
+        {badge && <WorkspaceBadge ws={badge} className="hidden lg:inline-flex" />}
 
         <nav className="hidden flex-1 items-center gap-1 pl-2 md:flex" aria-label="Điều hướng">
-          {NAV.filter((n) => !n.authOnly || isAuthenticated).map((n) => {
+          {nav.map((n) => {
             const active = pathname.startsWith(n.to);
             return (
               <Link
