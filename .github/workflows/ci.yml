@@ -54,7 +54,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # Cùng bản chính với quanly-tai-san/Dockerfile; Vitest 5 cần Node >= 22.12.
+          node-version: "22"
           cache: npm
           cache-dependency-path: quanly-tai-san/package-lock.json
 
@@ -70,6 +71,9 @@ jobs:
         # Kho mã hiện còn một số lỗi định dạng có từ trước (xem PR #29). Chưa chặn bản dựng
         # vì thế, nhưng vẫn chạy để lỗi mới hiện ra trong nhật ký.
         run: npm run lint || true
+
+      - name: Kiểm thử đơn vị (Vitest)
+        run: npm test
 
       - name: Dựng bản SPA
         env:
