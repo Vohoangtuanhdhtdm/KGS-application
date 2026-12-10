@@ -798,7 +798,7 @@ Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07
 
 ### E.2. Kết quả kiểm thử phi chức năng bổ sung
 
-Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026: lần 1 từ 21:37 đến 21:38 trên commit `431a1fd`, lần 2 từ 22:22 đến 22:22 trên commit `751d59e`, sau khi hợp nhất PR #87. Kết quả mỗi ca được so với mong đợi viết trước khi chạy. Lần 1 có 8 trên 10 ca đạt; <!-- nguon: NFR_CA_DAT, NFR_CA_TONG --> lần 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Với NFR-11a, lần 1 chỉ ghi nhận kết quả thật; lần 2 đòi một yêu cầu 200, yêu cầu còn lại 409. Với NFR-11b, lần 2 đòi yêu cầu bị chặn nhận 409 thay vì chỉ cần khác 200. Trước lần 2, ba tin trùng do NFR-11a lần 1 tạo ra được đóng để chỉ mục mới áp dụng được (`so-lieu/kiem-thu-nfr.md`). <!-- nguon: NFR2_DONG_TIN -->
+Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026: lần 1 từ 21:37 đến 21:38 trên commit `431a1fd`, lần 2 lúc 22:22 trên commit `751d59e`, sau khi hợp nhất PR #87. Kết quả mỗi ca được so với mong đợi viết trước khi chạy, trừ NFR-11a ở lần 1 và NFR-11c là ca thăm dò, chỉ "ghi nhận kết quả thật" rồi đối chiếu với BR-01. Lần 1 có 8 trên 10 ca đạt; <!-- nguon: NFR_CA_DAT, NFR_CA_TONG --> lần 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Với NFR-11a, lần 2 đòi một yêu cầu 200, yêu cầu còn lại 409. Với NFR-11b, lần 2 đòi yêu cầu bị chặn nhận 409 thay vì chỉ cần khác 200. Trước lần 2, ba tin trùng do NFR-11a lần 1 tạo ra được đóng để chỉ mục mới áp dụng được (`so-lieu/kiem-thu-nfr.md`). <!-- nguon: NFR2_DONG_TIN -->
 
 **Bảng E.2.** Kết quả kiểm thử phi chức năng bổ sung
 
@@ -809,7 +809,7 @@ Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py`
 | NFR-04b | Đăng nhập (R2), đăng xuất mọi thiết bị, làm mới bằng R2 | Làm mới bị từ chối | Đăng xuất 204; làm mới 400; token truy cập cũ vẫn đọc được hồ sơ (200) tới khi hết hạn | Đạt | Như lần 1 | Đạt |
 | NFR-05 | GET một điểm cuối của mỗi bộ điều khiển quản trị: không token, tài khoản thường, quản trị viên | 401, 403, 200 | Cả năm điểm cuối: 401, 403, 200 | Đạt | Như lần 1 | Đạt |
 | NFR-08 | Dịch vụ định giá nhận kết nối nhưng không trả lời; định giá hai lần; tìm kiếm | 503 trong khoảng thời gian chờ; tìm kiếm 200 | 503 sau 5.088,1 ms; 503 sau 26,6 ms (ngắt mạch); tìm kiếm 200 <!-- nguon: NFR08_LAN1, NFR08_LAN2 --> | Đạt | 503 sau 5.056,3 ms; 503 sau 3,0 ms; tìm kiếm 200 <!-- nguon: NFR2_08_LAN1, NFR2_08_LAN2 --> | Đạt |
-| NFR-11a | Cả bất động sản: hai bản nháp cùng địa chỉ gửi duyệt đồng thời, 4 lần | Ghi nhận kết quả thật | Hai tin cùng Chờ duyệt ở 3/4 lần; một lần còn lại 409 <!-- nguon: NFR11A_VI_PHAM --> | Không đạt | 200 và 409 ở cả 4 lần; không lần nào có hai tin sống <!-- nguon: NFR2_11A_VI_PHAM --> | Đạt |
+| NFR-11a | Cả bất động sản: hai bản nháp cùng địa chỉ gửi duyệt đồng thời, 4 lần | Lần 1 (thăm dò): ghi nhận kết quả thật; lần 2: một 200, một 409 | Hai tin cùng Chờ duyệt ở 3/4 lần; một lần còn lại 409 <!-- nguon: NFR11A_VI_PHAM --> | Không đạt | 200 và 409 ở cả 4 lần; không lần nào có hai tin sống <!-- nguon: NFR2_11A_VI_PHAM --> | Đạt |
 | NFR-11b | Tin cho căn: hai bản nháp cùng căn (bản thứ hai chuyển về căn bằng SQL) gửi duyệt đồng thời, 4 lần | Một thành công, một bị chặn (lần 2: 409); đúng một tin sống | Luôn đúng một tin sống; yêu cầu bị chặn trả 500 ở 3/4 lần, 409 ở lần còn lại <!-- nguon: NFR11B_500 --> | Đạt | 200 và 409 ở cả 4 lần; luôn đúng một tin sống, không có 500 | Đạt |
 | NFR-11c | Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn | Ghi nhận kết quả thật | 200 và 409; căn có một tin chưa đóng | Đạt | 200 và 409 | Đạt |
 | NFR-13a | Gửi duyệt bản nháp chưa có ảnh | 400 với thông điệp tiếng Việt rõ lỗi | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt | Như lần 1 | Đạt |
@@ -821,46 +821,46 @@ Ca NFR-11c chỉ là một lần thăm dò mỗi lần chạy nên không chứn
 
 ### E.3. Ma trận truy vết yêu cầu chức năng
 
-Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử dụng (mục A.4 Phụ lục A), thành phần thiết kế ở Chương 3 hoặc Chương 4, tệp mã chính và ca kiểm thử. Đường dẫn máy chủ tính từ `kgs-api/kgs-api/`, giao diện từ `quanly-tai-san/src/`; tên lớp kiểm thử máy chủ bỏ hậu tố `Tests`. Trạng thái: "Đã kiểm thử" khi có ca tự động hoặc chức năng phủ phần chính của yêu cầu; "Một phần" khi một phần chỉ được kiểm tra mã; "Chỉ kiểm tra mã" khi chưa có ca kiểm thử. Kết quả: 23 yêu cầu đã kiểm thử, 9 một phần, 3 chỉ kiểm tra mã. <!-- nguon: TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA -->
+Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử dụng (mục A.4 Phụ lục A), thành phần thiết kế ở Chương 3 hoặc Chương 4, tệp mã chính và ca kiểm thử. Đường dẫn máy chủ tính từ `kgs-api/kgs-api/`, giao diện từ `quanly-tai-san/src/`; tên lớp kiểm thử máy chủ bỏ hậu tố `Tests`. Trạng thái: "Đã kiểm thử" khi các ca liệt kê, tự động hoặc chức năng, phủ phần chính của yêu cầu; "Một phần" khi còn hành vi nêu trong yêu cầu chưa có ca kiểm; "Chỉ kiểm tra mã" khi chưa có ca kiểm thử. Kết quả: 12 yêu cầu đã kiểm thử, 20 một phần, 3 chỉ kiểm tra mã. <!-- nguon: TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA -->
 
 **Bảng E.3.** Ma trận truy vết yêu cầu chức năng
 
 | FR | UC | Thành phần thiết kế | Tệp mã chính | Ca kiểm thử | Trạng thái |
 |---|---|---|---|---|---|
-| FR-01 | UC01 | Bộ lọc dùng chung `ListingSearchFilter` (4.1) | `Domain/Rules/ListingSearchFilter.cs`, `Services/ListingRetrievalService.cs` | Retrieval, AdministrativeNames, AdministrativeUnits2025, OccupantsFilter, Has3DFilter; TC-01 | Đã kiểm thử |
+| FR-01 | UC01 | Bộ lọc dùng chung `ListingSearchFilter` (4.1) | `Domain/Rules/ListingSearchFilter.cs`, `Services/ListingRetrievalService.cs` | Retrieval, AdministrativeNames, AdministrativeUnits2025, OccupantsFilter, Has3DFilter; TC-01, TC-04 (khu vực, giá, loại hình, vật nuôi); lọc phòng ngủ, tiện nghi, ngày dọn vào và phân trang chưa kiểm | Một phần |
 | FR-02 | UC01 | `ListingSearchFilter`, `ST_DWithin`, chỉ mục GiST (3.4.2) | `Domain/Rules/ListingSearchFilter.cs` | TC-01; đo NFR-01, NFR-02 | Đã kiểm thử |
-| FR-03 | UC01 | `TravelArea`, `ST_Intersects` (4.1) | `Domain/Rules/TravelArea.cs` | TravelArea; TC-02; đo NFR-01 | Đã kiểm thử |
+| FR-03 | UC01 | `TravelArea`, `ST_Intersects` (4.1) | `Domain/Rules/TravelArea.cs` | TravelArea; TC-02 (đa giác dựng tay); đo NFR-01; bước giao diện lấy vùng từ Mapbox chưa kiểm | Một phần |
 | FR-04 | UC01 | Trần tổng chi phí trong `ListingSearchFilter` | `Domain/Rules/ListingSearchFilter.cs` | NearMatch (nới trần tổng chi phí); điều kiện lọc chỉ kiểm tra mã | Một phần |
-| FR-05 | UC01 | Lớp giá theo ô lưới `PriceGrid` | `Domain/Rules/PriceGrid.cs` | PriceGrid; đo NFR-01 | Đã kiểm thử |
-| FR-06 | UC02 | `SearchAssistantService` (3.2.1) | `Services/Assistant/SearchAssistantService.cs` | SearchAssistant; TC-03 đến TC-05; bộ 43 câu | Đã kiểm thử |
+| FR-05 | UC01 | Lớp giá theo ô lưới `PriceGrid` | `Domain/Rules/PriceGrid.cs` | PriceGrid (giá mỗi m², gom tin theo ô); đo NFR-01 | Đã kiểm thử |
+| FR-06 | UC02 | `SearchAssistantService` (3.2.1) | `Services/Assistant/SearchAssistantService.cs` | SearchAssistant; TC-03 đến TC-05; bộ 43 câu (có câu nối tiếp và phần không hiểu) | Đã kiểm thử |
 | FR-07 | UC02 | `SoftPreferences`, xếp hạng `Relevance` | `Domain/Rules/SoftPreferences.cs` | SearchAssistant; bộ 43 câu (mong muốn mềm) | Đã kiểm thử |
 | FR-08 | UC02 (KiGi) | `VoiceSessionService`, Gemini Live (3.5.1) | `Services/Voice/VoiceSessionService.cs`, `lib/voice/` | VoiceSession; `kigiTools`, `handoff`, `pcm`, `useGeminiLive`, `voiceErrorText`; TC-06 | Một phần |
 | FR-09 | UC01 | Chi tiết tin công khai, Tilequery | `Controllers/ListingsController.cs`, `lib/mapboxNearby.ts` | TC-09 (chi tiết công khai); tiện ích lân cận chỉ kiểm tra mã | Một phần |
 | FR-10 | UC01 | Trang so sánh tin | `routes/so-sanh.tsx` | Không có | Chỉ kiểm tra mã |
-| FR-11 | UC04 | `BuildingModelService`, `buildingGeometry` (4.6) | `Services/BuildingModelService.cs`, `lib/buildingGeometry.ts` | BuildingModel; hình học phía giao diện chỉ kiểm tra mã | Một phần |
-| FR-12 | UC13 | `ListingService` tạo nháp, gửi duyệt (3.3.1) | `Services/ListingService.cs` | TC-08; NFR-13a | Đã kiểm thử |
-| FR-13 | UC13 | `ListingWriterService` | `Services/Assistant/ListingWriterService.cs` | ListingWriter | Đã kiểm thử |
-| FR-14 | UC14 | `ListingService`, `ListingClosing` | `Domain/Rules/ListingClosing.cs`, `Services/ListingService.cs` | ListingClosing | Đã kiểm thử |
-| FR-15 | UC15 | `OwnerBuildingService`, `BuildingModelService` | `Services/OwnerBuildings/OwnerBuildingService.cs` | BuildingModel; NFR-11b (tạo toà nhà, căn qua API) | Đã kiểm thử |
+| FR-11 | UC04 | `BuildingModelService`, `buildingGeometry` (4.6) | `Services/BuildingModelService.cs`, `lib/buildingGeometry.ts` | BuildingModel, `buildingGeometry.test.ts` (khối căn nằm trong khung); hiển thị căn trống và thao tác trên mô hình chưa có ca kiểm | Một phần |
+| FR-12 | UC13 | `ListingService` tạo nháp, gửi duyệt (3.3.1) | `Services/ListingService.cs` | TC-08; NFR-13a (qua API; biểu mẫu bốn bước chỉ kiểm tra mã) | Đã kiểm thử |
+| FR-13 | UC13 | `ListingWriterService` | `Services/Assistant/ListingWriterService.cs` | ListingWriter (dữ kiện gửi đi, làm sạch kết quả); chất lượng văn bản do mô hình viết chưa kiểm | Một phần |
+| FR-14 | UC14 | `ListingService`, `ListingClosing` | `Domain/Rules/ListingClosing.cs`, `Services/ListingService.cs` | ListingClosing (đóng kèm lý do, mở lại); sửa, đẩy, xoá nháp chưa kiểm | Một phần |
+| FR-15 | UC15 | `OwnerBuildingService`, `BuildingModelService` | `Services/OwnerBuildings/OwnerBuildingService.cs` | BuildingModel (kiểm khung); NFR-11b (tạo toà nhà, căn qua API); sửa căn, lưu mô hình chưa có ca kiểm | Một phần |
 | FR-16 | UC06, UC19 | `SavedSearchService`, `SavedSearchAlertJob` | `Services/SavedSearchService.cs`, `Services/SavedSearchAlertJob.cs` | SavedSearch; lưu tin và thư báo tin mới chưa kiểm | Một phần |
 | FR-17 | UC08, UC16 | `MarketplaceEngagementService` | `Services/MarketplaceEngagementService.cs` | TC-18 | Đã kiểm thử |
-| FR-18 | UC07 | `SavedSearchService`, `DemandExpiry` | `Domain/Rules/DemandExpiry.cs`, `lib/demandState.ts` | DemandExpiry, DemandPulse; `demandDraft`, `demandState`; TC-12 | Đã kiểm thử |
+| FR-18 | UC07 | `SavedSearchService`, `DemandExpiry` | `Domain/Rules/DemandExpiry.cs`, `lib/demandState.ts` | DemandExpiry, DemandPulse; `demandDraft`, `demandState`; TC-12 (đăng); gia hạn, sửa, tắt qua API chưa kiểm | Một phần |
 | FR-19 | UC07, UC21 | `DemandScreening` (4.3) | `Domain/Rules/DemandScreening.cs` | DemandScreening; TC-12 | Đã kiểm thử |
 | FR-20 | UC17 | `MatchmakingService`, `NearMatch`, `InvitationOffer` (3.2.2) | `Services/MatchmakingService.cs` | NearMatch, InvitationOffer, InvitationOfferEffective, MatchmakingPrefilter; TC-13, TC-14 | Đã kiểm thử |
-| FR-21 | UC09 | `MatchmakingService` | `Services/MatchmakingService.cs` | TC-15 đến TC-17 | Đã kiểm thử |
+| FR-21 | UC09 | `MatchmakingService` | `Services/MatchmakingService.cs` | TC-15 đến TC-17 (nhận lời, trả lời lần hai, hết hạn); từ chối lời mời còn hạn chưa kiểm | Một phần |
 | FR-22 | UC10 | `ListingReportService` | `Services/ListingReportService.cs` | TC-19 | Đã kiểm thử |
 | FR-23 | UC12 | `NotificationsHub`, `CompositeNotificationSender` (3.2.3) | `Hubs/NotificationsHub.cs`, `Services/Notifications/CompositeNotificationSender.cs` | EmailLayout; NFR-13b; gửi thư thật chưa kiểm | Một phần |
 | FR-24 | UC03 | `ValuationService`, `ml-service` (3.2.4) | `Services/ValuationService.cs`, `ml-service/app/predict.py` | ValuationCircuit, `test_normalize.py`; TC-20; NFR-08 | Đã kiểm thử |
 | FR-25 | UC13 | Ô giá tham khảo, `priceBand` (4.7) | `lib/priceBand.ts` | Không có | Chỉ kiểm tra mã |
-| FR-26 | UC03 | Chỉ số giá `price_index` (4.5) | `ml-service/app/price_index.py` | `test_price_index.py`, `priceAxis.test.ts` | Đã kiểm thử |
+| FR-26 | UC03 | Chỉ số giá `price_index` (4.5) | `ml-service/app/price_index.py` | `test_price_index.py` (dự báo, kiểm tra lùi), `priceAxis.test.ts`; bước tính chỉ số và điểm cuối trả chỉ số chưa có ca kiểm | Một phần |
 | FR-27 | UC18 | `ListingAnalyticsService` | `Services/ListingAnalyticsService.cs` | Không có | Chỉ kiểm tra mã |
 | FR-28 | UC05 | `AuthService`, `TokenService` (3.5.2) | `Services/AuthService.cs` | RegisterEmailFailure; TC-07 lần 2; NFR-04; đăng nhập Google chưa kiểm | Một phần |
 | FR-29 | UC11 | Hồ sơ trong `AccountController` | `Controllers/AccountController.cs` | NFR-04b chỉ đọc hồ sơ; cập nhật hồ sơ chưa kiểm | Một phần |
-| FR-30 | UC20 | `AdminListingsController`, `[SignalAdmins]` (3.2.3) | `Controllers/AdminListingsController.cs`, `Domain/Rules/AdminRules.cs` | AdminRules; TC-09 đến TC-11; NFR-13b | Đã kiểm thử |
-| FR-31 | UC21 | `AdminDemandService` | `Services/Admin/AdminDemandService.cs` | TC-12 | Đã kiểm thử |
-| FR-32 | UC22 | `ReportOutcomes` | `Domain/Rules/ReportOutcomes.cs` | ReportOutcomes; TC-19 | Đã kiểm thử |
-| FR-33 | UC23 | `AdminManagementService`, `AdminRules` | `Services/Admin/AdminManagementService.cs` | AdminRules, AdminLockRestore, AdminManualRestore | Đã kiểm thử |
-| FR-34 | UC24 | Tổng quan trong `AdminManagementController` | `Controllers/AdminManagementController.cs` | AdminOverview; NFR-05 | Đã kiểm thử |
+| FR-30 | UC20 | `AdminListingsController`, `[SignalAdmins]` (3.2.3) | `Controllers/AdminListingsController.cs`, `Domain/Rules/AdminRules.cs` | AdminRules; TC-09 đến TC-11 (duyệt, yêu cầu sửa); NFR-13b; từ chối và thao tác hàng loạt chưa kiểm | Một phần |
+| FR-31 | UC21 | `AdminDemandService` | `Services/Admin/AdminDemandService.cs` | TC-12 (hàng chờ, từ chối); duyệt nhu cầu bị giữ lại chưa kiểm | Một phần |
+| FR-32 | UC22 | `ReportOutcomes` | `Domain/Rules/ReportOutcomes.cs` | ReportOutcomes (kết quả xử lý, mức quy tắc); TC-19 | Đã kiểm thử |
+| FR-33 | UC23 | `AdminManagementService`, `AdminRules` | `Services/Admin/AdminManagementService.cs` | AdminRules, AdminLockRestore, AdminManualRestore (mức quy tắc, chưa gọi điểm cuối) | Đã kiểm thử |
+| FR-34 | UC24 | Tổng quan trong `AdminManagementController` | `Controllers/AdminManagementController.cs` | AdminOverview (tỷ lệ ghép đôi, phân vị); NFR-05 (chỉ mã trả về); các số liệu khác chưa kiểm | Một phần |
 | FR-35 | UC19 | Tác vụ Hangfire (3.1.1) | `Program.cs`, `Services/ListingExpiryJob.cs`, `Services/SavedSearchAlertJob.cs` | DemandExpiry (nhắc gia hạn); lịch chạy chỉ kiểm tra mã | Một phần |
 
 *(Nguồn: Tác giả, 2026, đối chiếu mã nguồn và các tệp trong `docs/bao-cao/so-lieu/`)*

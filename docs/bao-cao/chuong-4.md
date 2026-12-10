@@ -153,13 +153,13 @@ Cả ba nhóm đều hơi dưới mục tiêu, nhóm cao 78,7%, nhóm thấp ít
 
 ## 4.6. TRỰC QUAN HOÁ TOÀ NHÀ VÀ CĂN 3D
 
-**Vấn đề và giải pháp.** Người tìm nhà cần biết căn ở tầng nào, phía nào, còn trống không (FR-11, FR-15). Từ đường viền, số tầng và danh sách căn chủ nhà khai, `lib/buildingGeometry.ts` chiếu toạ độ sang mặt phẳng mét, xoay khung theo trục dài, chia hai dãy căn hai bên hành lang rồi cắt từng ô theo đường viền bằng thuật toán Sutherland–Hodgman (Sutherland & Hodgman, 1974). Mỗi căn là một khối `fill-extrusion` của Mapbox GL JS (Mapbox, n.d.-b), xếp theo tầng, tô màu theo trạng thái (Hình 4.4).
+**Vấn đề và giải pháp.** Người tìm nhà cần biết căn ở tầng nào, phía nào, còn trống không (FR-11, FR-15). Từ đường viền, số tầng và danh sách căn chủ nhà khai, `lib/buildingGeometry.ts` chiếu toạ độ sang mặt phẳng mét, xoay khung theo trục dài, chia hai dãy căn hai bên hành lang rồi cắt từng ô theo đường viền bằng thuật toán Sutherland–Hodgman (Sutherland & Hodgman, 1974). Mỗi căn là một khối `fill-extrusion` của Mapbox GL JS (Mapbox, n.d.-b), xếp theo tầng, tô màu theo trạng thái. Hình 4.4 chụp một toà nhà thử nghiệm có mọi căn đều trống.
 
 ![](hinh/gd-11-toa-nha-3d.png)
 
-**Hình 4.4.** Mô hình toà nhà 3D: chọn tầng, trạng thái từng căn và tin của căn đang chọn
+**Hình 4.4.** Mô hình toà nhà 3D: thanh chọn tầng, căn đang chọn cùng tin của căn và chú giải trạng thái
 
-**Kết quả.** Không cần tệp mô hình 3D, thứ chủ nhà hiếm khi có: toà nhà nào đã khai cũng có hình và cập nhật ngay theo trạng thái căn.
+**Kết quả.** Không cần tệp mô hình 3D, thứ chủ nhà hiếm khi có: toà nhà nào đã khai đường viền cũng có hình, và màu căn lấy từ trạng thái hiện có mỗi lần tải dữ liệu.
 
 **Hạn chế.** Mặt bằng căn chỉ là sơ đồ minh hoạ, không phải bản vẽ kiến trúc.
 

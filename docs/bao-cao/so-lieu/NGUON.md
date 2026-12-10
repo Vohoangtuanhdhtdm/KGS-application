@@ -237,8 +237,8 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | YC_FR | 35 | Số yêu cầu chức năng (FR-01 đến FR-35) | `docs/bao-cao/chuong-2.md` (Bảng 2.1) | 2026-12-10 |
 | YC_NFR | 13 | Số yêu cầu phi chức năng (NFR-01 đến NFR-13) | `docs/bao-cao/chuong-2.md` (Bảng 2.2) | 2026-12-10 |
 | YC_UC | 24 | Số ca sử dụng (UC01 đến UC24) | `docs/bao-cao/chuong-2.md`, `phu-luc.md` (A.1, A.4) | 2026-12-10 |
-| TRUY_DA_KIEM | 23 | Số FR có ca kiểm thử tự động hoặc chức năng phủ đủ yêu cầu (ma trận truy vết, Phụ lục E) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
-| TRUY_MOT_PHAN | 9 | Số FR chỉ được kiểm thử một phần (phần còn lại chỉ kiểm tra mã) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_DA_KIEM | 12 | Số FR có ca kiểm thử tự động hoặc chức năng phủ phần chính của yêu cầu (ma trận truy vết, Phụ lục E) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
+| TRUY_MOT_PHAN | 20 | Số FR chỉ được kiểm thử một phần (còn hành vi nêu trong yêu cầu chưa có ca kiểm) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
 | TRUY_CHI_MA | 3 | Số FR chưa có ca kiểm thử, chỉ kiểm tra mã (FR-10, FR-25, FR-27) | `docs/bao-cao/phu-luc.md` (E.3) | 2026-12-10 |
 | EVAL_120B_TRUOC_SO | 34 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` trước khi sửa (34/43) | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.json` (tính lại theo từng câu) | 2026-12-10 |
 | EVAL_120B_SAU_SO | 39 câu | Số câu khớp hoàn toàn của `openai/gpt-oss-120b` sau khi sửa (39/43) | `kgs-api/eval/assistant/results.json` (tính lại theo từng câu) | 2026-12-10 |
@@ -263,3 +263,5 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | NFR2_13_AD | 2.119,1 ms | Duyệt tới khi phiên quản trị thứ hai nhận `admin-queue` (yêu cầu duyệt mất 2.121,5 ms vì gửi thư thất bại), lần chạy 2 | `docs/bao-cao/so-lieu/kiem-thu-nfr.json` (lan_chay[1]) | 2026-12-10 |
 | NFR2_DONG_TIN | 3 tin | Số tin kiểm thử trùng của lần chạy 1 được đóng (Status 4, Withdrawn) trên `bigfortune_eval` để migration PR #87 áp dụng được | `docs/bao-cao/so-lieu/kiem-thu-nfr.md` (Lần chạy 2) | 2026-12-10 |
 | CHUP_LAI_NGAY | 10/12/2026 | Ngày chụp lại `gd-11` và `gd-19` sau PR #86 | `docs/bao-cao/so-lieu/anh-chup.md` | 2026-12-10 |
+| MAY_CPU | i5-10300H | CPU của máy đo độ trễ (Intel Core i5-10300H 2,50 GHz) | `docs/bao-cao/so-lieu/do-truy-van.md` (Cấu hình máy) | 2026-12-11 |
+| MAY_RAM | 23,8 GB | RAM của máy đo độ trễ | `docs/bao-cao/so-lieu/do-truy-van.md` (Cấu hình máy) | 2026-12-11 |

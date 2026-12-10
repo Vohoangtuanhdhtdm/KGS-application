@@ -37,10 +37,12 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | OOAD | Object-Oriented Analysis and Design | Phân tích và thiết kế hướng đối tượng |
 | PCM | Pulse-Code Modulation | Điều chế xung mã (định dạng âm thanh thô) |
 | PPE10 / PPE20 | Percentage of Predictions within 10% / 20% | Tỷ lệ dự đoán lệch không quá 10% / 20% so với giá thực tế trong dữ liệu |
+| PR | Pull Request | Yêu cầu hợp nhất mã |
 | RDS | Relational Database Service | Dịch vụ cơ sở dữ liệu quan hệ của AWS |
 | REST | Representational State Transfer | Phong cách thiết kế API dựa trên tài nguyên |
 | RMSLE | Root Mean Squared Logarithmic Error | Căn trung bình bình phương sai số trên thang log |
 | S3 | Simple Storage Service | Dịch vụ lưu trữ đối tượng của AWS |
+| SMTP | Simple Mail Transfer Protocol | Giao thức gửi thư điện tử |
 | SOLID | — | Năm nguyên lý thiết kế hướng đối tượng |
 | SPA | Single-Page Application | Ứng dụng web một trang |
 | SĐT | — | Số điện thoại |
