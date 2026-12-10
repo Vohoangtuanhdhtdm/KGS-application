@@ -94,15 +94,28 @@ namespace kgs_api.Common
                         _ => (StatusCodes.Status400BadRequest, "Bad Request")
                     };
 
-                    context.Response.StatusCode = status;
-                    context.Response.ContentType = "application/problem+json";
-                    await context.Response.WriteAsJsonAsync(new ProblemDetails
-                    {
-                        Status = status,
-                        Title = title,
-                        Detail = ex.Message
-                    });
+                    await WriteProblemAsync(context, status, title, ex.Message);
                 }
+                // Hai yêu cầu đồng thời cùng qua bước kiểm tra BR-01 của dịch vụ; chỉ mục duy
+                // nhất chặn yêu cầu ghi sau. Đó là xung đột nghiệp vụ (409), không phải lỗi máy
+                // chủ (500). Chỉ bắt đúng ràng buộc này — xem ListingSlotConflict.
+                catch (Exception ex) when (ListingSlotConflict.IsViolation(ex))
+                {
+                    await WriteProblemAsync(context, StatusCodes.Status409Conflict, "Conflict",
+                        ListingSlotConflict.Message);
+                }
+            }
+
+            private static Task WriteProblemAsync(HttpContext context, int status, string title, string detail)
+            {
+                context.Response.StatusCode = status;
+                context.Response.ContentType = "application/problem+json";
+                return context.Response.WriteAsJsonAsync(new ProblemDetails
+                {
+                    Status = status,
+                    Title = title,
+                    Detail = detail
+                });
             }
         }
     }

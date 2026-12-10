@@ -78,7 +78,7 @@ namespace kgs_api.Services
                 Eyebrow: eyebrow,
                 Paragraphs: paragraphs,
                 Details: details ?? Array.Empty<EmailDetail>(),
-                CtaLabel: string.IsNullOrWhiteSpace(linkLabel) ? "Mở trên KGS" : linkLabel,
+                CtaLabel: string.IsNullOrWhiteSpace(linkLabel) ? "Mở trên BigFortune" : linkLabel,
                 CtaUrl: baseUrl + path,
                 Tip: tip));
 

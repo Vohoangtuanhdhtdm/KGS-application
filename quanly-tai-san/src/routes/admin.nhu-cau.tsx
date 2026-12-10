@@ -24,7 +24,7 @@ import { describeDemand } from "@/lib/demandSummary";
 import { formatDate, formatDateTime } from "@/lib/format";
 
 export const Route = createFileRoute("/admin/nhu-cau")({
-  head: () => ({ meta: [{ title: "Duyệt nhu cầu — KGS" }] }),
+  head: () => ({ meta: [{ title: "Duyệt nhu cầu — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <AdminDemandsPage />

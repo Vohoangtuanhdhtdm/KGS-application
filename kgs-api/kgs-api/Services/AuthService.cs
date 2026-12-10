@@ -72,7 +72,17 @@ namespace kgs_api.Services
             // Mọi user mới đều có role "User"
             await _userManager.AddToRoleAsync(user, "User");
 
-            await SendConfirmationEmailAsync(user, ct);
+            // Thư xác nhận chỉ là bước phụ: tài khoản đã lưu rồi, nên SMTP lỗi không được làm hỏng
+            // đăng ký (trước đây ném lên thành HTTP 500 dù đăng nhập được). Ghi cảnh báo; người dùng
+            // yêu cầu gửi lại qua ResendConfirmationAsync.
+            try
+            {
+                await SendConfirmationEmailAsync(user, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogWarning(ex, "Không gửi được thư xác nhận khi đăng ký cho {Email}; tài khoản vẫn được tạo", email);
+            }
 
             return await BuildAuthResponseAsync(user, ip, ct);
         }

@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const Route = createFileRoute("/profile")({
-  head: () => ({ meta: [{ title: "Hồ sơ cá nhân — KGS" }] }),
+  head: () => ({ meta: [{ title: "Hồ sơ cá nhân — BigFortune" }] }),
   component: ProfilePage,
 });
 

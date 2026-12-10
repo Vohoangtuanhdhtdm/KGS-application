@@ -174,7 +174,7 @@ export const Route = createFileRoute("/tin-dang/")({
       bo_loc: strParam(s.bo_loc),
     };
   },
-  head: () => ({ meta: [{ title: "Tin đăng bất động sản — KGS" }] }),
+  head: () => ({ meta: [{ title: "Tin đăng bất động sản — BigFortune" }] }),
   component: PublicListingsPage,
 });
 

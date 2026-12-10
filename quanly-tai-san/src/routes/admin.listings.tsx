@@ -56,7 +56,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/listings")({
-  head: () => ({ meta: [{ title: "Duyệt tin đăng — KGS" }] }),
+  head: () => ({ meta: [{ title: "Duyệt tin đăng — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <AdminModerationPage />

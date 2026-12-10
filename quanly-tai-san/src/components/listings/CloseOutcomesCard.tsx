@@ -15,7 +15,7 @@ export interface CloseOutcomeStats {
 
 const ROWS: { key: keyof Omit<CloseOutcomeStats, "viaKgsShare">; label: string; color: string }[] =
   [
-    { key: "viaKgs", label: "Có khách qua KGS", color: "#059669" },
+    { key: "viaKgs", label: "Có khách qua BigFortune", color: "#059669" },
     { key: "elsewhere", label: "Có khách qua kênh khác", color: "#0891b2" },
     { key: "withdrawn", label: "Không cho thuê/bán nữa", color: "#94a3b8" },
     { key: "expired", label: "Hết hạn hiển thị", color: "#cbd5e1" },
@@ -56,7 +56,7 @@ export function CloseOutcomesCard({
               {stats.viaKgsShare == null ? "—" : `${Math.round(stats.viaKgsShare * 100)}%`}
             </p>
             <p className="text-xs text-muted-foreground">
-              kết nối thành công qua KGS
+              kết nối thành công qua BigFortune
               {deals > 0 && ` (${stats.viaKgs}/${deals} tin đã có khách)`}
             </p>
           </div>

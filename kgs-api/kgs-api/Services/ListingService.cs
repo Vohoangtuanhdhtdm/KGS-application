@@ -1,4 +1,5 @@
-﻿using kgs_api.Domain.Entity;
+﻿using kgs_api.Common;
+using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Domain.Rules;
 using kgs_api.Domain.ValueObjects;
@@ -105,7 +106,7 @@ namespace kgs_api.Services
         {
             if (!ListingClosing.OwnerReasons.Contains(reason))
                 throw new ValidationFailedException(
-                    "Chọn lý do đóng tin: đã cho thuê/bán qua KGS, qua kênh khác, hoặc không cho thuê/bán nữa.");
+                    "Chọn lý do đóng tin: đã cho thuê/bán qua BigFortune, qua kênh khác, hoặc không cho thuê/bán nữa.");
 
             var listing = await GetOwnedListingAsync(listingId, ct);
 
@@ -546,8 +547,7 @@ namespace kgs_api.Services
                 && l.Id != listing.Id
                 && (l.Status == ListingStatus.Pending || l.Status == ListingStatus.Approved), ct);
             if (hasLive)
-                throw new ConflictException(
-                    "Địa chỉ này đã có một tin đang hiển thị hoặc chờ duyệt — hãy sửa tin đó thay vì đăng thêm.");
+                throw new ConflictException(ListingSlotConflict.Message);
 
             listing.Status = ListingStatus.Pending;
             listing.ModerationNote = null;

@@ -26,7 +26,7 @@ namespace kgs_api.Services
         public Task SendEmailConfirmationAsync(string toEmail, string userName, string confirmationLink, CancellationToken ct = default)
         {
             var (html, text) = EmailLayout.Render(new EmailContent(
-                Title: "Chào mừng bạn đến với KGS!",
+                Title: "Chào mừng bạn đến với BigFortune!",
                 Preheader: "Còn một bước nữa: xác nhận email để bắt đầu tìm nhà cùng KiGi.",
                 Eyebrow: "Xác thực tài khoản",
                 Paragraphs: new[]
@@ -37,15 +37,15 @@ namespace kgs_api.Services
                 Details: Array.Empty<EmailDetail>(),
                 CtaLabel: "Xác nhận email",
                 CtaUrl: confirmationLink,
-                Tip: "Nếu bạn không tạo tài khoản KGS, cứ bỏ qua email này."));
-            return SendCoreAsync(toEmail, "Xác nhận email để bắt đầu dùng KGS", html, text, ct);
+                Tip: "Nếu bạn không tạo tài khoản BigFortune, cứ bỏ qua email này."));
+            return SendCoreAsync(toEmail, "Xác nhận email để bắt đầu dùng BigFortune", html, text, ct);
         }
 
         public Task SendPasswordResetAsync(string toEmail, string userName, string resetLink, CancellationToken ct = default)
         {
             var (html, text) = EmailLayout.Render(new EmailContent(
                 Title: "Đặt lại mật khẩu",
-                Preheader: "Liên kết đặt lại mật khẩu KGS của bạn — chỉ dùng được trong thời gian ngắn.",
+                Preheader: "Liên kết đặt lại mật khẩu BigFortune của bạn — chỉ dùng được trong thời gian ngắn.",
                 Eyebrow: "Bảo mật tài khoản",
                 Paragraphs: new[]
                 {
@@ -56,7 +56,7 @@ namespace kgs_api.Services
                 CtaLabel: "Đặt mật khẩu mới",
                 CtaUrl: resetLink,
                 Tip: "Nếu bạn không yêu cầu việc này, hãy bỏ qua email — mật khẩu hiện tại vẫn giữ nguyên."));
-            return SendCoreAsync(toEmail, "Đặt lại mật khẩu KGS", html, text, ct);
+            return SendCoreAsync(toEmail, "Đặt lại mật khẩu BigFortune", html, text, ct);
         }
 
         public Task SendAsync(string toEmail, string subject, string htmlBody, CancellationToken ct = default,

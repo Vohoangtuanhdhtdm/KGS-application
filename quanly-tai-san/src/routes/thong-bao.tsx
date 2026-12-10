@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/thong-bao")({
-  head: () => ({ meta: [{ title: "Thông báo — KGS" }] }),
+  head: () => ({ meta: [{ title: "Thông báo — BigFortune" }] }),
   component: () => (
     <ProtectedRoute>
       <NotificationsPage />

@@ -37,7 +37,7 @@ export function OwnerHeader() {
           <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ws-owner text-ws-foreground">
             <Building className="h-4.5 w-4.5" />
           </div>
-          <span className="text-sm font-semibold">KGS</span>
+          <span className="text-sm font-semibold">BigFortune</span>
         </Link>
         <WorkspaceBadge ws="owner" />
 

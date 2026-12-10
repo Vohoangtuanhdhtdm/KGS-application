@@ -57,7 +57,7 @@ import type { ListingTypeCode } from "@/constants/enums";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "KGS — Tìm nhà trọ, căn hộ cho thuê và bất động sản" },
+      { title: "BigFortune — Tìm nhà trọ, căn hộ cho thuê và bất động sản" },
       {
         name: "description",
         content:
@@ -157,7 +157,7 @@ function Hero({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
           </span>
           <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance lg:text-5xl lg:leading-[1.1]">
             Nói căn bạn cần.{" "}
-            <span className="text-price">KGS tìm căn hợp với tổng chi phí thật.</span>
+            <span className="text-price">BigFortune tìm căn hợp với tổng chi phí thật.</span>
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">
             Mỗi tin ghi rõ điện, nước, phí dịch vụ, nội quy — nhiều toà nhà còn xem được 3D đến từng
@@ -758,7 +758,7 @@ function WhyKgs() {
   ];
   return (
     <section className="space-y-5">
-      <SectionHead title="Vì sao tìm nhà trên KGS" />
+      <SectionHead title="Vì sao tìm nhà trên BigFortune" />
       <div className="grid gap-4 md:grid-cols-3">
         {items.map((it) => (
           <div key={it.title} className="rounded-xl border bg-card p-5">
@@ -775,7 +775,7 @@ function WhyKgs() {
           to="/dinh-gia"
           icon={Calculator}
           title="Định giá một căn nhà"
-          body="AI của KGS học từ hơn 600.000 tin rao bán — không cần tài khoản."
+          body="AI của BigFortune học từ hơn 600.000 tin rao bán — không cần tài khoản."
         />
         <ToolLink
           to="/chi-so-gia"
@@ -846,7 +846,7 @@ function SiteFooter() {
     <footer className="bg-card">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 pb-28 sm:grid-cols-[minmax(0,1fr)_auto_auto] md:pb-10">
         <div className="space-y-2">
-          <p className="font-semibold">KGS</p>
+          <p className="font-semibold">BigFortune</p>
           <p className="max-w-sm text-sm text-muted-foreground">
             Nền tảng hỗ trợ tìm kiếm và kết nối bất động sản tích hợp AI.
           </p>
@@ -866,7 +866,7 @@ function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-[1200px] px-4 py-4 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} KGS. Dữ liệu bản đồ © Mapbox, © OpenStreetMap.
+          © {new Date().getFullYear()} BigFortune. Dữ liệu bản đồ © Mapbox, © OpenStreetMap.
         </p>
       </div>
     </footer>

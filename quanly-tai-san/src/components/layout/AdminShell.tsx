@@ -98,7 +98,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <ShieldCheck className="h-4.5 w-4.5" />
           </div>
           <div className="leading-tight">
-            <div className="text-sm font-semibold">KGS Quản trị</div>
+            <div className="text-sm font-semibold">BigFortune Quản trị</div>
             <div className="text-[11px] text-ws-admin-ink-foreground/60">Kiểm duyệt nội dung</div>
           </div>
         </div>
@@ -130,7 +130,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 bg-ws-admin-ink text-ws-admin-ink-foreground md:hidden">
         <div className="flex h-12 items-center gap-2 px-3">
           <ShieldCheck className="h-4.5 w-4.5 text-ws-admin-accent" />
-          <span className="text-sm font-semibold">KGS Quản trị</span>
+          <span className="text-sm font-semibold">BigFortune Quản trị</span>
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell tone="dark" />
             <UserMenu compact />

@@ -13,7 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { savedSearchesApi } from "@/lib/api/savedSearches";
 
 export const Route = createFileRoute("/nhu-cau")({
-  head: () => ({ meta: [{ title: "Nhu cầu của tôi — KGS" }] }),
+  head: () => ({ meta: [{ title: "Nhu cầu của tôi — BigFortune" }] }),
   component: () => (
     <ProtectedRoute>
       <MyDemandsPage />

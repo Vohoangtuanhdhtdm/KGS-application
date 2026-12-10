@@ -35,7 +35,7 @@ type Tab = "units" | "3d";
 export const Route = createFileRoute("/toa-nha/$id")({
   validateSearch: (s: Record<string, unknown>): { tab?: Tab } =>
     s.tab === "3d" ? { tab: "3d" } : {},
-  head: () => ({ meta: [{ title: "Toà nhà — KGS" }] }),
+  head: () => ({ meta: [{ title: "Toà nhà — BigFortune" }] }),
   component: BuildingPage,
 });
 

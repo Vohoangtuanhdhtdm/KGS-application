@@ -900,7 +900,7 @@ namespace kgs_api.Services.Seeding
                     "/tin-cua-toi", "Mở tin để sửa", 72, read: true);
             foreach (var l in listings.Where(l => l.Status == ListingStatus.Approved && l.AssetUnit == null).Take(12))
                 Add(l.Asset.UserId, $"Tin đăng đã được duyệt: {l.Title}",
-                    "Tin của bạn đã hiển thị công khai trên KGS.", "/tin-cua-toi", "Xem tin đã đăng",
+                    "Tin của bạn đã hiển thị công khai trên BigFortune.", "/tin-cua-toi", "Xem tin đã đăng",
                     (now - (l.PublishedAt ?? now)).TotalHours, read: true);
 
             Add(people["khoa"], "3 tin mới khớp bộ lọc \"Phòng trọ Bình Thạnh dưới 5 triệu\"",

@@ -157,7 +157,7 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
                   ? doLech.huong === "cao"
                     ? "Lệch khá xa mặt bằng. Tin đặt giá cao hơn hẳn khu vực thường ít người liên hệ, và có thể bị trả về khi duyệt."
                     : "Thấp hơn hẳn mặt bằng. Nếu không cố ý thì nên kiểm lại đơn vị — nhầm triệu với nghìn là lỗi hay gặp."
-                  : "Vẫn có thể hợp lý nếu căn nhà có điểm đặc biệt mà KGS chưa biết. Nếu vậy, hãy nói rõ điểm đó trong phần mô tả."}
+                  : "Vẫn có thể hợp lý nếu căn nhà có điểm đặc biệt mà BigFortune chưa biết. Nếu vậy, hãy nói rõ điểm đó trong phần mô tả."}
               </p>
             </div>
           )}
@@ -170,7 +170,7 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
 
           {info.data.mdape != null && (
             <p className="text-[11px] text-muted-foreground border-t pt-2">
-              AI của KGS học từ hơn 600.000 tin rao bán, thường lệch khoảng{" "}
+              AI của BigFortune học từ hơn 600.000 tin rao bán, thường lệch khoảng{" "}
               {Math.round(info.data.mdape)}% so với giá thật — hãy dùng làm mốc tham khảo, không
               phải giá thẩm định.
             </p>

@@ -19,7 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const Route = createFileRoute("/nguoi-dang/$id")({
-  head: () => ({ meta: [{ title: "Hồ sơ người đăng — KGS" }] }),
+  head: () => ({ meta: [{ title: "Hồ sơ người đăng — BigFortune" }] }),
   component: () => (
     <div className="min-h-screen bg-muted/20">
       <PublicHeader />
@@ -100,7 +100,7 @@ function OwnerProfilePage() {
             <div>
               <h1 className="text-2xl font-semibold">{p.name}</h1>
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <CalendarDays className="h-4 w-4" /> Tham gia KGS {since(p.joinedAt)}
+                <CalendarDays className="h-4 w-4" /> Tham gia BigFortune {since(p.joinedAt)}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ function OwnerProfilePage() {
             </div>
             <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
               <ShieldQuestion className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              KGS xác thực email và lưu số điện thoại, nhưng không kiểm tra giấy tờ tuỳ thân. Luôn
+              BigFortune xác thực email và lưu số điện thoại, nhưng không kiểm tra giấy tờ tuỳ thân. Luôn
               xem nhà trực tiếp trước khi đặt cọc.
             </p>
           </div>

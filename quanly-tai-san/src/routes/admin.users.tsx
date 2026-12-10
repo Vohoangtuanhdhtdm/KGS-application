@@ -70,7 +70,7 @@ import {
 export const Route = createFileRoute("/admin/users")({
   validateSearch: (s: Record<string, unknown>): { focus?: string } =>
     typeof s.focus === "string" ? { focus: s.focus } : {},
-  head: () => ({ meta: [{ title: "Người dùng — KGS" }] }),
+  head: () => ({ meta: [{ title: "Người dùng — BigFortune" }] }),
   component: () => (
     <AdminRoute>
       <UsersPage />

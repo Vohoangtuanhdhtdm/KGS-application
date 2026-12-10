@@ -9,7 +9,7 @@ import { Info } from "lucide-react";
  */
 export function HowCalculated({
   children,
-  title = "Cách KGS tính",
+  title = "Cách BigFortune tính",
   className = "",
 }: {
   children: ReactNode;

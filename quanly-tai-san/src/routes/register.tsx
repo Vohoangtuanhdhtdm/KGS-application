@@ -20,7 +20,7 @@ import { GoogleLoginSection } from "@/components/auth/GoogleLoginSection";
 const AFTER_AUTH_PATH = "/";
 
 export const Route = createFileRoute("/register")({
-  head: () => ({ meta: [{ title: "Đăng ký — KGS" }] }),
+  head: () => ({ meta: [{ title: "Đăng ký — BigFortune" }] }),
   component: RegisterPage,
 });
 

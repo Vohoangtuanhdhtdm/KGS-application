@@ -67,7 +67,7 @@ export const Route = createFileRoute("/tin-dang/$slug")({
   },
 
   head: ({ loaderData: p }) => {
-    if (!p) return { meta: [{ title: "Chi tiết tin đăng — KGS" }] };
+    if (!p) return { meta: [{ title: "Chi tiết tin đăng — BigFortune" }] };
 
     const title = `${p.title} — ${p.district}, ${p.city}`;
     const description =
@@ -687,7 +687,7 @@ function TermsCard({ listing: p }: { listing: PublicListingDetailDto }) {
   /* Bóc tách chi phí — điểm nhấn ký tên của sản phẩm.
      Bản trước đổ cả chín mục vào một lưới ô ngang hàng nhau: tiền cọc, điện, nước, phí dịch
      vụ, gửi xe, internet, ngày dọn vào, thuê tối thiểu, số người. Đó là một bảng thông số,
-     và nó KHÔNG diễn đạt được điều duy nhất làm KGS khác các sàn khác — rằng giá thuê cộng
+     và nó KHÔNG diễn đạt được điều duy nhất làm BigFortune khác các sàn khác — rằng giá thuê cộng
      các khoản cố định mới ra con số người thuê thực sự trả mỗi tháng.
      Ở đây viết ra đúng phép cộng đó. Điện và nước tách xuống dưới vì chúng tính theo mức
      dùng, cộng vào một con số cố định là nói sai. */
