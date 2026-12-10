@@ -31,9 +31,28 @@ namespace kgs_api.Extensions
         /// <summary>Tạo phiên giọng nói — mỗi phiên tiêu hạn mức Gemini miễn phí của cả hệ thống.</summary>
         public const string Voice = "voice";
 
+        /// <summary>Số đoạn của mọi cửa sổ trượt ở đây. Cửa sổ trượt chia thành từng đoạn;
+        /// mỗi khi trôi qua một đoạn, các lượt đã dùng trong đoạn cũ nhất được trả lại.</summary>
+        private const int SegmentsPerWindow = 6;
+
+        /// <summary>Retry-After (giây) cho một cửa sổ trượt: độ dài MỘT đoạn, làm tròn lên.
+        ///
+        /// SlidingWindowRateLimiter không gắn metadata RetryAfter vào lease bị từ chối, nên
+        /// phải tự tính. Lượt chỉ được trả lại ở ranh giới đoạn, nên sớm nhất một lượt có thể
+        /// rảnh là sau tối đa một đoạn (Window / SegmentsPerWindow) — quay lại sớm hơn chắc
+        /// chắn vẫn bị chặn. Đây là cận dưới trung thực: nếu đoạn sắp trôi đi không chứa lượt
+        /// nào (người dùng dồn hết lượt vào đoạn gần nhất), lần thử lại vẫn nhận 429 kèm một
+        /// Retry-After mới. Không hứa cả cửa sổ (10 phút) vì phần lớn trường hợp người dùng
+        /// được thử lại sớm hơn nhiều. Làm tròn LÊN để không bảo client quay lại trước ranh giới.</summary>
+        public static int RetryAfterSeconds(TimeSpan window, int segmentsPerWindow) =>
+            (int)Math.Ceiling(window.TotalSeconds / segmentsPerWindow);
+
         public static IServiceCollection AddKgsRateLimiting(
             this IServiceCollection services, IConfiguration? config = null)
         {
+            // Retry-After của từng chính sách, điền khi đăng ký chính sách bên dưới.
+            var retryAfterByPolicy = new Dictionary<string, int>();
+
             services.AddRateLimiter(options =>
             {
                 // 429 kèm Retry-After, thay vì 503 mặc định. Client phải phân biệt được
@@ -42,9 +61,22 @@ namespace kgs_api.Extensions
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
                 options.OnRejected = async (ctx, ct) =>
                 {
+                    // LUÔN gửi Retry-After. Ưu tiên metadata của lease nếu limiter có cung cấp
+                    // (cửa sổ trượt thì không); nếu không, tính từ cấu hình của chính sách đã
+                    // chặn yêu cầu; nếu không xác định được chính sách, lấy giá trị lớn nhất
+                    // để client không bao giờ quay lại quá sớm.
+                    int seconds;
                     if (ctx.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
-                        ctx.HttpContext.Response.Headers.RetryAfter =
-                            ((int)retryAfter.TotalSeconds).ToString();
+                        seconds = (int)Math.Ceiling(retryAfter.TotalSeconds);
+                    else
+                    {
+                        var policy = ctx.HttpContext.GetEndpoint()?.Metadata
+                            .GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
+                        seconds = policy is not null && retryAfterByPolicy.TryGetValue(policy, out var s)
+                            ? s
+                            : retryAfterByPolicy.Values.DefaultIfEmpty(60).Max();
+                    }
+                    ctx.HttpContext.Response.Headers.RetryAfter = seconds.ToString();
 
                     await ctx.HttpContext.Response.WriteAsJsonAsync(new
                     {
@@ -55,12 +87,19 @@ namespace kgs_api.Extensions
                 // Cửa sổ TRƯỢT chứ không phải cố định. Với cửa sổ cố định, ai cũng dồn được
                 // gấp đôi hạn mức quanh mốc chuyển cửa sổ — 10 lần cuối phút này cộng 10 lần
                 // đầu phút sau là 20 lần trong vài giây.
-                options.AddPolicy(CreateListing, PartitionByUserOrIp(limit: 10, minutes: 10));
-                options.AddPolicy(ContactOthers, PartitionByUserOrIp(limit: 20, minutes: 10));
-                options.AddPolicy(Auth, PartitionByUserOrIp(limit: 10, minutes: 5));
+                void Add(string policy, int limit, int minutes)
+                {
+                    options.AddPolicy(policy, PartitionByUserOrIp(limit, minutes));
+                    retryAfterByPolicy[policy] =
+                        RetryAfterSeconds(TimeSpan.FromMinutes(minutes), SegmentsPerWindow);
+                }
+
+                Add(CreateListing, limit: 10, minutes: 10);
+                Add(ContactOthers, limit: 20, minutes: 10);
+                Add(Auth, limit: 10, minutes: 5);
                 // 15 lượt / 10 phút: đủ để một người thử vài biến thể cho cùng một căn (đổi
                 // số phòng, số tầng để xem giá dịch chuyển), không đủ để một script cào mô hình.
-                options.AddPolicy(Valuation, PartitionByUserOrIp(limit: 15, minutes: 10));
+                Add(Valuation, limit: 15, minutes: 10);
                 // 20 câu / 10 phút: đủ cho một người hỏi rồi chỉnh vài lần, không đủ để một
                 // script đốt sạch hạn mức Groq miễn phí (1000 lượt/ngày cho cả hệ thống).
                 // Đặt lại được qua cấu hình "RateLimits:Assistant" — chỉ để chạy bộ đánh giá
@@ -68,10 +107,8 @@ namespace kgs_api.Extensions
                 // 5 phiên / 10 phút: một người tập nói vài lần là đủ, một script không đốt được
                 // hạn mức Gemini miễn phí (mỗi phiên dài tối đa 3 phút).
                 // Đặt lại được qua "RateLimits:Voice" — chỉ để tập demo trên máy dev; mặc định giữ 5.
-                options.AddPolicy(Voice, PartitionByUserOrIp(
-                    limit: config?.GetValue<int?>("RateLimits:Voice") ?? 5, minutes: 10));
-                options.AddPolicy(Assistant, PartitionByUserOrIp(
-                    limit: config?.GetValue<int?>("RateLimits:Assistant") ?? 20, minutes: 10));
+                Add(Voice, limit: config?.GetValue<int?>("RateLimits:Voice") ?? 5, minutes: 10);
+                Add(Assistant, limit: config?.GetValue<int?>("RateLimits:Assistant") ?? 20, minutes: 10);
             });
 
             return services;
@@ -99,7 +136,7 @@ namespace kgs_api.Extensions
                 {
                     PermitLimit = limit,
                     Window = TimeSpan.FromMinutes(minutes),
-                    SegmentsPerWindow = 6,
+                    SegmentsPerWindow = SegmentsPerWindow,
                     QueueLimit = 0   // vượt hạn mức thì từ chối ngay, không bắt chờ
                 });
             };
