@@ -100,3 +100,105 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | AWS_ASG | 2 đến 4 máy | Số máy tối thiểu và tối đa mặc định của nhóm tự co giãn trong thiết kế | `deploy/terraform/app/variables.tf` (`asg_min`, `asg_max`) | 2026-12-10 |
 | AWS_AZ | 2 vùng sẵn sàng | Số vùng sẵn sàng dùng cho mạng con trong thiết kế | `deploy/terraform/app/main.tf` (`slice(..., 0, 2)`) | 2026-12-10 |
 | AWS_PG | PostgreSQL 16 | Phiên bản máy chủ cơ sở dữ liệu RDS trong thiết kế | `deploy/terraform/app/database.tf` (`engine_version`) | 2026-12-10 |
+| ISO_PHUT | 15 phút | Thời gian đi lại của vùng isochrone trong thực nghiệm so sánh (hồ sơ `driving`) | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_BK | 3.387 | Bán kính tương đương (m), điểm gốc Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_VT | 7.869 | Số tin trong vòng tròn, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_ISO | 7.300 | Số tin trong vùng isochrone, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_CHUNG | 6.769 | Số tin trong cả hai, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_CHI_VT | 1.100 | Số tin chỉ trong vòng tròn, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_CHI_ISO | 531 | Số tin chỉ trong isochrone, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_TL_VT | 14,0% | Tỷ lệ tin trong vòng tròn nằm ngoài isochrone, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_Q1_TL_ISO | 7,3% | Tỷ lệ tin trong isochrone nằm ngoài vòng tròn, Trung tâm Quận 1 | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_BK | 3.327 | Bán kính tương đương (m), Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_VT | 4.004 | Số tin trong vòng tròn, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_ISO | 4.357 | Số tin trong vùng isochrone, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_CHUNG | 3.813 | Số tin trong cả hai, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_CHI_VT | 191 | Số tin chỉ trong vòng tròn, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_CHI_ISO | 544 | Số tin chỉ trong isochrone, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_TL_VT | 4,8% | Tỷ lệ tin trong vòng tròn nằm ngoài isochrone, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_BT_TL_ISO | 12,5% | Tỷ lệ tin trong isochrone nằm ngoài vòng tròn, Bình Thạnh | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_TD_BK | 4.654 | Bán kính tương đương (m), Thủ Đức | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_TD_SO_TIN | 1.993 | Số tin trong vòng tròn, trong isochrone và trong cả hai (bằng nhau), Thủ Đức | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_TD_LECH | 0 | Số tin chỉ thuộc một trong hai vùng, Thủ Đức | `docs/bao-cao/so-lieu/so-sanh-isochrone.md` | 2026-12-10 |
+| ISO_MAX_DINH | 300 đỉnh | Số đỉnh tối đa của đa giác vùng đi lại gửi qua tham số `within` | `kgs-api/kgs-api/Domain/Rules/TravelArea.cs` (`MaxPoints`) | 2026-12-10 |
+| DO_VUNG_GAP | 7,6 lần | Tỷ số p50 truy vấn chỉ có `within` so với p50 truy vấn bán kính 2 km (367,6 / 48,2) | tính từ DO_VUNG_P50, DO_BANKINH_P50 (`docs/bao-cao/so-lieu/do-truy-van.md`) | 2026-12-10 |
+| LUOI_MAX_DONG | 50.000 dòng | Số dòng tối đa đọc khi dựng lớp giá/m² một khung nhìn | `kgs-api/kgs-api/Services/ListingService.cs` (`MaxPriceGridRows`) | 2026-12-10 |
+| TIEN_ICH_BAN_KINH | 1.000 m | Bán kính tra tiện ích quanh tin bằng Tilequery | `quanly-tai-san/src/lib/mapboxNearby.ts` (`MAX_RADIUS`) | 2026-12-10 |
+| EVAL_120B_TRUOC_KHOP | 79% | Khớp hoàn toàn, `openai/gpt-oss-120b`, trước khi thêm quy tắc sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_TRUOC_P | 95% | Precision, `openai/gpt-oss-120b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_TRUOC_R | 93% | Recall, `openai/gpt-oss-120b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_TRUOC_P50 | 1.304 ms | Độ trễ p50, `openai/gpt-oss-120b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_TRUOC_P95 | 1.470 ms | Độ trễ p95, `openai/gpt-oss-120b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_SAU_KHOP | 91% | Khớp hoàn toàn, `openai/gpt-oss-120b`, sau khi thêm quy tắc sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_120B_SAU_P | 98% | Precision, `openai/gpt-oss-120b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_120B_SAU_R | 98% | Recall, `openai/gpt-oss-120b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_120B_SAU_P50 | 1.304 ms | Độ trễ p50, `openai/gpt-oss-120b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_120B_SAU_P95 | 1.587 ms | Độ trễ p95, `openai/gpt-oss-120b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_QWEN_TRUOC_KHOP | 77% | Khớp hoàn toàn, `qwen/qwen3.8-27b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_QWEN_TRUOC_P | 92% | Precision, `qwen/qwen3.8-27b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_QWEN_TRUOC_R | 95% | Recall, `qwen/qwen3.8-27b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_QWEN_TRUOC_P50 | 665 ms | Độ trễ p50, `qwen/qwen3.8-27b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_QWEN_TRUOC_P95 | 820 ms | Độ trễ p95, `qwen/qwen3.8-27b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_QWEN_SAU_KHOP | 88% | Khớp hoàn toàn, `qwen/qwen3.8-27b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_QWEN_SAU_P | 97% | Precision, `qwen/qwen3.8-27b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_QWEN_SAU_R | 99% | Recall, `qwen/qwen3.8-27b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_QWEN_SAU_P50 | 675 ms | Độ trễ p50, `qwen/qwen3.8-27b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_QWEN_SAU_P95 | 791 ms | Độ trễ p95, `qwen/qwen3.8-27b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_20B_TRUOC_KHOP | 51% | Khớp hoàn toàn, `openai/gpt-oss-20b`, trước khi sửa (không chạy lại sau khi sửa) | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_20B_TRUOC_P | 87% | Precision, `openai/gpt-oss-20b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_20B_TRUOC_R | 89% | Recall, `openai/gpt-oss-20b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_20B_TRUOC_P50 | 893 ms | Độ trễ p50, `openai/gpt-oss-20b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_20B_TRUOC_P95 | 1.099 ms | Độ trễ p95, `openai/gpt-oss-20b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_MONG_MUON_TRUOC | 60% | Tỷ lệ nhận ra mong muốn mềm, `openai/gpt-oss-120b`, trước khi sửa | `kgs-api/eval/assistant/results_v1_truoc_khi_sua.md` | 2026-12-10 |
+| EVAL_120B_MONG_MUON_SAU | 100% | Tỷ lệ nhận ra mong muốn mềm, `openai/gpt-oss-120b`, sau khi sửa | `kgs-api/eval/assistant/results.md` | 2026-12-10 |
+| EVAL_SAI_SO_TIEN | 3% | Sai số cho phép khi chấm số tiền trong bộ đánh giá trợ lý | `kgs-api/eval/assistant/README.md` | 2026-12-10 |
+| VOICE_PCM_VAO | 16 kHz | Tần số lấy mẫu âm thanh PCM gửi từ micro tới Gemini Live | `quanly-tai-san/src/lib/voice/useGeminiLive.ts` | 2026-12-10 |
+| VOICE_PCM_RA | 24 kHz | Tần số lấy mẫu âm thanh PCM nhận từ Gemini Live | `quanly-tai-san/src/lib/voice/useGeminiLive.ts` | 2026-12-10 |
+| TEST_SANG_LOC | 40 ca | Số ca kiểm thử đơn vị `DemandScreeningTests` (đạt hết) | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-10 |
+| TEST_NHU_CAU_TONG | 83 ca | Tổng ca kiểm thử đơn vị các luật nhu cầu và ghép đôi: DemandScreening 40, DemandExpiry 10, DemandPulse 10, NearMatch 7, InvitationOffer 8, InvitationOfferEffective 4, MatchmakingPrefilter 4 (đạt hết) | `docs/bao-cao/so-lieu/test-backend.log` | 2026-12-10 |
+| AVM_SO_DAC_TRUNG | 15 đặc trưng | Số đặc trưng đầu vào của LightGBM (khoá `feature_gain_percent`) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_FIT | 487.215 | Số mẫu tập học (rows_fit) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_VALID | 54.134 | Số mẫu tập kiểm định dùng dừng sớm và hiệu chỉnh khoảng (rows_valid) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_TEST_FRAC | 15% | Tỷ lệ tin mới nhất giữ làm tập kiểm tra | `ml-service/training/train.py` (`TEST_FRACTION`) | 2026-12-10 |
+| AVM_VALID_FRAC | 10% | Tỷ lệ cuối phần huấn luyện tách làm tập kiểm định | `ml-service/training/train.py` | 2026-12-10 |
+| AVM_LR | 0,05 | Tốc độ học (learning_rate) của LightGBM | `ml-service/training/train.py` | 2026-12-10 |
+| AVM_LA | 96 lá | Số lá tối đa mỗi cây (num_leaves) | `ml-service/training/train.py` | 2026-12-10 |
+| AVM_ES | 100 vòng | Số vòng không cải thiện trước khi dừng sớm (early_stopping) | `ml-service/training/train.py` | 2026-12-10 |
+| AVM_TRAN_VONG | 3.000 vòng | Trần số vòng boosting (num_boost_round) | `ml-service/training/train.py` | 2026-12-10 |
+| AVM_GIAY | 130,9 giây | Thời gian huấn luyện LightGBM của mô hình đang phục vụ (train_seconds) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RMSLE_LGBM | 0,369 | RMSLE của LightGBM trên tập kiểm tra (làm tròn 3 chữ số) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RMSLE_RIDGE | 0,496 | RMSLE của Ridge (làm tròn) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RMSLE_QUAN | 0,621 | RMSLE của trung vị theo quận (làm tròn) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RMSLE_QUOC | 1,103 | RMSLE của trung vị toàn quốc (làm tròn) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE10_RIDGE | 19,67% | PPE10 của Ridge | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE10_QUAN | 16,38% | PPE10 của trung vị theo quận | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE10_QUOC | 7,98% | PPE10 của trung vị toàn quốc | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE20_RIDGE | 38,48% | PPE20 của Ridge | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE20_QUAN | 31,43% | PPE20 của trung vị theo quận | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PPE20_QUOC | 16,10% | PPE20 của trung vị toàn quốc | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_MEDAE_LGBM | 1,20 tỷ đồng | Sai số tuyệt đối trung vị của LightGBM (median_ae_vnd ≈ 1,197 tỷ, làm tròn) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_GAIN_AREA | 22,08% | Tỷ trọng gain của đặc trưng diện tích (area) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_MUC_PHU | 80% | Độ phủ mục tiêu của khoảng dự đoán (split conformal) | `ml-service/models/avm.report.json` (`interval_calibration.coverage`) | 2026-12-10 |
+| AVM_NT_CAO | 28.487 | Số tin kiểm tra nhóm tin cậy cao | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_NT_TB | 66.661 | Số tin kiểm tra nhóm tin cậy trung bình | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_NT_THAP | 492 | Số tin kiểm tra nhóm tin cậy thấp | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RONG_CU_CAO | 0,12 | Độ rộng đặt tay cũ (thang log) nhóm cao | `ml-service/models/avm.report.json` (`old_spread`) | 2026-12-10 |
+| AVM_RONG_CU_TB | 0,20 | Độ rộng đặt tay cũ (thang log) nhóm trung bình | `ml-service/models/avm.report.json` (`old_spread`) | 2026-12-10 |
+| AVM_RONG_CU_THAP | 0,32 | Độ rộng đặt tay cũ (thang log) nhóm thấp | `ml-service/models/avm.report.json` (`old_spread`) | 2026-12-10 |
+| AVM_PHU_CU_CAO | 39,6% | Độ phủ trên tập kiểm tra với độ rộng cũ, nhóm cao (0,3955) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PHU_CU_TB | 53,1% | Độ phủ với độ rộng cũ, nhóm trung bình (0,5308) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_PHU_CU_THAP | 34,2% | Độ phủ với độ rộng cũ, nhóm thấp (0,3415) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| AVM_RONG_MOI_CAO | 0,327 | Độ rộng hiệu chỉnh (thang log) nhóm cao (0,3265) | `ml-service/models/avm.report.json` (`spread_80`) | 2026-12-10 |
+| AVM_RONG_MOI_TB | 0,400 | Độ rộng hiệu chỉnh nhóm trung bình (0,3998) | `ml-service/models/avm.report.json` (`spread_80`) | 2026-12-10 |
+| AVM_RONG_MOI_THAP | 0,854 | Độ rộng hiệu chỉnh nhóm thấp (0,8544) | `ml-service/models/avm.report.json` (`spread_80`) | 2026-12-10 |
+| AVM_KV_TOI_THIEU | 30 tin | Số tin tối thiểu ở khu vực để mức tin cậy không bị hạ xuống thấp | `ml-service/app/predict.py` (`_MIN_AREA_SAMPLE`) | 2026-12-10 |
+| PI_TUAN_DAU | 02/06/2025 | Tuần gốc (chỉ số = 100) của chuỗi chỉ số giá đang phục vụ | `ml-service/models/price_index.json` (`base_week`) | 2026-12-10 |
+| PI_TUAN_CUOI | 22/09/2025 | Tuần cuối của chuỗi chỉ số giá toàn quốc | `ml-service/models/price_index.json` | 2026-12-10 |
+| PI_NGUONG_QUAN | 4.000 tin | Số tin tối thiểu để một quận có chỉ số riêng | `ml-service/training/build_index.py` (`MIN_DISTRICT_SAMPLE`) | 2026-12-10 |
+| PI_TUAN_QUAN | 150 tin | Số tin tối thiểu mỗi tuần trong chỉ số quận | `ml-service/training/build_index.py` (`MIN_WEEK_SAMPLE_DISTRICT`) | 2026-12-10 |
+| PI_KIEM_TRA_LUI | 4 tuần | Số tuần cuối dùng kiểm tra lùi dự báo một bước | `ml-service/app/price_index.py` (`_HOLDOUT`) | 2026-12-10 |
+| PI_NGUONG_TIN_CAY | 2% | Ngưỡng MAPE kiểm tra lùi để dự báo được gắn cờ `reliable` | `ml-service/app/price_index.py` (`forecast`) | 2026-12-10 |
+| CI_JOB | 5 job | Số job song song của `ci.yml` (api, web, ml, infra, web-image) | `.github/workflows/ci.yml`; `docs/bao-cao/so-lieu/ci-final.md` | 2026-12-10 |
+| DEP_MIN_KHOE | 50% | Tỷ lệ máy khoẻ tối thiểu khi làm mới máy (MinHealthyPercentage) | `.github/workflows/deploy.yml` | 2026-12-10 |
+| AVM_NGAY | 06/09/2026 | Ngày huấn luyện mô hình AVM đang phục vụ (`trained_at`) | `ml-service/models/avm.report.json` | 2026-12-10 |
+| TRO_LY_NGUONG_NHAM | 2 tỷ đồng | Ngưỡng giá thuê mỗi tháng mà trên đó trợ lý coi là nhầm đơn vị nghìn lần và chia lại | `kgs-api/kgs-api/Services/Assistant/SearchAssistantService.cs` (`Validate`) | 2026-12-10 |

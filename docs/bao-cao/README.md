@@ -29,6 +29,6 @@ python docs/bao-cao/tools/kiem_tra.py <tệp.md ...>
 | Chương 1 | | chưa viết |
 | Chương 2 | Phân tích yêu cầu (`chuong-2.md`), rút gọn theo cấu trúc 5 chương | bản thảo vòng 2 — chờ duyệt |
 | Chương 3 | Thiết kế hệ thống (`chuong-3.md`): kiến trúc, tương tác, lớp, CSDL, API và bảo mật, triển khai | bản thảo vòng 1 — chờ duyệt |
-| Chương 4 | | chưa viết |
+| Chương 4 | Hiện thực giải pháp và triển khai (`chuong-4.md`): tìm kiếm hợp nhất, trợ lý AI và KiGi, ghép đôi, định giá, chỉ số giá, toà nhà 3D, kiểm soát chất lượng, sản phẩm, CI/CD và mã hạ tầng | bản thảo vòng 1 — chờ duyệt |
 | Kết luận | | chưa viết |
-| Phụ lục | `phu-luc.md`: Phụ lục A (bổ sung phân tích yêu cầu: A.1–A.7); Phụ lục B (sơ đồ thiết kế bổ sung: B.1–B.4); Phụ lục C (từ điển dữ liệu); D–E bổ sung sau | Phụ lục A: bản thảo vòng 2 — chờ duyệt; Phụ lục B, C: bản thảo vòng 1 — chờ duyệt |
+| Phụ lục | `phu-luc.md`: Phụ lục A (bổ sung phân tích yêu cầu: A.1–A.7); Phụ lục B (sơ đồ thiết kế bổ sung: B.1–B.4); Phụ lục C (từ điển dữ liệu); Phụ lục D (bổ sung hiện thực: D.1–D.3); Phụ lục E để dành cho Chương 5 | Phụ lục A: bản thảo vòng 2 — chờ duyệt; Phụ lục B, C, D: bản thảo vòng 1 — chờ duyệt |

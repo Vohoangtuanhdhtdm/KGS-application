@@ -595,10 +595,155 @@ Bảng C.4 gồm các bảng kiểm duyệt và vận hành: `ListingReports`, `
 
 ![](hinh/pl-c-4.png)
 
-## Phụ lục D. Bộ câu đánh giá trợ lý AI
+## Phụ lục D. Bổ sung hiện thực
 
-(bổ sung ở chương tương ứng)
+Phụ lục này bổ sung cho Chương 4: ảnh giao diện và biểu đồ sổ tay không đưa vào thân bài, cùng hướng dẫn cài đặt và chạy hệ thống.
 
-## Phụ lục E. Hướng dẫn cài đặt và triển khai
+### D.1. Ảnh giao diện bổ sung
 
-(bổ sung ở chương tương ứng)
+Ảnh chụp ngày 03/12/2026 bằng trình duyệt điều khiển tự động, khổ 1440×900, với dữ liệu trình diễn hoặc dữ liệu mô phỏng; thông tin liên hệ của người dùng thử nghiệm được che. Hình D.1 là trang chủ với ô trợ lý AI và nút nói với KiGi.
+
+![](hinh/gd-01-trang-chu.png)
+
+**Hình D.1.** Trang chủ BigFortune
+
+Hình D.2 là danh sách tin và bản đồ chia đôi với bảng bộ lọc đang mở (FR-01).
+
+![](hinh/gd-02-tim-kiem-bo-loc.png)
+
+**Hình D.2.** Tìm kiếm với bảng bộ lọc
+
+Hình D.3 là tìm quanh một vị trí trong bán kính 3 km, khoảng cách ghi trên từng tin (FR-02).
+
+![](hinh/gd-03-ban-do-ban-kinh.png)
+
+**Hình D.3.** Tìm kiếm theo bán kính trên bản đồ
+
+Hình D.4 là lớp giá thuê mỗi m² theo ô lưới với năm mức màu (FR-05).
+
+![](hinh/gd-05-lop-gia-m2.png)
+
+**Hình D.4.** Lớp giá mỗi m² theo ô lưới
+
+Hình D.5 là câu mô tả gõ vào ô trợ lý AI trước khi gửi (FR-06).
+
+![](hinh/gd-06-tro-ly-ai-go-cau.png)
+
+**Hình D.5.** Nhập câu mô tả nhu cầu cho trợ lý AI
+
+Hình D.6 là KiGi đã kết nối và chờ người dùng nói; trình duyệt kiểm thử dùng micro giả nên không có giọng nói thật (FR-08).
+
+![](hinh/gd-07-kigi.png)
+
+**Hình D.6.** Trợ lý giọng nói KiGi sau khi kết nối
+
+Hình D.7 là bảng so sánh ba tin theo giá, tổng chi phí tháng, giá mỗi m² và diện tích (FR-10).
+
+![](hinh/gd-08-so-sanh.png)
+
+**Hình D.7.** So sánh tin đăng
+
+Hình D.8 là mục chi phí và điều kiện thuê trong trang chi tiết tin, có tổng chi phí cố định mỗi tháng (FR-04).
+
+![](hinh/gd-09-chi-tiet-tong-chi-phi.png)
+
+**Hình D.8.** Tổng chi phí cố định trong trang chi tiết tin
+
+Hình D.9 là biểu mẫu đăng nhu cầu tìm nhà, chưa gửi (FR-18).
+
+![](hinh/gd-12-dang-nhu-cau.png)
+
+**Hình D.9.** Biểu mẫu đăng nhu cầu tìm nhà
+
+Hình D.10 là trang định giá với khoảng giá ước tính, độ tin cậy và mặt bằng quận (FR-24).
+
+![](hinh/gd-14-dinh-gia.png)
+
+**Hình D.10.** Trang định giá
+
+Hình D.11 và Hình D.12 là trang chỉ số giá theo tuần toàn quốc và bảng so sánh các quận (FR-26).
+
+![](hinh/gd-15-chi-so-gia.png)
+
+**Hình D.11.** Chỉ số giá theo tuần toàn quốc
+
+![](hinh/gd-15b-chi-so-gia-so-sanh-quan.png)
+
+**Hình D.12.** So sánh các quận theo mức thay đổi chỉ số giá
+
+Hình D.13 là trang yêu cầu xem nhà của chủ nhà (FR-17), Hình D.14 là trang quản lý toà nhà của chủ nhà (FR-15), đều với dữ liệu mô phỏng.
+
+![](hinh/gd-18-yeu-cau-xem-nha.png)
+
+**Hình D.13.** Yêu cầu xem nhà phía chủ nhà
+
+![](hinh/gd-20-quan-ly-toa-nha.png)
+
+**Hình D.14.** Quản lý toà nhà của chủ nhà
+
+### D.2. Biểu đồ sổ tay thực nghiệm bổ sung
+
+Các biểu đồ trích nguyên trạng từ hai sổ tay `ml-service/notebooks/01_mo_hinh_dinh_gia_AVM.ipynb` và `02_chi_so_gia_hedonic.ipynb`, là kết quả của **lần chạy Colab đã lưu**. Lần chạy này khác lần huấn luyện mô hình đang phục vụ (`avm.report.json`) nên số liệu lệch nhẹ: tập kiểm tra 95.640 mẫu so với 95.532 mẫu, <!-- nguon: NB01_TEST, AVM_TEST --> MdAPE 17,5% so với 17,44%, <!-- nguon: NB01_MDAPE, AVM_MDAPE --> độ phủ nhóm tin cậy thấp 72,8% so với 75,2%. <!-- nguon: NB01_COVER_THAP, AVM_COVER_THAP --> Số liệu trong thân bài lấy theo `avm.report.json`.
+
+Hình D.15 khảo sát dữ liệu: phân bố log giá lệch phải, số tin theo tuần giảm mạnh trong tháng 9 và tỷ lệ ô trống của các trường.
+
+![](hinh/nb01-1.png)
+
+**Hình D.15.** Phân bố giá, số tin theo tuần và tỷ lệ ô trống (sổ tay 01)
+
+Hình D.16 cho thấy MdAPE của LightGBM giảm theo số cây và vượt mô hình nền Ridge từ khoảng vài chục cây.
+
+![](hinh/nb01-3.png)
+
+**Hình D.16.** MdAPE trên tập kiểm tra theo số cây của LightGBM (sổ tay 01)
+
+Hình D.17 so giá dự đoán với giá rao trên một mẫu tập kiểm tra; Hình D.18 là mức đóng góp gain của các đặc trưng.
+
+![](hinh/nb01-4.png)
+
+**Hình D.17.** Giá dự đoán so với giá rao trên mẫu tập kiểm tra (sổ tay 01)
+
+![](hinh/nb01-5.png)
+
+**Hình D.18.** Mức đóng góp của đặc trưng theo gain (sổ tay 01)
+
+Hình D.19 là độ phủ khoảng giá 80% trước và sau hiệu chỉnh theo mức tin cậy.
+
+![](hinh/nb01-6.png)
+
+**Hình D.19.** Độ phủ khoảng giá trước và sau hiệu chỉnh (sổ tay 01)
+
+Hình D.20 minh hoạ nhiễu cơ cấu: trung vị thô bám theo chỉ số chỉ phản ánh cơ cấu tin, còn tỷ lệ tin từ Hà Nội và TP.HCM đổi theo tuần. Hình D.21 là chỉ số hedonic của một số quận.
+
+![](hinh/nb02-1.png)
+
+**Hình D.20.** Trung vị thô theo cơ cấu tin đăng và tỷ lệ tin theo thành phố (sổ tay 02)
+
+![](hinh/nb02-3.png)
+
+**Hình D.21.** Chỉ số giá hedonic của một số quận (sổ tay 02)
+
+### D.3. Hướng dẫn cài đặt và chạy
+
+Hướng dẫn tóm tắt từ `ml-service/README.md` và `deploy/README.md`; mọi khoá và mật khẩu đặt qua biến môi trường hoặc kho bí mật, không ghi trong mã nguồn. Bảng D.1 liệt kê các bước chạy trên máy phát triển.
+
+**Bảng D.1.** Các bước chạy hệ thống trên máy phát triển
+
+| Bước | Thư mục | Lệnh hoặc thao tác |
+|---|---|---|
+| Tạo môi trường Python 3.12 | `ml-service` | `py -3.12 -m venv .venv`, rồi `pip install -r requirements.txt` |
+| Chuẩn bị dữ liệu | `ml-service` | `python -m training.prepare_data --shards 3` |
+| Huấn luyện và hiệu chỉnh khoảng | `ml-service` | `python -m training.train`, rồi `python -m training.calibrate_interval` |
+| Dựng chỉ số giá | `ml-service` | `python -m training.build_index` |
+| Chạy dịch vụ định giá | `ml-service` | `python -m uvicorn app.main:app --port 8000` |
+| Chạy máy chủ API | `kgs-api/kgs-api` | Khai báo chuỗi kết nối PostgreSQL/PostGIS và khoá dịch vụ ngoài bằng user-secrets, rồi `dotnet run` |
+| Chạy giao diện web | `quanly-tai-san` | `npm install`, rồi `npm run dev` |
+| Chạy kiểm thử | gốc kho mã | `dotnet test kgs-api/kgs-api.sln`; `pytest -q` trong `ml-service`; `npm run build` trong `quanly-tai-san` |
+
+Để chạy bằng container, `deploy/docker-compose.prod.yml` ghép ba dịch vụ web, api, ml; thư mục mô hình được gắn chỉ đọc vào dịch vụ ml, bí mật truyền qua biến môi trường.
+
+Quy trình dựng hạ tầng AWS theo mã (mục 4.9) gồm các bước theo thứ tự: (1) chạy `terraform apply` trong `deploy/terraform/bootstrap` để tạo vùng DNS, chứng chỉ, kho ảnh, bucket và vai trò OIDC; (2) uỷ quyền tên miền con tới máy chủ tên của vùng DNS vừa tạo; (3) ghi các bí mật của ứng dụng vào Parameter Store dưới dạng chuỗi mã hoá; (4) đồng bộ thư mục mô hình lên bucket; (5) khai báo vai trò triển khai và các biến trong GitHub; (6) chạy quy trình Deploy một lần để dựng và đẩy ảnh; (7) chạy `terraform apply` trong `deploy/terraform/app` để tạo mạng, ALB, ASG, RDS. Phần `app` có thể xoá bằng `terraform destroy` khi không dùng; phần `bootstrap` được giữ lại.
+
+## Phụ lục E. Bổ sung kiểm thử và đánh giá
+
+(dành cho Chương 5: danh sách ca kiểm thử đầy đủ, ma trận truy vết yêu cầu – ca kiểm thử, bộ 43 câu đánh giá trợ lý AI)
