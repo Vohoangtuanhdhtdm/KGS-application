@@ -455,11 +455,145 @@ Hình A.14 là phần lớp lĩnh vực về người dùng, tài sản và tin 
 
 ## Phụ lục B. Sơ đồ tuần tự và sơ đồ lớp thiết kế bổ sung
 
-(bổ sung ở chương tương ứng)
+Phụ lục này chứa các sơ đồ thiết kế được rút khỏi Chương 3 để thân đồ án chỉ giữ các luồng và nhóm lớp tiêu biểu. Tên lớp, đường dẫn API và mã trạng thái HTTP trong sơ đồ đã đối chiếu với mã nguồn hiện tại.
+
+### B.1. Sơ đồ tuần tự bổ sung
+
+Hình B.1 mô tả trợ lý giọng nói KiGi: máy chủ chỉ cấp token tạm dùng một lần, trình duyệt nói chuyện trực tiếp với Gemini Live qua WebSocket, và khi Gemini gọi hàm cập nhật nhu cầu, trình duyệt dùng lại đúng đường dịch câu thành bộ lọc của trợ lý gõ.
+
+![](hinh/pl-b-1.png)
+
+**Hình B.1.** Sơ đồ tuần tự trợ lý giọng nói KiGi
+
+Hình B.2 mô tả đăng nhập và làm mới phiên: lỗi đăng nhập trả 400 hoặc 409 kèm ProblemDetails; khi làm mới, `AuthService` thu hồi token cũ, lưu token mới, và nếu phát hiện token đã thu hồi bị dùng lại thì thu hồi mọi token của người dùng.
+
+![](hinh/pl-b-2.png)
+
+**Hình B.2.** Sơ đồ tuần tự đăng nhập và làm mới phiên
+
+Hình B.3 mô tả đăng nhu cầu và duyệt nhu cầu: nhu cầu có dấu hiệu nội dung rác được giữ lại chờ quản trị viên xử lý, chỉ nhu cầu đã duyệt mới hiện cho chủ nhà.
+
+![](hinh/pl-b-3.png)
+
+**Hình B.3.** Sơ đồ tuần tự đăng và duyệt nhu cầu
+
+Hình B.4 mô tả đăng tin trực tiếp: tạo bản nháp, cập nhật các bước của biểu mẫu, rồi tải từng ảnh qua `IFileStorageService` lên Cloudinary trước khi gửi duyệt.
+
+![](hinh/pl-b-4.png)
+
+**Hình B.4.** Sơ đồ tuần tự đăng tin và tải ảnh
+
+Hình B.5 mô tả yêu cầu xem nhà: `PropertyInquiryController` tạo yêu cầu, chủ tin được báo qua `INotificationSender`, mỗi lần chủ tin đổi trạng thái thì người hỏi nhận thông báo tương ứng.
+
+![](hinh/pl-b-5.png)
+
+**Hình B.5.** Sơ đồ tuần tự yêu cầu xem nhà
+
+Hình B.6 mô tả xử lý báo vi phạm: `ReportOutcomes` ánh xạ lý do báo cáo sang hành động mặc định, quản trị viên có thể chọn hành động khác, mọi kết quả đều ghi sự kiện kiểm duyệt và báo cho chủ tin.
+
+![](hinh/pl-b-6.png)
+
+**Hình B.6.** Sơ đồ tuần tự xử lý báo vi phạm
+
+Hình B.7 mô tả tác vụ báo tin mới định kỳ: `SavedSearchAlertJob` dùng cùng truy vấn khớp với trang tìm kiếm để tìm tin mới cho từng bộ lọc bật thư.
+
+![](hinh/pl-b-7.png)
+
+**Hình B.7.** Sơ đồ tuần tự báo tin mới định kỳ
+
+Hình B.8 mô tả dựng mô hình toà nhà ba chiều: người đăng tin vẽ mặt bằng trên bản đồ, máy chủ kiểm tra đa giác rồi lưu, khách xem khối nhà dựng bằng Mapbox GL.
+
+![](hinh/pl-b-8.png)
+
+**Hình B.8.** Sơ đồ tuần tự dựng mô hình toà nhà ba chiều
+
+### B.2. Sơ đồ lớp thiết kế bổ sung
+
+Hình B.9 là nhóm lớp trợ lý AI, xoay quanh `SearchAssistantService` và `GroqChatClient`.
+
+![](hinh/pl-b-9.png)
+
+**Hình B.9.** Sơ đồ lớp thiết kế nhóm trợ lý AI
+
+Hình B.10 là nhóm lớp nhu cầu và ghép đôi, xoay quanh `SavedSearchService` và `MatchmakingService`.
+
+![](hinh/pl-b-10.png)
+
+**Hình B.10.** Sơ đồ lớp thiết kế nhóm nhu cầu và ghép đôi
+
+Hình B.11 là nhóm lớp xác thực, trong đó `TokenService` chỉ tạo token còn `AuthService` lưu và xoay vòng token làm mới.
+
+![](hinh/pl-b-11.png)
+
+**Hình B.11.** Sơ đồ lớp thiết kế nhóm xác thực
+
+Hình B.12 là nhóm lớp tương tác và báo vi phạm: ba bộ điều khiển lưu tin, yêu cầu xem nhà dùng chung `IMarketplaceEngagementService`.
+
+![](hinh/pl-b-12.png)
+
+**Hình B.12.** Sơ đồ lớp thiết kế nhóm tương tác và báo vi phạm
+
+Hình B.13 là nhóm lớp quản trị và tác vụ nền, gồm các tác vụ định kỳ đăng ký với Hangfire.
+
+![](hinh/pl-b-13.png)
+
+**Hình B.13.** Sơ đồ lớp thiết kế nhóm quản trị và tác vụ nền
+
+Hình B.14 là nhóm lớp toà nhà ba chiều và thống kê tin cho người đăng.
+
+![](hinh/pl-b-14.png)
+
+**Hình B.14.** Sơ đồ lớp thiết kế nhóm toà nhà ba chiều và thống kê
+
+### B.3. Mô hình dữ liệu khái niệm và lược đồ quan hệ
+
+Hình B.15 là mô hình khái niệm theo ký pháp Chen rút gọn, chỉ gồm thực thể nghiệp vụ và mối kết hợp với bản số, chưa có khoá và kiểu dữ liệu.
+
+![](hinh/pl-b-15.png)
+
+**Hình B.15.** Mô hình dữ liệu khái niệm
+
+Bảng B.1 là lược đồ quan hệ chuyển từ mô hình khái niệm, ghi khoá chính, khoá ngoại và thuộc tính của từng quan hệ.
+
+![](hinh/pl-b-bang-1.png)
+
+**Bảng B.1.** Lược đồ quan hệ
+
+### B.4. Sơ đồ trang của ứng dụng web
+
+Hình B.16 là sơ đồ trang của ứng dụng web, nhóm các tuyến theo không gian làm việc người tìm nhà, người đăng tin, quản trị và tài khoản.
+
+![](hinh/pl-b-16.png)
+
+**Hình B.16.** Sơ đồ trang của ứng dụng web
 
 ## Phụ lục C. Từ điển dữ liệu
 
-(bổ sung ở chương tương ứng)
+Phụ lục này mô tả từng cột của các bảng nghiệp vụ: kiểu dữ liệu PostgreSQL, cho phép rỗng, ràng buộc và ý nghĩa; giá trị liệt kê ghi theo mã số lưu trong cơ sở dữ liệu. Các cột chuẩn của ASP.NET Identity được lược bớt; bảng `DataProtectionKeys` chỉ lưu khoá mã hoá của nền tảng nên không mô tả.
+
+Bảng C.1 gồm các bảng người dùng và nhu cầu: `AspNetUsers`, `RefreshTokens`, `Notifications`, `SavedSearches`, `DemandOpenings`.
+
+![](hinh/pl-c-1.png)
+
+**Bảng C.1.** Từ điển dữ liệu nhóm người dùng và nhu cầu
+
+Bảng C.2 gồm các bảng tài sản và tin đăng: `Assets`, `AssetUnits`, `Listings`; các cột `Address_*` và `Terms_*` là đối tượng giá trị nhúng.
+
+![](hinh/pl-c-2.png)
+
+**Bảng C.2.** Từ điển dữ liệu nhóm tài sản và tin đăng
+
+Bảng C.3 gồm các bảng tương tác: `ListingImages`, `SavedListings`, `ListingInquiries`, `ListingInvitations`.
+
+![](hinh/pl-c-3.png)
+
+**Bảng C.3.** Từ điển dữ liệu nhóm tương tác
+
+Bảng C.4 gồm các bảng kiểm duyệt và vận hành: `ListingReports`, `ListingModerationEvents`, `ListingViews`, `FileDeletionQueueItems`.
+
+![](hinh/pl-c-4.png)
+
+**Bảng C.4.** Từ điển dữ liệu nhóm kiểm duyệt và vận hành
 
 ## Phụ lục D. Bộ câu đánh giá trợ lý AI
 

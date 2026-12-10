@@ -92,3 +92,11 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | CB_DINH_GIA | 30 giây | Thời gian ngắt mạch sau lỗi kết nối tới dịch vụ định giá | `kgs-api/kgs-api/Services/ValuationService.cs` (`CoolDown`) | 2026-12-10 |
 | PHIEN_GIONG_NOI | 3 phút | Độ dài tối đa một phiên giọng nói | `kgs-api/kgs-api/Services/Voice/GeminiSettings.cs`, `appsettings.json` (`SessionMinutes`) | 2026-12-10 |
 | EVAL_TRO_LY_SO_CAU | 43 câu | Số câu trong bộ đánh giá trợ lý AI (tự gán nhãn) | `kgs-api/eval/assistant/results.md`, `cases.json` | 2026-12-10 |
+| HANGFIRE_JOBS | 4 tác vụ định kỳ | Số tác vụ định kỳ đăng ký với Hangfire (refresh-token-cleanup, file-cleanup, listing-expiry, saved-search-alerts) | `kgs-api/kgs-api/Program.cs` (`recurringJobs.AddOrUpdate`) | 2026-12-10 |
+| ADMIN_CONTROLLERS | 5 bộ điều khiển | Số bộ điều khiển gắn `[Authorize(Roles = "Admin")]` | `kgs-api/kgs-api/Controllers/Admin*Controller.cs` (trừ `AdminUnitsController` công khai) | 2026-12-10 |
+| ERD_BANG | 17 bảng | Số bảng vẽ trong ERD (16 bảng nghiệp vụ, vận hành và `AspNetUsers`) | `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` | 2026-12-10 |
+| IDENTITY_PHU | 6 bảng | Số bảng phụ của ASP.NET Identity không vẽ trong ERD (AspNetRoles, AspNetRoleClaims, AspNetUserClaims, AspNetUserLogins, AspNetUserRoles, AspNetUserTokens) | `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` | 2026-12-10 |
+| RL_PHAN_DOAN | 6 phân đoạn | Số phân đoạn của cửa sổ trượt trong bộ giới hạn tần suất | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` (`SegmentsPerWindow`) | 2026-12-10 |
+| AWS_ASG | 2 đến 4 máy | Số máy tối thiểu và tối đa mặc định của nhóm tự co giãn trong thiết kế | `deploy/terraform/app/variables.tf` (`asg_min`, `asg_max`) | 2026-12-10 |
+| AWS_AZ | 2 vùng sẵn sàng | Số vùng sẵn sàng dùng cho mạng con trong thiết kế | `deploy/terraform/app/main.tf` (`slice(..., 0, 2)`) | 2026-12-10 |
+| AWS_PG | PostgreSQL 16 | Phiên bản máy chủ cơ sở dữ liệu RDS trong thiết kế | `deploy/terraform/app/database.tf` (`engine_version`) | 2026-12-10 |

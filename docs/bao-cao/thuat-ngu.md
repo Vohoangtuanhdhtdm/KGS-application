@@ -5,18 +5,42 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | Viết tắt | Tiếng Anh | Tiếng Việt |
 |---|---|---|
 | 3D | Three-dimensional | Ba chiều (mô hình toà nhà) |
+| 3NF | Third Normal Form | Dạng chuẩn ba |
+| ACM | AWS Certificate Manager | Dịch vụ cấp chứng chỉ TLS của AWS |
 | AI | Artificial Intelligence | Trí tuệ nhân tạo |
+| ALB | Application Load Balancer | Bộ cân bằng tải ứng dụng |
+| API | Application Programming Interface | Giao diện lập trình ứng dụng |
+| ASG | Auto Scaling Group | Nhóm máy tự co giãn |
+| AWS | Amazon Web Services | Nền tảng điện toán đám mây của Amazon |
+| AZ | Availability Zone | Vùng sẵn sàng |
 | BCE | Boundary – Control – Entity | Mô hình lớp phân tích biên – điều khiển – thực thể |
 | BR | Business Rule | Quy tắc nghiệp vụ (mã BR-01…) |
-| ĐK | — | Lớp điều khiển (control) trong sơ đồ BCE, ví dụ "ĐK đăng tin" |
+| DI | Dependency Injection | Tiêm phụ thuộc |
+| DTO | Data Transfer Object | Đối tượng truyền dữ liệu |
+| ECR | Elastic Container Registry | Kho ảnh container của AWS |
+| EF Core | Entity Framework Core | Thư viện ánh xạ đối tượng – quan hệ của .NET |
+| ERD | Entity–Relationship Diagram | Sơ đồ thực thể – liên kết |
 | FR | Functional Requirement | Yêu cầu chức năng (mã FR-01…) |
+| GIN / GiST | Generalized Inverted Index / Generalized Search Tree | Các loại chỉ mục của PostgreSQL |
 | HTTP | Hypertext Transfer Protocol | Giao thức truyền siêu văn bản |
 | IP | Internet Protocol (address) | Địa chỉ IP |
+| JWT | JSON Web Token | Token truy cập dạng JSON có chữ ký |
+| LLM | Large Language Model | Mô hình ngôn ngữ lớn |
 | NFR | Non-Functional Requirement | Yêu cầu phi chức năng (mã NFR-01…) |
+| OIDC | OpenID Connect | Giao thức xác thực liên kết (GitHub Actions với AWS) |
 | OOAD | Object-Oriented Analysis and Design | Phân tích và thiết kế hướng đối tượng |
+| RDS | Relational Database Service | Dịch vụ cơ sở dữ liệu quan hệ của AWS |
+| REST | Representational State Transfer | Phong cách thiết kế API dựa trên tài nguyên |
+| S3 | Simple Storage Service | Dịch vụ lưu trữ đối tượng của AWS |
+| SOLID | — | Năm nguyên lý thiết kế hướng đối tượng |
+| SPA | Single-Page Application | Ứng dụng web một trang |
 | SĐT | — | Số điện thoại |
 | UC | Use Case | Ca sử dụng (mã UC01…) |
 | UML | Unified Modeling Language | Ngôn ngữ mô hình hoá thống nhất |
+| XSS | Cross-Site Scripting | Lỗ hổng chèn mã kịch bản |
+| ĐK | — | Lớp điều khiển (control) trong sơ đồ BCE, ví dụ "ĐK đăng tin" |
 | — | As-is / To-be | Quy trình hiện tại / quy trình đề xuất |
+| — | Circuit breaker | Ngắt mạch: tạm ngừng gọi dịch vụ đang lỗi |
 | — | Isochrone | Vùng đi lại được trong một khoảng thời gian từ một điểm |
+| — | Rate limiting | Giới hạn tần suất yêu cầu |
 | — | Value object | Đối tượng giá trị, không có định danh riêng |
