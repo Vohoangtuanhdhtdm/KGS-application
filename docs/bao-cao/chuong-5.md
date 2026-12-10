@@ -10,7 +10,7 @@ Kiểm thử nhằm hai mục tiêu: chứng minh mỗi yêu cầu chức năng 
 
 | Mức kiểm thử | Đối tượng | Công cụ | Môi trường, minh chứng |
 |---|---|---|---|
-| Đơn vị | Lớp quy tắc tĩnh, dịch vụ với phụ thuộc giả, hàm thuần phía giao diện và dịch vụ học máy | xUnit, Vitest, pytest | Máy phát triển; CI chỉ chạy xUnit và pytest; `so-lieu/test-*-2026-12-10b.log` |
+| Đơn vị | Lớp quy tắc tĩnh, dịch vụ với phụ thuộc giả, hàm thuần phía giao diện và dịch vụ học máy | xUnit, Vitest, pytest | Máy phát triển và CI; `so-lieu/test-*-2026-12-10b.log` |
 | Tích hợp API | Điểm cuối REST, kênh SignalR, cơ sở dữ liệu PostgreSQL + PostGIS | Kịch bản Python `do_truy_van.py`, `kiem_thu_nfr.py` | `bigfortune_eval`, API bản Release cổng 5298 |
 | Chức năng theo ca sử dụng | Luồng chính và luồng âm tính của các UC trọng tâm | Gọi API; Playwright trên Microsoft Edge cho bước giao diện | `so-lieu/kiem-thu-chuc-nang.md` |
 | Phi chức năng | NFR-01 đến NFR-13 | Đo độ trễ, `EXPLAIN`, kịch bản kiểm thử, kiểm tra mã | `so-lieu/do-truy-van.md`, `so-lieu/kiem-thu-nfr.md` |
@@ -36,7 +36,7 @@ Ba bộ kiểm thử tự động được chạy lại hai lần ngày 10/12/20
 
 Toàn bộ 381 ca đạt. <!-- nguon: TEST_TONG_1012B --> Lần chạy đầu cùng ngày có 360 ca, cũng đạt hết. <!-- nguon: TEST_TONG_1012 --> So với ngày 03/12/2026, phía máy chủ tăng 5 ca và phía giao diện tăng 4 ca nhờ PR #82, #85; <!-- nguon: TEST_BE_TANG_1012, TEST_FE_TANG_1012 --> giữa hai lần chạy ngày 10/12/2026 tăng thêm 14 ca của PR #87 và 7 ca của PR #86. <!-- nguon: TEST_BE_TANG_1012B, TEST_FE_TANG_1012B --> Các ca tăng thêm đều là kiểm thử hồi quy viết kèm bản sửa lỗi ở mục 5.3, 5.4.
 
-Phần lớn ca phía máy chủ kiểm lớp quy tắc ở tầng miền nên chạy trong vài giây mà không cần cơ sở dữ liệu; đổi lại, truy vấn SQL chỉ được kiểm bằng kịch bản ở mục 5.4, chưa có bộ kiểm thử tích hợp tự động. Trong 5 job của `ci.yml` (mục 4.9), chỉ xUnit và pytest chạy tự động ở mỗi PR và mỗi lần đẩy lên nhánh chính; job giao diện mới kiểm tra kiểu và dựng ứng dụng, còn Vitest chạy thủ công trên máy phát triển. <!-- nguon: CI_JOB --> Vì NFR-12 đòi kiểm thử tự động khi tích hợp, yêu cầu này mới đạt một phần.
+Phần lớn ca phía máy chủ kiểm lớp quy tắc ở tầng miền nên chạy trong vài giây mà không cần cơ sở dữ liệu; đổi lại, truy vấn SQL chỉ được kiểm bằng kịch bản ở mục 5.4, chưa có bộ kiểm thử tích hợp tự động. Cả ba bộ kiểm thử nằm trong 5 job của `ci.yml` (mục 4.9), chạy tự động ở mỗi PR và mỗi lần đẩy lên nhánh chính; riêng Vitest được bổ sung ở PR #89, sau các lần chạy trên. <!-- nguon: CI_JOB --> Lần chạy CI của PR này đạt đủ 381 ca, nên NFR-12 đạt. <!-- nguon: CI_KIEM_THU -->
 
 ## 5.3. KIỂM THỬ CHỨC NĂNG THEO CA SỬ DỤNG
 
@@ -78,7 +78,7 @@ Các tiêu chí đo ở mục 2.2.3 được kiểm bằng ba nguồn: số đo 
 | NFR-09 | Chờ tối đa 20 giây, lỗi thì gợi ý bộ lọc <!-- nguon: TO_TRO_LY --> | Đọc `GroqChatClient`, `AssistantBar.tsx` | Thời gian chờ và thông báo gợi ý dùng bộ lọc có trong mã | Chỉ kiểm tra mã |
 | NFR-10 | Mô hình chỉ trả bộ lọc | Kiểm tra mã; bộ 43 câu (mục 4.2) <!-- nguon: EVAL_TRO_LY_SO_CAU --> | Kết quả luôn lấy từ điểm cuối tìm kiếm | Đạt |
 | NFR-11 | BR-01 đúng khi gửi duyệt đồng thời | Kịch bản: 4 lần cho mỗi trường hợp <!-- nguon: NFR11_SO_LAN --> | Cả bất động sản và tin cho căn: luôn đúng một tin sống; mọi yêu cầu thua nhận 409 (8/8), không có 500 <!-- nguon: NFR2_409 --> | Đạt |
-| NFR-12 | Kiểm thử tự động khi tích hợp; 100% ca đạt | Mục 5.2 | 381/381 đạt; CI chưa chạy bộ Vitest <!-- nguon: TEST_TONG_1012B --> | Một phần |
+| NFR-12 | Kiểm thử tự động khi tích hợp; 100% ca đạt | Mục 5.2 | 381/381 đạt trên máy phát triển và trong CI <!-- nguon: TEST_TONG_1012B, CI_KIEM_THU --> | Đạt |
 | NFR-13 | Thông điệp lỗi rõ; phiên khác cập nhật không tải lại | Kịch bản API và SignalR; kiểm tra mã giao diện | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt."; sự kiện tới phiên quản trị và chủ tin | Một phần |
 
 *(Nguồn: `docs/bao-cao/so-lieu/do-truy-van.md`, `kiem-thu-nfr.md`, `kiem-thu-chuc-nang.md`)*
@@ -130,4 +130,4 @@ Ma trận truy vết đầy đủ ở mục E.3 Phụ lục E nối mỗi yêu c
 
 ## 5.7. TIỂU KẾT
 
-Chương 5 cho thấy 381 ca kiểm thử tự động đều đạt, 19 trên 20 ca kiểm thử chức năng đạt sau khi sửa lỗi đăng ký, và phần lớn yêu cầu phi chức năng được kiểm chứng bằng số đo hoặc kịch bản chạy thật. <!-- nguon: TEST_TONG_1012B, KTCN_DAT_SAU, KTCN_TONG --> Các lỗi sản phẩm mà quá trình đánh giá phát hiện, gồm cả lỗi BR-01 khi gửi duyệt đồng thời và thiếu tiêu đề `Retry-After`, đều đã được sửa qua PR #82, #85, #86, #87 và kiểm thử lại. Các điểm còn yếu được ghi trung thực: truy vấn chỉ có vùng đi lại chưa dùng chỉ mục không gian, token truy cập còn hiệu lực tới khi hết hạn sau khi đăng xuất, CI chưa chạy bộ Vitest, việc giao diện tự cập nhật theo sự kiện (NFR-13) và cách trợ lý AI xử lý lỗi (NFR-09) mới được kiểm tra mã, và hơn nửa số yêu cầu chức năng mới được kiểm thử một phần. Các mục tiêu tìm kiếm không gian và định giá tham khảo đạt; mục tiêu dữ liệu, độ tin cậy thông tin và khả năng vận hành đạt một phần.
+Chương 5 cho thấy 381 ca kiểm thử tự động đều đạt, 19 trên 20 ca kiểm thử chức năng đạt sau khi sửa lỗi đăng ký, và phần lớn yêu cầu phi chức năng được kiểm chứng bằng số đo hoặc kịch bản chạy thật. <!-- nguon: TEST_TONG_1012B, KTCN_DAT_SAU, KTCN_TONG --> Các lỗi sản phẩm mà quá trình đánh giá phát hiện, gồm cả lỗi BR-01 khi gửi duyệt đồng thời và thiếu tiêu đề `Retry-After`, đều đã được sửa qua PR #82, #85, #86, #87 và kiểm thử lại. Các điểm còn yếu được ghi trung thực: truy vấn chỉ có vùng đi lại chưa dùng chỉ mục không gian, token truy cập còn hiệu lực tới khi hết hạn sau khi đăng xuất, việc giao diện tự cập nhật theo sự kiện (NFR-13) và cách trợ lý AI xử lý lỗi (NFR-09) mới được kiểm tra mã, và hơn nửa số yêu cầu chức năng mới được kiểm thử một phần. Các mục tiêu tìm kiếm không gian và định giá tham khảo đạt; mục tiêu dữ liệu, độ tin cậy thông tin và khả năng vận hành đạt một phần.

@@ -199,6 +199,7 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | PI_KIEM_TRA_LUI | 4 tuần | Số tuần cuối dùng kiểm tra lùi dự báo một bước | `ml-service/app/price_index.py` (`_HOLDOUT`) | 2026-12-10 |
 | PI_NGUONG_TIN_CAY | 2% | Ngưỡng MAPE kiểm tra lùi để dự báo được gắn cờ `reliable` | `ml-service/app/price_index.py` (`forecast`) | 2026-12-10 |
 | CI_JOB | 5 job | Số job song song của `ci.yml` (api, web, ml, infra, web-image) | `.github/workflows/ci.yml`; `docs/bao-cao/so-lieu/ci-final.md` | 2026-12-10 |
+| CI_KIEM_THU | 381 | Tổng số ca xUnit, Vitest, pytest (272 + 60 + 49) đạt trong lần chạy CI 48667070841 của PR #89 (commit `d3980a6`), không ca nào hỏng | `docs/bao-cao/so-lieu/ci-final.md` | 2026-12-11 |
 | DEP_MIN_KHOE | 50% | Tỷ lệ máy khoẻ tối thiểu khi làm mới máy (MinHealthyPercentage) | `.github/workflows/deploy.yml` | 2026-12-10 |
 | AVM_NGAY | 06/09/2026 | Ngày huấn luyện mô hình AVM đang phục vụ (`trained_at`) | `ml-service/models/avm.report.json` | 2026-12-10 |
 | TRO_LY_NGUONG_NHAM | 2 tỷ đồng | Ngưỡng giá thuê mỗi tháng mà trên đó trợ lý coi là nhầm đơn vị nghìn lần và chia lại | `kgs-api/kgs-api/Services/Assistant/SearchAssistantService.cs` (`Validate`) | 2026-12-10 |

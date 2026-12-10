@@ -197,7 +197,7 @@ Mục D.1 Phụ lục D có thêm trang chi tiết tin với vùng đi bộ, ti�
 
 **Đóng gói.** Mỗi thành phần có một Dockerfile (Docker Inc., n.d.): ảnh API và web dựng nhiều giai đoạn, ảnh API và học máy chạy bằng người dùng không phải root, cả ba có `HEALTHCHECK`; ảnh học máy không chứa mô hình mà gắn tệp mô hình chỉ đọc lúc chạy. `deploy/docker-compose.prod.yml` ghép ba container như mục 3.6.1.
 
-**Tích hợp và triển khai liên tục.** Hình 4.9 mô tả quy trình CI/CD (Continuous Integration / Continuous Delivery) trên GitHub Actions (GitHub, n.d.). `ci.yml` chạy 5 job song song: kiểm thử API, kiểm tra kiểu và dựng web, pytest cho dịch vụ học máy, `terraform fmt` và `validate` cho hạ tầng, dựng thử ảnh Nginx; lần chạy gần nhất trên nhánh của đồ án có cả 5 job đạt (`so-lieu/ci-final.md`). <!-- nguon: CI_JOB -->
+**Tích hợp và triển khai liên tục.** Hình 4.9 mô tả quy trình CI/CD (Continuous Integration / Continuous Delivery) trên GitHub Actions (GitHub, n.d.). `ci.yml` chạy 5 job song song: kiểm thử API, kiểm tra kiểu, kiểm thử Vitest và dựng web, pytest cho dịch vụ học máy, `terraform fmt` và `validate` cho hạ tầng, dựng thử ảnh Nginx; lần chạy gần nhất trên nhánh của đồ án có cả 5 job đạt (`so-lieu/ci-final.md`). <!-- nguon: CI_JOB -->
 
 ![](hinh/so-do-4-9.png)
 
