@@ -1,0 +1,11 @@
+# TÓM TẮT
+
+Người tìm nhà trên các trang tin rao thường khó biết tổng chi phí có hợp lý không, nơi ở có thuận tiện đi lại không và làm sao để người có nhà phù hợp biết tới nhu cầu của mình. Khảo sát năm nền tảng trong nước và nước ngoài, trong giới hạn các trang công khai đã xem, không thấy nền tảng nào cho lọc tin theo thời gian di chuyển; các danh sách tin cho thuê xem được đều không hiện tổng chi phí hàng tháng.
+
+Đồ án xây dựng BigFortune, nền tảng web hỗ trợ tìm kiếm và kết nối bất động sản theo hai chiều. Người tìm nhà lọc tin theo vùng đến được sau một số phút và theo tổng chi phí cố định, gõ hoặc nói nhu cầu với trợ lý trí tuệ nhân tạo, xem giá tham khảo, chỉ số giá và mô hình toà nhà ba chiều. Người tìm cũng có thể đăng nhu cầu ẩn danh để người có nhà gửi lời mời; danh tính chỉ mở khi lời mời được nhận. Mọi tin đăng qua kiểm duyệt có lưu vết trước khi công khai.
+
+Hệ thống gồm máy chủ ASP.NET Core, ứng dụng web React, cơ sở dữ liệu PostgreSQL với PostGIS và dịch vụ học máy Python, được đóng gói bằng Docker, tích hợp liên tục bằng GitHub Actions và có mã hạ tầng Terraform cho thiết kế triển khai trên đám mây. Mô hình ngôn ngữ và hội thoại giọng nói là dịch vụ bên thứ ba; khi tìm kiếm, chúng chỉ chuyển nhu cầu thành bộ lọc, không tự sinh tin đăng; mô hình định giá và chỉ số giá do đồ án huấn luyện từ giá rao bán công khai.
+
+Về kết quả, trên dữ liệu mô phỏng ở Trung tâm Quận 1, 14,0% số tin trong vòng tròn bán kính tương đương không tới được trong 15 phút, còn 7,3% số tin tới được nằm ngoài vòng tròn. <!-- nguon: ISO_Q1_TL_VT, ISO_PHUT, ISO_Q1_TL_ISO --> Trợ lý dịch đúng hoàn toàn 91% trong bộ 43 câu đánh giá. <!-- nguon: EVAL_120B_SAU_KHOP, EVAL_TRO_LY_SO_CAU --> Mô hình định giá có trung vị sai số phần trăm tuyệt đối 17,44%, so với 26,83% của mô hình nền tốt nhất. <!-- nguon: AVM_MDAPE, AVM_BASE_RIDGE --> Toàn bộ 381 ca kiểm thử tự động đạt, 19 trên 20 ca kiểm thử chức năng đạt sau khi sửa lỗi. <!-- nguon: TEST_TONG_1012B, KTCN_DAT_SAU, KTCN_TONG -->
+
+Đồ án đạt mục tiêu về tìm kiếm không gian và định giá tham khảo cho tin bán; đạt một phần các mục tiêu về hạ tầng dữ liệu, độ tin cậy của tin đăng và khả năng vận hành. Hướng tiếp theo là mở rộng dữ liệu giá, xây dựng điểm tin cậy cho tin đăng và đánh giá với người dùng thật.
