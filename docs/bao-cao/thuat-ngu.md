@@ -15,6 +15,7 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | AZ | Availability Zone | Vùng sẵn sàng |
 | BCE | Boundary – Control – Entity | Mô hình lớp phân tích biên – điều khiển – thực thể |
 | BR | Business Rule | Quy tắc nghiệp vụ (mã BR-01…) |
+| CDN | Content Delivery Network | Mạng phân phối nội dung |
 | DI | Dependency Injection | Tiêm phụ thuộc |
 | DTO | Data Transfer Object | Đối tượng truyền dữ liệu |
 | ECR | Elastic Container Registry | Kho ảnh container của AWS |
@@ -24,7 +25,9 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | GIN / GiST | Generalized Inverted Index / Generalized Search Tree | Các loại chỉ mục của PostgreSQL |
 | HTTP | Hypertext Transfer Protocol | Giao thức truyền siêu văn bản |
 | IP | Internet Protocol (address) | Địa chỉ IP |
+| JSON | JavaScript Object Notation | Định dạng dữ liệu dạng văn bản |
 | JWT | JSON Web Token | Token truy cập dạng JSON có chữ ký |
+| LINQ | Language-Integrated Query | Truy vấn tích hợp trong ngôn ngữ C# |
 | LLM | Large Language Model | Mô hình ngôn ngữ lớn |
 | NFR | Non-Functional Requirement | Yêu cầu phi chức năng (mã NFR-01…) |
 | OIDC | OpenID Connect | Giao thức xác thực liên kết (GitHub Actions với AWS) |

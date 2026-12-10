@@ -555,9 +555,9 @@ Hình B.15 là mô hình khái niệm theo ký pháp Chen rút gọn, chỉ gồ
 
 Bảng B.1 là lược đồ quan hệ chuyển từ mô hình khái niệm, ghi khoá chính, khoá ngoại và thuộc tính của từng quan hệ.
 
-![](hinh/pl-b-bang-1.png)
-
 **Bảng B.1.** Lược đồ quan hệ
+
+![](hinh/pl-b-bang-1.png)
 
 ### B.4. Sơ đồ trang của ứng dụng web
 
@@ -573,27 +573,27 @@ Phụ lục này mô tả từng cột của các bảng nghiệp vụ: kiểu d
 
 Bảng C.1 gồm các bảng người dùng và nhu cầu: `AspNetUsers`, `RefreshTokens`, `Notifications`, `SavedSearches`, `DemandOpenings`.
 
-![](hinh/pl-c-1.png)
-
 **Bảng C.1.** Từ điển dữ liệu nhóm người dùng và nhu cầu
+
+![](hinh/pl-c-1.png)
 
 Bảng C.2 gồm các bảng tài sản và tin đăng: `Assets`, `AssetUnits`, `Listings`; các cột `Address_*` và `Terms_*` là đối tượng giá trị nhúng.
 
-![](hinh/pl-c-2.png)
-
 **Bảng C.2.** Từ điển dữ liệu nhóm tài sản và tin đăng
+
+![](hinh/pl-c-2.png)
 
 Bảng C.3 gồm các bảng tương tác: `ListingImages`, `SavedListings`, `ListingInquiries`, `ListingInvitations`.
 
-![](hinh/pl-c-3.png)
-
 **Bảng C.3.** Từ điển dữ liệu nhóm tương tác
+
+![](hinh/pl-c-3.png)
 
 Bảng C.4 gồm các bảng kiểm duyệt và vận hành: `ListingReports`, `ListingModerationEvents`, `ListingViews`, `FileDeletionQueueItems`.
 
-![](hinh/pl-c-4.png)
-
 **Bảng C.4.** Từ điển dữ liệu nhóm kiểm duyệt và vận hành
+
+![](hinh/pl-c-4.png)
 
 ## Phụ lục D. Bộ câu đánh giá trợ lý AI
 
