@@ -125,14 +125,14 @@ Khoá chính bảng nghiệp vụ là `uuid`, thời điểm là `timestamptz` (
 | `Assets` | `Location` | GiST | Lọc theo bán kính, vùng đi lại |
 | `Listings` | `SearchVector`, cột sinh `to_tsvector('simple', f_unaccent(...))` | GIN | Xếp hạng theo từ khoá không dấu |
 | `Listings` | `Amenities` (`text[]`) | GIN | Lọc tin đủ tiện ích yêu cầu |
-| `Listings` | `UX_Listings_OneLivePerSlot` (`AssetId`, `AssetUnitId`) khi `Status IN (1, 2)` | Duy nhất có điều kiện | BR-01 cho tin rao một căn, đúng cả khi hai yêu cầu đồng thời (NFR-11) |
+| `Listings` | `UX_Listings_OneLivePerSlot` (`AssetId`, `AssetUnitId`) `NULLS NOT DISTINCT` khi `Status IN (1, 2)` | Duy nhất có điều kiện | BR-01 cho tin rao một căn và tin rao cả bất động sản, đúng cả khi hai yêu cầu đồng thời (NFR-11) |
 | `Listings` | `CK_Listing_Price` (`Price >= 0`); `Slug`; (`Status`, `Type`) | Kiểm tra; duy nhất; B-tree | Giá hợp lệ, đường dẫn thân thiện, lọc tin đã duyệt |
 | `ListingInquiries` | `UX_ListingInquiries_OpenPerUser` khi yêu cầu còn mở | Duy nhất có điều kiện | Một yêu cầu đang mở mỗi người, mỗi tin |
 | `ListingReports` | `UX_ListingReports_OnePendingPerReporter` khi `Status = 1` | Duy nhất có điều kiện | Một báo cáo chờ mỗi người, mỗi tin |
 | `ListingViews` | `UX_ListingViews_OnePerViewerPerDay` | Duy nhất | Một lượt xem mỗi người, mỗi tin, mỗi ngày |
 | `SavedSearches` | `LastCheckedAt` khi `NotifyEnabled` | B-tree có điều kiện | Tác vụ báo tin mới chỉ quét bộ lọc bật thư |
 
-Với tin rao một căn, BR-01 được đặt thành chỉ mục duy nhất có điều kiện vì chỉ ràng buộc cơ sở dữ liệu mới loại được hai yêu cầu cùng vượt bước kiểm tra; chỉ mục này không phủ tin rao cả bất động sản (`AssetUnitId` rỗng, PostgreSQL coi các giá trị rỗng là khác nhau), nên trường hợp đó do tầng dịch vụ kiểm tra, khớp với NFR-11 ở Chương 2. Xoá tin xoá dây chuyền ảnh, lượt xem, sự kiện kiểm duyệt; người báo vi phạm và người kiểm duyệt dùng `Restrict` để không mất dấu vết.
+BR-01 được đặt thành chỉ mục duy nhất có điều kiện vì chỉ ràng buộc cơ sở dữ liệu mới loại được hai yêu cầu cùng vượt bước kiểm tra ở tầng dịch vụ. Tin rao cả bất động sản có `AssetUnitId` rỗng, mà mặc định PostgreSQL coi các giá trị rỗng là khác nhau; vì vậy chỉ mục khai báo `NULLS NOT DISTINCT` (PostgreSQL 15 trở lên) để hai tin cùng tài sản không gắn căn cũng bị coi là trùng. Khi chỉ mục chặn, lỗi vi phạm (mã 23505) được đổi thành phản hồi 409 kèm thông báo tiếng Việt thay vì lỗi 500. Thiết kế này được bổ sung sau khi kiểm thử đồng thời ở mục 5.4 phát hiện chỉ mục ban đầu không phủ tin rao cả bất động sản. Xoá tin xoá dây chuyền ảnh, lượt xem, sự kiện kiểm duyệt; người báo vi phạm và người kiểm duyệt dùng `Restrict` để không mất dấu vết.
 
 ## 3.5. THIẾT KẾ GIAO DIỆN LẬP TRÌNH VÀ BẢO MẬT
 
@@ -160,7 +160,7 @@ Xác thực dùng JWT hạn 60 phút và token làm mới hạn 7 ngày (NFR-04)
 
 Phân quyền có ba lớp: 5 bộ điều khiển quản trị ràng buộc vai `Admin` (NFR-05); <!-- nguon: ADMIN_CONTROLLERS --> chính sách `Owner` yêu cầu đã đăng nhập và không phải quản trị viên (`Authorization/OwnerPolicy.cs`), để không ai vừa đăng vừa duyệt tin; dịch vụ luôn truy vấn kèm điều kiện tài sản thuộc người gọi, tin của người khác trả 404 như không tồn tại.
 
-Giới hạn tần suất (NFR-03) dùng cửa sổ trượt 6 phân đoạn, phân vùng theo người dùng hoặc địa chỉ IP khi ẩn danh, vượt hạn mức trả 429 kèm `Retry-After`. <!-- nguon: RL_PHAN_DOAN --> Hạn mức theo chi phí thao tác, ví dụ đăng tin 10 lần/10 phút, xác thực 10 lần/5 phút; điểm cuối chỉ đọc không bị giới hạn. <!-- nguon: RL_DANG_TIN, RL_XAC_THUC --> Bí mật đọc từ cấu hình môi trường, không nằm trong mã; lượt xem chỉ lưu giá trị băm thay cho địa chỉ IP (NFR-07).
+Giới hạn tần suất (NFR-03) dùng cửa sổ trượt 6 phân đoạn, phân vùng theo người dùng hoặc địa chỉ IP khi ẩn danh, vượt hạn mức trả 429 kèm `Retry-After`. <!-- nguon: RL_PHAN_DOAN --> Bộ giới hạn cửa sổ trượt của ASP.NET Core không cho biết khi nào có lại lượt, nên `Retry-After` được tính bằng độ dài một phân đoạn làm tròn lên, tức thời điểm muộn nhất một phân đoạn cũ trượt khỏi cửa sổ: 100 giây cho các hạn mức 10 phút, <!-- nguon: RL_RETRY_AFTER_10P --> 50 giây cho xác thực. <!-- nguon: RL_RETRY_AFTER_XT --> Hạn mức theo chi phí thao tác, ví dụ đăng tin 10 lần/10 phút, xác thực 10 lần/5 phút; điểm cuối chỉ đọc không bị giới hạn. <!-- nguon: RL_DANG_TIN, RL_XAC_THUC --> Bí mật đọc từ cấu hình môi trường, không nằm trong mã; lượt xem chỉ lưu giá trị băm thay cho địa chỉ IP (NFR-07).
 
 ## 3.6. KIẾN TRÚC TRIỂN KHAI
 

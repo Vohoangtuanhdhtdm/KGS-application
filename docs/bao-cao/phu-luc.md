@@ -342,7 +342,7 @@ Bảng A.19 liệt kê đủ 26 quy tắc nghiệp vụ, trong đó các quy t�
 
 | Mã | Quy tắc | Nơi hiện thực |
 |---|---|---|
-| BR-01 | Mỗi bất động sản chỉ có một tin đang sống (Chờ duyệt, Đã duyệt), kiểm lúc gửi duyệt; bản nháp cho cả bất động sản không bị ràng buộc. Mỗi căn chỉ có một tin chưa đóng, kể cả bản nháp: tin thứ hai cho cùng căn bị chặn ngay khi tạo | `ListingService.SubmitAsync` (cả bất động sản); `ListingService` khi tạo tin cho căn; chỉ mục `UX_Listings_OneLivePerSlot` (`ListingConfiguration`) |
+| BR-01 | Mỗi bất động sản chỉ có một tin đang sống (Chờ duyệt, Đã duyệt), kiểm lúc gửi duyệt; bản nháp cho cả bất động sản không bị ràng buộc. Mỗi căn chỉ có một tin chưa đóng, kể cả bản nháp: tin thứ hai cho cùng căn bị chặn ngay khi tạo | `ListingService.SubmitAsync` (cả bất động sản); `ListingService` khi tạo tin cho căn; chỉ mục `UX_Listings_OneLivePerSlot` (`ListingConfiguration`, `NULLS NOT DISTINCT` nên phủ cả tin cho cả bất động sản) |
 | BR-02 | Chỉ gửi duyệt tin Bản nháp, Cần chỉnh sửa hoặc Bị từ chối; cần ít nhất một ảnh và mô tả tối thiểu 30 ký tự <!-- nguon: BR_MO_TA_MIN --> | `ListingService.SubmitAsync` |
 | BR-03 | Sửa nội dung tin đã duyệt đưa tin về Chờ duyệt | `ListingService` (cập nhật tin) |
 | BR-04 | Mở lại tin đã đóng đưa về Bản nháp, xoá lý do đóng cũ; chỉ bản nháp được xoá hẳn | `ListingService.ReopenAsync`, `DeleteDraftAsync`; `ListingClosing` |
@@ -798,26 +798,26 @@ Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07
 
 ### E.2. Kết quả kiểm thử phi chức năng bổ sung
 
-Bảng E.2 là kết quả chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026 từ 21:37 đến 21:38 trên commit `431a1fd`. Kết quả mỗi ca được so với mong đợi viết trước khi chạy; 8 trên 10 ca đạt. <!-- nguon: NFR_CA_DAT, NFR_CA_TONG -->
+Bảng E.2 là kết quả hai lần chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026: lần 1 từ 21:37 đến 21:38 trên commit `431a1fd`, lần 2 từ 22:22 đến 22:22 trên commit `751d59e`, sau khi hợp nhất PR #87. Kết quả mỗi ca được so với mong đợi viết trước khi chạy. Lần 1 có 8 trên 10 ca đạt; <!-- nguon: NFR_CA_DAT, NFR_CA_TONG --> lần 2 đạt cả 10 ca. <!-- nguon: NFR2_CA_DAT --> Với NFR-11a, lần 1 chỉ ghi nhận kết quả thật; lần 2 đòi một yêu cầu 200, yêu cầu còn lại 409. Với NFR-11b, lần 2 đòi yêu cầu bị chặn nhận 409 thay vì chỉ cần khác 200. Trước lần 2, ba tin trùng do NFR-11a lần 1 tạo ra được đóng để chỉ mục mới áp dụng được (`so-lieu/kiem-thu-nfr.md`). <!-- nguon: NFR2_DONG_TIN -->
 
 **Bảng E.2.** Kết quả kiểm thử phi chức năng bổ sung
 
-| Mã | Thao tác | Mong đợi | Thực tế | Kết quả |
-|---|---|---|---|---|
-| NFR-03 | Một người dùng tạo 11 tin liên tiếp, rồi tìm kiếm có và không có token | 10 lần đầu 200; lần 11 nhận 429 kèm `Retry-After`; tìm kiếm 200 | 10 lần 200, lần 11 nhận 429 "Bạn thao tác quá nhanh…", không có `Retry-After`; tìm kiếm 200 cả hai | Không đạt |
-| NFR-04a | Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1 | Lần đầu 200 với token mới; dùng lại R0 bị từ chối; R1 bị thu hồi theo | 200; 400 "Phiên đăng nhập không hợp lệ…"; 400 | Đạt |
-| NFR-04b | Đăng nhập (R2), đăng xuất mọi thiết bị, làm mới bằng R2 | Làm mới bị từ chối | Đăng xuất 204; làm mới 400; token truy cập cũ vẫn đọc được hồ sơ (200) tới khi hết hạn | Đạt |
-| NFR-05 | GET một điểm cuối của mỗi bộ điều khiển quản trị: không token, tài khoản thường, quản trị viên | 401, 403, 200 | Cả năm điểm cuối: 401, 403, 200 | Đạt |
-| NFR-08 | Dịch vụ định giá nhận kết nối nhưng không trả lời; định giá hai lần; tìm kiếm | 503 trong khoảng thời gian chờ; tìm kiếm 200 | 503 sau 5.088,1 ms; 503 sau 26,6 ms (ngắt mạch); tìm kiếm 200 <!-- nguon: NFR08_LAN1, NFR08_LAN2 --> | Đạt |
-| NFR-11a | Cả bất động sản: hai bản nháp cùng địa chỉ gửi duyệt đồng thời, 4 lần | Ghi nhận kết quả thật | Hai tin cùng Chờ duyệt ở 3/4 lần; một lần còn lại 409 <!-- nguon: NFR11A_VI_PHAM --> | Không đạt |
-| NFR-11b | Tin cho căn: hai bản nháp cùng căn (bản thứ hai chuyển về căn bằng SQL) gửi duyệt đồng thời, 4 lần | Một thành công, một bị chặn; đúng một tin sống | Luôn đúng một tin sống; yêu cầu bị chặn trả 500 ở 3/4 lần, 409 ở lần còn lại <!-- nguon: NFR11B_500 --> | Đạt |
-| NFR-11c | Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn | Ghi nhận kết quả thật | 200 và 409; căn có một tin chưa đóng | Đạt |
-| NFR-13a | Gửi duyệt bản nháp chưa có ảnh | 400 với thông điệp tiếng Việt rõ lỗi | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt |
-| NFR-13b | Hai kết nối SignalR (phiên quản trị 2, chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt | Phiên 2 nhận `admin-queue` khi gửi duyệt và khi duyệt; chủ tin nhận `notification` | Nhận sau 22,0 ms; sau 2.132,5 ms; chủ tin sau 82,0 ms <!-- nguon: NFR13_GUI, NFR13_AD, NFR13_CHU --> | Đạt |
+| Mã | Thao tác | Mong đợi | Lần 1 | KQ 1 | Lần 2 | KQ 2 |
+|---|---|---|---|---|---|---|
+| NFR-03 | Một người dùng tạo 11 tin liên tiếp, rồi tìm kiếm có và không có token | 10 lần đầu 200; lần 11 nhận 429 kèm `Retry-After`; tìm kiếm 200 | 10 lần 200, lần 11 nhận 429 "Bạn thao tác quá nhanh…", không có `Retry-After`; tìm kiếm 200 cả hai | Không đạt | Lần 11 nhận 429 kèm `Retry-After` 100 giây; tìm kiếm 200 <!-- nguon: NFR2_RETRY_AFTER --> | Đạt |
+| NFR-04a | Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1 | Lần đầu 200 với token mới; dùng lại R0 bị từ chối; R1 bị thu hồi theo | 200; 400 "Phiên đăng nhập không hợp lệ…"; 400 | Đạt | Như lần 1 | Đạt |
+| NFR-04b | Đăng nhập (R2), đăng xuất mọi thiết bị, làm mới bằng R2 | Làm mới bị từ chối | Đăng xuất 204; làm mới 400; token truy cập cũ vẫn đọc được hồ sơ (200) tới khi hết hạn | Đạt | Như lần 1 | Đạt |
+| NFR-05 | GET một điểm cuối của mỗi bộ điều khiển quản trị: không token, tài khoản thường, quản trị viên | 401, 403, 200 | Cả năm điểm cuối: 401, 403, 200 | Đạt | Như lần 1 | Đạt |
+| NFR-08 | Dịch vụ định giá nhận kết nối nhưng không trả lời; định giá hai lần; tìm kiếm | 503 trong khoảng thời gian chờ; tìm kiếm 200 | 503 sau 5.088,1 ms; 503 sau 26,6 ms (ngắt mạch); tìm kiếm 200 <!-- nguon: NFR08_LAN1, NFR08_LAN2 --> | Đạt | 503 sau 5.056,3 ms; 503 sau 3,0 ms; tìm kiếm 200 <!-- nguon: NFR2_08_LAN1, NFR2_08_LAN2 --> | Đạt |
+| NFR-11a | Cả bất động sản: hai bản nháp cùng địa chỉ gửi duyệt đồng thời, 4 lần | Ghi nhận kết quả thật | Hai tin cùng Chờ duyệt ở 3/4 lần; một lần còn lại 409 <!-- nguon: NFR11A_VI_PHAM --> | Không đạt | 200 và 409 ở cả 4 lần; không lần nào có hai tin sống <!-- nguon: NFR2_11A_VI_PHAM --> | Đạt |
+| NFR-11b | Tin cho căn: hai bản nháp cùng căn (bản thứ hai chuyển về căn bằng SQL) gửi duyệt đồng thời, 4 lần | Một thành công, một bị chặn (lần 2: 409); đúng một tin sống | Luôn đúng một tin sống; yêu cầu bị chặn trả 500 ở 3/4 lần, 409 ở lần còn lại <!-- nguon: NFR11B_500 --> | Đạt | 200 và 409 ở cả 4 lần; luôn đúng một tin sống, không có 500 | Đạt |
+| NFR-11c | Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn | Ghi nhận kết quả thật | 200 và 409; căn có một tin chưa đóng | Đạt | 200 và 409 | Đạt |
+| NFR-13a | Gửi duyệt bản nháp chưa có ảnh | 400 với thông điệp tiếng Việt rõ lỗi | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt | Như lần 1 | Đạt |
+| NFR-13b | Hai kết nối SignalR (phiên quản trị 2, chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt | Phiên 2 nhận `admin-queue` khi gửi duyệt và khi duyệt; chủ tin nhận `notification` | Nhận sau 22,0 ms; sau 2.132,5 ms; chủ tin sau 82,0 ms <!-- nguon: NFR13_GUI, NFR13_AD, NFR13_CHU --> | Đạt | Sau 26,9 ms; sau 2.119,1 ms; chủ tin sau 59,7 ms <!-- nguon: NFR2_13_GUI, NFR2_13_AD, NFR2_13_CHU --> | Đạt |
 
 *(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-nfr.md`, `kiem-thu-nfr.json`)*
 
-Ca NFR-11c chỉ là một lần thăm dò nên không chứng minh bước kiểm tra lúc tạo tin luôn an toàn khi đồng thời. Ở NFR-13b, yêu cầu duyệt mất khoảng 2,1 giây vì bước gửi thư tới máy chủ thư bị chặn của môi trường đánh giá, và sự kiện hàng đợi chỉ phát sau khi yêu cầu kết thúc.
+Ca NFR-11c chỉ là một lần thăm dò mỗi lần chạy nên không chứng minh bước kiểm tra lúc tạo tin luôn an toàn khi đồng thời; dù vậy, sau PR #87 chỉ mục duy nhất vẫn chặn ở bước gửi duyệt. Ở NFR-13b, yêu cầu duyệt mất khoảng 2,1 giây vì bước gửi thư tới máy chủ thư bị chặn của môi trường đánh giá, và sự kiện hàng đợi chỉ phát sau khi yêu cầu kết thúc.
 
 ### E.3. Ma trận truy vết yêu cầu chức năng
 

@@ -67,7 +67,7 @@ Mỗi yêu cầu phi chức năng (non-functional requirement, NFR) trong Bảng
 | NFR-08 | Chịu lỗi | Dịch vụ định giá ngừng không ảnh hưởng chức năng khác | Chờ tối đa 5 giây <!-- nguon: TO_DINH_GIA -->, ngắt mạch 30 giây <!-- nguon: CB_DINH_GIA --> sau lỗi kết nối, trả "chưa có giá tham khảo" |
 | NFR-09 | Chịu lỗi | Trợ lý AI lỗi không làm treo giao diện | Chờ tối đa 20 giây <!-- nguon: TO_TRO_LY -->; khi lỗi đề nghị dùng bộ lọc thường |
 | NFR-10 | Đúng đắn | Trợ lý AI không đưa ra tin do mô hình tự sinh | Kiểm tra mã: mô hình chỉ trả bộ lọc; đối chiếu bộ đánh giá 43 câu <!-- nguon: EVAL_TRO_LY_SO_CAU --> ở mục 4.2 |
-| NFR-11 | Toàn vẹn | BR-01 đúng khi hai yêu cầu gửi duyệt đồng thời | Tin cho căn: chỉ mục duy nhất có lọc (`ListingConfiguration.cs`); tin cho cả bất động sản do tầng dịch vụ kiểm; kiểm thử gửi duyệt đồng thời |
+| NFR-11 | Toàn vẹn | BR-01 đúng khi hai yêu cầu gửi duyệt đồng thời | Chỉ mục duy nhất có lọc trên cặp tài sản và căn, phủ cả tin cho cả bất động sản (`ListingConfiguration.cs`); yêu cầu bị chặn nhận 409; kiểm thử gửi duyệt đồng thời |
 | NFR-12 | Kiểm thử được | Quy tắc tách khỏi hạ tầng; kiểm thử tự động khi tích hợp | 100% ca kiểm thử tự động phía máy chủ, giao diện, dịch vụ định giá đạt |
 | NFR-13 | Khả dụng | Lỗi có thông điệp tiếng Việt cụ thể; hàng đợi, thông báo cập nhật không tải lại | Kiểm thử: gửi duyệt tin thiếu ảnh thấy thông điệp rõ lỗi; duyệt ở một phiên quản trị thì phiên khác cập nhật ngay |
 
