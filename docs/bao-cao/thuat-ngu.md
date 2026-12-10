@@ -44,6 +44,7 @@ Bảng thống nhất cách dùng thuật ngữ trong toàn bộ báo cáo.
 | SOLID | — | Năm nguyên lý thiết kế hướng đối tượng |
 | SPA | Single-Page Application | Ứng dụng web một trang |
 | SĐT | — | Số điện thoại |
+| TC | Test Case | Ca kiểm thử (mã TC-01…) |
 | UC | Use Case | Ca sử dụng (mã UC01…) |
 | UML | Unified Modeling Language | Ngôn ngữ mô hình hoá thống nhất |
 | XSS | Cross-Site Scripting | Lỗ hổng chèn mã kịch bản |

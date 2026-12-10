@@ -760,6 +760,163 @@ Hướng dẫn tóm tắt từ `ml-service/README.md` và `deploy/README.md`; m�
 
 Quy trình dựng hạ tầng AWS theo mã (mục 4.9) gồm các bước theo thứ tự: (1) chạy `terraform apply` trong `deploy/terraform/bootstrap` để tạo vùng DNS, chứng chỉ, kho ảnh, bucket và vai trò OIDC; (2) uỷ quyền tên miền con tới máy chủ tên của vùng DNS vừa tạo; (3) ghi các bí mật của ứng dụng vào Parameter Store dưới dạng chuỗi mã hoá; (4) đồng bộ thư mục mô hình lên bucket; (5) khai báo vai trò triển khai và các biến trong GitHub; (6) chạy quy trình Deploy một lần để dựng và đẩy ảnh; (7) chạy `terraform apply` trong `deploy/terraform/app` để tạo mạng, ALB, ASG, RDS. Phần `app` có thể xoá bằng `terraform destroy` khi không dùng; phần `bootstrap` được giữ lại.
 
-## Phụ lục E. Bổ sung kiểm thử và đánh giá
+## Phụ lục E. Kết quả kiểm thử chi tiết
 
-(dành cho Chương 5: danh sách ca kiểm thử đầy đủ, ma trận truy vết yêu cầu – ca kiểm thử, bộ 43 câu đánh giá trợ lý AI)
+Phụ lục này bổ sung cho Chương 5: bảng ca kiểm thử chức năng đầy đủ, kết quả kiểm thử phi chức năng bổ sung, ma trận truy vết yêu cầu chức năng và bộ câu đánh giá trợ lý AI. Mọi ca chạy trên cơ sở dữ liệu đánh giá `bigfortune_eval` chứa dữ liệu mô phỏng; bằng chứng gốc nằm trong `docs/bao-cao/so-lieu/`.
+
+### E.1. Ca kiểm thử chức năng theo ca sử dụng
+
+Bảng E.1 liệt kê 20 ca chạy ngày 03/12/2026 và lần chạy lại TC-07 ngày 10/12/2026; cột Bước và Kết quả thực tế được rút gọn từ `kiem-thu-chuc-nang.md`, nơi ghi đủ tiền điều kiện, thân phản hồi và thứ tự chạy thực tế. <!-- nguon: KTCN_TONG -->
+
+**Bảng E.1.** Ca kiểm thử chức năng
+
+| Mã | UC/FR | Bước chính | Kết quả mong đợi | Kết quả thực tế | Kết quả |
+|---|---|---|---|---|---|
+| TC-01 | UC01, FR-01, FR-02 | Tìm tin thuê bán kính 1.000 m quanh một điểm (API); giao diện `/tin-dang` | 200, mọi tin trang 1 trong bán kính, sắp theo khoảng cách | 200, 875 kết quả, tin xa nhất trang 1 cách 242 m, sắp tăng dần; giao diện hiện danh sách | Đạt |
+| TC-02 | UC01, FR-03 | Tìm theo đa giác `within` dựng tay; thêm vòng tròn bao 300 m | 200, mọi tin trong đa giác; thêm vòng tròn không làm tăng số tin | 200, 1.300 kết quả, 0 tin ngoài đa giác; kèm vòng tròn 101 kết quả | Đạt |
+| TC-03 | UC02, FR-06 | Trợ lý dịch "phòng trọ dưới 4 triệu ở Bình Thạnh cho nuôi mèo", tìm bằng bộ lọc trả về | Bộ lọc đúng; tìm ra ít nhất 1 tin | Bộ lọc đúng; 0 tin vì dữ liệu mô phỏng không có tin dưới ngưỡng (lỗi thiết kế ca) | Không đạt |
+| TC-04 | UC02, FR-06 | Như TC-03 với ngưỡng 5 triệu | Bộ lọc đúng; tìm ra ít nhất 1 tin | Bộ lọc đúng; 90 kết quả | Đạt |
+| TC-05 | UC02, FR-06 | Gửi câu 1 ký tự | 400, không gọi mô hình | 400, lỗi kiểm tra trường `Message` | Đạt |
+| TC-06 | UC02, FR-08 | Hỏi trạng thái và xin phiên KiGi | `enabled`=true; 200 kèm token tạm | 200; phản hồi chỉ gồm token, thời hạn, mô hình | Đạt |
+| TC-07 (lần 1) | UC05, FR-28 | Đăng ký 3 tài khoản khi SMTP bị chặn; đăng nhập | 200 kèm token; đăng nhập được | Đăng ký trả 500 dù tài khoản đã lưu; đăng nhập 200 | Không đạt |
+| TC-07 (lần 2) | UC05, FR-28 | Chạy lại ngày 10/12/2026 sau PR #82, SMTP vẫn bị chặn | 200 kèm token; đăng nhập được | Đăng ký 200 kèm token; đăng nhập 200 | Đạt |
+| TC-08 | UC13, FR-12 | Tạo bản nháp; gửi duyệt khi chưa có ảnh; tải ảnh rồi gửi duyệt | Nháp không công khai; 400 khi thiếu ảnh; sau đó Chờ duyệt | Như mong đợi; thông điệp "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt |
+| TC-09 | UC20, FR-30 | Quản trị viên duyệt tin Chờ duyệt | Đã duyệt; chi tiết và tìm kiếm công khai thấy tin | Như mong đợi | Đạt |
+| TC-10 | UC20, FR-30 | Duyệt lại tin đã duyệt | 409, trạng thái không đổi | 409 "Tin đăng đang ở trạng thái Approved, không thể duyệt." | Đạt |
+| TC-11 | UC20, FR-30 | Yêu cầu sửa với lý do "Khác" không ghi chú; yêu cầu sửa hợp lệ; chủ tin gửi lại | 400; rồi Cần chỉnh sửa, gửi lại về Chờ duyệt, lịch sử đủ các lượt | Như mong đợi | Đạt |
+| TC-12 | UC07, UC21, FR-18, FR-19, FR-31 | Đăng nhu cầu sạch; đăng nhu cầu có số điện thoại, quản trị viên từ chối | Nhu cầu sạch duyệt ngay; nhu cầu có liên hệ chờ duyệt, ẩn với chủ nhà, sau đó bị từ chối kèm lý do | Như mong đợi; giao diện `/nhu-cau` hiện đúng hai trạng thái | Đạt |
+| TC-13 | UC17, FR-20 | Chủ tin xem nhu cầu khớp | Có nhu cầu với bí danh, không lộ danh tính | Bí danh "Người tìm #…", không có thông tin nhận dạng | Đạt |
+| TC-14 | UC17, FR-20 | Chủ tin mời người tìm | Lời mời Chờ trả lời trong hộp thư người tìm | Như mong đợi | Đạt |
+| TC-15 | UC09, FR-21 | Người tìm nhận lời | Đã nhận lời; chủ nhà nhận yêu cầu xem nhà kèm liên hệ | Như mong đợi; giao diện hiện "Đã nhận lời" | Đạt |
+| TC-16 | UC09, FR-21 | Trả lời cùng lời mời lần hai | 409, trạng thái giữ Đã nhận lời | 409 "Bạn đã trả lời lời mời này rồi." | Đạt |
+| TC-17 | UC09, FR-21 | Trả lời lời mời đã quá hạn | Báo hết hạn; 409; không tạo yêu cầu xem nhà | Như mong đợi; giao diện hiện "Đã hết hạn" | Đạt |
+| TC-18 | UC08, UC16, FR-17 | Gửi, xử lý yêu cầu xem nhà; gửi trùng; tự gửi cho tin của mình | 200 và cập nhật trạng thái; gửi trùng 409; tự gửi 400 | Như mong đợi | Đạt |
+| TC-19 | UC10, UC22, FR-22, FR-32 | Báo vi phạm, báo lại; chủ tin tự báo tin của mình | 204 hai lần, quản trị viên thấy đúng 1 báo cáo; tự báo 400 | Như mong đợi | Đạt |
+| TC-20 | UC03, FR-24 | Định giá căn hộ Quận 7 trên giao diện và API; diện tích 0 | Giá kèm khoảng thấp – cao và mức tin cậy; diện tích 0 bị từ chối 400 | Có giá, khoảng và độ tin cậy "trung bình"; diện tích 0 trả 400 | Đạt |
+
+*(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md`, `kiem-thu-nfr.json`)*
+
+### E.2. Kết quả kiểm thử phi chức năng bổ sung
+
+Bảng E.2 là kết quả chạy `docs/bao-cao/tools/kiem_thu_nfr.py` ngày 10/12/2026 từ 21:37 đến 21:38 trên commit `431a1fd`. Kết quả mỗi ca được so với mong đợi viết trước khi chạy; 8 trên 10 ca đạt. <!-- nguon: NFR_CA_DAT, NFR_CA_TONG -->
+
+**Bảng E.2.** Kết quả kiểm thử phi chức năng bổ sung
+
+| Mã | Thao tác | Mong đợi | Thực tế | Kết quả |
+|---|---|---|---|---|
+| NFR-03 | Một người dùng tạo 11 tin liên tiếp, rồi tìm kiếm có và không có token | 10 lần đầu 200; lần 11 nhận 429 kèm `Retry-After`; tìm kiếm 200 | 10 lần 200, lần 11 nhận 429 "Bạn thao tác quá nhanh…", không có `Retry-After`; tìm kiếm 200 cả hai | Không đạt |
+| NFR-04a | Làm mới bằng token R0 (nhận R1), dùng lại R0, rồi dùng R1 | Lần đầu 200 với token mới; dùng lại R0 bị từ chối; R1 bị thu hồi theo | 200; 400 "Phiên đăng nhập không hợp lệ…"; 400 | Đạt |
+| NFR-04b | Đăng nhập (R2), đăng xuất mọi thiết bị, làm mới bằng R2 | Làm mới bị từ chối | Đăng xuất 204; làm mới 400; token truy cập cũ vẫn đọc được hồ sơ (200) tới khi hết hạn | Đạt |
+| NFR-05 | GET một điểm cuối của mỗi bộ điều khiển quản trị: không token, tài khoản thường, quản trị viên | 401, 403, 200 | Cả năm điểm cuối: 401, 403, 200 | Đạt |
+| NFR-08 | Dịch vụ định giá nhận kết nối nhưng không trả lời; định giá hai lần; tìm kiếm | 503 trong khoảng thời gian chờ; tìm kiếm 200 | 503 sau 5.088,1 ms; 503 sau 26,6 ms (ngắt mạch); tìm kiếm 200 <!-- nguon: NFR08_LAN1, NFR08_LAN2 --> | Đạt |
+| NFR-11a | Cả bất động sản: hai bản nháp cùng địa chỉ gửi duyệt đồng thời, 4 lần | Ghi nhận kết quả thật | Hai tin cùng Chờ duyệt ở 3/4 lần; một lần còn lại 409 <!-- nguon: NFR11A_VI_PHAM --> | Không đạt |
+| NFR-11b | Tin cho căn: hai bản nháp cùng căn (bản thứ hai chuyển về căn bằng SQL) gửi duyệt đồng thời, 4 lần | Một thành công, một bị chặn; đúng một tin sống | Luôn đúng một tin sống; yêu cầu bị chặn trả 500 ở 3/4 lần, 409 ở lần còn lại <!-- nguon: NFR11B_500 --> | Đạt |
+| NFR-11c | Thăm dò: hai yêu cầu tạo tin đồng thời cho cùng một căn | Ghi nhận kết quả thật | 200 và 409; căn có một tin chưa đóng | Đạt |
+| NFR-13a | Gửi duyệt bản nháp chưa có ảnh | 400 với thông điệp tiếng Việt rõ lỗi | 400 "Cần ít nhất 1 ảnh trước khi gửi duyệt." | Đạt |
+| NFR-13b | Hai kết nối SignalR (phiên quản trị 2, chủ tin); chủ tin gửi duyệt, phiên quản trị 1 duyệt | Phiên 2 nhận `admin-queue` khi gửi duyệt và khi duyệt; chủ tin nhận `notification` | Nhận sau 22,0 ms; sau 2.132,5 ms; chủ tin sau 82,0 ms <!-- nguon: NFR13_GUI, NFR13_AD, NFR13_CHU --> | Đạt |
+
+*(Nguồn: `docs/bao-cao/so-lieu/kiem-thu-nfr.md`, `kiem-thu-nfr.json`)*
+
+Ca NFR-11c chỉ là một lần thăm dò nên không chứng minh bước kiểm tra lúc tạo tin luôn an toàn khi đồng thời. Ở NFR-13b, yêu cầu duyệt mất khoảng 2,1 giây vì bước gửi thư tới máy chủ thư bị chặn của môi trường đánh giá, và sự kiện hàng đợi chỉ phát sau khi yêu cầu kết thúc.
+
+### E.3. Ma trận truy vết yêu cầu chức năng
+
+Bảng E.3 nối mỗi yêu cầu chức năng ở mục 2.2.2 với ca sử dụng (mục A.4 Phụ lục A), thành phần thiết kế ở Chương 3 hoặc Chương 4, tệp mã chính và ca kiểm thử. Đường dẫn máy chủ tính từ `kgs-api/kgs-api/`, giao diện từ `quanly-tai-san/src/`; tên lớp kiểm thử máy chủ bỏ hậu tố `Tests`. Trạng thái: "Đã kiểm thử" khi có ca tự động hoặc chức năng phủ phần chính của yêu cầu; "Một phần" khi một phần chỉ được kiểm tra mã; "Chỉ kiểm tra mã" khi chưa có ca kiểm thử. Kết quả: 23 yêu cầu đã kiểm thử, 9 một phần, 3 chỉ kiểm tra mã. <!-- nguon: TRUY_DA_KIEM, TRUY_MOT_PHAN, TRUY_CHI_MA -->
+
+**Bảng E.3.** Ma trận truy vết yêu cầu chức năng
+
+| FR | UC | Thành phần thiết kế | Tệp mã chính | Ca kiểm thử | Trạng thái |
+|---|---|---|---|---|---|
+| FR-01 | UC01 | Bộ lọc dùng chung `ListingSearchFilter` (4.1) | `Domain/Rules/ListingSearchFilter.cs`, `Services/ListingRetrievalService.cs` | Retrieval, AdministrativeNames, AdministrativeUnits2025, OccupantsFilter, Has3DFilter; TC-01 | Đã kiểm thử |
+| FR-02 | UC01 | `ListingSearchFilter`, `ST_DWithin`, chỉ mục GiST (3.4.2) | `Domain/Rules/ListingSearchFilter.cs` | TC-01; đo NFR-01, NFR-02 | Đã kiểm thử |
+| FR-03 | UC01 | `TravelArea`, `ST_Intersects` (4.1) | `Domain/Rules/TravelArea.cs` | TravelArea; TC-02; đo NFR-01 | Đã kiểm thử |
+| FR-04 | UC01 | Trần tổng chi phí trong `ListingSearchFilter` | `Domain/Rules/ListingSearchFilter.cs` | NearMatch (nới trần tổng chi phí); điều kiện lọc chỉ kiểm tra mã | Một phần |
+| FR-05 | UC01 | Lớp giá theo ô lưới `PriceGrid` | `Domain/Rules/PriceGrid.cs` | PriceGrid; đo NFR-01 | Đã kiểm thử |
+| FR-06 | UC02 | `SearchAssistantService` (3.2.1) | `Services/Assistant/SearchAssistantService.cs` | SearchAssistant; TC-03 đến TC-05; bộ 43 câu | Đã kiểm thử |
+| FR-07 | UC02 | `SoftPreferences`, xếp hạng `Relevance` | `Domain/Rules/SoftPreferences.cs` | SearchAssistant; bộ 43 câu (mong muốn mềm) | Đã kiểm thử |
+| FR-08 | UC02 (KiGi) | `VoiceSessionService`, Gemini Live (3.5.1) | `Services/Voice/VoiceSessionService.cs`, `lib/voice/` | VoiceSession; `kigiTools`, `handoff`, `pcm`, `useGeminiLive`, `voiceErrorText`; TC-06 | Một phần |
+| FR-09 | UC01 | Chi tiết tin công khai, Tilequery | `Controllers/ListingsController.cs`, `lib/mapboxNearby.ts` | TC-09 (chi tiết công khai); tiện ích lân cận chỉ kiểm tra mã | Một phần |
+| FR-10 | UC01 | Trang so sánh tin | `routes/so-sanh.tsx` | Không có | Chỉ kiểm tra mã |
+| FR-11 | UC04 | `BuildingModelService`, `buildingGeometry` (4.6) | `Services/BuildingModelService.cs`, `lib/buildingGeometry.ts` | BuildingModel; hình học phía giao diện chỉ kiểm tra mã | Một phần |
+| FR-12 | UC13 | `ListingService` tạo nháp, gửi duyệt (3.3.1) | `Services/ListingService.cs` | TC-08; NFR-13a | Đã kiểm thử |
+| FR-13 | UC13 | `ListingWriterService` | `Services/Assistant/ListingWriterService.cs` | ListingWriter | Đã kiểm thử |
+| FR-14 | UC14 | `ListingService`, `ListingClosing` | `Domain/Rules/ListingClosing.cs`, `Services/ListingService.cs` | ListingClosing | Đã kiểm thử |
+| FR-15 | UC15 | `OwnerBuildingService`, `BuildingModelService` | `Services/OwnerBuildings/OwnerBuildingService.cs` | BuildingModel; NFR-11b (tạo toà nhà, căn qua API) | Đã kiểm thử |
+| FR-16 | UC06, UC19 | `SavedSearchService`, `SavedSearchAlertJob` | `Services/SavedSearchService.cs`, `Services/SavedSearchAlertJob.cs` | SavedSearch; lưu tin và thư báo tin mới chưa kiểm | Một phần |
+| FR-17 | UC08, UC16 | `MarketplaceEngagementService` | `Services/MarketplaceEngagementService.cs` | TC-18 | Đã kiểm thử |
+| FR-18 | UC07 | `SavedSearchService`, `DemandExpiry` | `Domain/Rules/DemandExpiry.cs`, `lib/demandState.ts` | DemandExpiry, DemandPulse; `demandDraft`, `demandState`; TC-12 | Đã kiểm thử |
+| FR-19 | UC07, UC21 | `DemandScreening` (4.3) | `Domain/Rules/DemandScreening.cs` | DemandScreening; TC-12 | Đã kiểm thử |
+| FR-20 | UC17 | `MatchmakingService`, `NearMatch`, `InvitationOffer` (3.2.2) | `Services/MatchmakingService.cs` | NearMatch, InvitationOffer, InvitationOfferEffective, MatchmakingPrefilter; TC-13, TC-14 | Đã kiểm thử |
+| FR-21 | UC09 | `MatchmakingService` | `Services/MatchmakingService.cs` | TC-15 đến TC-17 | Đã kiểm thử |
+| FR-22 | UC10 | `ListingReportService` | `Services/ListingReportService.cs` | TC-19 | Đã kiểm thử |
+| FR-23 | UC12 | `NotificationsHub`, `CompositeNotificationSender` (3.2.3) | `Hubs/NotificationsHub.cs`, `Services/Notifications/CompositeNotificationSender.cs` | EmailLayout; NFR-13b; gửi thư thật chưa kiểm | Một phần |
+| FR-24 | UC03 | `ValuationService`, `ml-service` (3.2.4) | `Services/ValuationService.cs`, `ml-service/app/predict.py` | ValuationCircuit, `test_normalize.py`; TC-20; NFR-08 | Đã kiểm thử |
+| FR-25 | UC13 | Ô giá tham khảo, `priceBand` (4.7) | `lib/priceBand.ts` | Không có | Chỉ kiểm tra mã |
+| FR-26 | UC03 | Chỉ số giá `price_index` (4.5) | `ml-service/app/price_index.py` | `test_price_index.py`, `priceAxis.test.ts` | Đã kiểm thử |
+| FR-27 | UC18 | `ListingAnalyticsService` | `Services/ListingAnalyticsService.cs` | Không có | Chỉ kiểm tra mã |
+| FR-28 | UC05 | `AuthService`, `TokenService` (3.5.2) | `Services/AuthService.cs` | RegisterEmailFailure; TC-07 lần 2; NFR-04; đăng nhập Google chưa kiểm | Một phần |
+| FR-29 | UC11 | Hồ sơ trong `AccountController` | `Controllers/AccountController.cs` | NFR-04b chỉ đọc hồ sơ; cập nhật hồ sơ chưa kiểm | Một phần |
+| FR-30 | UC20 | `AdminListingsController`, `[SignalAdmins]` (3.2.3) | `Controllers/AdminListingsController.cs`, `Domain/Rules/AdminRules.cs` | AdminRules; TC-09 đến TC-11; NFR-13b | Đã kiểm thử |
+| FR-31 | UC21 | `AdminDemandService` | `Services/Admin/AdminDemandService.cs` | TC-12 | Đã kiểm thử |
+| FR-32 | UC22 | `ReportOutcomes` | `Domain/Rules/ReportOutcomes.cs` | ReportOutcomes; TC-19 | Đã kiểm thử |
+| FR-33 | UC23 | `AdminManagementService`, `AdminRules` | `Services/Admin/AdminManagementService.cs` | AdminRules, AdminLockRestore, AdminManualRestore | Đã kiểm thử |
+| FR-34 | UC24 | Tổng quan trong `AdminManagementController` | `Controllers/AdminManagementController.cs` | AdminOverview; NFR-05 | Đã kiểm thử |
+| FR-35 | UC19 | Tác vụ Hangfire (3.1.1) | `Program.cs`, `Services/ListingExpiryJob.cs`, `Services/SavedSearchAlertJob.cs` | DemandExpiry (nhắc gia hạn); lịch chạy chỉ kiểm tra mã | Một phần |
+
+*(Nguồn: Tác giả, 2026, đối chiếu mã nguồn và các tệp trong `docs/bao-cao/so-lieu/`)*
+
+### E.4. Bộ câu đánh giá trợ lý AI
+
+Bảng E.4 liệt kê bộ 43 câu tự gán nhãn ở mục 4.2 (`kgs-api/eval/assistant/cases.json`) và kết quả từng câu của mô hình chính `openai/gpt-oss-120b`, trước và sau khi thêm quy tắc kiểm tra phía máy chủ. "Khớp" nghĩa là mọi điều kiện cứng đúng và không thêm điều kiện nào; nhóm được suy ra từ nhãn của câu. Số câu khớp tăng từ 34 câu lên 39 câu; câu 10 chuyển từ khớp sang chưa khớp vì trợ lý tự thêm điều kiện số phòng tắm. <!-- nguon: EVAL_120B_TRUOC_SO, EVAL_120B_SAU_SO -->
+
+**Bảng E.4.** Kết quả từng câu của bộ đánh giá trợ lý AI
+
+| Câu | Nội dung | Nhóm | Trước | Sau |
+|---|---|---|---|---|
+| 1 | Thuê phòng trọ ở Bình Thạnh dưới 4 triệu, có nuôi mèo, không chung chủ, yên tĩnh | Thuê | Khớp | Khớp |
+| 2 | Tìm phòng trọ quận Gò Vấp tầm 3 triệu, giờ giấc tự do | Thuê | Chưa khớp | Chưa khớp |
+| 3 | Cho thuê căn hộ 2 phòng ngủ Quận 7 dưới 15 triệu, đầy đủ nội thất | Thuê | Khớp | Khớp |
+| 4 | Thuê chung cư 3PN 2WC ở Thủ Đức, tối đa 20tr | Thuê | Khớp | Khớp |
+| 5 | Cần thuê văn phòng 50-80m2 quận 1 | Thuê | Khớp | Khớp |
+| 6 | Thuê mặt bằng kinh doanh mặt tiền 6m ở Quận 10 | Thuê | Khớp | Khớp |
+| 7 | Thuê kho xưởng 300m2 trở lên | Thuê | Khớp | Khớp |
+| 8 | Phòng trọ ở Tân Bình, tổng chi phí dưới 5 triệu bao gồm phí dịch vụ | Thuê | Khớp | Khớp |
+| 9 | Thuê phòng có máy lạnh, wifi, gần chợ, Phú Nhuận, tầm 4tr | Thuê | Chưa khớp | Khớp |
+| 10 | Thuê phòng bắt buộc phải có WC riêng và chỗ để xe, quận 3 | Thuê | Khớp | Chưa khớp |
+| 11 | Mình nuôi chó, cần thuê nhà riêng nguyên căn ở Quận 4 | Thuê | Khớp | Khớp |
+| 12 | Thuê phòng trọ Quận 10 dưới 6 triệu, phải dọn vào được trước ngày 2026-11-01 | Thuê | Khớp | Khớp |
+| 13 | Thuê nhà riêng 2 tầng ở Gò Vấp khoảng 10 triệu, hẻm xe hơi | Thuê | Chưa khớp | Chưa khớp |
+| 14 | Cho thuê phòng trọ có gác lửng giá rẻ dưới 2tr5 | Thuê | Chưa khớp | Khớp |
+| 15 | Thuê căn hộ có ban công view sông ở Bình Thạnh | Thuê | Khớp | Khớp |
+| 16 | Mua đất nền 80-120m2 có sổ hồng ở Thủ Đức, khoảng 2 tỷ | Mua | Chưa khớp | Khớp |
+| 17 | mua nhà phố hướng Đông Nam mặt tiền 5m trở lên, 3 lầu, quận 3 | Mua | Khớp | Khớp |
+| 18 | Bán căn hộ 2PN dưới 3 tỷ quận 7 sổ hồng riêng | Mua | Khớp | Khớp |
+| 19 | Mua biệt thự trên 20 tỷ ở Thủ Đức | Mua | Khớp | Khớp |
+| 20 | Cần mua nhà riêng hướng Nam hoặc Đông, 4 phòng ngủ, Tân Bình, dưới 8 tỷ | Mua | Khớp | Khớp |
+| 21 | Mua nhà ở Phú Nhuận từ 5 đến 7 tỷ | Mua | Khớp | Khớp |
+| 22 | Tìm mua văn phòng trên 100m2 quận 1 | Mua | Khớp | Khớp |
+| 23 | Mua nhà có sổ đỏ, 3 tỷ 5 trở xuống, Gò Vấp | Mua | Chưa khớp | Khớp |
+| 24 | Mua đất mặt tiền 10m hướng Tây Bắc | Mua | Khớp | Khớp |
+| 25 | Mua shophouse quận 10 khoảng 15 tỏi | Mua | Khớp | Khớp |
+| 26 | Mua căn hộ 70m2 trở lên đầy đủ nội thất quận 4 dưới 4 tỷ | Mua | Khớp | Khớp |
+| 27 | Mua nhà khoảng 2 tỷ | Mua | Khớp | Khớp |
+| 28 | Mua nhà 5 tầng 3WC quận 10 | Mua | Khớp | Khớp |
+| 29 | Mua kho xưởng có sổ | Mua | Khớp | Khớp |
+| 30 | mua đất dưới 1 tỷ | Mua | Khớp | Khớp |
+| 31 | Cần căn hộ 2PN cho thuê, làm ở đường Hàm Nghi, đi xe máy tối đa 20 phút, tổng chi phí dưới 12tr, có ban công | Điểm neo | Chưa khớp | Chưa khớp |
+| 32 | Thuê phòng trọ gần Đại học Bách Khoa, đi bộ 10 phút | Điểm neo | Khớp | Khớp |
+| 33 | Tìm phòng trọ gần chợ Bến Thành dưới 5 triệu | Điểm neo | Khớp | Khớp |
+| 34 | Mua căn hộ trong bán kính 5km quanh sân bay Tân Sơn Nhất | Điểm neo | Khớp | Khớp |
+| 35 | Thuê nhà riêng gần Trường Quốc tế Úc, đạp xe 15 phút | Điểm neo | Khớp | Khớp |
+| 36 | Thuê phòng trọ ở Đà Lạt dưới 3 triệu | Khu vực chưa có tin | Khớp | Khớp |
+| 37 | Mua đất ở Thủ Dầu Một Bình Dương | Khu vực chưa có tin | Khớp | Khớp |
+| 38 | rẻ hơn chút | Nối tiếp | Khớp | Khớp |
+| 39 | thêm điều kiện cho nuôi thú cưng | Nối tiếp | Chưa khớp | Khớp |
+| 40 | bỏ điều kiện hướng | Nối tiếp | Khớp | Khớp |
+| 41 | đổi sang Quận 7 | Nối tiếp | Chưa khớp | Khớp |
+| 42 | Xin chào | Không điều kiện | Khớp | Khớp |
+| 43 | Cho mình xem vài căn nhà đẹp | Không điều kiện | Khớp | Khớp |
+
+*(Nguồn: `kgs-api/eval/assistant/cases.json`, `results_v1_truoc_khi_sua.json`, `results.json`)*
+
+Cách chạy lại theo `kgs-api/eval/assistant/README.md`: chạy API ở chế độ Development với giới hạn tần suất của trợ lý được nới qua `RateLimits__Assistant`, rồi chạy `python run_eval.py --api <địa chỉ API> --models openai/gpt-oss-120b qwen/qwen3.8-27b`; kịch bản gọi đúng điểm cuối `POST /api/assistant/search-intent`, chấm điểm và ghi `results.md`, `results.json`. Mỗi lần chạy gọi dịch vụ Groq nên kết quả có thể dao động nhẹ giữa các lần.

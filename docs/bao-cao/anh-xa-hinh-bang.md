@@ -79,3 +79,7 @@ Ba sơ đồ của Chương 4 được đối chiếu lại với mã (`ListingS
 | Bảng D.1 | bảng markdown: các bước chạy trên máy phát triển | D.3 |
 
 `gd-10`, `gd-16` (trước là Hình 4.10, 4.11) và `nb01-2` (trước là Hình 4.3) chuyển sang Phụ lục D theo review. `gd-13-nhu-cau-loi-moi.png` (trạng thái trống) không dùng, đã có `gd-19` thay thế. Phụ lục E để dành cho Chương 5.
+
+## Chương 5 và Phụ lục E (bản thảo vòng 1, 10/12/2026)
+
+Chương 5 không có hình; Bảng 5.1 đến Bảng 5.6 và Phụ lục E (Bảng E.1 đến Bảng E.4) viết bằng markdown, không vẽ bằng draw.io. Số hình dành sẵn "Hình 5.x (pipeline CI/CD)" không còn dùng vì sơ đồ CI/CD đã là Hình 4.9.
