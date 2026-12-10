@@ -11,53 +11,61 @@ GHI CHÚ NỘI BỘ, KHÔNG IN.
 
 ## BÌA NGOÀI
 
-<!-- Dàn trang theo mẫu BM07: đối chiếu thứ tự dòng, cỡ chữ, khung và màu bìa với tệp mẫu. Bảng thông tin dưới đây in không kẻ khung. -->
+<!-- Theo mẫu BM07: thứ tự dòng và cỡ chữ do tools/word/dung_word.py đặt. In bìa màu xanh. -->
 
 TRƯỜNG ĐẠI HỌC THỦ DẦU MỘT
 
-**VIỆN CÔNG NGHỆ SỐ**
+VIỆN CÔNG NGHỆ SỐ
 
-**VÕ HOÀNG TUẤN**
+***********
 
-**ĐỒ ÁN TỐT NGHIỆP**
+![](tools/word/tai-nguyen/logo-tdmu-1976.png)
 
-**XÂY DỰNG NỀN TẢNG HỖ TRỢ TÌM KIẾM VÀ KẾT NỐI BẤT ĐỘNG SẢN BIGFORTUNE**
+ĐỒ ÁN TỐT NGHIỆP
 
-NGÀNH: KỸ THUẬT PHẦN MỀM
+ĐỀ TÀI:
 
-| Thông tin | Nội dung |
-|---|---|
-| Sinh viên thực hiện | Võ Hoàng Tuấn |
-| Mã số sinh viên | 2224801030161 |
-| Lớp | D22KTPM03 |
-| Khoá | D22 |
-| Giảng viên hướng dẫn | ThS. Trần Bá Minh Sơn |
+XÂY DỰNG NỀN TẢNG HỖ TRỢ TÌM KIẾM VÀ KẾT NỐI BẤT ĐỘNG SẢN BIGFORTUNE
+
+Sinh viên thực hiện: Võ Hoàng Tuấn
+
+Lớp: D22KTPM03
+
+Khoá: D22
+
+Ngành: Kỹ thuật phần mềm
+
+Giảng viên hướng dẫn: ThS. Trần Bá Minh Sơn
 
 Thành phố Hồ Chí Minh, tháng 12 năm 2026
 
 ## BÌA PHỤ
 
-<!-- Nội dung như bìa ngoài, không có khung. -->
+<!-- Nội dung như bìa ngoài. -->
 
 TRƯỜNG ĐẠI HỌC THỦ DẦU MỘT
 
-**VIỆN CÔNG NGHỆ SỐ**
+VIỆN CÔNG NGHỆ SỐ
 
-**VÕ HOÀNG TUẤN**
+***********
 
-**ĐỒ ÁN TỐT NGHIỆP**
+![](tools/word/tai-nguyen/logo-tdmu-1976.png)
 
-**XÂY DỰNG NỀN TẢNG HỖ TRỢ TÌM KIẾM VÀ KẾT NỐI BẤT ĐỘNG SẢN BIGFORTUNE**
+ĐỒ ÁN TỐT NGHIỆP
 
-NGÀNH: KỸ THUẬT PHẦN MỀM
+ĐỀ TÀI:
 
-| Thông tin | Nội dung |
-|---|---|
-| Sinh viên thực hiện | Võ Hoàng Tuấn |
-| Mã số sinh viên | 2224801030161 |
-| Lớp | D22KTPM03 |
-| Khoá | D22 |
-| Giảng viên hướng dẫn | ThS. Trần Bá Minh Sơn |
+XÂY DỰNG NỀN TẢNG HỖ TRỢ TÌM KIẾM VÀ KẾT NỐI BẤT ĐỘNG SẢN BIGFORTUNE
+
+Sinh viên thực hiện: Võ Hoàng Tuấn
+
+Lớp: D22KTPM03
+
+Khoá: D22
+
+Ngành: Kỹ thuật phần mềm
+
+Giảng viên hướng dẫn: ThS. Trần Bá Minh Sơn
 
 Thành phố Hồ Chí Minh, tháng 12 năm 2026
 

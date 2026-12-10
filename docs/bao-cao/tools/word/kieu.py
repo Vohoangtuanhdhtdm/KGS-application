@@ -94,6 +94,12 @@ def tao_tai_lieu():
         p.alignment, p.space_before, p.space_after, p.line_spacing = can, Pt(truoc), Pt(sau), gian
         p.keep_with_next = dinh
         p.first_line_indent = Cm(thut) if thut is not None else None
+    for ten in ("Heading 1", "PhanDau", "TenPhuLuc"):
+        d.styles[ten].paragraph_format.page_break_before = True
+    for ten, cap in (("TenPhuLuc", 4), ("DeMucPL", 5)):   # cấp 4 vào mục lục, cấp 5 chỉ để dò trong Word
+        o = OxmlElement("w:outlineLvl")
+        o.set(qn("w:val"), str(cap - 1))
+        d.styles[ten].element.pPr.append(o)
     tl = d.styles["TaiLieu"].paragraph_format
     tl.left_indent, tl.first_line_indent = Cm(1.27), Cm(-1.27)
     ct = d.styles["CongThuc"].paragraph_format

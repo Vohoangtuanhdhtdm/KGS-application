@@ -19,7 +19,7 @@ from docx.shared import Cm, Emu, Pt
 from PIL import Image, ImageFont
 
 from doc_md import Khoi, LoiCuPhap, Run
-from kieu import CAO_HINH, CAO_HINH_NGANG, CONSOLAS, RONG_CHU, RONG_CHU_NGANG, loai_so_hien_tai, them_section
+from kieu import CAO_HINH, CAO_HINH_NGANG, CONSOLAS, RONG_CHU, RONG_CHU_NGANG, loai_so_hien_tai, them_section, truong
 
 BAO_CAO = Path(__file__).resolve().parents[2]
 ZWSP = "\u200b"
@@ -357,8 +357,11 @@ def them_de_muc(d, k: Khoi, *, phu_luc: bool = False) -> None:
     kieu = {1: "TenPhuLuc", 2: "TenPhuLuc", 3: "DeMucPL"}[k.cap] if phu_luc else f"Heading {k.cap}"
     chu = copy.deepcopy(k.chu)
     if k.cap == 1:
-        chu[0].text = re.sub(r"^(CHƯƠNG \d+)\. ", r"\1: ", chu[0].text)
-    them_run(d, d.add_paragraph(style=kieu), chu)
+        chu[0].text = re.sub(r"^(CHƯƠNG \d+)\. ", r"\1: ", chu[0].text.upper())
+    p = d.add_paragraph(style=kieu)
+    if kieu == "TenPhuLuc" and chu[0].text.startswith("Phụ lục A."):   # nằm ngay dưới tên phần PHỤ LỤC
+        p.paragraph_format.page_break_before = False
+    them_run(d, p, chu)
 
 
 def _them_ma(d, k: Khoi) -> None:
@@ -407,7 +410,13 @@ def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
         elif k.loai == "chu_thich":
             kieu = {"Bảng": "TenBang", "Hình": "TenHinh", "Đoạn mã": "TenMa"}[k.kieu]
             p = d.add_paragraph(style=kieu + ("PL" if phu_luc and kieu != "TenMa" else ""))
-            p.add_run(f"{k.kieu} {k.so}. ")
+            if phu_luc or kieu == "TenMa":
+                p.add_run(f"{k.kieu} {k.so}. ")
+            else:   # số thứ tự là trường SEQ, để Word tự lập danh mục và tự đánh lại khi sửa
+                chuong, so = k.so.split(".")
+                p.add_run(f"{k.kieu} {chuong}.")
+                truong(p, f"SEQ {'Bang' if k.kieu == 'Bảng' else 'Hinh'} \\* ARABIC \\s 1", so)
+                p.add_run(". ")
             them_run(d, p, k.chu, chan=chan)
         elif k.loai == "hinh":
             ngang = Path(k.duong_dan).name in ds_ngang
