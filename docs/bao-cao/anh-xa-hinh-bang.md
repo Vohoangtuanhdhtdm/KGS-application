@@ -4,6 +4,7 @@
 
 | Trang v4 | Tên trang v5 | Số mới | Mục | Thân bài/Phụ lục | Đã sửa |
 |---|---|---|---|---|---|
+| `(mới)` | Hình 2.1 Quy trình nghiệp vụ đề xuất | Hình 2.1 | 2.1.3 | Thân bài | vẽ mới: sơ đồ hoạt động UML bốn làn bơi (Người tìm nhà, Người đăng tin, Hệ thống BigFortune, Quản trị viên), hai trụ cột tìm kiếm và kết nối hai chiều cùng kiểm duyệt; chèn làm trang đầu của v5 |
 | `Hình 2.3 Use case tổng quát` | Hình 2.2 Use case tổng quát | Hình 2.2 | 2.3.1 | Thân bài | — |
 | `Hình 2.4d Use case Tài khoản` | Hình 2.3 Use case Tài khoản | Hình 2.3 | 2.3.2 | Thân bài | — |
 | `Hình 2.4a Use case Tìm kiếm & AI` | Hình 2.4 Use case Tìm kiếm & AI | Hình 2.4 | 2.3.3 | Thân bài | đổi số hình/bảng được nhắc trong chú thích sang số mới |
@@ -58,4 +59,4 @@
 | `Bảng 2.y4 Từ điển dữ liệu — Tương tác` | Bảng C.3 Từ điển dữ liệu — Tương tác | Bảng C.3 | Phụ lục C | Phụ lục | — |
 | `Bảng 2.y5 Từ điển dữ liệu — Kiểm duyệt & vận hành` | Bảng C.4 Từ điển dữ liệu — Kiểm duyệt & vận hành | Bảng C.4 | Phụ lục C | Phụ lục | — |
 
-Ghi chú: v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (53 trang, xếp theo số mới). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Số dành sẵn cho hình vẽ mới: Hình 3.1 (kiến trúc tổng thể), Hình 3.16 (UML Deployment), Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).
+Ghi chú: v5 là `SoDo_BigFortune_VoHoangTuan_v5.drawio` (54 trang, xếp theo số mới; trang 1 là Hình 2.1 thêm ngày 10/12/2026, các trang khác lùi một vị trí). Số hình/bảng là tạm thời theo đề cương; chương viết sau sẽ chốt. Số dành sẵn cho hình vẽ mới: Hình 3.1 (kiến trúc tổng thể), Hình 3.16 (UML Deployment), Hình 4.1, Hình 4.3, Hình 5.x (pipeline CI/CD).

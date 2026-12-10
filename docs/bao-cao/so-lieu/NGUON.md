@@ -66,3 +66,28 @@ Mọi con số trong bản thảo phải lấy y nguyên từ bảng này và k�
 | NB02_SAI_SO_LUI | 2,723% | Sai số kiểm tra lùi của dự báo làm mượt hàm mũ | `ml-service/notebooks/02_chi_so_gia_hedonic.ipynb`, ô Tổng kết, lần chạy Colab đã lưu | 2026-12-03 |
 | KTCN_TONG | 20 | Số ca kiểm thử chức năng theo ca sử dụng đã thực hiện (môi trường `bigfortune_eval`, dữ liệu mô phỏng) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-03 |
 | KTCN_DAT | 18 | Số ca kiểm thử chức năng đạt (kết quả quan sát bằng kết quả mong đợi) | `docs/bao-cao/so-lieu/kiem-thu-chuc-nang.md` | 2026-12-03 |
+| BR_HAN_TIN | 60 ngày | Tin đã duyệt tự đóng sau số ngày hiển thị này | `kgs-api/kgs-api/Services/ListingExpiryJob.cs` (`DaysVisible`) | 2026-12-10 |
+| BR_DAY_TIN | 24 giờ | Khoảng cách tối thiểu giữa hai lần đẩy tin | `kgs-api/kgs-api/Services/ListingService.cs` (`BumpCooldown`) | 2026-12-10 |
+| BR_ANH_TOI_DA | 20 ảnh | Số ảnh tối đa của một tin | `kgs-api/kgs-api/Services/ListingService.cs` (`MaxImagesPerListing`) | 2026-12-10 |
+| BR_MO_TA_MIN | 30 ký tự | Độ dài mô tả tối thiểu khi gửi duyệt | `kgs-api/kgs-api/Services/ListingService.cs` (`SubmitAsync`) | 2026-12-10 |
+| BR_BO_LOC_TOI_DA | 20 bộ lọc | Số bộ lọc đã lưu (kể cả nhu cầu) tối đa của một người dùng | `kgs-api/kgs-api/Services/SavedSearchService.cs` (`MaxPerUser`) | 2026-12-10 |
+| BR_HAN_NHU_CAU | 30 ngày | Thời hạn mở của một nhu cầu | `kgs-api/kgs-api/Domain/Rules/DemandExpiry.cs` (`Lifetime`) | 2026-12-10 |
+| BR_NHAC_NHU_CAU | 3 ngày | Nhắc gia hạn khi nhu cầu còn số ngày này | `kgs-api/kgs-api/Domain/Rules/DemandExpiry.cs` (`RemindBefore`) | 2026-12-10 |
+| BR_DANG_DAY | 3 nhu cầu | Ngưỡng đăng dày: mở quá số nhu cầu này trong cửa sổ BR_CUA_SO_DANG_DAY thì bị giữ lại | `kgs-api/kgs-api/Domain/Rules/DemandScreening.cs` (`BurstLimit`) | 2026-12-10 |
+| BR_CUA_SO_DANG_DAY | 24 giờ | Cửa sổ thời gian đếm số lần mở nhu cầu | `kgs-api/kgs-api/Domain/Rules/DemandScreening.cs`, `SavedSearchService.cs` | 2026-12-10 |
+| BR_HAN_LOI_MOI | 14 ngày | Lời mời chưa trả lời quá số ngày này được coi là hết hạn | `kgs-api/kgs-api/Services/MatchmakingService.cs` (`InvitationLifetime`) | 2026-12-10 |
+| BR_LOI_MOI_NGAY | 30 lời mời | Số lời mời tối đa mỗi người đăng tin gửi trong một ngày | `kgs-api/kgs-api/Services/MatchmakingService.cs` (`MaxInvitationsPerDay`) | 2026-12-10 |
+| BR_QUET_NHU_CAU | 300 nhu cầu | Số nhu cầu đang mở tối đa được xét trong một lần ghép đôi | `kgs-api/kgs-api/Services/MatchmakingService.cs` (`MaxDemandsScanned`) | 2026-12-10 |
+| BR_GAN_KHOP | 10% | Mức nới trần giá và trần tổng chi phí khi xét nhu cầu gần khớp theo giá | `kgs-api/kgs-api/Domain/Rules/NearMatch.cs` (`Tolerance`) | 2026-12-10 |
+| RL_DANG_TIN | 10 lần/10 phút | Giới hạn tạo tin mỗi người dùng (hoặc IP) | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| RL_LIEN_HE | 20 lần/10 phút | Giới hạn gửi yêu cầu xem nhà và báo vi phạm | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| RL_XAC_THUC | 10 lần/5 phút | Giới hạn đăng ký, đăng nhập, quên mật khẩu | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| RL_DINH_GIA | 15 lần/10 phút | Giới hạn gọi định giá | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| RL_TRO_LY | 20 câu/10 phút | Giới hạn mặc định gọi trợ lý AI (dịch câu, viết tin) | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| RL_GIONG_NOI | 5 phiên/10 phút | Giới hạn mặc định tạo phiên giọng nói | `kgs-api/kgs-api/Extensions/RateLimitingExtensions.cs` | 2026-12-10 |
+| TOKEN_TRUY_CAP | 60 phút | Thời hạn mặc định của token truy cập | `kgs-api/kgs-api/Utility/AuthSettings.cs` (`AccessTokenMinutes`) | 2026-12-10 |
+| TOKEN_LAM_MOI | 7 ngày | Thời hạn mặc định của token làm mới | `kgs-api/kgs-api/Utility/AuthSettings.cs` (`RefreshTokenDays`) | 2026-12-10 |
+| TO_TRO_LY | 20 giây | Thời gian chờ tối đa khi gọi mô hình ngôn ngữ của trợ lý | `kgs-api/kgs-api/Services/Assistant/GroqChatClient.cs`, `appsettings.json` | 2026-12-10 |
+| TO_DINH_GIA | 5 giây | Thời gian chờ tối đa khi gọi dịch vụ định giá | `kgs-api/kgs-api/Services/ValuationService.cs`, `appsettings.json` | 2026-12-10 |
+| CB_DINH_GIA | 30 giây | Thời gian ngắt mạch sau lỗi kết nối tới dịch vụ định giá | `kgs-api/kgs-api/Services/ValuationService.cs` (`CoolDown`) | 2026-12-10 |
+| PHIEN_GIONG_NOI | 3 phút | Độ dài tối đa một phiên giọng nói | `kgs-api/kgs-api/Services/Voice/GeminiSettings.cs`, `appsettings.json` (`SessionMinutes`) | 2026-12-10 |
