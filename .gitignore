@@ -51,3 +51,7 @@ ml-service/.venv/
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+
+# Bản Word của báo cáo (dựng lại bằng docs/bao-cao/tools/word)
+docs/bao-cao/word/
+docs/bao-cao/tools/word/.venv/

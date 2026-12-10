@@ -1,8 +1,9 @@
 # Tài liệu tham khảo
 
+<!-- KHÔNG IN: BẮT ĐẦU (quy tắc trình bày nội bộ) -->
+
 Danh mục tài liệu tham khảo của đồ án theo **APA (bản 6)**, kiểu tác giả – năm, đúng quy định của trường (xem [`quy-dinh-truong.md`](quy-dinh-truong.md) mục 6–7). Tệp này thay bản IEEE cũ; không còn đánh số thứ tự [n].
 
-<!-- KHÔNG IN: BẮT ĐẦU (quy tắc trình bày nội bộ) -->
 
 > **KHÔNG IN** từ đây đến hết phần quy tắc. Khi đưa vào Word chỉ lấy hai đề mục "Tài liệu tiếng Việt", "Tài liệu tiếng nước ngoài" và cột "Tài liệu (APA)"; ba cột còn lại (Trích trong văn bản, Dùng ở, Đã kiểm) cũng KHÔNG IN.
 
