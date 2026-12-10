@@ -1,3 +1,4 @@
+using kgs_api.Common;
 using kgs_api.Domain.Entity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -47,10 +48,19 @@ namespace kgs_api.Data.Configurations
 
             // Một tài sản (hoặc một phòng) chỉ được có MỘT tin đang sống tại một thời điểm.
             // Partial unique index: tin đã Rejected/Closed không chặn việc đăng lại.
+            //
+            // NULLS NOT DISTINCT (PostgreSQL 15+): tin cho CẢ bất động sản có AssetUnitId rỗng.
+            // Mặc định PostgreSQL coi hai NULL là khác nhau, nên hai tin sống cho cùng một bất
+            // động sản lọt qua chỉ mục, và khi hai lượt gửi duyệt chạy đồng thời thì kiểm tra
+            // ở tầng dịch vụ (đọc rồi mới ghi) không chặn được (NFR-11a). Chọn cách này thay vì
+            // thêm chỉ mục thứ hai lọc "AssetUnitId IS NULL": quy tắc vẫn nằm trong MỘT chỉ mục,
+            // đúng nghĩa "một chỗ = (tài sản, căn hoặc không căn)", và chỉ có MỘT tên ràng buộc
+            // để ánh xạ vi phạm sang 409 (xem Common/ListingSlotConflict.cs).
             b.HasIndex(l => new { l.AssetId, l.AssetUnitId })
              .IsUnique()
-             .HasDatabaseName("UX_Listings_OneLivePerSlot")
-             .HasFilter("\"Status\" IN (1, 2)");
+             .HasDatabaseName(ListingSlotConflict.ConstraintName)
+             .HasFilter("\"Status\" IN (1, 2)")
+             .AreNullsDistinct(false);
         }
     }
 }
