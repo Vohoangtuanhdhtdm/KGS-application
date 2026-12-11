@@ -83,6 +83,8 @@ def _bia(d, ds: list[Khoi]) -> None:
         if i == len(ds) - 1:   # địa danh, thời gian nằm ở cuối trang
             f.space_before = Pt(165)
         them_run(d, p, k.chu, co=co, dam=True)
+        for r in p.runs:   # không để "BẤT ĐỘNG SẢN" tách làm hai dòng
+            r.text = r.text.replace("BẤT ĐỘNG SẢN BIGFORTUNE", "BẤT\xa0ĐỘNG\xa0SẢN\xa0BIGFORTUNE")
 
 
 def _de_muc_dau(d, ten: str) -> None:

@@ -53,6 +53,7 @@ RE_CHAN = re.compile(r"^\[\^(\w+)\]:\s+(.+)$")
 RE_GACH = re.compile(r"^(\s*)- (.+)$")
 RE_SO = re.compile(r"^(\d+)\. (.+)$")
 RE_KE_BANG = re.compile(r"^\|(\s*:?-+:?\s*\|)+$")
+RE_LA = re.compile(r"^\s*(?:[+*]\s|\d+\)\s)|^[^`]*\s\|\s")   # danh sách kiểu khác, bảng không có | ở đầu
 RE_HTML = re.compile(r"</?[A-Za-z][^>]*>")
 RE_MANH = re.compile(r"`([^`]+)`|\$([^$]+)\$|\[\^(\w+)\]|(\*\*)|(\*)")
 
@@ -89,6 +90,8 @@ def doc_run(s: str, noi: str) -> list[Run]:
             raise LoiCuPhap(f"{noi}: thẻ HTML không hỗ trợ: {t.strip()[:60]}")
         if "](" in t:
             raise LoiCuPhap(f"{noi}: liên kết Markdown không hỗ trợ: {t.strip()[:60]}")
+        if "~~" in t:
+            raise LoiCuPhap(f"{noi}: chữ gạch ngang không hỗ trợ: {t.strip()[:60]}")
         if "`" in t or "$" in t:
             raise LoiCuPhap(f"{noi}: dấu ` hoặc $ không đóng: {t.strip()[:60]}")
         them(t)
@@ -113,8 +116,11 @@ def doc_run(s: str, noi: str) -> list[Run]:
     return kq
 
 
-def _tach_o(dong: str) -> list[str]:
-    trong = dong.strip()[1:-1]
+def _tach_o(dong: str, noi: str) -> list[str]:
+    dong = dong.strip()
+    if len(dong) < 2 or not dong.endswith("|") or dong.endswith("\\|"):
+        raise LoiCuPhap(f"{noi}: hàng bảng thiếu dấu | ở cuối: {dong[:60]}")
+    trong = dong[1:-1]
     return [o.replace("\\|", "|").strip() for o in re.split(r"(?<!\\)\|", trong)]
 
 
@@ -161,11 +167,11 @@ def doc_chuoi(s: str, ten: str = "<chuỗi>") -> list[Khoi]:
         elif d.startswith("|"):
             if i + 1 >= len(dongs) or not RE_KE_BANG.match(dongs[i + 1].strip()):
                 raise LoiCuPhap(f"{noi}: bảng thiếu dòng kẻ dưới tiêu đề")
-            cot = [doc_run(o, noi) for o in _tach_o(d)]
+            cot = [doc_run(o, noi) for o in _tach_o(d, noi)]
             b = Khoi("bang", n, cot=cot)
             i += 2
             while i < len(dongs) and dongs[i].startswith("|"):
-                o = _tach_o(dongs[i])
+                o = _tach_o(dongs[i], f"{ten}:{i + 1}")
                 if len(o) != len(cot):
                     raise LoiCuPhap(f"{ten}:{i + 1}: hàng có {len(o)} ô, tiêu đề có {len(cot)}")
                 b.hang.append([doc_run(x, f"{ten}:{i + 1}") for x in o])
@@ -175,12 +181,15 @@ def doc_chuoi(s: str, ten: str = "<chuỗi>") -> list[Khoi]:
             kq.append(Khoi("gach", n, doc_run(m.group(2), noi), bac=len(m.group(1)) // 2))
             i += 1
         elif m := RE_SO.match(d):
+            mong = kq[-1].so + 1 if kq and kq[-1].loai == "so" else 1
+            if int(m.group(1)) != mong:   # Word tự đánh số từ 1, nên số khác sẽ bị đổi
+                raise LoiCuPhap(f"{noi}: danh sách đánh số phải là {mong}, gặp {m.group(1)}")
             kq.append(Khoi("so", n, doc_run(m.group(2), noi), so=int(m.group(1))))
             i += 1
         elif re.fullmatch(r"\*{4,}", d.strip()):
             kq.append(Khoi("doan", n, [Run(d.strip())]))
             i += 1
-        elif d.startswith((">", "---", "    ")):
+        elif d.startswith((">", "---", "    ")) or RE_LA.match(d):
             raise LoiCuPhap(f"{noi}: cấu trúc không hỗ trợ: {d[:60]}")
         else:
             gop = [d.strip()]

@@ -28,7 +28,7 @@ RE_CHO_TRONG = re.compile(r"(\[SINH VIÊN BỔ SUNG[^\]]*\])")
 
 # ---------- chữ ----------
 
-def cho_ngat(t: str, nguong: int = 20) -> str:
+def cho_ngat(t: str, nguong: int = 12) -> str:
     """Thêm điểm ngắt dòng vào từ dài (đường dẫn, tên hàm) để không tràn lề."""
     def tu(m):
         w = m.group(0)
@@ -39,17 +39,16 @@ def cho_ngat(t: str, nguong: int = 20) -> str:
     return re.sub(r"\S+", tu, t)
 
 
-RE_TEN_MIEN = re.compile(r"\b[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+\b")
-NGUONG_O = 12
+RE_TEN_MIEN = re.compile(r"\b[a-z][a-z0-9-]+(?:\.[a-z][a-z0-9-]+)+\b")
 
 
-def _ngat(t: str, ma: bool, nguong: int) -> str:
-    if nguong == NGUONG_O and not ma:   # cột bảng hẹp: tên miền xuống dòng được sau dấu chấm
+def _ngat(t: str, ma: bool, nguong: int = 12) -> str:
+    if nguong <= 12 and not ma:   # tên miền xuống dòng được sau dấu chấm, để dòng căn đều không bị giãn
         t = RE_TEN_MIEN.sub(lambda m: m[0].replace(".", "." + ZWSP), t)
     return cho_ngat(t, nguong) if ma or "/" in t or "_" in t else t
 
 
-def them_run(d, p, runs: list[Run], *, co: float | None = None, dam: bool | None = None, nguong: int = 20,
+def them_run(d, p, runs: list[Run], *, co: float | None = None, dam: bool | None = None, nguong: int = 12,
              chan: dict | None = None) -> None:
     for r in runs:
         if r.chan:
@@ -237,7 +236,7 @@ def _do_o(runs: list[Run], co: float, dam: bool) -> tuple[float, float]:
         if r.latex or r.chan:
             continue
         tong += _do(r.text, co, r.ma, r.dam or dam)
-        for w in re.split(rf"[\s{ZWSP}]+", _ngat(r.text, r.ma, NGUONG_O)):
+        for w in re.split(rf"[\s{ZWSP}]+", _ngat(r.text, r.ma)):
             tu = max(tu, _do(w, co, r.ma, r.dam or dam))
     return tong, tu
 
@@ -249,7 +248,7 @@ def _tu_o(runs: list[Run], co: float, dam: bool) -> list[tuple[float, float]]:
     for r in runs:
         if r.latex or r.chan:
             continue
-        for w, cach in re.findall(rf"([^\s{ZWSP}]*)([\s{ZWSP}]*)", _ngat(r.text, r.ma, NGUONG_O)):
+        for w, cach in re.findall(rf"([^\s{ZWSP}]*)([\s{ZWSP}]*)", _ngat(r.text, r.ma)):
             if not w and not cach:
                 continue
             rong = _do(w, co, r.ma, r.dam or dam) if w else 0.0
@@ -379,7 +378,7 @@ def _them_bang(d, b: Khoi, chan: dict, co_nguon: bool = False) -> None:
                 p.alignment = CAN.RIGHT
             if i == 0 or (co_nguon if i == len(tat_ca) - 1 else ngan):
                 p.paragraph_format.keep_with_next = True
-            them_run(d, p, o, co=co if co != 12 else None, dam=i == 0, nguong=NGUONG_O, chan=chan)
+            them_run(d, p, o, co=co if co != 12 else None, dam=i == 0, chan=chan)
 
 
 # ---------- hình ----------

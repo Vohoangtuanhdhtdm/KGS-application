@@ -147,6 +147,11 @@ def test_ghi_chu_bang_di_lien_dong_nguon():
     assert nguon.paragraph_format.space_before == 0 and not nguon.paragraph_format.keep_with_next
 
 
+def test_ten_lop_va_ten_mien_trong_doan_van_ngat_duoc():
+    t = dung("Lớp `ListingSearchFilter` và zillow.com (Groq, n.d.).").paragraphs[0].text
+    assert f"Listing{khoi.ZWSP}Search{khoi.ZWSP}Filter" in t and f"zillow.{khoi.ZWSP}com" in t and "n.d." in t
+
+
 def test_bang_thang_le_trai():
     t = dung("| a | b |\n|---|---|\n| 1 | 2 |").tables[0]
     ind = t._tbl.tblPr.find(qn("w:tblInd"))
@@ -157,7 +162,6 @@ def test_ten_mien_ngat_duoc_o_dau_cham_trong_bang():
     d = dung("| batdongsan.com.vn | b |\n|---|---|\n| 1.5 | 2 |\n\nXem batdongsan.com.vn.")
     assert d.tables[0].rows[0].cells[0].text == "batdongsan.​com.​vn"
     assert d.tables[0].rows[1].cells[0].text == "1.5"
-    assert d.paragraphs[-1].text == "Xem batdongsan.com.vn."
 
 
 def test_doi_hinh_xuong_sau_doan_ke_tiep(tmp_path, monkeypatch):

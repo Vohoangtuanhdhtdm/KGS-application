@@ -68,6 +68,11 @@ def test_bia_theo_bm07(tai_lieu):
     assert all(r.font.bold for x in p for r in x.runs)
 
 
+def test_ten_de_tai_khong_tach_bat_dong_san(tai_lieu):
+    ten = [p.text for p in tai_lieu.paragraphs if p.text.startswith("XÂY DỰNG NỀN TẢNG")]
+    assert len(ten) == 2 and all("BẤT\xa0ĐỘNG\xa0SẢN\xa0BIGFORTUNE" in t for t in ten)
+
+
 def test_khong_in_danh_muc_liet_ke_tay(tai_lieu):
     assert not [t for t in tai_lieu.tables if t.rows[0].cells[0].text in ("Số bảng", "Số hình", "Tài liệu (APA)")]
 

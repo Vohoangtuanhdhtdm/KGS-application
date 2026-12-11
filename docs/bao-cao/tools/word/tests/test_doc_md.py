@@ -80,6 +80,15 @@ def test_cu_phap_la_thi_bao_loi():
         doc_chuoi("xem [đây](http://x)")
 
 
+@pytest.mark.parametrize("s", [
+    "| a | b |\n|---|---|\n| x | hai", "| a | b\n|---|---|\n| x | y |", "+ mục", "* mục", "1) mục", "chữ ~~gạch~~",
+    "a | b\n---|---\n1 | 2", "3. ba\n4. bốn", "1. một\n3. ba",
+])
+def test_khong_am_tham_mat_hoac_in_nguyen_cu_phap_la(s):
+    with pytest.raises(LoiCuPhap):
+        doc_chuoi(s)
+
+
 @pytest.mark.parametrize("ten", TEP_BAO_CAO)
 def test_doc_duoc_moi_tep_that(ten):
     assert doc_tep(BAO_CAO / ten)

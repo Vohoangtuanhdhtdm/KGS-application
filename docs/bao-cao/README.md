@@ -40,3 +40,25 @@ python docs/bao-cao/tools/kiem_tra.py <tệp.md ...>
 | Phụ lục | `phu-luc.md`: A (phân tích yêu cầu: A.1–A.8); B (sơ đồ thiết kế: B.1–B.4); C (từ điển dữ liệu); D (hiện thực: D.1–D.3); E (kiểm thử: E.1–E.4) | đã soát số hình, bảng và chỗ dẫn từ thân bài |
 
 Danh mục bảng, hình và từ viết tắt trong `phan-dau.md` dựng từ chú thích và `thuat-ngu.md`; sửa chú thích hoặc thêm từ viết tắt thì cập nhật lại.
+
+## Bản Word
+
+Công cụ dựng nằm ở `tools/word`, chạy trong `tools/word/.venv` (cài từ `requirements.txt`), cần Microsoft Word trên Windows.
+
+```
+cd docs/bao-cao/tools/word
+.venv/Scripts/python dung_word.py --nhap      # bản nháp word/nhap/nhap.docx, được ghi đè
+.venv/Scripts/python dung_word.py             # phiên bản mới word/BaoCao_BigFortune_v<N>.docx
+powershell -File cap_nhat.ps1 -Docx <tệp.docx>   # cập nhật mục lục, danh mục, xuất PDF, đếm trang
+.venv/Scripts/python kiem_tra_word.py <tệp.docx> <tệp.pdf> <số trang thân bài>
+.venv/Scripts/python -m pytest -q tests
+```
+
+- `word/` không vào git. Mỗi lần giao là một số phiên bản mới; không ghi đè bản đã giao.
+- Khi sinh viên chốt v1, tệp Word là bản chính và được sửa trực tiếp; không dựng lại từ Markdown nữa, trừ khi được yêu cầu.
+- Thân bài từ Mở đầu đến hết Tài liệu tham khảo phải từ 50 đến 70 trang, đếm bằng Word.
+- `hinh/in/` chứa bản in của sơ đồ thân bài, xuất từ tệp v6 bằng `xuat_ban_in.py`; nội dung giống bản v5, chỉ sắp lại vị trí cho chữ đủ lớn. `ngang.txt` liệt kê hình nằm trang ngang, `doi.txt` liệt kê hình lùi xuống sau n đoạn để lấp trang trước.
+
+### Sinh viên tự hoàn thành trong tệp Word
+
+Các chỗ `[SINH VIÊN BỔ SUNG: …]` được tô vàng: quyết định giao đề tài, phiếu BM05, phiếu nhận xét và phiếu chấm, BM11 nếu có, khai báo dùng công cụ trí tuệ nhân tạo, xác nhận của giảng viên hướng dẫn, lời cảm ơn, ngày bắt đầu và kết thúc đồ án.
