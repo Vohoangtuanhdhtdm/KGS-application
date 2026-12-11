@@ -19,8 +19,9 @@ def co_chu_in(co_px: float, rong_px: float, cao_px: float, ngang: bool) -> float
 
 
 def _nhan(v: str | None) -> str:
-    """Nhãn bỏ định dạng và ngắt dòng, chỉ còn chữ."""
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(v or ""))).split())
+    """Nhãn bỏ định dạng và ngắt dòng, chỉ còn chữ. U+200B đánh dấu chỗ ngắt giữa từ nên không tính là chữ."""
+    v = re.sub("\u200b(<br\\s*/?>)?", "", html.unescape(v or "").replace("&#8203;", "\u200b"))
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", v)).split())
 
 
 def _noi_dung(trang) -> dict[str, tuple]:

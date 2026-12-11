@@ -18,7 +18,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 from doc_md import Khoi, LoiCuPhap, doc_tep
-from khoi import BAO_CAO, them_de_muc, them_khoi, them_run
+from khoi import BAO_CAO, doi_hinh, them_de_muc, them_khoi, them_run
 from kieu import tao_tai_lieu, them_section, truong
 
 THU_MUC = BAO_CAO / "word"
@@ -81,7 +81,7 @@ def _bia(d, ds: list[Khoi]) -> None:
         co, p.alignment, truoc, sau, lui = g
         f.space_before, f.space_after, f.left_indent = Pt(truoc), Pt(sau), Cm(lui)
         if i == len(ds) - 1:   # địa danh, thời gian nằm ở cuối trang
-            f.space_before = Pt(130)
+            f.space_before = Pt(165)
         them_run(d, p, k.chu, co=co, dam=True)
 
 
@@ -96,7 +96,7 @@ def _cam_doan(d, ds: list[Khoi]) -> None:
         p = d.add_paragraph()
         p.alignment = CAN.CENTER
         f = p.paragraph_format
-        f.left_indent, f.first_line_indent = Cm(6.5), Cm(0)
+        f.left_indent, f.first_line_indent = Cm(4.5), Cm(0)
         f.space_before = Pt(18 if i == 0 else 0)
         them_run(d, p, k.chu, dam=i == 1)
 
@@ -150,7 +150,7 @@ def dung(ra: Path) -> Path:
     _phan_dau(d)
     them_section(d, loai_so="decimal", bat_dau=1)
     for i, ten in enumerate(THAN_BAI):
-        ds = doc_tep(BAO_CAO / ten)
+        ds = doi_hinh(doc_tep(BAO_CAO / ten))
         if i == 0:
             them_de_muc(d, ds[0])
             _danh_dau(d, "BM_MoDau")

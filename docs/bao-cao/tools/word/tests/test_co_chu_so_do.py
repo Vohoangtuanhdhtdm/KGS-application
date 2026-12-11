@@ -27,6 +27,12 @@ def test_chi_ngat_dong_khac_thi_coi_nhu_giong():
     assert khac_nhau(a, b) == []
 
 
+def test_ngat_giua_tu_bang_khoang_trang_rong_0():
+    a = trang(nut("a", "GET /api/tin"))
+    assert khac_nhau(a, trang(nut("a", "GET /api/&amp;#8203;&lt;br&gt;tin"))) == []
+    assert khac_nhau(a, trang(nut("a", "GET /api/&lt;br&gt;tin")))
+
+
 def test_bat_doi_nhan_doi_chieu_va_mat_nut():
     a = trang(nut("a", "A"), nut("b", "B"), canh("e", "a", "b"))
     assert khac_nhau(a, trang(nut("a", "A2"), nut("b", "B"), canh("e", "a", "b")))

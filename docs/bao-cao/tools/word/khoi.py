@@ -39,7 +39,13 @@ def cho_ngat(t: str, nguong: int = 20) -> str:
     return re.sub(r"\S+", tu, t)
 
 
+RE_TEN_MIEN = re.compile(r"\b[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+\b")
+NGUONG_O = 12
+
+
 def _ngat(t: str, ma: bool, nguong: int) -> str:
+    if nguong == NGUONG_O and not ma:   # cột bảng hẹp: tên miền xuống dòng được sau dấu chấm
+        t = RE_TEN_MIEN.sub(lambda m: m[0].replace(".", "." + ZWSP), t)
     return cho_ngat(t, nguong) if ma or "/" in t or "_" in t else t
 
 
@@ -231,9 +237,38 @@ def _do_o(runs: list[Run], co: float, dam: bool) -> tuple[float, float]:
         if r.latex or r.chan:
             continue
         tong += _do(r.text, co, r.ma, r.dam or dam)
-        for w in re.split(rf"[\s{ZWSP}]+", _ngat(r.text, r.ma, 12)):
+        for w in re.split(rf"[\s{ZWSP}]+", _ngat(r.text, r.ma, NGUONG_O)):
             tu = max(tu, _do(w, co, r.ma, r.dam or dam))
     return tong, tu
+
+
+def _tu_o(runs: list[Run], co: float, dam: bool) -> list[tuple[float, float]]:
+    """Các mẩu không chia được của ô: (bề rộng, khoảng trắng đứng sau), tính bằng pt."""
+    ra: list[tuple[float, float]] = []
+    dinh = False   # mẩu trước chưa kết thúc bằng chỗ ngắt, mẩu sau phải đi liền
+    for r in runs:
+        if r.latex or r.chan:
+            continue
+        for w, cach in re.findall(rf"([^\s{ZWSP}]*)([\s{ZWSP}]*)", _ngat(r.text, r.ma, NGUONG_O)):
+            if not w and not cach:
+                continue
+            rong = _do(w, co, r.ma, r.dam or dam) if w else 0.0
+            trang = _do(" ", co, r.ma, r.dam or dam) if cach.strip(ZWSP) else 0.0
+            if dinh and ra:
+                ra[-1] = (ra[-1][0] + rong, trang)
+            elif w:
+                ra.append((rong, trang))
+            dinh = not cach
+    return ra
+
+
+def so_dong(tu: list[tuple[float, float]], rong: float) -> int:
+    dong, x = 1, 0.0
+    for w, trang in tu:
+        if x and x + w > rong:
+            dong, x = dong + 1, 0.0
+        x += w + trang
+    return dong
 
 
 def tinh_cot(b: Khoi, rong: float, co: float) -> tuple[list[float], bool]:
@@ -258,14 +293,43 @@ def tinh_cot(b: Khoi, rong: float, co: float) -> tuple[list[float], bool]:
         cot[tot] += buoc
         con -= buoc
     tong = sum(cot)
-    return [c + con * c / tong for c in cot], True
+    cot = [c + con * c / tong for c in cot]
+
+    tu = [[_tu_o(o, co, True) for o in b.cot]] + [[_tu_o(o, co, False) for o in h] for h in b.hang]
+    nho: dict = {}
+
+    def dong_cot(j, c):
+        if (j, c) not in nho:
+            nho[j, c] = [so_dong(h[j], c - 2 * LE_O - 1) for h in tu]   # chừa 1 pt vì Word đo hơi khác
+        return nho[j, c]
+
+    def dong(c):   # chiều cao bảng, rồi tổng số dòng của mọi ô, rồi cách chia đều hơn
+        so = list(zip(*(dong_cot(j, c[j]) for j in range(n))))
+        return sum(map(max, so)), sum(map(sum, so)), gia(c)
+
+    tot = dong(cot)
+    doi = True
+    while doi:   # chuyển dần bề rộng giữa hai cột chừng nào bảng còn thấp xuống
+        doi = False
+        for b1 in (24.0, 12.0, 6.0, 3.0):
+            for i in range(n):
+                for j in range(n):
+                    if i == j or cot[i] - b1 < san[i]:
+                        continue
+                    thu = cot[:]
+                    thu[i] -= b1
+                    thu[j] += b1
+                    moi = dong(thu)
+                    if moi[:2] < tot[:2] or (moi[:2] == tot[:2] and moi[2] < tot[2] - 1e-3):
+                        cot, tot, doi = thu, moi, True
+    return cot, True
 
 
 def _vien(ten: str, sz: int, mau: str = "000000") -> str:
     return f'<w:{ten} w:val="single" w:sz="{sz}" w:space="0" w:color="{mau}"/>'
 
 
-def _them_bang(d, b: Khoi, chan: dict) -> None:
+def _them_bang(d, b: Khoi, chan: dict, co_nguon: bool = False) -> None:
     sec = d.sections[-1]
     rong = Emu(sec.page_width - sec.left_margin - sec.right_margin).pt
     for co in (12, 11, 10):
@@ -290,6 +354,8 @@ def _them_bang(d, b: Khoi, chan: dict) -> None:
     bo_cuc.addprevious(parse_xml(
         f'<w:tblBorders {nsdecls("w")}>{_vien("top", 12)}{_vien("bottom", 12)}{phu}</w:tblBorders>'))
     le = int(LE_O * 20)
+    bo_cuc.getparent().find(qn("w:tblBorders")).addprevious(
+        parse_xml(f'<w:tblInd {nsdecls("w")} w:w="{le}" w:type="dxa"/>'))
     bo_cuc.addnext(parse_xml(f'<w:tblCellMar {nsdecls("w")}><w:left w:w="{le}" w:type="dxa"/>'
                              f'<w:right w:w="{le}" w:type="dxa"/></w:tblCellMar>'))
     la_so = [bool(b.hang) and all(re.fullmatch(r"[\d.,%+\-−–/ ]*\d[\d.,%+\-−–/ ]*", "".join(r.text for r in h[j]))
@@ -311,9 +377,9 @@ def _them_bang(d, b: Khoi, chan: dict) -> None:
             p.style = "OBang"
             if la_so[j]:
                 p.alignment = CAN.RIGHT
-            if i == 0 or (ngan and i < len(tat_ca) - 1):
+            if i == 0 or (co_nguon if i == len(tat_ca) - 1 else ngan):
                 p.paragraph_format.keep_with_next = True
-            them_run(d, p, o, co=co if co != 12 else None, dam=i == 0, nguong=12, chan=chan)
+            them_run(d, p, o, co=co if co != 12 else None, dam=i == 0, nguong=NGUONG_O, chan=chan)
 
 
 # ---------- hình ----------
@@ -331,10 +397,26 @@ def hinh_ngang() -> set[str]:
     return set(f.read_text(encoding="utf-8").split()) if f.is_file() else set()
 
 
-def _them_hinh(d, k: Khoi, ngang: bool) -> None:
+def doi_hinh(ds: list[Khoi]) -> list[Khoi]:
+    """Đưa hình (kèm chú thích) xuống sau n khối kế tiếp theo hinh/in/doi.txt, để chữ lấp trang trước hình lớn."""
+    f = BAO_CAO / "hinh" / "in" / "doi.txt"
+    doi = dict(x.split() for x in f.read_text(encoding="utf-8").splitlines() if x.strip()) if f.is_file() else {}
+    ds = ds[:]
+    i = 0
+    while i < len(ds):
+        n = int(doi.get(Path(ds[i].duong_dan).name, 0)) if ds[i].loai == "hinh" else 0
+        if n:
+            ds[i:i + 2 + n] = ds[i + 2:i + 2 + n] + ds[i:i + 2]
+            i += n
+        i += 1
+    return ds
+
+
+def _them_hinh(d, k: Khoi, ngang: bool, chua: int = 0) -> None:
     f = tim_anh(k.duong_dan, k.dong)
-    so_do = f.name.startswith("so-do")
+    so_do = f.name.startswith(("so-do", "pl-"))
     rong, cao = (RONG_CHU_NGANG, CAO_HINH_NGANG) if ngang else (RONG_CHU, CAO_HINH)
+    cao -= chua
     with Image.open(f) as im:
         w, h = im.size
         ti_le = min(rong / w, cao / h, Cm(2.54) / (192 if so_do else 96))
@@ -375,11 +457,32 @@ def _them_ma(d, k: Khoi) -> None:
         p.add_run(dong or " ")
 
 
+def la_ghi_chu_bang(k: Khoi, truoc: str) -> bool:
+    """Dòng nguồn, hoặc đoạn toàn chữ nghiêng nằm ngay dưới bảng."""
+    return k.loai == "nguon_bang" or (truoc == "bang" and k.loai == "doan" and
+                                      all(r.nghieng or not r.text.strip() for r in k.chu))
+
+
 def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
     chan = {k.khoa: k.chu for k in ds if k.loai == "chan_trang"}
     ds_ngang = hinh_ngang()
     num = None
     dang_ngang = False
+
+    def la_hinh_ngang(i):
+        return i < len(ds) and ds[i].loai == "hinh" and Path(ds[i].duong_dan).name in ds_ngang
+
+    # khối mở đầu của mỗi trang ngang -> vị trí hình. Ở phụ lục, đề mục và lời dẫn đi cùng hình.
+    mo_ngang = {}
+    for i in range(len(ds)):
+        if la_hinh_ngang(i):
+            j = i
+            if phu_luc and ds[j - 1].loai == "doan":
+                j -= 1
+                if ds[j - 1].loai == "de_muc" and ds[j - 1].cap == 3:
+                    j -= 1
+            mo_ngang[j] = i
+    trong_ngang = {n for j, i in mo_ngang.items() for n in range(j, i + 1)}
 
     def ve_doc():
         nonlocal dang_ngang
@@ -387,16 +490,29 @@ def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
             them_section(d, loai_so=loai_so_hien_tai(d), bat_dau=None)
             dang_ngang = False
 
+    sang_trang = None
     for i, k in enumerate(ds):
         truoc = ds[i - 1].loai if i else ""
-        if truoc == "bang" and k.loai not in ("nguon_bang", "de_muc"):
+        ghi_chu = la_ghi_chu_bang(k, truoc)
+        if truoc == "bang" and not ghi_chu and k.loai != "de_muc":
             d.add_paragraph(style="SauBang")
-        if not (k.loai == "chu_thich" and k.kieu == "Hình"):
+        if i in mo_ngang:
+            if dang_ngang:
+                sang_trang = len(d.element.body)
+            else:
+                them_section(d, loai_so=loai_so_hien_tai(d), bat_dau=None, ngang=True)
+                dang_ngang = True
+        elif i not in trong_ngang and not (k.loai == "chu_thich" and k.kieu == "Hình"):
             ve_doc()
         if k.loai == "de_muc":
             them_de_muc(d, k, phu_luc=phu_luc)
         elif k.loai in ("doan", "nguon_bang"):
-            them_run(d, d.add_paragraph(style="NguonBang" if k.loai == "nguon_bang" else None), k.chu, chan=chan)
+            p = d.add_paragraph(style="NguonBang" if ghi_chu else None)
+            them_run(d, p, k.chu, chan=chan)
+            if ghi_chu and k.loai == "doan" and i + 1 < len(ds) and ds[i + 1].loai == "nguon_bang":
+                p.paragraph_format.keep_with_next, p.paragraph_format.space_after = True, Pt(0)
+            elif k.loai == "nguon_bang" and truoc == "doan":
+                p.paragraph_format.space_before = Pt(0)
         elif k.loai == "gach":
             if truoc != "gach":
                 num = _so_danh_sach(d, "bullet")
@@ -406,7 +522,8 @@ def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
                 num = _so_danh_sach(d, "decimal")
             _them_muc(d, "SoDau", num, k, chan)
         elif k.loai == "bang":
-            _them_bang(d, k, chan)
+            sau = ds[i + 1] if i + 1 < len(ds) else None
+            _them_bang(d, k, chan, bool(sau) and la_ghi_chu_bang(sau, "bang"))
         elif k.loai == "chu_thich":
             kieu = {"Bảng": "TenBang", "Hình": "TenHinh", "Đoạn mã": "TenMa"}[k.kieu]
             p = d.add_paragraph(style=kieu + ("PL" if phu_luc and kieu != "TenMa" else ""))
@@ -419,11 +536,7 @@ def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
                 p.add_run(". ")
             them_run(d, p, k.chu, chan=chan)
         elif k.loai == "hinh":
-            ngang = Path(k.duong_dan).name in ds_ngang
-            if ngang:
-                them_section(d, loai_so=loai_so_hien_tai(d), bat_dau=None, ngang=True)
-                dang_ngang = True
-            _them_hinh(d, k, ngang)
+            _them_hinh(d, k, i in trong_ngang, Cm(2) if i in trong_ngang and i not in mo_ngang else 0)
         elif k.loai == "ma":
             _them_ma(d, k)
         elif k.loai == "cong_thuc":
@@ -432,4 +545,8 @@ def them_khoi(d, ds: list[Khoi], *, phu_luc: bool = False) -> None:
             p.add_run(f"\t({k.so})")
         elif k.loai != "chan_trang":
             raise LoiCuPhap(f"dòng {k.dong}: khối {k.loai} chưa hỗ trợ")
+        if sang_trang is not None:
+            dau = next(p for p in d.paragraphs if p._p is d.element.body[sang_trang - 1])
+            dau.paragraph_format.page_break_before = True
+            sang_trang = None
     ve_doc()

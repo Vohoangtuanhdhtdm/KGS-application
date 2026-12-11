@@ -96,13 +96,13 @@ def _tim(ds: list[str], tu: list[str], tu_vi_tri: int) -> int:
 def nguon_bao_cao() -> list[list[Khoi]]:
     """Các khối phải xuất hiện trong bản in, theo tệp. Bỏ phần dung_word.py cố ý không in."""
     from dung_word import THAN_BAI, _tach_muc, chu
-    from khoi import BAO_CAO
+    from khoi import BAO_CAO, doi_hinh
     dau = [k for ten, ds in _tach_muc(doc_tep(BAO_CAO / "phan-dau.md")).items()
            if ten not in ("DANH MỤC BẢNG", "DANH MỤC HÌNH") for k in ds if set(chu(k)) != {"*"}]
     tham_khao = []
     for k in doc_tep(BAO_CAO / "tham-khao.md"):
         tham_khao += [k] if k.loai != "bang" else [Khoi("doan", k.dong, h[0]) for h in k.hang]
-    return [dau, doc_tep(BAO_CAO / "tom-tat.md"), *[doc_tep(BAO_CAO / f) for f in THAN_BAI], tham_khao,
+    return [dau, doc_tep(BAO_CAO / "tom-tat.md"), *[doi_hinh(doc_tep(BAO_CAO / f)) for f in THAN_BAI], tham_khao,
             doc_tep(BAO_CAO / "phu-luc.md")]
 
 

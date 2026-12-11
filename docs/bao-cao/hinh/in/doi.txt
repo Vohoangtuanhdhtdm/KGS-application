@@ -1,0 +1,9 @@
+so-do-2-1.png 1
+so-do-2-3.png 1
+so-do-3-3.png 1
+so-do-3-8.png 1
+so-do-3-9.png 1
+so-do-3-10.png 1
+so-do-4-1.png 3
+so-do-4-2.png 2
+so-do-4-9.png 1

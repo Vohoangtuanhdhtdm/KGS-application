@@ -23,7 +23,7 @@ _KIEU = {
     "PhanDau": (14, True, False, CAN.CENTER, 0, 12, 1.2, 0, True),
     "TenPhuLuc": (14, True, False, CAN.CENTER, 0, 12, 1.2, 0, True),
     "DeMucPL": (13, True, False, CAN.LEFT, 6, 6, 1.2, 0, True),
-    "DoanMa": (10, False, False, CAN.LEFT, 0, 0, 1.0, 0, False),
+    "DoanMa": (9, False, False, CAN.LEFT, 0, 0, 1.0, 0, False),
     "TenMa": (12, True, False, CAN.CENTER, 3, 12, 1.0, 0, False),
     "TenBang": (12, True, False, CAN.LEFT, 12, 4, 1.0, 0, True),
     "TenBangPL": (12, True, False, CAN.LEFT, 12, 4, 1.0, 0, True),
