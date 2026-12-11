@@ -55,8 +55,9 @@ powershell -File cap_nhat.ps1 -Docx <tệp.docx>   # cập nhật mục lục, d
 ```
 
 - `word/` không vào git. Mỗi lần giao là một số phiên bản mới; không ghi đè bản đã giao.
-- Khi sinh viên chốt v1, tệp Word là bản chính và được sửa trực tiếp; không dựng lại từ Markdown nữa, trừ khi được yêu cầu.
+- **Sinh viên đã chốt ngày 11/12/2026: `word/BaoCao_BigFortune_v2.docx` là bản chính**, được sửa trực tiếp trên Word; không dựng lại từ Markdown nữa, trừ khi được yêu cầu.
 - Thân bài từ Mở đầu đến hết Tài liệu tham khảo phải từ 50 đến 70 trang, đếm bằng Word.
+- `cat_anh.py` cắt ảnh giao diện Hình 4.4–4.8 vào phần đang nói tới và ghi vào `hinh/in/`.
 - `hinh/in/` chứa bản in của sơ đồ thân bài, xuất từ tệp v6 bằng `xuat_ban_in.py`; nội dung giống bản v5, chỉ sắp lại vị trí cho chữ đủ lớn. `ngang.txt` liệt kê hình nằm trang ngang, `doi.txt` liệt kê hình lùi xuống sau n đoạn để lấp trang trước.
 
 ### Sinh viên tự hoàn thành trong tệp Word
