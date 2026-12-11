@@ -11,7 +11,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Emu, Pt, RGBColor
 
 TNR, CONSOLAS = "Times New Roman", "Consolas"
-RONG_CHU, CAO_HINH = Cm(15.5), Cm(21)
+RONG_CHU, CAO_HINH = Cm(15.5), Cm(22.5)
 RONG_CHU_NGANG, CAO_HINH_NGANG = Cm(24.2), Cm(14)
 
 # tên: (cỡ, đậm, nghiêng, căn, trước pt, sau pt, giãn dòng, thụt đầu dòng cm, dính đoạn sau)
