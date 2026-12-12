@@ -1,9 +1,54 @@
 # Đề cương chi tiết Báo cáo tốt nghiệp — BigFortune
 
-> **Trạng thái:** **đã phê duyệt** (03/12/2026).
+> **Trạng thái:** **đã phê duyệt** (03/12/2026); **sửa đổi 10/12/2026 — xem mục 0A, ưu tiên hơn mọi mục bên dưới khi mâu thuẫn.**
 > **Tài liệu làm việc liên quan:** [`docs/bao-cao/2026-12-03-brainstorm-de-cuong.md`](../../bao-cao/2026-12-03-brainstorm-de-cuong.md)
 > (kiểm kê, phản biện, các quyết định QĐ-1 → QĐ-4).
 > Ký hiệu: **[TT]** đã kiểm trong mã/tệp · **[ĐX]** đề xuất của người soạn đề cương · **[CXN]** cần xác nhận.
+
+---
+
+## 0A. Sửa đổi 10/12/2026 — theo quy định của trường (thay QĐ-2, QĐ-4, QĐ-6)
+
+**Căn cứ:** lưu ý của trường gửi người dùng ngày 10/12/2026 (50–70 trang; tập trung bài toán – giải pháp –
+công nghệ – triển khai – kết quả; hạn chế lý thuyết và tổng quan); quy định "QUY ĐỊNH LÀM BCTN" (tóm tắt
+có số trang tại [`docs/bao-cao/quy-dinh-truong.md`](../../bao-cao/quy-dinh-truong.md)); mẫu bìa BM07 và
+"Thứ tự trong Báo cáo/Đồ án tốt nghiệp". **Người dùng chọn (10/12/2026):** 5 chương; chuyển nhiều nội dung
+sang phụ lục; sửa lỗi khôi phục tin (BR-12) bằng PR riêng.
+
+**QĐ-6 (thay thế):** **50–70 trang** tính từ Mở đầu đến hết Tài liệu tham khảo; mục tiêu **~62 trang**.
+Phụ lục không tính, không đánh số trang. Khung ~150 trang cũ hết hiệu lực.
+
+**QĐ-2 (thay thế) — 5 chương:**
+
+| Phần | Trang | Nội dung giữ trong thân bài | Chuyển phụ lục |
+|---|---|---|---|
+| Mở đầu | ~3 | Lý do; mục tiêu; đối tượng – phạm vi (gồm giải trình điều chỉnh phạm vi); phương pháp; bố cục 5 chương | — |
+| **C1. Tổng quan bài toán và công nghệ sử dụng** | ~6 | 1.1 Bài toán tìm kiếm – kết nối BĐS trực tuyến (ngắn); 1.2 Khảo sát nền tảng hiện có + bảng so sánh → khoảng trống; 1.3 Hướng tiếp cận của BigFortune (hai trụ cột + hỗ trợ quyết định); 1.4 Công nghệ sử dụng và cơ sở lựa chọn (một bảng). **Bỏ** các mục lý thuyết cũ 1.3–1.6; khái niệm cần thiết (PostGIS, isochrone, LightGBM, conformal, hedonic, structured output) giải thích 1–3 câu ngay chỗ dùng ở C4 | — |
+| **C2. Phân tích yêu cầu** | ~11 | 2.1 Nghiệp vụ và quy trình đề xuất (Hình 2.1); 2.2 Tác nhân, FR (bảng gọn), NFR có tiêu chí đo, BR (chỉ các quy tắc chính, bảng gọn); 2.3 Use case tổng quát + **4 đặc tả**: tìm kiếm bản đồ/isochrone; tìm bằng ngôn ngữ tự nhiên (KiGi là luồng thay thế); đăng nhu cầu – mời – phản hồi; kiểm duyệt tin; 2.4 Mô hình lớp lĩnh vực (1 hình); 2.5 Vòng đời tin đăng (1 hình) | UC phân hệ, các đặc tả còn lại, BR đầy đủ + truy vết mã, BCE, sơ đồ hoạt động, trạng thái nhu cầu/lời mời/yêu cầu xem nhà |
+| **C3. Thiết kế hệ thống** | ~13 | 3.1 Kiến trúc tổng thể, thành phần, phân tầng, bảng quyết định kiến trúc; 3.2 Thiết kế tương tác: 3–4 tuần tự (trợ lý AI, ghép đôi, kiểm duyệt thời gian thực, định giá); 3.3 Lớp thiết kế (1 hình tiêu biểu); 3.4 CSDL: ERD + thiết kế vật lý dữ liệu không gian; 3.5 API và bảo mật (ngắn); 3.6 Kiến trúc triển khai: UML deployment + AWS (chỉ thiết kế) | Tuần tự và lớp còn lại, mô hình khái niệm, lược đồ quan hệ, từ điển dữ liệu, sitemap |
+| **C4. Hiện thực giải pháp và triển khai** | ~16 | Mỗi mục: vấn đề → giải pháp → mã cốt lõi ngắn → kết quả → hạn chế. 4.1 Tìm kiếm hợp nhất và không gian + thực nghiệm isochrone/bán kính, thời gian truy vấn; 4.2 Ngôn ngữ tự nhiên + KiGi + đánh giá 43 câu; 4.3 Ghép đôi hai chiều và sàng lọc nhu cầu; 4.4 AVM (~3,5 trang); 4.5 Chỉ số giá hedonic (~1,5); 4.6 Toà nhà 3D (~1); 4.7 Kiểm soát chất lượng thông tin (~1); 4.8 Sản phẩm: ~6 ảnh giao diện tiêu biểu; 4.9 Đóng gói, CI/CD, mã hạ tầng AWS (QĐ-3 giữ nguyên) | Ảnh giao diện còn lại, biểu đồ notebook phụ, hướng dẫn cài đặt |
+| **C5. Kiểm thử và đánh giá** | ~8 | Phương pháp & môi trường; kiểm thử tự động (số liệu); kiểm thử chức năng (bảng tóm tắt); đánh giá NFR; tổng hợp kết quả giải pháp; mức độ hoàn thành mục tiêu đề cương | Bảng test case đầy đủ, ma trận truy vết đầy đủ, bộ 43 câu |
+| Kết luận và kiến nghị | ~2 | Kết quả; đóng góp; hạn chế; hướng phát triển và kiến nghị | — |
+| Tài liệu tham khảo | ~3 | APA | — |
+
+Mục 6 (ánh xạ mục tiêu) giữ nguyên ý, đổi vị trí theo chương mới. Tiểu kết mỗi chương ≤ 1 đoạn.
+
+**QĐ-4 (thay thế) — trình bày theo quy định trường (p09–p12, p22):** A4 đứng; lề **trái 3,5 cm, phải/trên/dưới
+2 cm**; Times New Roman 13, căn đều; **giãn dòng 1,2 lines; đoạn trên 6 pt, dưới 6 pt**; thụt đầu dòng 1,27 cm
+(trường không quy định, giữ). Tên chương cỡ 14–16 in hoa đậm căn giữa; mức 1 (1.1) cỡ 13 in hoa đậm căn trái;
+mức 2 (1.1.1) thường đậm; mức 3 (1.1.1.1) thường nghiêng; tối đa 4 cấp; mỗi nhóm ≥ 2 tiểu mục; không dấu câu
+cuối đề mục. Tên bảng cỡ 12 đậm, căn trái, **trên** bảng; nội dung bảng 12; tiêu đề cột 12 đậm; chú thích cuối
+bảng 10 nghiêng; tên hình cỡ 12 đậm, **dưới** hình; hình/bảng không tự vẽ ghi "(Nguồn: Tác giả, năm)". Công
+thức đánh số (C.N), lùi 2 cm. Trang i, ii… từ phụ bìa đến hết danh mục; số Ả Rập từ Mở đầu đến hết TLTK, giữa
+chân trang; bìa và phụ lục không đánh số. **Trích dẫn APA (bản 6) tác giả – năm**; danh mục: tài liệu tiếng Việt
+trước, nước ngoài sau; xếp theo tên (người Việt) / họ (người nước ngoài); dòng thứ hai lùi 0,5 inch. Tóm tắt
+tiếng Việt ≤ 500 từ. Thứ tự phần đầu theo tệp "Thứ tự trong Báo cáo/Đồ án": bìa ngoài, bìa phụ, quyết định giao
+đề tài, theo dõi tiến độ (BM05), các phiếu chấm, (BM11 nếu có), cam đoan, cảm ơn, tóm tắt, mục lục, DM viết tắt,
+DM bảng, DM hình. **Bìa BM07:** "ĐỒ ÁN TỐT NGHIỆP" (khoá D22), "VIỆN CÔNG NGHỆ SỐ", "Thành phố Hồ Chí Minh,
+tháng 12 năm 2026". Văn bản tự gọi là **"đồ án"**.
+
+**Hệ quả:** đánh số hình/bảng trong `anh-xa-hinh-bang.md` phải làm lại theo cấu trúc mới; `tham-khao.md` chuyển
+sang APA; Chương 2 bản thảo (a02f4f9 + sửa vòng 1) được rút gọn theo bảng trên, nội dung thừa chuyển phụ lục.
 
 ---
 
