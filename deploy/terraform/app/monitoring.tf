@@ -26,18 +26,20 @@ locals {
   }
 }
 
-# Có máy không khoẻ quá 3 phút (ASG đáng lẽ đã thay) → báo.
-resource "aws_cloudwatch_metric_alarm" "unhealthy" {
+# Không còn máy khoẻ nào sau ALB quá 3 phút → người dùng thật sự không vào được → báo.
+# Không báo khi chỉ MỘT máy hỏng: máy kia vẫn phục vụ và ASG tự thay máy hỏng; cảnh báo kiểu
+# "có máy không khoẻ" kêu ở mọi lần instance refresh (máy mới đang khởi động) nên thành báo động giả.
+resource "aws_cloudwatch_metric_alarm" "no_healthy_host" {
   for_each            = local.target_groups
-  alarm_name          = "kgs-${each.key}-unhealthy"
+  alarm_name          = "kgs-${each.key}-no-healthy-host"
   namespace           = "AWS/ApplicationELB"
-  metric_name         = "UnHealthyHostCount"
+  metric_name         = "HealthyHostCount"
   dimensions          = { LoadBalancer = aws_lb.main.arn_suffix, TargetGroup = each.value }
-  statistic           = "Maximum"
+  statistic           = "Minimum"
   period              = 60
   evaluation_periods  = 3
-  threshold           = 0
-  comparison_operator = "GreaterThanThreshold"
+  threshold           = 1
+  comparison_operator = "LessThanThreshold"
   treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
   ok_actions          = [aws_sns_topic.alerts.arn]
