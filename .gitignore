@@ -55,3 +55,6 @@ ml-service/.venv/
 # Bản Word của báo cáo (dựng lại bằng docs/bao-cao/tools/word)
 docs/bao-cao/word/
 docs/bao-cao/tools/word/.venv/
+
+# Tệp sao lưu tự động của draw.io
+*.drawio.bkp
