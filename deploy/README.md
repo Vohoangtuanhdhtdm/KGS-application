@@ -165,7 +165,9 @@ aws s3 sync ml-service/models/ "s3://<artifacts_bucket>/models/"
 ### 5 · Khai báo trong GitHub
 
 Settings → Secrets and variables → Actions. Role triển khai chỉ tin đúng
-`repo:Vohoangtuanhdhtdm/KGS-application:ref:refs/heads/final_bctn_bigfortune`.
+`repo:Vohoangtuanhdhtdm@121412803/KGS-application@1353085000:ref:refs/heads/final_bctn_bigfortune`
+(dạng *immutable subject* mà kho này đang bật, kèm mã số chủ kho và kho; đổi kho thì sửa
+`github_owner_id`, `github_repository_id` trong `terraform/bootstrap/variables.tf`).
 
 | Loại | Tên | Giá trị |
 |---|---|---|
