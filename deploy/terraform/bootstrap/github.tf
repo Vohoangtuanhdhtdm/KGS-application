@@ -6,6 +6,11 @@ resource "aws_iam_openid_connect_provider" "github" {
   client_id_list = ["sts.amazonaws.com"]
 }
 
+locals {
+  github_owner     = split("/", var.github_repository)[0]
+  github_repo_name = split("/", var.github_repository)[1]
+}
+
 data "aws_iam_policy_document" "github_trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -18,12 +23,13 @@ data "aws_iam_policy_document" "github_trust" {
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-    # Chỉ đúng một nhánh của đúng một kho mã — không dùng "*". Job dùng `environment:` sẽ có
-    # subject khác (repo:...:environment:<tên>) và bị từ chối: workflow không dùng environment.
+    # Chỉ đúng một nhánh của đúng một kho mã — không dùng "*". Subject theo dạng immutable của
+    # GitHub (kèm mã số chủ kho và kho, xem variables.tf). Job dùng `environment:` sẽ có subject
+    # khác (...:environment:<tên>) và bị từ chối: workflow không dùng environment.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.deploy_branch}"]
+      values   = ["repo:${local.github_owner}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repository_id}:ref:refs/heads/${var.deploy_branch}"]
     }
   }
 }

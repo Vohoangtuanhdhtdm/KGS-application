@@ -165,7 +165,9 @@ aws s3 sync ml-service/models/ "s3://<artifacts_bucket>/models/"
 ### 5 · Khai báo trong GitHub
 
 Settings → Secrets and variables → Actions. Role triển khai chỉ tin đúng
-`repo:Vohoangtuanhdhtdm/KGS-application:ref:refs/heads/final_bctn_bigfortune`.
+`repo:Vohoangtuanhdhtdm@121412803/KGS-application@1353085000:ref:refs/heads/final_bctn_bigfortune`
+(dạng *immutable subject* mà kho này đang bật, kèm mã số chủ kho và kho; đổi kho thì sửa
+`github_owner_id`, `github_repository_id` trong `terraform/bootstrap/variables.tf`).
 
 | Loại | Tên | Giá trị |
 |---|---|---|
@@ -252,11 +254,13 @@ MobaXterm → **Session → SSH**:
 
 Hoặc từ terminal: `ssh -i ~/.ssh/kgs-aws ec2-user@<IP máy>`.
 
-Trên máy, ứng dụng nằm ở `/opt/kgs`:
+Trên máy, ứng dụng nằm ở `/opt/kgs`. Lệnh `docker compose` cần `sudo`: `start.sh` ghi `.env` và
+`app.env` (chứa bí mật) với quyền chỉ `root` đọc được, nên chạy bằng `ec2-user` sẽ báo
+`open /opt/kgs/.env: permission denied`.
 
 ```bash
-cd /opt/kgs && docker compose ps          # trạng thái 3 container
-docker compose logs -f api                # log API (cũng có trên CloudWatch Logs, nhóm /kgs/app)
+cd /opt/kgs && sudo docker compose ps     # trạng thái 3 container
+sudo docker compose logs -f api           # log API (cũng có trên CloudWatch Logs, nhóm /kgs/app)
 sudo cat /var/log/cloud-init-output.log   # log lúc máy khởi động (user data + start.sh)
 free -h                                   # RAM / swap
 ```
