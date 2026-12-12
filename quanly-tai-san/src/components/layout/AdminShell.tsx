@@ -94,9 +94,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* ---- Desktop: thanh bên cố định ---- */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-ws-admin-ink text-ws-admin-ink-foreground md:flex">
         <div className="flex items-center gap-2.5 px-4 pt-5 pb-6">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ws-admin-accent text-ws-admin-ink">
-            <ShieldCheck className="h-4.5 w-4.5" />
-          </div>
+          {/* Nền trắng: phần xanh đậm của logo chìm trên màu mực của thanh bên. */}
+          <img
+            src="/logo-mark.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-md bg-white p-0.5"
+          />
           <div className="leading-tight">
             <div className="text-sm font-semibold">BigFortune Quản trị</div>
             <div className="text-[11px] text-ws-admin-ink-foreground/60">Kiểm duyệt nội dung</div>
@@ -129,7 +134,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {/* ---- Mobile: dải trên cùng, cùng màu mực ---- */}
       <header className="sticky top-0 z-30 bg-ws-admin-ink text-ws-admin-ink-foreground md:hidden">
         <div className="flex h-12 items-center gap-2 px-3">
-          <ShieldCheck className="h-4.5 w-4.5 text-ws-admin-accent" />
+          <img
+            src="/logo-mark.png"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 shrink-0 rounded bg-white p-px"
+          />
           <span className="text-sm font-semibold">BigFortune Quản trị</span>
           <div className="ml-auto flex items-center gap-1">
             <NotificationBell tone="dark" />
