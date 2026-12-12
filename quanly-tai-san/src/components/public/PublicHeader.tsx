@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Building, Building2, LogIn, Plus, ShieldCheck } from "lucide-react";
+import { Building2, LogIn, Plus, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/layout/UserMenu";
@@ -23,9 +23,9 @@ export function PublicHeader() {
     <header className="sticky top-0 z-30 border-b bg-card/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ws-seeker text-ws-foreground">
-            <Building className="h-4.5 w-4.5" />
-          </div>
+          {/* Biểu tượng của logo BigFortune (cùng nguồn với favicon). alt rỗng: tên thương hiệu đã
+              có ngay bên cạnh, đọc hai lần là thừa với trình đọc màn hình. */}
+          <img src="/logo-mark.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="flex flex-col leading-none">
             <span className="text-sm font-semibold">BigFortune</span>
             <span className="hidden text-[11px] text-muted-foreground sm:block">
