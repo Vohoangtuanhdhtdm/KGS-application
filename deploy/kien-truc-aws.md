@@ -96,8 +96,9 @@ lại NS ở PA Việt Nam, chờ lan truyền và xác thực lại ACM.
     sshd tắt `PasswordAuthentication` và `PermitRootLogin`. Máy do ASG dựng nên **IP công khai đổi**
     mỗi lần thay máy — tra IP hiện tại bằng lệnh trong README; host key cũng đổi.
 12. ✅ **OIDC GitHub:** audience `sts.amazonaws.com`, trust giới hạn
-    `repo:<owner>/<repo>:ref:refs/heads/<nhánh>` (nếu job dùng `environment:` thì subject thành
-    `repo:<owner>/<repo>:environment:<tên>`); quyền chỉ gồm đẩy ECR, ghi tham số tag image, gọi
+    `repo:<owner>@<owner_id>/<repo>@<repo_id>:ref:refs/heads/<nhánh>` — dạng *immutable subject* mà
+    kho đang bật, kèm mã số chủ kho và kho nên kho đổi tên hay kho trùng tên tạo lại sau này không
+    giả danh được (nếu job dùng `environment:` thì subject thành `...:environment:<tên>`); quyền chỉ gồm đẩy ECR, ghi tham số tag image, gọi
     `autoscaling:StartInstanceRefresh` / `Describe*`.
 13. **Multi-AZ trên gói Free chưa được kiểm chứng** (tài liệu AWS không nói rõ). Thử bật một lần trước
     tuần demo; Terraform cần `apply_immediately = true`, nếu không sẽ chờ cửa sổ bảo trì.
