@@ -50,18 +50,23 @@ namespace kgs_api.Services.Voice
         /// báo cáo, quá hạn hoặc số liệu vô lý — không phân biệt lý do.</summary>
         public async Task<bool> ReportAsync(Guid id, VoiceSessionReport r, CancellationToken ct)
         {
-            var log = await _db.VoiceSessionLogs.FindAsync([id], ct);
+            var log = await _db.VoiceSessionLogs.AsNoTracking().FirstOrDefaultAsync(l => l.Id == id, ct);
             var now = _clock.GetUtcNow().UtcDateTime;
             if (log is null || !VoiceUsage.CanAccept(log, r, now, _settings.SessionMinutes)) return false;
 
-            log.ReportedAt = now;
-            log.DurationSeconds = r.DurationSeconds;
-            log.Turns = r.Turns;
-            log.ToolCalls = r.ToolCalls;
-            log.TotalTokens = r.TotalTokens;
-            log.ClientError = VoiceUsage.CleanError(r.Error);
-            await _db.SaveChangesAsync(ct);
-            return true;
+            // Ghi có điều kiện "chưa báo cáo" ngay trong câu UPDATE: hai báo cáo tới cùng lúc thì
+            // chỉ một câu cập nhật được dòng, câu kia thấy 0 dòng và bị từ chối.
+            var error = VoiceUsage.CleanError(r.Error);
+            var updated = await _db.VoiceSessionLogs
+                .Where(l => l.Id == id && l.ReportedAt == null)
+                .ExecuteUpdateAsync(s => s
+                    .SetProperty(l => l.ReportedAt, now)
+                    .SetProperty(l => l.DurationSeconds, r.DurationSeconds)
+                    .SetProperty(l => l.Turns, r.Turns)
+                    .SetProperty(l => l.ToolCalls, r.ToolCalls)
+                    .SetProperty(l => l.TotalTokens, r.TotalTokens)
+                    .SetProperty(l => l.ClientError, error), ct);
+            return updated == 1;
         }
     }
 }
