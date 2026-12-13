@@ -88,4 +88,99 @@ public class ShowcaseCatalogTests
         Assert.Equal(5_200_000m, ShowcaseCatalog.NearPriceBudget(5_500_000m));
         Assert.Equal(3_000_000m, ShowcaseCatalog.NearPriceBudget(3_200_000m));
     }
+
+    [Fact]
+    public void TrangThai_MoiBonMuoiTin()
+    {
+        var s = Enumerable.Range(0, 40).Select(ShowcaseCatalog.StatusFor).ToList();
+        Assert.Equal(2, s.Count(x => x == ListingStatus.Pending));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.Draft));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.ChangesRequested));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.Rejected));
+        Assert.Equal(2, s.Count(x => x == ListingStatus.Closed));
+        Assert.Equal(33, s.Count(x => x == ListingStatus.Approved));
+    }
+
+    [Fact]
+    public void TinDong_DuCacLyDo()
+    {
+        var reasons = Enumerable.Range(0, 200).Where(i => ShowcaseCatalog.StatusFor(i) == ListingStatus.Closed)
+            .Select(ShowcaseCatalog.CloseReasonFor).ToHashSet();
+        Assert.Superset(new HashSet<ListingCloseReason> { ListingCloseReason.TakenViaKgs, ListingCloseReason.TakenElsewhere,
+            ListingCloseReason.Withdrawn, ListingCloseReason.Expired }, reasons);
+    }
+
+    /// <summary>Tin tự đóng sau 60 ngày hiển thị (ListingExpiryJob): đăng tối đa 35 ngày trước lúc
+    /// tạo thì tạo dữ liệu bất kỳ ngày nào trong 25 ngày trước buổi bảo vệ cũng không mất tin.</summary>
+    [Fact]
+    public void NgayDang_KhongHetHanTruocBuoiBaoVe()
+        => Assert.All(Enumerable.Range(0, 300), i => Assert.InRange(ShowcaseCatalog.PublishedDaysAgo(i), 1, 35));
+
+    [Fact]
+    public void HanNhuCau_TrongMotThang()
+    {
+        // Tạo dữ liệu 26/12 thì hạn ≥ 5 ngày còn mở qua 30/12; nhu cầu đầu tiên (khoa — kịch bản
+        // ghép đôi chính) không được là nhu cầu hạn ngắn nhất.
+        var d = Enumerable.Range(0, ShowcaseCatalog.Demands.Length).Select(ShowcaseCatalog.DemandOpenDays).ToList();
+        Assert.All(d, x => Assert.InRange(x, 5, 30));
+        Assert.True(d[0] >= 14);
+        Assert.Contains(d, x => x <= 7);   // còn ca "sắp hết hạn" để trình diễn Gia hạn
+    }
+
+    private static List<(ShowcaseCatalog.Spec Spec, ShowcaseCatalog.Place Place, int I, int Idx)> Public()
+        => ShowcaseCatalog.Layout().Where(x => ShowcaseCatalog.StatusFor(x.Idx) == ListingStatus.Approved).ToList();
+
+    /// <summary>Ngưỡng tính trên tin nguyên căn. Căn trong toà nhà 3D (~30 tin công khai, gần như
+    /// toàn tin thuê, nhiều ở Đà Nẵng) cộng thêm sẽ đưa cả trang về ~45% tin bán.</summary>
+    [Fact]
+    public void PhanBo_SoLuongVaBanThue()
+    {
+        Assert.InRange(ShowcaseCatalog.Layout().Count(), 100, 115);
+        var pub = Public();
+        var sale = pub.Count(x => x.Spec.Mode == ListingType.Sale) / (double)pub.Count;
+        Assert.InRange(sale, 0.52, 0.65);
+    }
+
+    [Fact]
+    public void PhanBo_TheoTinhThanh()
+    {
+        var pub = Public();
+        double Share(string city) => pub.Count(x => x.Place.City == city) / (double)pub.Count;
+        // Căn toà nhà cộng thêm nhiều tin ở Bình Dương và Đà Nẵng, nên tin nguyên căn nghiêng về
+        // TP.HCM để toàn trang đạt HCM ~55%, HN ~20%, BD ~13%, ĐN ~12%.
+        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.62, 0.74);
+        Assert.InRange(Share("Thành phố Hà Nội"), 0.16, 0.24);
+        Assert.InRange(Share("Tỉnh Bình Dương"), 0.06, 0.12);
+        Assert.InRange(Share("Thành phố Đà Nẵng"), 0.04, 0.10);
+    }
+
+    /// <summary>Hội đồng bấm thử quận nào trong danh mục cũng phải ra kết quả.</summary>
+    [Fact]
+    public void PhanBo_MoiQuanItNhatHaiTinCongKhai()
+    {
+        var pub = Public();
+        var thieu = ShowcaseCatalog.Places.Select(p => (p.City, p.District)).Distinct()
+            .Where(d => pub.Count(x => x.Place.City == d.City && x.Place.District == d.District) < 2)
+            .Select(d => $"{d.District} ({d.City})").ToList();
+        Assert.True(thieu.Count == 0, "Thiếu tin công khai: " + string.Join("; ", thieu));
+    }
+
+    [Fact]
+    public void TinDong_DongSauKhiDang()
+        => Assert.All(Enumerable.Range(0, 400).Where(i => ShowcaseCatalog.StatusFor(i) == ListingStatus.Closed),
+            i => Assert.InRange(ShowcaseCatalog.ClosedDaysAgo(i), 0, ShowcaseCatalog.PublishedDaysAgo(i) - 1));
+
+    /// <summary>Mọi nhu cầu mở cho chủ nhà phải có tin công khai cùng khu vực, cùng hình thức và
+    /// loại hình — nếu không, lời mời trong kịch bản ghép đôi lặng lẽ biến mất và Nhịp cầu chỉ
+    /// toàn nhu cầu không có nguồn cung.</summary>
+    [Fact]
+    public void NhuCau_DeuCoTinCongKhaiPhuHop()
+    {
+        var pub = Public();
+        var thieu = OpenDemands
+            .Where(d => !pub.Any(x => x.Place.City == d.City && (d.District == null || x.Place.District == d.District)
+                    && x.Spec.Mode == d.Type && (d.Types == null || d.Types.Contains(x.Spec.Type))))
+            .Select(d => $"{d.Person}: {d.Name}").ToList();
+        Assert.True(thieu.Count == 0, "Nhu cầu không có tin công khai phù hợp: " + string.Join("; ", thieu));
+    }
 }

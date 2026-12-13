@@ -62,24 +62,22 @@ namespace kgs_api.Services.Seeding
             var assets = new List<Asset>();
 
             // ---- Tin đăng nguyên căn (mỗi tin một tài sản) ----
-            var idx = 0;
-            foreach (var spec in Specs)
+            foreach (var (spec, place, i, idx) in Layout())
             {
-                for (var i = 0; i < spec.Count; i++, idx++)
-                {
-                    var place = places[spec.Places[i % spec.Places.Length]];
-                    var (asset, listing) = BuildListing(spec, place, i, idx, rnd, now);
-                    asset.UserId = OwnerId(PickOwner(spec, place, i));
-                    assets.Add(asset);
-                    listings.Add(listing);
-                }
+                var (asset, listing) = BuildListing(spec, place, i, idx, rnd, now);
+                asset.UserId = OwnerId(PickOwner(spec, place, i));
+                assets.Add(asset);
+                listings.Add(listing);
             }
 
             // ---- Toà nhà có mô hình 3D: mỗi căn trống một tin ----
+            // Bộ sinh ngẫu nhiên RIÊNG: dùng chung với tin nguyên căn thì mỗi lần chỉnh số tin trong
+            // Specs, số căn trống (và tin) của toà nhà cũng đổi theo — phân bổ đã cân bị lệch.
+            var unitRnd = new Random(RandomSeed + 2);
             var units = new List<AssetUnit>();
             foreach (var b in Buildings)
             {
-                var (asset, bUnits, bListings) = BuildBuilding(b, places[b.Place], rnd, now);
+                var (asset, bUnits, bListings) = BuildBuilding(b, places[b.Place], unitRnd, now);
                 asset.UserId = OwnerId(b.Owner);
                 assets.Add(asset);
                 units.AddRange(bUnits);
@@ -319,21 +317,12 @@ namespace kgs_api.Services.Seeding
                 RentPaymentCycle = isSale ? null : PaymentCycle.Monthly,
                 Status = status,
                 Slug = status == ListingStatus.Draft ? null : SlugFor(s, p, idx, rnd),
-                PublishedAt = status is ListingStatus.Approved or ListingStatus.Closed ? now.AddDays(-(1 + (idx * 13) % 55)).AddHours(-rnd.Next(0, 20)) : null,
+                PublishedAt = status is ListingStatus.Approved or ListingStatus.Closed ? now.AddDays(-PublishedDaysAgo(idx)).AddHours(-rnd.Next(0, 20)) : null,
                 BumpedAt = idx % 17 == 4 ? now.AddDays(-rnd.Next(0, 3)) : null,
                 // Khoảng 1/4 tin do môi giới đăng — đủ để thử bộ lọc "chỉ tin chính chủ".
                 PosterType = idx % 4 == 1 ? PosterType.Broker : PosterType.Owner,
-                // Tin đã đóng có đủ các loại lý do — để thẻ "kết quả tin đã đóng" có số liệu khi trình
-                // diễn. Tin đóng là tin có idx % 20 == 19, nên chia theo idx / 20 (lần thứ mấy) chứ
-                // không theo idx % 5 — vẫn tất định giữa các lần seed.
-                CloseReason = status != ListingStatus.Closed ? null : (idx / 20 % 5) switch
-                {
-                    0 or 1 => ListingCloseReason.TakenViaKgs,
-                    2 => ListingCloseReason.TakenElsewhere,
-                    3 => ListingCloseReason.Withdrawn,
-                    _ => ListingCloseReason.Expired,
-                },
-                ClosedAt = status == ListingStatus.Closed ? now.AddDays(-(idx % 20)).AddHours(-3) : null,
+                CloseReason = status == ListingStatus.Closed ? CloseReasonFor(idx) : null,
+                ClosedAt = status == ListingStatus.Closed ? now.AddDays(-ClosedDaysAgo(idx)).AddHours(-3) : null,
                 ModerationNote = status switch
                 {
                     ListingStatus.Rejected => "Ảnh chưa đúng với bất động sản trong tin. Vui lòng chụp ảnh thật và gửi duyệt lại.",
@@ -346,16 +335,6 @@ namespace kgs_api.Services.Seeding
             };
             return (asset, listing);
         }
-
-        private static ListingStatus StatusFor(int idx) => (idx % 20) switch
-        {
-            3 or 7 => ListingStatus.Pending,   // hàng đợi kiểm duyệt
-            11 => ListingStatus.Draft,
-            13 => ListingStatus.ChangesRequested,   // admin trả về — tab "Cần chỉnh sửa" của chủ tin
-            15 => ListingStatus.Rejected,
-            19 => ListingStatus.Closed,
-            _ => ListingStatus.Approved,
-        };
 
         private static Owner PickOwner(Spec s, Place p, int i)
         {
@@ -829,8 +808,7 @@ namespace kgs_api.Services.Seeding
                     DiscoverableByOwners = d.Discoverable,
                     DemandNote = d.Note,
                     DiscoverableSince = d.Discoverable ? now.AddDays(-10) : null,
-                    // Hạn rải từ 2 đến 28 ngày: có vài nhu cầu sắp hết hạn để trình diễn nút Gia hạn.
-                    DiscoverableUntil = d.Discoverable ? now.AddDays(2 + index * 7 % 27) : null,
+                    DiscoverableUntil = d.Discoverable ? now.AddDays(DemandOpenDays(index)) : null,
                 };
                 index++;
                 searches.Add((d, s, q));

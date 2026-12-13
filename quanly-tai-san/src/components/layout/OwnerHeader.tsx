@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BarChart3, Box, Building, Building2, FileText, Inbox, Plus, Search } from "lucide-react";
+import { BarChart3, Box, Building2, FileText, Inbox, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
@@ -11,7 +11,8 @@ import { WorkspaceBadge } from "@/components/workspace/WorkspaceBadge";
  * Cùng bố cục với header Tìm nhà — người dùng không phải học lại chỗ đặt logo hay menu tài
  * khoản — nhưng bốn thứ đổi để không thể nhầm hai không gian với nhau:
  *
- * 1. Dải màu đồng thau chạy dọc mép trên, cùng màu với logo và nhãn "Chủ nhà".
+ * 1. Dải màu đồng thau chạy dọc mép trên, cùng màu với nhãn "Chủ nhà" (logo thì dùng chung
+ *    biểu tượng BigFortune với mọi không gian).
  * 2. Menu chỉ còn việc của người đăng tin: tin của tôi, người hỏi thuê/mua, hiệu quả tin.
  * 3. Mọi nút chính trong trang đổi sang màu đồng thau (qua data-workspace ở gốc — xem
  *    styles.css), nên ngay cả khi cuộn khỏi header vẫn thấy mình đang ở đâu.
@@ -34,9 +35,7 @@ export function OwnerHeader() {
       <div aria-hidden="true" className="h-1 bg-ws-owner" />
       <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4">
         <Link to="/tin-cua-toi" className="flex shrink-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ws-owner text-ws-foreground">
-            <Building className="h-4.5 w-4.5" />
-          </div>
+          <img src="/logo-mark.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
           <span className="text-sm font-semibold">BigFortune</span>
         </Link>
         <WorkspaceBadge ws="owner" />
