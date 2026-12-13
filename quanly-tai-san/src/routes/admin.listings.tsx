@@ -301,7 +301,7 @@ export function AdminModerationPage({ embedded = false }: { embedded?: boolean }
       </div>
 
       {/* Hàng đợi + khung xem trước */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_1fr] items-start">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,380px)_1fr] items-start">
         <Card>
           <CardContent className="p-0">
             {queueQ.isLoading ? (

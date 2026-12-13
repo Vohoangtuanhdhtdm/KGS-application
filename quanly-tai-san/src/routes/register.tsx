@@ -155,10 +155,13 @@ function RegisterPage() {
                 {error}
               </div>
             )}
-            <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
-              Ghi chú (chế độ dev): email xác thực được in ra console của backend. Copy link trong
-              console và mở trong trình duyệt để xác thực.
-            </div>
+            {/* Chỉ khi chạy ở máy: trên trang thật email xác thực được gửi thật. */}
+            {import.meta.env.DEV && (
+              <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
+                Ghi chú (chế độ dev): email xác thực được in ra console của backend. Copy link trong
+                console và mở trong trình duyệt để xác thực.
+              </div>
+            )}
             <Button type="submit" className="w-full" disabled={busy}>
               {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Đăng ký
             </Button>
