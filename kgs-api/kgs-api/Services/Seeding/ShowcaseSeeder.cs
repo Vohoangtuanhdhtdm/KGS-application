@@ -62,17 +62,12 @@ namespace kgs_api.Services.Seeding
             var assets = new List<Asset>();
 
             // ---- Tin đăng nguyên căn (mỗi tin một tài sản) ----
-            var idx = 0;
-            foreach (var spec in Specs)
+            foreach (var (spec, place, i, idx) in Layout())
             {
-                for (var i = 0; i < spec.Count; i++, idx++)
-                {
-                    var place = places[spec.Places[i % spec.Places.Length]];
-                    var (asset, listing) = BuildListing(spec, place, i, idx, rnd, now);
-                    asset.UserId = OwnerId(PickOwner(spec, place, i));
-                    assets.Add(asset);
-                    listings.Add(listing);
-                }
+                var (asset, listing) = BuildListing(spec, place, i, idx, rnd, now);
+                asset.UserId = OwnerId(PickOwner(spec, place, i));
+                assets.Add(asset);
+                listings.Add(listing);
             }
 
             // ---- Toà nhà có mô hình 3D: mỗi căn trống một tin ----

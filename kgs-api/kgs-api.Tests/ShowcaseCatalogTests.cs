@@ -123,4 +123,39 @@ public class ShowcaseCatalogTests
         Assert.All(d, x => Assert.InRange(x, 4, 30));
         Assert.Contains(d, x => x <= 7);   // còn ca "sắp hết hạn" để trình diễn Gia hạn
     }
+
+    private static List<(ShowcaseCatalog.Spec Spec, ShowcaseCatalog.Place Place, int I, int Idx)> Public()
+        => ShowcaseCatalog.Layout().Where(x => ShowcaseCatalog.StatusFor(x.Idx) == ListingStatus.Approved).ToList();
+
+    /// <summary>Ngưỡng tính trên tin nguyên căn. Căn trong toà nhà 3D (~30 tin công khai, gần như
+    /// toàn tin thuê, nhiều ở Đà Nẵng) cộng thêm sẽ đưa cả trang về ~45% tin bán.</summary>
+    [Fact]
+    public void PhanBo_SoLuongVaBanThue()
+    {
+        Assert.InRange(ShowcaseCatalog.Layout().Count(), 100, 115);
+        var pub = Public();
+        var sale = pub.Count(x => x.Spec.Mode == ListingType.Sale) / (double)pub.Count;
+        Assert.InRange(sale, 0.52, 0.65);
+    }
+
+    [Fact]
+    public void PhanBo_TheoTinhThanh()
+    {
+        var pub = Public();
+        double Share(string city) => pub.Count(x => x.Place.City == city) / (double)pub.Count;
+        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.58, 0.70);
+        Assert.InRange(Share("Thành phố Hà Nội"), 0.16, 0.24);
+        Assert.InRange(Share("Tỉnh Bình Dương"), 0.10, 0.17);
+        Assert.InRange(Share("Thành phố Đà Nẵng"), 0.04, 0.10);
+    }
+
+    /// <summary>Hội đồng bấm thử quận nào trong danh mục cũng phải ra kết quả.</summary>
+    [Fact]
+    public void PhanBo_MoiQuanItNhatHaiTinCongKhai()
+    {
+        var pub = Public();
+        foreach (var d in ShowcaseCatalog.Places.Select(p => (p.City, p.District)).Distinct())
+            Assert.True(pub.Count(x => x.Place.City == d.City && x.Place.District == d.District) >= 2,
+                $"{d.District} ({d.City}) thiếu tin công khai");
+    }
 }
