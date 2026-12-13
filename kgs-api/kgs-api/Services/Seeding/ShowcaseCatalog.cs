@@ -137,7 +137,7 @@ namespace kgs_api.Services.Seeding
                     "Cho thuê căn hộ {bed}PN đã có nội thất, dọn vào ở ngay. {hlSentence} Gần {near}. Hợp đồng tối thiểu 6 tháng, cọc 2 tháng.",
                 }),
             new(AssetDomainType.Apartment, ListingType.Sale, 16,
-                new[] { "q7-pmh", "td-anphu", "q4-hoangdieu", "hn-mydinh", "hn-caugiay", "dn-sontra", "bt-dbp", "td-thaodien", "q7-nttthap", "q12-tth", "gv-quangtrung", "btan-tenlua", "bd-hiepthanh", "hn-dongda", "q10-3thang2", "q1-tandinh" },
+                new[] { "q7-pmh", "td-anphu", "q4-hoangdieu", "hn-mydinh", "hn-caugiay", "dn-sontra", "bt-dbp", "td-thaodien", "q7-nttthap", "q12-tth", "gv-quangtrung", "btan-tenlua", "bt-xvnt", "hn-dongda", "q10-3thang2", "q1-tandinh" },
                 "apartment", (50, 120),
                 new[] { "Bán căn hộ {bed}PN {area}m², {legal}, {d}", "Căn hộ {area}m² tầng cao, view đẹp, {d}", "Bán gấp căn hộ {bed} phòng ngủ {street}, {d}" },
                 new[]
@@ -146,7 +146,7 @@ namespace kgs_api.Services.Seeding
                     "Chính chủ bán căn hộ {bed}PN, nội thất {furnLower}. {hlSentence} Gần {near}. Thanh toán linh hoạt, hỗ trợ vay ngân hàng.",
                 }),
             new(AssetDomainType.PrivateHouse, ListingType.Sale, 20,
-                new[] { "gv-quangtrung", "tb-hvt", "pn-pxl", "q3-kydong", "bt-xvnt", "td-linhtrung", "q12-tth", "btan-tenlua", "q10-3thang2", "q5-thd", "hn-dongda", "hn-caugiay", "hn-bachkhoa", "hn-hoankiem", "dn-haichau", "bd-hiepthanh", "bd-phuhoa", "bchanh-tankien", "q4-hoangdieu", "q7-nttthap" },
+                new[] { "gv-quangtrung", "tb-hvt", "pn-pxl", "q3-kydong", "bt-xvnt", "td-linhtrung", "q12-tth", "btan-tenlua", "q10-3thang2", "q5-thd", "hn-dongda", "hn-caugiay", "hn-bachkhoa", "hn-hoankiem", "dn-haichau", "bd-hiepthanh", "td-anphu", "bchanh-tankien", "q4-hoangdieu", "q7-nttthap" },
                 "house", (40, 120),
                 new[] { "Bán nhà {floors} tầng hẻm xe hơi {street}, {area}m², {d}", "Nhà phố {area}m² {bed}PN, {legal}, {d}", "Bán nhà {street} {area}m² — {hl}" },
                 new[]
@@ -163,7 +163,7 @@ namespace kgs_api.Services.Seeding
                     "Cho thuê nhà nguyên căn {floors} tầng, {bed} phòng ngủ, {bath} WC, sân để xe. {hlSentence} Phù hợp gia đình hoặc làm văn phòng nhỏ. Khu vực {near}.",
                 }),
             new(AssetDomainType.Land, ListingType.Sale, 14,
-                new[] { "bchanh-tankien", "q12-tth", "td-linhtrung", "bd-dian", "bd-thuanan", "bd-hiepthanh", "dn-myan", "bchanh-tankien", "bd-phuhoa", "hn-mydinh", "btan-tenlua", "dn-sontra", "q12-tth", "gv-quangtrung" },
+                new[] { "bchanh-tankien", "q12-tth", "td-linhtrung", "bd-dian", "bd-thuanan", "bd-hiepthanh", "dn-myan", "bchanh-tankien", "td-linhtrung", "hn-mydinh", "btan-tenlua", "dn-sontra", "q12-tth", "gv-quangtrung" },
                 "land", (60, 300),
                 new[] { "Bán đất nền {area}m² mặt tiền {front}m, {legal}, {d}", "Đất thổ cư {area}m² hẻm xe hơi, {d}", "Lô đất {area}m² xây dựng tự do — {d}" },
                 new[]
@@ -188,7 +188,7 @@ namespace kgs_api.Services.Seeding
                     "Biệt thự {floors} tầng, {bed} phòng ngủ, sân vườn và hồ bơi, nội thất cao cấp. {hlSentence} Thích hợp gia đình chuyên gia nước ngoài. Khu vực {near}.",
                 }),
             new(AssetDomainType.Shophouse, ListingType.Sale, 5,
-                new[] { "q7-pmh", "td-anphu", "hn-mydinh", "bd-hiepthanh", "q7-nttthap" },
+                new[] { "q7-pmh", "td-anphu", "hn-mydinh", "q10-3thang2", "q7-nttthap" },
                 "shop", (90, 160),
                 new[] { "Bán shophouse mặt tiền {street} {area}m², {d}" },
                 new[]
@@ -212,7 +212,7 @@ namespace kgs_api.Services.Seeding
                     "Sàn văn phòng {area}m², trần cao, nhiều ánh sáng tự nhiên. Toà nhà có thang máy, máy phát điện, bãi đậu xe. {hlSentence} Vị trí {street}, {near}.",
                 }),
             new(AssetDomainType.CommercialSpace, ListingType.Rent, 6,
-                new[] { "q1-letthanhton", "q3-nkkn", "q5-thd", "hn-hoankiem", "bd-thuanan", "dn-myan" },
+                new[] { "q1-letthanhton", "q3-nkkn", "q5-thd", "hn-hoankiem", "pn-pxl", "dn-myan" },
                 "shop", (40, 200),
                 new[] { "Mặt bằng kinh doanh mặt tiền {street} {front}m ngang", "Cho thuê mặt bằng {area}m² {hl}, {d}" },
                 new[]
@@ -220,7 +220,7 @@ namespace kgs_api.Services.Seeding
                     "Mặt bằng {area}m², ngang {front}m, mặt tiền đường {street}, {d}. {hlSentence} Phù hợp quán cà phê, cửa hàng thời trang, chuỗi bán lẻ. Khu vực {near}.",
                 }),
             new(AssetDomainType.Warehouse, ListingType.Rent, 2,
-                new[] { "bchanh-tankien", "bd-dian" },
+                new[] { "bchanh-tankien", "btan-tenlua" },
                 "warehouse", (300, 2000),
                 new[] { "Cho thuê kho xưởng {area}m², xe container vào được, {d}", "Kho {area}m² có PCCC, {d}" },
                 new[]
@@ -297,6 +297,10 @@ namespace kgs_api.Services.Seeding
         /// sau 60 ngày hiển thị (ListingExpiryJob), nên mọi tin còn hiển thị ít nhất 25 ngày sau khi
         /// tạo — trước đây rải tới 55 ngày và tin hết hạn dần chỉ vài tuần sau.</summary>
         public static int PublishedDaysAgo(int idx) => 1 + idx * 13 % 35;
+
+        /// <summary>Tin đã đóng được đóng bao nhiêu ngày trước lúc tạo dữ liệu — luôn sau ngày đăng
+        /// (<see cref="PublishedDaysAgo"/>), nếu không thẻ "kết quả tin đã đóng" ra thời gian âm.</summary>
+        public static int ClosedDaysAgo(int idx) => PublishedDaysAgo(idx) / 2;
 
         /// <summary>Nhu cầu mở cho chủ nhà còn hạn bao nhiêu ngày: 4–30 (hạn tối đa là 30 ngày —
         /// DemandExpiry). Vài nhu cầu hạn ngắn để trình diễn nút Gia hạn.</summary>

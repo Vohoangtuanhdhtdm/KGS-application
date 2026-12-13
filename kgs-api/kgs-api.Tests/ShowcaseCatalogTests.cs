@@ -143,9 +143,11 @@ public class ShowcaseCatalogTests
     {
         var pub = Public();
         double Share(string city) => pub.Count(x => x.Place.City == city) / (double)pub.Count;
-        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.58, 0.70);
+        // Căn toà nhà cộng thêm nhiều tin ở Bình Dương và Đà Nẵng, nên tin nguyên căn nghiêng về
+        // TP.HCM để toàn trang đạt HCM ~55%, HN ~20%, BD ~13%, ĐN ~12%.
+        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.62, 0.74);
         Assert.InRange(Share("Thành phố Hà Nội"), 0.16, 0.24);
-        Assert.InRange(Share("Tỉnh Bình Dương"), 0.10, 0.17);
+        Assert.InRange(Share("Tỉnh Bình Dương"), 0.06, 0.12);
         Assert.InRange(Share("Thành phố Đà Nẵng"), 0.04, 0.10);
     }
 
@@ -158,4 +160,9 @@ public class ShowcaseCatalogTests
             Assert.True(pub.Count(x => x.Place.City == d.City && x.Place.District == d.District) >= 2,
                 $"{d.District} ({d.City}) thiếu tin công khai");
     }
+
+    [Fact]
+    public void TinDong_DongSauKhiDang()
+        => Assert.All(Enumerable.Range(0, 400).Where(i => ShowcaseCatalog.StatusFor(i) == ListingStatus.Closed),
+            i => Assert.InRange(ShowcaseCatalog.ClosedDaysAgo(i), 0, ShowcaseCatalog.PublishedDaysAgo(i) - 1));
 }

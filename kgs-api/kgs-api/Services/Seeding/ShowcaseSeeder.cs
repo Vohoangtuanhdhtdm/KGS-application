@@ -319,7 +319,7 @@ namespace kgs_api.Services.Seeding
                 // Khoảng 1/4 tin do môi giới đăng — đủ để thử bộ lọc "chỉ tin chính chủ".
                 PosterType = idx % 4 == 1 ? PosterType.Broker : PosterType.Owner,
                 CloseReason = status == ListingStatus.Closed ? CloseReasonFor(idx) : null,
-                ClosedAt = status == ListingStatus.Closed ? now.AddDays(-(idx % 20)).AddHours(-3) : null,
+                ClosedAt = status == ListingStatus.Closed ? now.AddDays(-ClosedDaysAgo(idx)).AddHours(-3) : null,
                 ModerationNote = status switch
                 {
                     ListingStatus.Rejected => "Ảnh chưa đúng với bất động sản trong tin. Vui lòng chụp ảnh thật và gửi duyệt lại.",
