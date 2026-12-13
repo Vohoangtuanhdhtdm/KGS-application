@@ -70,3 +70,17 @@ sau khi chép.
 
 Danh sách địa điểm cụ thể cho từng loại hình và số tin từng `Spec`, miễn đạt mục tiêu và hợp lẽ
 thường (kho xưởng ở vùng ven/KCN, biệt thự ở khu cao cấp, phòng trọ gần trường/KCN).
+
+## Mở rộng (13/12, người dùng duyệt): ~190 tin, 8 tỉnh/thành
+
+Sau khi xem trang thật (50 tin, dồn về TP.HCM), người dùng muốn tổng 150–200 tin. Chốt:
+
+- Thêm 4 tỉnh/thành, mỗi nơi 2 địa điểm có thật: **Hải Phòng** (Ngô Quyền, Lê Chân),
+  **Cần Thơ** (Ninh Kiều, Cái Răng), **Khánh Hòa** (Nha Trang — ven biển Trần Phú và Vĩnh Hải),
+  **Đồng Nai** (Biên Hòa — Tân Mai và Long Bình). Hệ số giá ước theo mặt bằng chung từng nơi
+  (không phải số liệu khảo sát).
+- ~150 tin nguyên căn + căn toà nhà ≈ 190 tin, ~160 công khai.
+- Tỉ lệ công khai toàn trang dự kiến: TP.HCM ~45%, Hà Nội ~17%, Đà Nẵng ~11%, Bình Dương ~9%,
+  4 tỉnh mới ~18%; bán/thuê ~45/55; mỗi quận ≥ 2 tin công khai.
+- Không thêm nhu cầu tìm nhà ở tỉnh mới (Nhịp cầu cần ≥ 3 người cùng khu).
+- Hải Phòng dùng cách chọn pháp lý như Hà Nội (sổ đỏ phổ biến ở miền Bắc).
