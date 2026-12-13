@@ -130,12 +130,12 @@ public class ShowcaseCatalogTests
     private static List<(ShowcaseCatalog.Spec Spec, ShowcaseCatalog.Place Place, int I, int Idx)> Public()
         => ShowcaseCatalog.Layout().Where(x => ShowcaseCatalog.StatusFor(x.Idx) == ListingStatus.Approved).ToList();
 
-    /// <summary>Ngưỡng tính trên tin nguyên căn. Căn trong toà nhà 3D (~30 tin công khai, gần như
-    /// toàn tin thuê, nhiều ở Đà Nẵng) cộng thêm sẽ đưa cả trang về ~45% tin bán.</summary>
+    /// <summary>Ngưỡng tính trên tin nguyên căn. Căn trong toà nhà 3D (~34 tin công khai, gần như
+    /// toàn tin thuê) cộng thêm sẽ đưa cả trang về ~45% tin bán.</summary>
     [Fact]
     public void PhanBo_SoLuongVaBanThue()
     {
-        Assert.InRange(ShowcaseCatalog.Layout().Count(), 100, 115);
+        Assert.InRange(ShowcaseCatalog.Layout().Count(), 140, 160);
         var pub = Public();
         var sale = pub.Count(x => x.Spec.Mode == ListingType.Sale) / (double)pub.Count;
         Assert.InRange(sale, 0.52, 0.65);
@@ -146,12 +146,15 @@ public class ShowcaseCatalogTests
     {
         var pub = Public();
         double Share(string city) => pub.Count(x => x.Place.City == city) / (double)pub.Count;
-        // Căn toà nhà cộng thêm nhiều tin ở Bình Dương và Đà Nẵng, nên tin nguyên căn nghiêng về
-        // TP.HCM để toàn trang đạt HCM ~55%, HN ~20%, BD ~13%, ĐN ~12%.
-        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.62, 0.74);
-        Assert.InRange(Share("Thành phố Hà Nội"), 0.16, 0.24);
-        Assert.InRange(Share("Tỉnh Bình Dương"), 0.06, 0.12);
-        Assert.InRange(Share("Thành phố Đà Nẵng"), 0.04, 0.10);
+        // Căn toà nhà cộng thêm tin ở cả bốn tỉnh/thành cũ (Đà Nẵng, Bình Dương nhiều nhất), nên tin
+        // nguyên căn nghiêng về TP.HCM và các tỉnh mới để toàn trang đạt HCM ~45%, HN ~17%,
+        // ĐN ~11%, BD ~9%, bốn tỉnh mới ~18%.
+        Assert.InRange(Share("Thành phố Hồ Chí Minh"), 0.44, 0.56);
+        Assert.InRange(Share("Thành phố Hà Nội"), 0.13, 0.20);
+        Assert.InRange(Share("Tỉnh Bình Dương"), 0.04, 0.09);
+        Assert.InRange(Share("Thành phố Đà Nẵng"), 0.04, 0.09);
+        foreach (var moi in new[] { "Thành phố Hải Phòng", "Thành phố Cần Thơ", "Tỉnh Khánh Hòa", "Tỉnh Đồng Nai" })
+            Assert.InRange(Share(moi), 0.04, 0.09);
     }
 
     /// <summary>Hội đồng bấm thử quận nào trong danh mục cũng phải ra kết quả.</summary>
