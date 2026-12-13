@@ -66,4 +66,80 @@ public class VoiceUsageTests
         Assert.Equal("unavailable", VoiceUsage.CleanError("unavailable"));
         Assert.Equal("network", VoiceUsage.CleanError("network"));
     }
+
+    // -------------------- Số liệu cho quản trị --------------------
+    // Now = 13/12/2026 10:00 UTC = 17:00 giờ Việt Nam.
+
+    private static VoiceSessionLog At(DateTime utc, VoiceSessionOutcome outcome = VoiceSessionOutcome.Started,
+        int? seconds = null, long? tokens = null) =>
+        new() { CreatedAt = utc, Outcome = outcome, DurationSeconds = seconds, TotalTokens = tokens };
+
+    private static VoiceUsageDto Summarize(params VoiceSessionLog[] rows) =>
+        VoiceUsage.Summarize(rows, Now, null, null, null, null);
+
+    [Fact]
+    public void NgayTheoGioVietNam()
+    {
+        var r = Summarize(
+            At(new DateTime(2026, 12, 12, 17, 30, 0, DateTimeKind.Utc)),   // 00:30 VN 13/12
+            At(new DateTime(2026, 12, 12, 16, 30, 0, DateTimeKind.Utc)));  // 23:30 VN 12/12
+
+        Assert.Equal(1, r.Today.Sessions);
+        Assert.Equal(1, r.Daily.Single(d => d.Date == "2026-12-12").Sessions);
+        Assert.Equal(1, r.Daily.Single(d => d.Date == "2026-12-13").Sessions);
+    }
+
+    [Fact]
+    public void Daily_Du14Ngay()
+    {
+        var r = Summarize();
+
+        Assert.Equal(14, r.Daily.Count);
+        Assert.Equal("2026-11-30", r.Daily[0].Date);
+        Assert.Equal("2026-12-13", r.Daily[^1].Date);
+        Assert.All(r.Daily, d => Assert.Equal(0, d.Sessions));
+        Assert.Equal(new VoiceUsagePeriod(0, 0, 0, 0, 0, 0), r.Today);
+    }
+
+    [Fact]
+    public void DemTheoKetQua()
+    {
+        var r = Summarize(
+            At(Now.AddHours(-1), seconds: 90, tokens: 40_000),
+            At(Now.AddHours(-2), seconds: 30, tokens: 10_000),
+            At(Now.AddHours(-3)),                                          // chưa báo cáo
+            At(Now.AddHours(-4), VoiceSessionOutcome.GeminiQuota),
+            At(Now.AddHours(-5), VoiceSessionOutcome.RateLimited),
+            At(Now.AddHours(-6), VoiceSessionOutcome.RateLimited));
+
+        Assert.Equal(new VoiceUsagePeriod(3, 2, 50_000, 1, 0, 2), r.Today);
+        Assert.Equal(3, r.Daily[^1].Sessions);
+        Assert.Equal(50_000, r.Daily[^1].Tokens);
+    }
+
+    [Fact]
+    public void Last7Days_GomHomNayVa6NgayTruoc()
+    {
+        var r = Summarize(
+            At(Now),
+            At(Now.AddDays(-6), VoiceSessionOutcome.GeminiError),
+            At(Now.AddDays(-7)));                                          // ngày thứ 8: không tính
+
+        Assert.Equal(1, r.Last7Days.Sessions);
+        Assert.Equal(1, r.Last7Days.GeminiErrors);
+        Assert.Equal(2, r.Daily.Sum(d => d.Sessions));
+    }
+
+    [Fact]
+    public void ChuyenTiepGioiHanVaMocThoiGian()
+    {
+        var quota = new DateTime(2026, 12, 1, 3, 0, 0, DateTimeKind.Utc);
+        var since = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        var r = VoiceUsage.Summarize([], Now, 40, 1_000_000, quota, since);
+
+        Assert.Equal(40, r.DailySessionLimit);
+        Assert.Equal(1_000_000, r.DailyTokenLimit);
+        Assert.Equal(quota, r.LastQuotaErrorAt);
+        Assert.Equal(since, r.TrackingSince);
+    }
 }

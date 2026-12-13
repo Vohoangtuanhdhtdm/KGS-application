@@ -29,6 +29,50 @@ namespace kgs_api.Services.Voice
                 && r.TotalTokens >= 0 && r.TotalTokens <= MaxTokens;
         }
 
+        /// <summary>Giờ Việt Nam: UTC+7, không đổi giờ mùa hè.</summary>
+        public static readonly TimeSpan VietnamOffset = TimeSpan.FromHours(7);
+
+        /// <summary>Số ngày của biểu đồ trên trang quản trị.</summary>
+        public const int ChartDays = 14;
+
+        /// <summary>Ngày đầu tiên (giờ VN) của biểu đồ, đổi ra UTC — để truy vấn chỉ lấy đúng chừng ấy dòng.</summary>
+        public static DateTime ChartStartUtc(DateTime nowUtc) =>
+            DateTime.SpecifyKind((nowUtc + VietnamOffset).Date.AddDays(-(ChartDays - 1)) - VietnamOffset, DateTimeKind.Utc);
+
+        public static VoiceUsageDto Summarize(
+            IReadOnlyList<VoiceSessionLog> rows, DateTime nowUtc, int? sessionLimit, long? tokenLimit,
+            DateTime? lastQuotaErrorAt, DateTime? trackingSince)
+        {
+            static DateTime VnDay(DateTime utc) => (utc + VietnamOffset).Date;
+            var today = VnDay(nowUtc);
+
+            VoiceUsagePeriod Period(DateTime fromDay)
+            {
+                var p = rows.Where(r => VnDay(r.CreatedAt) >= fromDay && VnDay(r.CreatedAt) <= today).ToList();
+                var started = p.Where(r => r.Outcome == VoiceSessionOutcome.Started).ToList();
+                return new VoiceUsagePeriod(
+                    started.Count,
+                    (int)Math.Round(started.Sum(r => r.DurationSeconds ?? 0) / 60.0, MidpointRounding.AwayFromZero),
+                    started.Sum(r => r.TotalTokens ?? 0),
+                    p.Count(r => r.Outcome == VoiceSessionOutcome.GeminiQuota),
+                    p.Count(r => r.Outcome == VoiceSessionOutcome.GeminiError),
+                    p.Count(r => r.Outcome == VoiceSessionOutcome.RateLimited));
+            }
+
+            var daily = Enumerable.Range(0, ChartDays)
+                .Select(i => today.AddDays(i - (ChartDays - 1)))
+                .Select(day =>
+                {
+                    var started = rows.Where(r => r.Outcome == VoiceSessionOutcome.Started && VnDay(r.CreatedAt) == day).ToList();
+                    return new VoiceUsageDay(day.ToString("yyyy-MM-dd"), started.Count, started.Sum(r => r.TotalTokens ?? 0));
+                })
+                .ToList();
+
+            return new VoiceUsageDto(
+                Period(today), Period(today.AddDays(-6)), daily,
+                sessionLimit, tokenLimit, lastQuotaErrorAt, trackingSince);
+        }
+
         /// <summary>Chỉ giữ mã lỗi đã biết; chuỗi lạ bỏ đi chứ không làm hỏng cả báo cáo.</summary>
         public static string? CleanError(string? error) =>
             error is not null && KnownErrors.Contains(error) ? error : null;

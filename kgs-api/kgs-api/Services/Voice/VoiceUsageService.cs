@@ -1,6 +1,7 @@
 ﻿using kgs_api.Data;
 using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Dtos;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 namespace kgs_api.Services.Voice
@@ -26,6 +27,23 @@ namespace kgs_api.Services.Voice
             _db.VoiceSessionLogs.Add(log);
             await _db.SaveChangesAsync(ct);
             return log.Id;
+        }
+
+        /// <summary>Số liệu cho thẻ KiGi trên trang Tổng quan quản trị.</summary>
+        public async Task<VoiceUsageDto> SummaryAsync(CancellationToken ct)
+        {
+            var now = _clock.GetUtcNow().UtcDateTime;
+            var from = VoiceUsage.ChartStartUtc(now);
+            var rows = await _db.VoiceSessionLogs.AsNoTracking()
+                .Where(l => l.CreatedAt >= from)
+                .ToListAsync(ct);
+
+            var lastQuota = await _db.VoiceSessionLogs
+                .Where(l => l.Outcome == VoiceSessionOutcome.GeminiQuota)
+                .MaxAsync(l => (DateTime?)l.CreatedAt, ct);
+            var since = await _db.VoiceSessionLogs.MinAsync(l => (DateTime?)l.CreatedAt, ct);
+
+            return VoiceUsage.Summarize(rows, now, _settings.DailySessionLimit, _settings.DailyTokenLimit, lastQuota, since);
         }
 
         /// <summary>Nhận tóm tắt phiên một lần. False khi không có phiên, phiên không mở được, đã
