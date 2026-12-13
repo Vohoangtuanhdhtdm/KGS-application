@@ -72,7 +72,7 @@ export function SavedSearchesPopover({
       toast.success(
         s.discoverableByOwners
           ? "Đã lưu và mở cho chủ nhà phù hợp mời bạn."
-          : "Đã lưu bộ lọc. Có tin mới khớp, hệ thống sẽ báo cho bạn.",
+          : "Đã lưu bộ lọc. Hệ thống sẽ báo cho bạn khi có tin mới phù hợp.",
         s.discoverableByOwners
           ? { description: "Lời mời sẽ đến email và trang “Nhu cầu của tôi”." }
           : undefined,
@@ -101,7 +101,7 @@ export function SavedSearchesPopover({
       toast.success(
         s.discoverableByOwners
           ? "Đã mở cho chủ nhà phù hợp mời bạn xem nhà."
-          : "Đã tắt — chủ nhà không còn thấy nhu cầu này.",
+          : "Đã tắt. Chủ nhà sẽ không còn thấy nhu cầu này.",
         s.discoverableByOwners
           ? { description: "Lời mời sẽ đến email và trang “Nhu cầu của tôi”." }
           : undefined,
@@ -114,7 +114,7 @@ export function SavedSearchesPopover({
     mutationFn: (id: string) => savedSearchesApi.remove(id),
     onSuccess: () => {
       invalidate();
-      toast.success("Đã xoá bộ lọc.");
+      toast.success("Đã xoá bộ lọc");
     },
     onError: (e) => toast.error(getErrorMessage(e, "Không xoá được bộ lọc")),
   });
@@ -127,7 +127,9 @@ export function SavedSearchesPopover({
         variant="outline"
         size="sm"
         className="gap-1.5"
-        onClick={() => toast.info("Đăng nhập để lưu bộ lọc và nhận báo khi có tin mới khớp.")}
+        onClick={() =>
+          toast.info("Đăng nhập để lưu bộ lọc và nhận thông báo khi có tin mới phù hợp.")
+        }
       >
         <BookmarkPlus className="h-4 w-4" />
         Lưu bộ lọc
@@ -197,7 +199,7 @@ export function SavedSearchesPopover({
             </>
           ) : (
             <p className="text-xs text-muted-foreground">
-              Chọn ít nhất một điều kiện (khu vực, khoảng giá, số phòng ngủ...) rồi mới lưu được.
+              Chọn ít nhất một điều kiện (khu vực, khoảng giá, số phòng ngủ…) để lưu bộ lọc.
             </p>
           )}
         </div>
@@ -206,7 +208,7 @@ export function SavedSearchesPopover({
 
         <div className="max-h-[min(28rem,60vh)] overflow-y-auto">
           {list.isLoading ? (
-            <p className="p-3 text-sm text-muted-foreground">Đang tải...</p>
+            <p className="p-3 text-sm text-muted-foreground">Đang tải…</p>
           ) : list.isError ? (
             <p className="p-3 text-sm text-destructive">
               {getErrorMessage(list.error, "Không tải được danh sách")}
@@ -285,9 +287,9 @@ export function SavedSearchesPopover({
                         : "Cho chủ nhà phù hợp mời bạn xem nhà?"}
                     </p>
                     <p className="text-muted-foreground">
-                      Chủ nhà có tin khớp bộ lọc này sẽ thấy <strong>nhu cầu</strong> của bạn và lời
-                      nhắn dưới đây — không thấy tên, số điện thoại hay vị trí bạn ghim. Họ mời thì
-                      bạn tự quyết nhận lời hay không.
+                      Chủ nhà có tin phù hợp bộ lọc này sẽ thấy <strong>nhu cầu</strong> của bạn và
+                      lời nhắn dưới đây, nhưng không thấy tên, số điện thoại hay vị trí bạn ghim.
+                      Khi được mời, bạn tự quyết định có nhận lời hay không.
                     </p>
                     <Textarea
                       rows={2}

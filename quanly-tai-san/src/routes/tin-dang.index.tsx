@@ -332,7 +332,7 @@ function PublicListingsPage() {
     !!searchCenter && !!commute.place && distanceMeters(searchCenter, commute.place) < 30;
   useEffect(() => {
     if (!isoQ.isError || !travel) return;
-    toast.error("Không tính được vùng đi lại lúc này — đang dùng lại bán kính.");
+    toast.error("Chưa tính được vùng di chuyển. Đang tạm dùng bán kính.");
     setTravel(null);
     setTravelIntent(false);
   }, [isoQ.isError, travel]);
@@ -356,7 +356,7 @@ function PublicListingsPage() {
       setUsingMyLocation(false);
       setTravel((t) => t ?? { ...DEFAULT_TRAVEL, profile: commute.profile });
     } else if (geoStatus === "denied" || geoStatus === "unsupported") {
-      toast.error("Không lấy được vị trí — hãy gõ địa chỉ hoặc bấm lên bản đồ.");
+      toast.error("Không lấy được vị trí. Hãy nhập địa chỉ hoặc chọn trên bản đồ.");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requestId]);
@@ -374,7 +374,7 @@ function PublicListingsPage() {
       setRadiusPopoverOpen(false);
     } else if (geoStatus === "denied" || geoStatus === "unsupported") {
       toast.error(
-        "Không thể lấy vị trí — vui lòng cho phép quyền truy cập vị trí trên trình duyệt, hoặc thử tìm theo địa chỉ cụ thể ở ô tìm kiếm.",
+        "Không lấy được vị trí. Hãy cho phép trình duyệt truy cập vị trí hoặc tìm theo địa chỉ.",
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -384,7 +384,7 @@ function PublicListingsPage() {
   // tại" trong form "Tìm theo nhu cầu" — validate + xin quyền vị trí đúng 1 chỗ.
   const triggerLocationSearch = (km: number): boolean => {
     if (!Number.isFinite(km) || km < 0.5 || km > 50) {
-      toast.error("Bán kính phải trong khoảng 0.5 – 50 km");
+      toast.error("Bán kính phải từ 0,5 đến 50 km");
       return false;
     }
     pendingRadiusKmRef.current = km;
@@ -852,16 +852,14 @@ function PublicListingsPage() {
       return;
     }
     if (mapEngine !== "gl") {
-      toast.info(
-        `Tìm quanh “${a.text}” cần bản đồ đầy đủ — bạn đang dùng bản đồ đơn giản nên chưa tìm được.`,
-      );
+      toast.info(`Bản đồ đơn giản chưa hỗ trợ tìm quanh “${a.text}”.`);
       return;
     }
     const prox = searchCenter ?? { lat: DEFAULT_CENTER[0], lng: DEFAULT_CENTER[1] };
     const hit = await geocodeFirst(a.text, prox).catch(() => null);
     if (!hit) {
       toast.warning(`Không tìm thấy “${a.text}” trên bản đồ`, {
-        description: "Bấm lên bản đồ đúng chỗ đó để tìm quanh điểm ấy.",
+        description: "Chọn vị trí đó trên bản đồ để tìm xung quanh.",
       });
       return;
     }
@@ -956,9 +954,10 @@ function PublicListingsPage() {
         loading: "Trợ lý đang đọc yêu cầu của bạn…",
         success: (r) => {
           applyAssistant(r);
-          return "Đã lọc theo yêu cầu — xem trợ lý hiểu thế nào ở khung phía trên.";
+          return "Đã lọc theo yêu cầu của bạn. Xem lại các điều kiện ở khung phía trên.";
         },
-        error: (e) => getErrorMessage(e, "Trợ lý tạm thời không dùng được — hãy lọc bằng tay."),
+        error: (e) =>
+          getErrorMessage(e, "Trợ lý tạm thời chưa hoạt động. Bạn vẫn có thể dùng bộ lọc."),
       });
     }
     // Chỉ chạy lúc mở trang.
@@ -1037,7 +1036,7 @@ function PublicListingsPage() {
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         {viewportKind !== "mobile" && (
           <p className="whitespace-nowrap text-sm text-muted-foreground tabular-nums">
-            {query.isLoading ? "Đang tải..." : `${totalCount} bất động sản`}
+            {query.isLoading ? "Đang tải…" : `${totalCount} bất động sản`}
           </p>
         )}
         <div className="flex flex-wrap items-center gap-1">
@@ -1089,8 +1088,8 @@ function PublicListingsPage() {
       {!query.isLoading && totalCount < 5 && (
         <div className="flex flex-col gap-2 rounded-lg border border-primary/30 bg-primary/[0.04] p-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
-            <span className="font-medium">Chưa có nhiều căn khớp</span> — đăng nhu cầu này, chủ nhà
-            phù hợp sẽ mời bạn khi có căn.
+            <span className="font-medium">Chưa có nhiều căn phù hợp.</span> Đăng nhu cầu để chủ nhà
+            mời bạn khi có căn phù hợp.
           </p>
           <Button size="sm" onClick={() => setPostDemandOpen(true)} className="shrink-0">
             <Handshake className="mr-1.5 h-4 w-4" /> Đăng nhu cầu
@@ -1263,7 +1262,7 @@ function PublicListingsPage() {
     <div className={`relative ${className ?? ""}`}>
       <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
       <Input
-        placeholder="Tìm theo tiêu đề, mô tả..."
+        placeholder="Tìm theo tiêu đề, mô tả…"
         className="pl-9 h-9"
         value={keywordInput}
         onChange={(e) => setKeywordInput(e.target.value)}
@@ -1311,12 +1310,12 @@ function PublicListingsPage() {
       <Home className="h-10 w-10 mx-auto text-muted-foreground/40" />
       <div className="space-y-1">
         <p className="font-medium">
-          Không có tin nào khớp {appliedFilters.length > 0 ? "các điều kiện này" : "tìm kiếm này"}
+          Không có tin phù hợp với {appliedFilters.length > 0 ? "các điều kiện này" : "từ khoá này"}
         </p>
         <p className="text-sm text-muted-foreground">
           {appliedFilters.length > 0
             ? "Gỡ bớt một điều kiện bên dưới để mở rộng kết quả."
-            : "Thử đổi từ khoá, hoặc chuyển giữa Bán và Cho thuê."}
+            : "Thử đổi từ khoá hoặc chuyển giữa Bán và Cho thuê."}
         </p>
       </div>
 
@@ -1376,7 +1375,7 @@ function PublicListingsPage() {
       <div ref={sentinelRef} className="pt-2 pb-4 text-center">
         {isFetchingNextPage ? (
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Đang tải thêm...
+            <Loader2 className="h-4 w-4 animate-spin" /> Đang tải thêm…
           </span>
         ) : hasNextPage ? (
           <Button variant="outline" size="sm" onClick={() => void fetchNextPage()}>
@@ -1396,7 +1395,7 @@ function PublicListingsPage() {
         <div className="h-full flex items-center justify-center text-sm text-muted-foreground bg-muted/30">
           <div className="text-center space-y-1">
             <MapPin className="h-8 w-8 mx-auto text-muted-foreground/40" />
-            <p>Không có tin đăng nào có toạ độ để hiện trên bản đồ.</p>
+            <p>Chưa có tin nào hiển thị được trên bản đồ.</p>
           </div>
         </div>
       ) : (
@@ -1472,7 +1471,7 @@ function PublicListingsPage() {
             commute.setPlace({ lat: searchCenter.lat, lng: searchCenter.lng, label });
             setCenterLabel(label);
             toast.success(`Đã lưu làm "${label}"`, {
-              description: "Mở tin nào cũng sẽ thấy thời gian đi tới đây.",
+              description: "Khi mở tin, bạn sẽ thấy thời gian di chuyển tới đây.",
             });
           }}
         />

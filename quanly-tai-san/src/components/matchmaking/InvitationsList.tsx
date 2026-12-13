@@ -64,8 +64,7 @@ export function InvitationsList() {
           <Handshake className="mx-auto h-10 w-10 text-muted-foreground/40" />
           <p>Chưa có lời mời nào.</p>
           <p className="mx-auto max-w-md">
-            Đăng một nhu cầu — chủ nhà có căn khớp sẽ mời bạn xem nhà, không cần bạn đi hỏi từng
-            tin.
+            Đăng một nhu cầu để chủ nhà có căn phù hợp mời bạn xem nhà, không cần hỏi từng tin.
           </p>
         </CardContent>
       </Card>
@@ -175,7 +174,7 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
       qc.invalidateQueries({ queryKey: ["inquiries", "sent"] });
       setAccepting(false);
       toast.success(
-        updated.status === 2 ? "Đã nhận lời — chủ nhà sẽ liên hệ với bạn" : "Đã từ chối lời mời",
+        updated.status === 2 ? "Đã nhận lời. Chủ nhà sẽ liên hệ với bạn" : "Đã từ chối lời mời",
       );
     },
     onError: (e) => toast.error(getErrorMessage(e, "Không gửi được câu trả lời")),
@@ -230,7 +229,7 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
             {inv.demandName && (
               <span className="text-muted-foreground">
                 {" "}
-                vì tin này khớp nhu cầu “{inv.demandName}”
+                vì tin này phù hợp với nhu cầu “{inv.demandName}”
               </span>
             )}
             .
@@ -243,7 +242,8 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
         {pending && !accepting && (
           <div className="flex flex-wrap items-center justify-end gap-2">
             <p className="mr-auto text-xs text-muted-foreground">
-              Chủ nhà chưa biết bạn là ai — nhận lời thì họ mới thấy tên và số điện thoại của bạn.
+              Chủ nhà chưa biết bạn là ai. Chỉ khi bạn nhận lời, họ mới thấy tên và số điện thoại
+              của bạn.
             </p>
             <Button
               variant="ghost"

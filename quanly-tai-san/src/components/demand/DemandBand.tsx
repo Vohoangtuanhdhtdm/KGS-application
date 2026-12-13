@@ -35,7 +35,7 @@ export function DemandBand({ type }: { type: ListingTypeCode }) {
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Đăng nhu cầu một lần: khu vực, giá tối đa, số người ở. Chủ nhà có căn phù hợp sẽ gửi lời
-            mời xem nhà — họ không thấy tên hay số điện thoại của bạn cho tới khi bạn nhận lời.
+            mời xem nhà. Họ không thấy tên hay số điện thoại của bạn cho tới khi bạn nhận lời.
           </p>
         </div>
         <Button size="lg" className="w-fit" onClick={() => setOpen(true)}>

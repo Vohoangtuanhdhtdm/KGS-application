@@ -1,9 +1,9 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Building, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { ApiError } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -57,8 +57,8 @@ function RegisterPage() {
     setError(null);
     if (!/.+@.+\..+/.test(form.email)) return setError("Email không hợp lệ.");
     if (!form.name.trim()) return setError("Vui lòng nhập họ tên.");
-    if (form.password.length < 8) return setError("Mật khẩu tối thiểu 8 ký tự.");
-    if (form.password !== form.confirm) return setError("Xác nhận mật khẩu không khớp.");
+    if (form.password.length < 8) return setError("Mật khẩu cần ít nhất 8 ký tự.");
+    if (form.password !== form.confirm) return setError("Mật khẩu xác nhận không khớp.");
     setBusy(true);
     try {
       await register({
@@ -67,10 +67,10 @@ function RegisterPage() {
         password: form.password,
         phoneNumber: form.phoneNumber.trim() || undefined,
       });
-      toast.success("Đăng ký thành công! Vui lòng kiểm tra email để xác thực tài khoản.");
+      toast.success("Đăng ký thành công. Vui lòng kiểm tra email để xác thực tài khoản.");
       navigate({ to: AFTER_AUTH_PATH, replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Đăng ký thất bại.");
+      setError(getErrorMessage(err, "Đăng ký không thành công. Vui lòng thử lại."));
     } finally {
       setBusy(false);
     }

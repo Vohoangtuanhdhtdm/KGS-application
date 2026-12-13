@@ -143,7 +143,7 @@ export function LocationSearchPopover({
             {pending && (
               <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <Loader2 className="h-3 w-3 animate-spin" />
-                Đang xin quyền vị trí...
+                Đang xin quyền truy cập vị trí…
               </p>
             )}
             <div className="flex justify-end gap-2">

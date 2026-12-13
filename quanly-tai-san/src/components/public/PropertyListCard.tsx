@@ -135,7 +135,7 @@ export const PropertyListCard = memo(
               {p.hasBuildingModel && (
                 <span
                   className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded bg-card/90 px-1.5 py-0.5 text-[11px] font-semibold backdrop-blur"
-                  title="Toà nhà có mô hình 3D — xem từng tầng, căn nào còn trống"
+                  title="Toà nhà có mô hình 3D, xem được từng tầng và căn còn trống"
                 >
                   <Box className="h-3 w-3" /> 3D
                 </span>
@@ -267,7 +267,7 @@ export const PropertyListCard = memo(
                 </div>
               )}
               {reasons && reasons.length > 0 && (
-                <ul className="space-y-0.5 pt-1" aria-label="Vì sao hợp với nhu cầu của bạn">
+                <ul className="space-y-0.5 pt-1" aria-label="Vì sao phù hợp với nhu cầu của bạn">
                   {reasons.map((r) => (
                     <li key={r} className="flex items-start gap-1 text-xs text-success">
                       <Check className="mt-px h-3 w-3 shrink-0" aria-hidden="true" />

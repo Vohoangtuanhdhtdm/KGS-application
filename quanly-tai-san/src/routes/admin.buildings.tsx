@@ -37,7 +37,7 @@ export const Route = createFileRoute("/admin/buildings")({
 type ModelFilter = "" | "published" | "hidden" | "none";
 
 const HIDE_TEMPLATES = [
-  "Khung toà nhà lấy nhầm toà bên cạnh — vị trí trên bản đồ không khớp địa chỉ.",
+  "Khung toà nhà lấy nhầm toà bên cạnh, vị trí trên bản đồ không khớp địa chỉ.",
   "Số tầng / số căn không khớp với thực tế hoặc với các tin đã đăng.",
   "Mô hình có căn đặt sai tầng, gây hiểu nhầm cho người tìm nhà.",
 ];
@@ -101,8 +101,8 @@ function AdminBuildingsPage() {
           <Box className="h-5 w-5 text-muted-foreground" /> Toà nhà 3D
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Mọi toà nhà / khu trọ nhiều căn. Chủ nhà tự công khai mô hình 3D — mở ra xem và ẩn mô hình
-          sai khỏi trang công khai; tin của các căn vẫn hiển thị.
+          Mọi toà nhà và khu trọ nhiều căn. Chủ nhà tự công khai mô hình 3D. Bạn có thể mở ra xem và
+          ẩn mô hình sai khỏi trang công khai, tin của các căn vẫn hiển thị.
         </p>
       </div>
 
@@ -249,8 +249,8 @@ function AdminBuildingsPage() {
           <DialogHeader>
             <DialogTitle>Ẩn mô hình 3D: {hiding?.name}</DialogTitle>
             <DialogDescription>
-              Người tìm nhà sẽ không xem được mô hình nữa; tin của các căn vẫn hiển thị. Lý do được
-              gửi cho chủ nhà để họ sửa rồi tự công khai lại.
+              Người tìm nhà sẽ không xem được mô hình nữa, nhưng tin của các căn vẫn hiển thị. Lý do
+              được gửi cho chủ nhà để họ sửa rồi tự công khai lại.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">

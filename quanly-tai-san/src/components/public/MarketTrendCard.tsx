@@ -200,14 +200,15 @@ export function MarketTrendCard({
           <div className="text-xs text-muted-foreground border-t pt-2.5">
             {d.forecast.reliable ? (
               <>
-                Dự đoán tuần tới: <span className="font-medium">{d.forecast.nextIndex}</span> (
+                Dự báo tham khảo tuần tới:{" "}
+                <span className="font-medium">{d.forecast.nextIndex}</span> (
                 {d.forecast.changePercent > 0 ? "+" : ""}
-                {d.forecast.changePercent}%).
+                {d.forecast.changePercent}%)
               </>
             ) : (
               <>
-                Mới có số liệu {d.points.length} tuần nên BigFortune chưa dự đoán giá tuần tới. Biểu đồ
-                trên là giá đã xảy ra, không phải dự đoán.
+                Mới có số liệu {d.points.length} tuần nên chưa đủ cơ sở dự báo giá tuần tới. Biểu đồ
+                trên thể hiện giá đã ghi nhận, không phải dự báo.
               </>
             )}
           </div>
@@ -215,15 +216,15 @@ export function MarketTrendCard({
 
         <HowCalculated className="border-t pt-2">
           <p>
-            Chỉ số giá BigFortune so các căn <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua
-            từng tuần, nên chỉ lên khi giá thật sự lên.
+            Chỉ số giá BigFortune so sánh các căn{" "}
+            <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua từng tuần, nên chỉ tăng khi
+            giá thực sự tăng.
           </p>
           {d.naivePoints.length > 0 && (
             <>
               <p>
-                Nếu chỉ lấy mức giá ở giữa của mọi tin mỗi tuần (đường đứt nét), con số sẽ nhảy lên
-                xuống theo việc tuần đó tình cờ có nhiều tin ở khu đắt hay khu rẻ — dù chẳng căn nào
-                đổi giá.
+                Nếu chỉ lấy mức giá ở giữa của mọi tin mỗi tuần (đường đứt nét), con số sẽ lên xuống
+                tuỳ tuần đó có nhiều tin ở khu đắt hay khu rẻ, dù không căn nào đổi giá.
                 {d.mixShiftMaxPoints != null && (
                   <>
                     {" "}
@@ -244,8 +245,8 @@ export function MarketTrendCard({
           )}
           {d.forecast && !d.forecast.reliable && (
             <p>
-              Thử dùng cách dự đoán này đoán lại các tuần đã qua thì lệch khoảng{" "}
-              {d.forecast.backtestMape.toFixed(1).replace(".", ",")}% — chưa đủ chắc để đưa ra con
+              Khi thử dự báo lại các tuần đã qua, kết quả chênh khoảng{" "}
+              {d.forecast.backtestMape.toFixed(1).replace(".", ",")}%, chưa đủ cơ sở để đưa ra con
               số cho tuần tới.
             </p>
           )}

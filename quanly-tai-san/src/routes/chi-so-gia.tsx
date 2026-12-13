@@ -95,7 +95,7 @@ function PriceIndexPage() {
 
       <div className="mx-auto max-w-[1200px] px-4 pt-8 lg:pt-12">
         <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ws-seeker uppercase">
-          Tra cứu · chỉ số giá theo tuần
+          Chỉ số giá cập nhật theo tuần
         </p>
         <BlurText
           as="h1"
@@ -103,9 +103,9 @@ function PriceIndexPage() {
           className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         />
         <p className="mt-3 max-w-[64ch] text-muted-foreground">
-          Chỉ số giá BigFortune so <em>cùng một kiểu căn nhà</em> — cùng khu vực, diện tích, loại nhà và số
-          phòng — qua từng tuần, nên chỉ lên khi giá thật sự lên. Tuần đầu tiên được lấy làm mốc
-          100.
+          Chỉ số giá BigFortune so sánh <em>cùng một kiểu căn nhà</em> (cùng khu vực, diện tích,
+          loại nhà và số phòng) qua từng tuần, nên chỉ tăng khi giá thực sự tăng. Tuần đầu tiên được
+          lấy làm mốc 100.
         </p>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -136,7 +136,7 @@ function PriceIndexPage() {
 
             {fellBack && (
               <p className="rounded-lg border border-warning/40 bg-warning/10 px-4 py-2.5 text-sm">
-                {district} chưa đủ tin mỗi tuần để có chỉ số riêng — biểu đồ dưới đây là{" "}
+                {district} chưa đủ tin mỗi tuần để có chỉ số riêng. Biểu đồ dưới đây là chỉ số{" "}
                 <span className="font-medium">toàn quốc</span>.
               </p>
             )}
@@ -151,27 +151,27 @@ function PriceIndexPage() {
 
           <aside className="space-y-4">
             <div className="rounded-xl border bg-card p-5">
-              <h2 className="text-sm font-semibold">Đọc chỉ số thế nào</h2>
+              <h2 className="text-sm font-semibold">Cách đọc chỉ số</h2>
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
                   <dt className="font-medium">106 nghĩa là gì?</dt>
                   <dd className="text-muted-foreground">
-                    Cùng một kiểu căn, tuần đó đắt hơn tuần đầu khoảng 6%. Đây không phải giá mỗi
-                    m².
+                    Cùng một kiểu căn, giá tuần đó cao hơn tuần đầu khoảng 6%. Đây không phải giá
+                    mỗi m².
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-medium">Sao không lấy giá trung bình của các tin?</dt>
+                  <dt className="font-medium">Vì sao không dùng giá trung bình của các tin?</dt>
                   <dd className="text-muted-foreground">
-                    Tuần nào nhiều tin ở khu đắt thì con số đó tự tăng dù không căn nào đổi giá. Mở
-                    mục "Cách BigFortune tính" dưới biểu đồ để xem hai cách khác nhau thế nào.
+                    Tuần nào có nhiều tin ở khu đắt thì giá trung bình tự tăng dù không căn nào đổi
+                    giá. Mở mục Cách BigFortune tính dưới biểu đồ để xem sự khác biệt.
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-medium">Có dự đoán giá tuần tới không?</dt>
+                  <dt className="font-medium">Có dự báo giá tuần tới không?</dt>
                   <dd className="text-muted-foreground">
-                    Số liệu mới có vài tháng. Khi chưa đủ chắc, trang nói thẳng là chưa dự đoán được
-                    thay vì đưa ra một con số trông có vẻ chắc chắn.
+                    Số liệu hiện mới có vài tháng. Khi chưa đủ cơ sở, trang sẽ ghi rõ là chưa dự báo
+                    thay vì đưa ra một con số thiếu căn cứ.
                   </dd>
                 </div>
               </dl>
@@ -184,10 +184,10 @@ function PriceIndexPage() {
               <span>
                 <span className="flex items-center gap-2 text-sm font-semibold">
                   <Calculator className="h-4 w-4 text-ws-seeker" />
-                  Định giá một căn cụ thể
+                  Ước tính giá một căn cụ thể
                 </span>
                 <span className="mt-1 block text-sm text-muted-foreground">
-                  Chỉ số cho biết xu hướng; định giá cho biết một căn đáng bao nhiêu.
+                  Chỉ số cho biết xu hướng chung. Ước tính giá cho biết giá tham khảo của từng căn.
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -201,9 +201,9 @@ function PriceIndexPage() {
             So sánh các quận
           </h2>
           <p className="mt-1 max-w-[70ch] text-sm text-muted-foreground">
-            Xếp theo mức giá thay đổi từ tuần đầu tới tuần gần nhất. Cột <em>lên xuống mỗi tuần</em>{" "}
-            cho biết giá ở quận đó thất thường tới đâu — càng lớn thì mức thay đổi càng nên xem là
-            tín hiệu tham khảo, chưa phải kết luận.
+            Xếp theo mức thay đổi giá từ tuần đầu tới tuần gần nhất. Cột <em>lên xuống mỗi tuần</em>{" "}
+            cho biết giá ở quận đó biến động nhiều hay ít. Biến động càng lớn thì mức thay đổi càng
+            chỉ nên xem là tín hiệu tham khảo.
           </p>
 
           <div className="mt-4 overflow-x-auto rounded-xl border bg-card">
@@ -215,7 +215,7 @@ function PriceIndexPage() {
               </div>
             ) : rows.length === 0 ? (
               <p className="p-6 text-sm text-muted-foreground">
-                Chưa có chỉ số theo quận. Tính năng này có thể đang tạm dừng, bạn quay lại sau nhé.
+                Chưa có chỉ số theo quận. Vui lòng quay lại sau.
               </p>
             ) : (
               <table className="w-full min-w-[640px] text-sm">

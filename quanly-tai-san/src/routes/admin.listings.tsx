@@ -477,7 +477,7 @@ export function AdminModerationPage({ embedded = false }: { embedded?: boolean }
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 maxLength={500}
-                placeholder="Chọn một mẫu ở trên hoặc tự viết..."
+                placeholder="Chọn một mẫu ở trên hoặc tự viết…"
               />
             </div>
           </div>
@@ -771,7 +771,7 @@ function PreviewPanel({
           <div className="text-xs text-muted-foreground">
             Đã đăng tổng cộng {d.ownerListingCount} tin
             {d.ownerListingCount > 20 && (
-              <span className="text-warning"> — kiểm tra kỹ, có thể đăng hàng loạt</span>
+              <span className="text-warning"> (cần kiểm tra kỹ, có thể đăng hàng loạt)</span>
             )}
           </div>
         </div>

@@ -41,6 +41,6 @@ export function matchReasons(p: PublicListingSummaryDto, c: MatchContext): strin
       // Giữ nguyên chữ hoa: nhãn có thể là tên riêng ("đường Hàm Nghi"), không chỉ "Chỗ làm".
       `Cách ${c.centerLabel} ${(p.distanceMeters / 1000).toFixed(1).replace(".", ",")} km`,
     );
-  for (const m of p.matchedPreferences ?? []) out.push(`Có nhắc “${m}”`);
+  for (const m of p.matchedPreferences ?? []) out.push(`Có nhắc đến “${m}”`);
   return out.slice(0, 5);
 }

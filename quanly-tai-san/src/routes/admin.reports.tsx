@@ -78,9 +78,9 @@ function AdminReportsPage() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Kiểm duyệt trước khi đăng chỉ chặn được thứ nhìn là biết sai. Phần lớn cái sai thật sự —
-        phòng đã cho thuê, ảnh lấy của nhà khác, đòi cọc trước khi xem — chỉ lộ ra sau khi có người
-        gọi điện hỏi.
+        Kiểm duyệt trước khi đăng chỉ chặn được những lỗi nhìn là thấy. Phần lớn sai phạm thật sự
+        như phòng đã cho thuê, ảnh lấy của nhà khác hay đòi cọc trước khi xem chỉ lộ ra sau khi có
+        người gọi điện hỏi.
       </p>
 
       <div className="flex flex-wrap gap-1.5">

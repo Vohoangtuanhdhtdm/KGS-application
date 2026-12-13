@@ -261,8 +261,7 @@ export function BuildingExplorer({
           />
         ) : (
           <div className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
-            Bấm vào một khối căn trên mô hình — hoặc chọn tầng — để xem căn đó còn trống không và
-            giá bao nhiêu.
+            Chọn một căn trên mô hình hoặc chọn tầng để xem căn đó còn trống không và giá bao nhiêu.
           </div>
         )}
 
@@ -340,8 +339,8 @@ export function BuildingExplorer({
           </p>
         )}
         <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Mô hình dựng từ khung toà nhà và danh sách căn chủ nhà khai — vị trí căn trên mỗi tầng là
-          sơ đồ minh hoạ, không phải bản vẽ kiến trúc.
+          Mô hình được dựng từ khung toà nhà và danh sách căn chủ nhà khai. Vị trí căn trên mỗi tầng
+          chỉ là sơ đồ minh hoạ, không phải bản vẽ kiến trúc.
         </p>
       </div>
     </div>
@@ -455,7 +454,7 @@ function UnitCard({
       ) : (
         <p className="mt-2 text-xs text-muted-foreground">
           {unit.status === 1
-            ? "Căn này còn trống nhưng chưa đăng tin — có thể hỏi chủ nhà qua tin bạn đang xem."
+            ? "Căn này còn trống nhưng chưa đăng tin. Bạn có thể hỏi chủ nhà qua tin đang xem."
             : "Căn này hiện không cho thuê/bán."}
         </p>
       )}

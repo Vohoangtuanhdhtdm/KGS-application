@@ -97,8 +97,8 @@ function BuildingPage() {
           <Box className="h-4 w-4 shrink-0 text-warning" />
           <span className="flex-1">
             {b.hasModel
-              ? "Mô hình 3D chưa công khai — người tìm nhà chưa xem được toà nhà này ở dạng 3D."
-              : "Chưa dựng mô hình 3D. Mất chưa tới một phút: khung toà nhà được lấy tự động từ bản đồ."}
+              ? "Mô hình 3D chưa công khai nên người tìm nhà chưa xem được toà nhà này ở dạng 3D."
+              : "Chưa dựng mô hình 3D. Khung toà nhà được lấy tự động từ bản đồ."}
           </span>
           {tab !== "3d" && (
             <Button size="sm" variant="outline" onClick={() => setTab("3d")}>
@@ -135,8 +135,9 @@ function BuildingPage() {
       {tab === "3d" ? (
         <div className="space-y-2">
           <p className="text-sm text-muted-foreground">
-            Khung toà nhà, số tầng, chiều cao tầng — rồi bật <b>Công khai</b> để người tìm nhà xem
-            được. Các căn và tin đăng hiện trên mô hình theo số tầng ở tab "Căn &amp; tin đăng".
+            Chỉnh khung toà nhà, số tầng và chiều cao tầng, rồi bật <b>Công khai</b> để người tìm
+            nhà xem được. Các căn và tin đăng hiện trên mô hình theo số tầng ở tab "Căn &amp; tin
+            đăng".
           </p>
           <BuildingStudio assetId={id} />
         </div>
@@ -351,7 +352,7 @@ function EditUnitDialog({
       toast.success("Đã lưu căn");
       onClose();
     },
-    onError: (e) => toast.error(getErrorMessage(e, "Không lưu được")),
+    onError: (e) => toast.error(getErrorMessage(e, "Không lưu được thay đổi. Vui lòng thử lại.")),
   });
   const remove = useMutation({
     mutationFn: () => assetsApi.units.remove(assetId, unit.id),
@@ -429,7 +430,7 @@ function EditUnitDialog({
             variant="ghost"
             className="mr-auto text-destructive hover:text-destructive"
             disabled={remove.isPending || !!unit.listingId}
-            title={unit.listingId ? "Căn đang có tin — đóng tin trước khi xoá căn" : undefined}
+            title={unit.listingId ? "Căn đang có tin. Hãy đóng tin trước khi xoá căn." : undefined}
             onClick={() => remove.mutate()}
           >
             <Trash2 className="mr-1.5 h-4 w-4" /> Xoá căn

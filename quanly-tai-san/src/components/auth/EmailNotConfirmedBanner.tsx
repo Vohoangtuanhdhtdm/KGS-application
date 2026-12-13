@@ -1,9 +1,9 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { api } from "@/lib/auth/api";
-import { ApiError } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 
 export function EmailNotConfirmedBanner() {
@@ -21,7 +21,7 @@ export function EmailNotConfirmedBanner() {
       });
       toast.success("Đã gửi lại email xác thực. Vui lòng kiểm tra hộp thư.");
     } catch (e) {
-      toast.error(e instanceof ApiError ? e.detail : "Không gửi được email xác thực.");
+      toast.error(getErrorMessage(e, "Không gửi được email xác thực. Vui lòng thử lại."));
     } finally {
       setSending(false);
     }
@@ -33,7 +33,7 @@ export function EmailNotConfirmedBanner() {
         <AlertTriangle className="h-4 w-4" />
         <span>Email của bạn chưa được xác thực.</span>
         <Button size="sm" variant="outline" onClick={resend} disabled={sending}>
-          {sending ? "Đang gửi..." : "Gửi lại email xác thực"}
+          {sending ? "Đang gửi…" : "Gửi lại email xác thực"}
         </Button>
       </div>
     </div>

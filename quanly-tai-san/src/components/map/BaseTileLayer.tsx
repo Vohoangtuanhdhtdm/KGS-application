@@ -130,7 +130,8 @@ export function BaseTileLayer({ variant = "streets" }: { variant?: TileVariant }
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Vị trí các tin đăng vẫn hiển thị đúng. Ảnh nền thường bị chặn bởi phần mềm chặn quảng
-              cáo hoặc DNS của nhà mạng — thử tắt chúng cho trang này, hoặc dùng danh sách bên cạnh.
+              cáo hoặc DNS của nhà mạng. Hãy thử tắt chúng cho trang này hoặc dùng danh sách bên
+              cạnh.
             </p>
           </div>
         </div>

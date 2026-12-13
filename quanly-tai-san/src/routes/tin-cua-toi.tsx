@@ -133,7 +133,7 @@ function MyListingsPage({ embedded = false }: { embedded?: boolean } = {}) {
     onSuccess: (l) => {
       refresh();
       toast.success("Đã mở lại", {
-        description: "Tin về bản nháp — kiểm tra giá rồi gửi duyệt lại.",
+        description: "Tin đã chuyển về bản nháp. Hãy kiểm tra giá rồi gửi duyệt lại.",
       });
       navigate({ to: "/dang-tin", search: { id: l.id } });
     },
@@ -251,7 +251,7 @@ function MyListingsPage({ embedded = false }: { embedded?: boolean } = {}) {
       return (
         <span className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
           <Users className="h-3.5 w-3.5" />
-          Chưa có ai — khi có người đăng nhu cầu khớp, con số sẽ hiện ở đây
+          Chưa có ai. Số người quan tâm sẽ hiện ở đây khi có nhu cầu phù hợp.
         </span>
       );
     return (
@@ -391,7 +391,7 @@ function MyListingsPage({ embedded = false }: { embedded?: boolean } = {}) {
             // Trống vì bộ lọc, không phải vì chưa có tin — hai chuyện khác nhau và cần
             // hai câu trả lời khác nhau, kèm lối thoát.
             <div className="py-14 text-center text-sm text-muted-foreground space-y-3">
-              <p>Không có tin nào khớp bộ lọc hiện tại.</p>
+              <p>Không có tin phù hợp với bộ lọc hiện tại.</p>
               <Button
                 variant="outline"
                 size="sm"

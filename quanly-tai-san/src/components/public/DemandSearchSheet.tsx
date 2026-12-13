@@ -121,7 +121,7 @@ export function DemandSearchSheet({
     } else if (locationMode === "myLocation") {
       const km = Number(radiusKmInput.replace(",", "."));
       if (!Number.isFinite(km) || km < 0.5 || km > 50) {
-        toast.error("Bán kính phải trong khoảng 0.5 – 50 km");
+        toast.error("Bán kính phải từ 0,5 đến 50 km");
         return;
       }
       location = { kind: "myLocation", radiusKm: km };

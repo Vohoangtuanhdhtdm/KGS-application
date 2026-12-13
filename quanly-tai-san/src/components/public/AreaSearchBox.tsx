@@ -296,7 +296,7 @@ export function AreaSearchBox({
             <p className="px-2.5 py-2 text-sm text-muted-foreground">
               {khuVucQuery.isError
                 ? "Không tải được danh sách khu vực. Kiểm tra kết nối rồi thử lại."
-                : `Chưa có tin đăng nào ở khu vực khớp “${q.trim()}”. Danh sách chỉ gợi ý những nơi đang có tin.`}
+                : `Chưa có tin đăng ở khu vực “${q.trim()}”. Danh sách chỉ gợi ý những nơi đang có tin.`}
             </p>
           ) : (
             goiY.map((m, i) => (

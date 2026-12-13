@@ -156,7 +156,7 @@ export function ListingBuilding3D({
               <p className="text-sm text-muted-foreground">
                 Tin này là{" "}
                 <span className="font-semibold text-foreground">{unitLabel(focus.name)}</span>, tầng{" "}
-                {focus.floor} — viền xanh trên hình.
+                {focus.floor}, được viền xanh trên hình.
               </p>
             )}
 
@@ -195,7 +195,7 @@ export function ListingBuilding3D({
             <DialogDescription>
               {model
                 ? "Chọn tầng ở thanh bên trái mô hình, bấm vào một căn để xem tình trạng và tin đăng. Bật Nắng & bóng đổ để xem nắng theo giờ."
-                : "Khối nhà 3D lấy từ bản đồ; toà nhà tại vị trí tin được tô màu xanh (nếu bản đồ có dữ liệu toà nhà đó). Bật Nắng & bóng đổ để xem nắng theo giờ."}
+                : "Khối nhà 3D lấy từ bản đồ. Toà nhà tại vị trí tin được tô màu xanh nếu bản đồ có dữ liệu toà nhà đó. Bật Nắng & bóng đổ để xem nắng theo giờ."}
             </DialogDescription>
           </DialogHeader>
           {open &&
@@ -227,8 +227,7 @@ function SunLine({ direction, text }: { direction: string; text: string }) {
     <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
       <Sun className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
       <span>
-        Hướng {direction} — nắng rọi mặt tiền hôm nay:{" "}
-        <span className="text-foreground">{text}</span>
+        Hướng {direction}, nắng rọi mặt tiền hôm nay <span className="text-foreground">{text}</span>
       </span>
     </p>
   );

@@ -478,9 +478,12 @@ function CreateListingPage() {
       setDescription(r.description);
       setAutoTitle(false);
       setAutoDescription(false);
-      toast.success("AI đã viết xong", { description: "Đọc lại và sửa nếu cần trước khi gửi." });
+      toast.success("Đã soạn xong tiêu đề và mô tả", {
+        description: "Hãy đọc lại và chỉnh sửa nếu cần trước khi gửi.",
+      });
     },
-    onError: (e) => toast.error(getErrorMessage(e, "Trợ lý viết tin đang bận, thử lại sau")),
+    onError: (e) =>
+      toast.error(getErrorMessage(e, "Trợ lý viết tin đang bận. Vui lòng thử lại sau.")),
   });
 
   const submit = useMutation({
@@ -807,8 +810,8 @@ function CreateListingPage() {
                       Tin của <b>{unitLabel(editUnit?.unitName ?? unit?.name ?? "")}</b>
                       {(editUnit?.assetName ?? building?.name)
                         ? ` · ${editUnit?.assetName ?? building?.name}`
-                        : ""}{" "}
-                      — địa chỉ và đặc điểm chung theo toà nhà.
+                        : ""}
+                      . Địa chỉ và đặc điểm chung lấy theo toà nhà.
                     </span>
                   </div>
                 ) : (
@@ -833,7 +836,7 @@ function CreateListingPage() {
                 >
                   {inBuilding && (
                     <p className="text-xs text-muted-foreground">
-                      Loại hình, địa chỉ và vị trí lấy theo toà nhà — sửa ở trang Toà nhà.
+                      Loại hình, địa chỉ và vị trí lấy theo toà nhà. Bạn có thể sửa ở trang Toà nhà.
                     </p>
                   )}
                   <div className="space-y-2">
@@ -890,7 +893,7 @@ function CreateListingPage() {
                     <p id="ghim-nhan" className="text-sm font-medium leading-none">
                       Ghim trên bản đồ{" "}
                       <span className="font-normal text-muted-foreground">
-                        (nên có — tin chưa ghim không hiện trên bản đồ tìm kiếm)
+                        (nên có, tin chưa ghim sẽ không hiện trên bản đồ tìm kiếm)
                       </span>
                     </p>
                     <LocationPinField
@@ -1059,7 +1062,7 @@ function CreateListingPage() {
                 <StepTitle
                   n={3}
                   title="Ảnh & mô tả"
-                  sub="Bản nháp đã được lưu — ảnh tải lên ngay. Ảnh đầu tiên là ảnh bìa."
+                  sub="Bản nháp đã được lưu và ảnh được tải lên ngay. Ảnh đầu tiên là ảnh bìa."
                 />
 
                 <input
@@ -1156,7 +1159,7 @@ function CreateListingPage() {
                     <Sparkles className="h-4 w-4 text-primary" />
                     <p className="text-sm font-medium">Điểm nổi bật</p>
                     <span className="basis-full text-xs text-muted-foreground sm:basis-auto">
-                      chọn vài ý — AI chỉ viết những gì bạn chọn
+                      Chọn vài ý, trợ lý chỉ viết những gì bạn chọn
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -1186,7 +1189,7 @@ function CreateListingPage() {
                     maxLength={400}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Ghi chú thêm cho AI (không bắt buộc): cách chợ Bà Chiểu 300m, phòng tầng 2 có cửa sổ lớn…"
+                    placeholder="Ghi chú thêm (không bắt buộc), ví dụ cách chợ Bà Chiểu 300 m, phòng tầng 2 có cửa sổ lớn…"
                     aria-label="Ghi chú thêm cho trợ lý viết"
                   />
                   <Button
@@ -1200,7 +1203,7 @@ function CreateListingPage() {
                     ) : (
                       <Sparkles className="mr-1.5 h-4 w-4" />
                     )}
-                    {autoDescription ? "Viết tiêu đề & mô tả bằng AI" : "Viết lại bằng AI"}
+                    {autoDescription ? "Nhờ trợ lý viết tiêu đề và mô tả" : "Nhờ trợ lý viết lại"}
                   </Button>
                 </div>
 
@@ -1208,7 +1211,7 @@ function CreateListingPage() {
                   label="Tiêu đề *"
                   hint={
                     autoTitle
-                      ? "Soạn sẵn từ thông số — gõ để sửa."
+                      ? "Soạn sẵn từ thông số. Bạn có thể sửa trực tiếp."
                       : `${titleValue.trim().length}/200 ký tự, tối thiểu 10.`
                   }
                 >
@@ -1225,7 +1228,7 @@ function CreateListingPage() {
                   label="Mô tả *"
                   hint={
                     autoDescription
-                      ? "Soạn sẵn từ thông số — sửa thêm hoặc nhờ AI viết cho tự nhiên hơn."
+                      ? "Soạn sẵn từ thông số. Bạn có thể sửa thêm hoặc nhờ trợ lý viết lại cho tự nhiên hơn."
                       : `${descriptionValue.trim().length} ký tự, tối thiểu 30.`
                   }
                 >
@@ -1261,7 +1264,7 @@ function CreateListingPage() {
                   title={type === 2 ? "Chi phí & điều kiện" : "Kiểm tra & gửi duyệt"}
                   sub={
                     type === 2
-                      ? "Không bắt buộc — nhưng cọc và giá điện nước là câu người thuê hỏi đầu tiên."
+                      ? "Không bắt buộc, nhưng tiền cọc và giá điện nước là điều người thuê hỏi đầu tiên."
                       : undefined
                   }
                 />
@@ -1290,7 +1293,7 @@ function CreateListingPage() {
                     </ul>
                   ) : (
                     <p className="text-sm text-muted-foreground">
-                      Tin hiển thị công khai sau khi quản trị viên duyệt — thường trong ngày.
+                      Tin sẽ hiển thị công khai sau khi quản trị viên duyệt.
                     </p>
                   )}
                 </div>
@@ -1375,7 +1378,12 @@ function CreateListingPage() {
                 onClick={() =>
                   saveDraft.mutate(
                     { silent: false },
-                    { onError: (e) => toast.error(getErrorMessage(e, "Không lưu được")) },
+                    {
+                      onError: (e) =>
+                        toast.error(
+                          getErrorMessage(e, "Không lưu được thay đổi. Vui lòng thử lại."),
+                        ),
+                    },
                   )
                 }
               >
@@ -1583,7 +1591,8 @@ function BuildingPicker({
           )}
           <p className="text-xs text-muted-foreground">
             {buildings.length === 1 && <b className="text-foreground">{building.name} · </b>}
-            Chọn căn muốn đăng. Căn đã có tin (kể cả nháp) không chọn được — mở tin đó để sửa.
+            Chọn căn muốn đăng. Căn đã có tin (kể cả bản nháp) không chọn được, hãy mở tin đó để
+            sửa.
           </p>
           <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
             {floorKeys.map((f) => (
@@ -1627,13 +1636,13 @@ function BuildingPicker({
             ))}
             {floorKeys.length === 0 && (
               <p className="text-xs text-muted-foreground">
-                Toà nhà chưa có căn nào —{" "}
+                Toà nhà chưa có căn nào.{" "}
                 <Link
                   to="/toa-nha/$id"
                   params={{ id: building.assetId }}
                   className="text-primary underline"
                 >
-                  thêm căn
+                  Thêm căn
                 </Link>
                 .
               </p>
@@ -1658,8 +1667,8 @@ function StepTitle({ n, title, sub }: { n: number; title: string; sub?: string }
 function PropertyLockNote() {
   return (
     <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm">
-      Địa chỉ này còn tin đăng khác nên thông tin bất động sản đang khoá — sửa ở đây sẽ đổi luôn nội
-      dung của những tin kia.
+      Địa chỉ này còn tin đăng khác nên thông tin bất động sản đang bị khoá. Nếu sửa ở đây, nội dung
+      của những tin kia cũng thay đổi theo.
     </div>
   );
 }

@@ -144,7 +144,7 @@ function NewAddressPreview({
   if (!ready) {
     return (
       <p className="text-xs text-muted-foreground md:col-span-3">
-        Chọn theo địa chỉ cũ (trước 07/2025) — hệ thống tự đổi sang địa chỉ mới sau sáp nhập.
+        Chọn theo địa chỉ cũ (trước 07/2025). Hệ thống tự đổi sang địa chỉ mới sau sáp nhập.
       </p>
     );
   }
@@ -162,8 +162,8 @@ function NewAddressPreview({
           </span>
           {q.data!.candidates.length > 1 && (
             <span className="text-muted-foreground">
-              (phường cũ được chia cho {q.data!.candidates.map((c) => c.name).join(", ")} — ghim vị
-              trí trên bản đồ để hệ thống xác định đúng phường)
+              (phường cũ được chia cho {q.data!.candidates.map((c) => c.name).join(", ")}, hãy ghim
+              vị trí trên bản đồ để hệ thống xác định đúng phường)
             </span>
           )}
         </>

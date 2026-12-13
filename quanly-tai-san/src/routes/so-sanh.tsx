@@ -83,7 +83,7 @@ function ComparePage() {
           </h1>
           {items.length > 0 && (
             <Button variant="ghost" size="sm" onClick={clear} className="text-muted-foreground">
-              Xoá hết
+              Xoá tất cả
             </Button>
           )}
         </div>
@@ -94,7 +94,7 @@ function ComparePage() {
           <>
             {items.length < 2 && (
               <p className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-sm">
-                Mới chọn 1 tin. Quay lại{" "}
+                Bạn mới chọn 1 tin. Quay lại{" "}
                 <Link to="/tin-dang" className="font-medium underline">
                   tìm bất động sản
                 </Link>{" "}
@@ -103,13 +103,13 @@ function ComparePage() {
             )}
             {!allSameType && (
               <p className="text-sm text-muted-foreground">
-                Chỉ so sánh được các tin cùng loại (Bán với Bán, hoặc Cho thuê với Cho thuê).
+                Chỉ so sánh được các tin cùng loại (Bán với Bán hoặc Cho thuê với Cho thuê).
               </p>
             )}
             {anyLoading ? (
               <div className="flex items-center gap-2 py-10 justify-center text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Đang tải thông tin các tin...
+                Đang tải thông tin tin đăng…
               </div>
             ) : (
               <CompareTable
@@ -240,7 +240,7 @@ function CompareTable({
     ...(showValuation && items.some((it) => it.type === 1)
       ? [
           {
-            label: "Giá tham khảo AI",
+            label: "Giá tham khảo",
             cells: valuations.map((v) =>
               v
                 ? `${formatCurrency(v.price)} (${formatCurrency(v.priceLow)} – ${formatCurrency(v.priceHigh)})`
@@ -332,8 +332,8 @@ function CompareTable({
       </table>
       {showValuation && items.some((it) => it.type === 1) && (
         <p className="border-t px-3 py-2 text-xs text-muted-foreground">
-          Giá tham khảo do AI của BigFortune ước tính, chỉ có cho tin rao bán — dùng làm mốc tham khảo,
-          không phải giá thẩm định. Ô trống là tin chưa đủ thông tin để ước tính.
+          Giá tham khảo chỉ có cho tin rao bán và chỉ dùng làm mốc so sánh, không thay thế thẩm định. Ô
+          trống là tin chưa đủ thông tin để ước tính.
         </p>
       )}
       {!showValuation && items.some((it) => it.type === 1) && (
@@ -341,7 +341,7 @@ function CompareTable({
           <Link to="/login" search={{ redirect: "/so-sanh" }} className="font-medium underline">
             Đăng nhập
           </Link>{" "}
-          để xem thêm giá tham khảo AI cho từng tin.
+          để xem giá tham khảo của từng tin.
         </p>
       )}
     </div>
