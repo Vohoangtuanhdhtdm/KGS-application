@@ -67,7 +67,10 @@ namespace kgs_api.Extensions
                     // Lần xin phiên giọng nói bị chặn cũng đếm vào nhật ký hạn mức, để quản trị
                     // viên thấy có ai đang dội yêu cầu. Ghi lỗi không được làm hỏng phản hồi 429.
                     var services = ctx.HttpContext.RequestServices;
-                    if (policy == Voice && services?.GetService<kgs_api.Services.Voice.VoiceUsageService>() is { } usage)
+                    if (policy == Voice
+                        && services?.GetService<Microsoft.Extensions.Caching.Memory.IMemoryCache>() is { } cache
+                        && services.GetService<kgs_api.Services.Voice.VoiceUsageService>() is { } usage
+                        && kgs_api.Services.Voice.VoiceUsage.ShouldRecordRateLimited(cache, PartitionKey(ctx.HttpContext)))
                     {
                         try
                         {
@@ -143,14 +146,7 @@ namespace kgs_api.Extensions
         {
             return ctx =>
             {
-                var userId = ctx.User?.FindFirst(
-                    System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-
-                var key = !string.IsNullOrEmpty(userId)
-                    ? $"u:{userId}"
-                    : $"ip:{ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
-
-                return RateLimitPartition.GetSlidingWindowLimiter(key, _ => new SlidingWindowRateLimiterOptions
+                return RateLimitPartition.GetSlidingWindowLimiter(PartitionKey(ctx), _ => new SlidingWindowRateLimiterOptions
                 {
                     PermitLimit = limit,
                     Window = TimeSpan.FromMinutes(minutes),
@@ -158,6 +154,17 @@ namespace kgs_api.Extensions
                     QueueLimit = 0   // vượt hạn mức thì từ chối ngay, không bắt chờ
                 });
             };
+        }
+
+        /// <summary>Khoá chia ngăn: "u:{id}" khi đã đăng nhập, "ip:{địa chỉ}" khi chưa.</summary>
+        internal static string PartitionKey(HttpContext ctx)
+        {
+            var userId = ctx.User?.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            return !string.IsNullOrEmpty(userId)
+                ? $"u:{userId}"
+                : $"ip:{ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
         }
     }
 }

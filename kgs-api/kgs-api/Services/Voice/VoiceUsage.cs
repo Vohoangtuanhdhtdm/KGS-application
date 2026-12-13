@@ -1,5 +1,6 @@
 ﻿using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Dtos;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace kgs_api.Services.Voice
 {
@@ -71,6 +72,24 @@ namespace kgs_api.Services.Voice
             return new VoiceUsageDto(
                 Period(today), Period(today.AddDays(-6)), daily,
                 sessionLimit, tokenLimit, lastQuotaErrorAt, trackingSince);
+        }
+
+        /// <summary>Mỗi người (theo khoá chia ngăn của bộ giới hạn) chỉ ghi lần bị chặn tối đa một lần
+        /// mỗi khoảng này.</summary>
+        public static readonly TimeSpan RateLimitedRecordInterval = TimeSpan.FromMinutes(1);
+
+        /// <summary>Có ghi lần bị bộ giới hạn chặn này vào nhật ký không.
+        ///
+        /// Trả 429 phải rẻ: một script dội hàng nghìn yêu cầu mà mỗi lần đều INSERT thì chính bộ
+        /// giới hạn thành chỗ đè CSDL. Ghi một lần mỗi phút cho mỗi người là đủ để quản trị viên
+        /// thấy có ai đang bị chặn; số trên thẻ vì thế là số lần-theo-phút, không phải số yêu cầu.
+        /// Khoá chỉ nằm trong bộ nhớ, không lưu xuống CSDL.</summary>
+        public static bool ShouldRecordRateLimited(IMemoryCache cache, string partitionKey)
+        {
+            var key = $"voice-rate-limited:{partitionKey}";
+            if (cache.TryGetValue(key, out _)) return false;
+            cache.Set(key, true, RateLimitedRecordInterval);
+            return true;
         }
 
         /// <summary>Chỉ giữ mã lỗi đã biết; chuỗi lạ bỏ đi chứ không làm hỏng cả báo cáo.</summary>

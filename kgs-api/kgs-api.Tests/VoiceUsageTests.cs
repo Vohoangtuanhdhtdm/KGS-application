@@ -1,6 +1,7 @@
 ﻿using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Dtos;
 using kgs_api.Services.Voice;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace kgs_api.Tests;
 
@@ -65,6 +66,21 @@ public class VoiceUsageTests
         Assert.Equal("mic-denied", VoiceUsage.CleanError("mic-denied"));
         Assert.Equal("unavailable", VoiceUsage.CleanError("unavailable"));
         Assert.Equal("network", VoiceUsage.CleanError("network"));
+    }
+
+    // -------------------- Lần bị bộ giới hạn chặn --------------------
+
+    [Fact]
+    public void BiChan_MoiNguoiChiGhiMotLanTrongMotPhut()
+    {
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+
+        // Một script dội yêu cầu không được biến mỗi lần bị 429 thành một lệnh INSERT.
+        Assert.True(VoiceUsage.ShouldRecordRateLimited(cache, "ip:1.2.3.4"));
+        Assert.False(VoiceUsage.ShouldRecordRateLimited(cache, "ip:1.2.3.4"));
+        Assert.False(VoiceUsage.ShouldRecordRateLimited(cache, "ip:1.2.3.4"));
+        // Người khác vẫn được ghi.
+        Assert.True(VoiceUsage.ShouldRecordRateLimited(cache, "u:abc"));
     }
 
     // -------------------- Số liệu cho quản trị --------------------
