@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using static kgs_api.Common.Common;
 using static kgs_api.Domain.Enums;
+using kgs_api.Domain.Rules;
 using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Dtos;
 
@@ -171,7 +172,8 @@ namespace kgs_api.Controllers
                 ?? throw new NotFoundException("Không tìm thấy tin đăng.");
 
             if (listing.Status != ListingStatus.Pending)
-                throw new ConflictException($"Tin đăng đang ở trạng thái {listing.Status}, không thể duyệt.");
+                throw new ConflictException(
+                    $"Tin đăng đang ở trạng thái \"{ListingStatusText.Label(listing.Status)}\", không thể duyệt.");
 
             ApplyApprove(listing, request.Note);
             await GhiLuuVetAsync(listing, ModerationAction.Approved, null, request.Note, ct);
@@ -193,7 +195,8 @@ namespace kgs_api.Controllers
                 ?? throw new NotFoundException("Không tìm thấy tin đăng.");
 
             if (listing.Status != ListingStatus.Pending)
-                throw new ConflictException($"Tin đăng đang ở trạng thái {listing.Status}, không thể từ chối.");
+                throw new ConflictException(
+                    $"Tin đăng đang ở trạng thái \"{ListingStatusText.Label(listing.Status)}\", không thể từ chối.");
 
             listing.Status = ListingStatus.Rejected;
             listing.ModerationNote = request.Reason;
@@ -222,7 +225,7 @@ namespace kgs_api.Controllers
 
             if (listing.Status != ListingStatus.Pending)
                 throw new ConflictException(
-                    $"Tin đăng đang ở trạng thái {listing.Status}, không thể yêu cầu chỉnh sửa.");
+                    $"Tin đăng đang ở trạng thái \"{ListingStatusText.Label(listing.Status)}\", không thể yêu cầu chỉnh sửa.");
 
             if (request.Reasons.Contains(ModerationReason.Other) && string.IsNullOrWhiteSpace(request.Note))
                 throw new ValidationFailedException("Chọn lý do \"Khác\" thì phải ghi rõ cần sửa gì.");
@@ -285,7 +288,7 @@ namespace kgs_api.Controllers
             {
                 if (listing.Status != ListingStatus.Pending)
                 {
-                    messages.Add($"\"{listing.Title}\" đang ở trạng thái {listing.Status} — bỏ qua.");
+                    messages.Add($"Bỏ qua \"{listing.Title}\" vì tin đang ở trạng thái \"{ListingStatusText.Label(listing.Status)}\".");
                     continue;
                 }
 

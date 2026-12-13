@@ -25,9 +25,12 @@ namespace kgs_api.Services
 
         private readonly Cloudinary _cloudinary;
         private readonly ApplicationDbContext _db;
+        private readonly ILogger<CloudinaryFileStorageService> _logger;
 
-        public CloudinaryFileStorageService(IOptions<CloudinarySettings> config, ApplicationDbContext db)
+        public CloudinaryFileStorageService(IOptions<CloudinarySettings> config, ApplicationDbContext db,
+            ILogger<CloudinaryFileStorageService> logger)
         {
+            _logger = logger;
             var acc = new Account(
                 config.Value.CloudName,
                 config.Value.ApiKey,
@@ -38,10 +41,7 @@ namespace kgs_api.Services
 
         public async Task<StoredFile> UploadImageAsync(IFormFile file, string folder = "assets", CancellationToken ct = default)
         {
-            if (file.Length == 0) throw new ValidationFailedException("File rỗng.");
-            if (file.Length > MaxImageBytes) throw new ValidationFailedException("Ảnh vượt quá 10MB.");
-            if (!AllowedImageTypes.Contains(file.ContentType))
-                throw new ValidationFailedException($"Định dạng ảnh không hỗ trợ: {file.ContentType}");
+            ValidateImage(file.Length, file.ContentType);
 
             await using var stream = file.OpenReadStream();
             var uploadResult = await _cloudinary.UploadAsync(new ImageUploadParams
@@ -58,8 +58,9 @@ namespace kgs_api.Services
 
         public async Task<StoredFile> UploadDocumentAsync(IFormFile file, string folder = "documents", CancellationToken ct = default)
         {
-            if (file.Length == 0) throw new ValidationFailedException("File rỗng.");
-            if (file.Length > MaxDocumentBytes) throw new ValidationFailedException("Tài liệu vượt quá 25MB.");
+            if (file.Length == 0) throw new ValidationFailedException("Tệp trống. Vui lòng chọn tệp khác.");
+            if (file.Length > MaxDocumentBytes)
+                throw new ValidationFailedException("Tài liệu vượt quá 25 MB. Vui lòng chọn tệp nhỏ hơn.");
 
             await using var stream = file.OpenReadStream();
             var uploadResult = await _cloudinary.UploadAsync(new RawUploadParams
@@ -84,10 +85,25 @@ namespace kgs_api.Services
             // Caller gọi SaveChanges → bản ghi DB bị xoá và item hàng đợi được ghi NGUYÊN TỬ.
         }
 
-        private static StoredFile ToStoredFile(RawUploadResult result, IFormFile file)
+        /// <summary>Kiểm tra ảnh trước khi tải lên. Câu báo lỗi dành cho người dùng nên không
+        /// nhắc MIME type (vd. "image/gif") — họ chỉ cần biết được chọn loại ảnh nào.</summary>
+        public static void ValidateImage(long length, string? contentType)
+        {
+            if (length == 0) throw new ValidationFailedException("Ảnh trống. Vui lòng chọn ảnh khác.");
+            if (length > MaxImageBytes)
+                throw new ValidationFailedException("Ảnh vượt quá 10 MB. Vui lòng chọn ảnh nhỏ hơn.");
+            if (contentType is null || !AllowedImageTypes.Contains(contentType))
+                throw new ValidationFailedException("Chỉ nhận ảnh JPG, PNG, WebP hoặc HEIC.");
+        }
+
+        private StoredFile ToStoredFile(RawUploadResult result, IFormFile file)
         {
             if (result.Error is not null)
-                throw new ValidationFailedException($"Upload Cloudinary thất bại: {result.Error.Message}");
+            {
+                // Lỗi của Cloudinary chỉ ghi vào log; người dùng nhận câu chung.
+                _logger.LogWarning("Tải tệp lên Cloudinary thất bại: {Error}", result.Error.Message);
+                throw new ValidationFailedException("Không tải được tệp lên. Vui lòng thử lại.");
+            }
 
             return new StoredFile
             {

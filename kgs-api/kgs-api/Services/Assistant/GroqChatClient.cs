@@ -51,7 +51,7 @@ namespace kgs_api.Services.Assistant
             string system, string user, string schemaName, JsonObject schema, CancellationToken ct,
             string? forceModel = null)
         {
-            if (!Configured) throw new GroqUnavailableException("Chưa cấu hình khoá Groq.");
+            if (!Configured) throw new GroqUnavailableException("Trợ lý tạm thời chưa sẵn sàng.");
 
             // forceModel (chỉ dùng khi đánh giá): đo đúng một mô hình, không lùi sang mô hình khác —
             // nếu lùi, số đo của mô hình này sẽ lẫn kết quả của mô hình kia.
