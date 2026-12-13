@@ -61,6 +61,26 @@ namespace kgs_api.Extensions
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
                 options.OnRejected = async (ctx, ct) =>
                 {
+                    var policy = ctx.HttpContext.GetEndpoint()?.Metadata
+                        .GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
+
+                    // Lần xin phiên giọng nói bị chặn cũng đếm vào nhật ký hạn mức, để quản trị
+                    // viên thấy có ai đang dội yêu cầu. Ghi lỗi không được làm hỏng phản hồi 429.
+                    var services = ctx.HttpContext.RequestServices;
+                    if (policy == Voice && services?.GetService<kgs_api.Services.Voice.VoiceUsageService>() is { } usage)
+                    {
+                        try
+                        {
+                            await usage.RecordAsync(kgs_api.Services.Voice.VoiceSessionOutcome.RateLimited, ct);
+                        }
+                        catch (Exception ex) when (ex is not OperationCanceledException)
+                        {
+                            services.GetService<ILoggerFactory>()
+                                ?.CreateLogger(nameof(RateLimitingExtensions))
+                                .LogWarning(ex, "Không ghi được lần xin phiên giọng nói bị chặn.");
+                        }
+                    }
+
                     // LUÔN gửi Retry-After. Ưu tiên metadata của lease nếu limiter có cung cấp
                     // (cửa sổ trượt thì không); nếu không, tính từ cấu hình của chính sách đã
                     // chặn yêu cầu; nếu không xác định được chính sách, lấy giá trị lớn nhất
@@ -70,8 +90,6 @@ namespace kgs_api.Extensions
                         seconds = (int)Math.Ceiling(retryAfter.TotalSeconds);
                     else
                     {
-                        var policy = ctx.HttpContext.GetEndpoint()?.Metadata
-                            .GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
                         seconds = policy is not null && retryAfterByPolicy.TryGetValue(policy, out var s)
                             ? s
                             : retryAfterByPolicy.Values.DefaultIfEmpty(60).Max();

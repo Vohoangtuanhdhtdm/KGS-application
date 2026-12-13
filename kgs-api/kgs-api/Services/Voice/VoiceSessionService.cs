@@ -6,6 +6,23 @@ namespace kgs_api.Services.Voice
 {
     public sealed record VoiceSessionResult(string Token, string Model, DateTimeOffset ExpiresAt);
 
+    /// <summary>Kết quả một lần xin phiên, ghi vào nhật ký hạn mức. Giá trị số lưu trong CSDL: không đổi.</summary>
+    public enum VoiceSessionOutcome
+    {
+        /// <summary>Gemini cấp token, phiên bắt đầu.</summary>
+        Started = 1,
+        /// <summary>Gemini trả 429: hết hạn mức miễn phí.</summary>
+        GeminiQuota = 2,
+        /// <summary>Gemini lỗi khác hoặc không kết nối được.</summary>
+        GeminiError = 3,
+        /// <summary>Bộ giới hạn tần suất của BigFortune chặn, chưa gọi tới Gemini.</summary>
+        RateLimited = 4,
+    }
+
+    /// <summary>Một lần xin phiên. <see cref="Outcome"/> null khi chưa cấu hình khoá: không gọi
+    /// Google, không có gì để ghi.</summary>
+    public sealed record VoiceAttempt(VoiceSessionResult? Session, VoiceSessionOutcome? Outcome);
+
     /// <summary>Xin token tạm của Gemini Live cho trình duyệt.
     ///
     /// Khoá thật không bao giờ rời máy chủ. Token chỉ dùng được MỘT lần, phải mở phiên trong 1 phút,
@@ -33,9 +50,9 @@ namespace kgs_api.Services.Voice
 
         public bool Enabled => !string.IsNullOrWhiteSpace(_settings.ApiKey);
 
-        public async Task<VoiceSessionResult?> CreateAsync(CancellationToken ct)
+        public async Task<VoiceAttempt> CreateAsync(CancellationToken ct)
         {
-            if (!Enabled) return null;
+            if (!Enabled) return new VoiceAttempt(null, null);
 
             var now = _clock.GetUtcNow();
             var body = BuildTokenRequest(_settings, now);
@@ -51,19 +68,23 @@ namespace kgs_api.Services.Voice
                 if (!res.IsSuccessStatusCode)
                 {
                     _logger.LogWarning("Gemini từ chối tạo token tạm: {Status}.", (int)res.StatusCode);
-                    return null;
+                    return new VoiceAttempt(null, res.StatusCode == System.Net.HttpStatusCode.TooManyRequests
+                        ? VoiceSessionOutcome.GeminiQuota
+                        : VoiceSessionOutcome.GeminiError);
                 }
 
                 var json = await res.Content.ReadFromJsonAsync<JsonObject>(cancellationToken: ct);
                 var token = (string?)json?["name"];
-                if (string.IsNullOrEmpty(token)) return null;
+                if (string.IsNullOrEmpty(token)) return new VoiceAttempt(null, VoiceSessionOutcome.GeminiError);
 
-                return new VoiceSessionResult(token, _settings.LiveModel, now.AddMinutes(_settings.SessionMinutes + 1));
+                return new VoiceAttempt(
+                    new VoiceSessionResult(token, _settings.LiveModel, now.AddMinutes(_settings.SessionMinutes + 1)),
+                    VoiceSessionOutcome.Started);
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
             {
                 _logger.LogWarning(ex, "Không tạo được token tạm của Gemini.");
-                return null;
+                return new VoiceAttempt(null, VoiceSessionOutcome.GeminiError);
             }
         }
 

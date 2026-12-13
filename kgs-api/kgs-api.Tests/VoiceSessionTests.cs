@@ -50,7 +50,10 @@ public class VoiceSessionTests
         var svc = Service(h, key: "");
 
         Assert.False(svc.Enabled);
-        Assert.Null(await svc.CreateAsync(CancellationToken.None));
+        var r = await svc.CreateAsync(CancellationToken.None);
+        Assert.Null(r.Session);
+        // Chưa cấu hình khoá thì không có lần xin nào để ghi.
+        Assert.Null(r.Outcome);
         Assert.Equal(0, h.Calls);
     }
 
@@ -101,22 +104,37 @@ public class VoiceSessionTests
     public async Task GoogleTra500_TraNull()
     {
         var h = new CapturingHandler(() => Json(HttpStatusCode.InternalServerError, "{}"));
-        Assert.Null(await Service(h).CreateAsync(CancellationToken.None));
+        var r = await Service(h).CreateAsync(CancellationToken.None);
+        Assert.Null(r.Session);
+        Assert.Equal(VoiceSessionOutcome.GeminiError, r.Outcome);
+    }
+
+    [Fact]
+    public async Task GoogleTra429_HetHanMuc()
+    {
+        var h = new CapturingHandler(() => Json(HttpStatusCode.TooManyRequests, "{}"));
+        var r = await Service(h).CreateAsync(CancellationToken.None);
+        Assert.Null(r.Session);
+        Assert.Equal(VoiceSessionOutcome.GeminiQuota, r.Outcome);
     }
 
     [Fact]
     public async Task KhongKetNoiDuoc_TraNull()
     {
         var h = new CapturingHandler(() => throw new HttpRequestException("Connection refused"));
-        Assert.Null(await Service(h).CreateAsync(CancellationToken.None));
+        var r = await Service(h).CreateAsync(CancellationToken.None);
+        Assert.Null(r.Session);
+        Assert.Equal(VoiceSessionOutcome.GeminiError, r.Outcome);
     }
 
     [Fact]
     public async Task TraTokenTuTruongName()
     {
         var h = new CapturingHandler(() => Json(HttpStatusCode.OK, "{\"name\":\"auth_tokens/abc\"}"));
-        var r = await Service(h).CreateAsync(CancellationToken.None);
+        var attempt = await Service(h).CreateAsync(CancellationToken.None);
 
+        Assert.Equal(VoiceSessionOutcome.Started, attempt.Outcome);
+        var r = attempt.Session;
         Assert.NotNull(r);
         Assert.Equal("auth_tokens/abc", r!.Token);
         Assert.Equal("gemini-3.8-live", r.Model);

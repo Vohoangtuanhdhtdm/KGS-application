@@ -113,6 +113,7 @@ namespace kgs_api.Extensions
                 http.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
                 http.Timeout = TimeSpan.FromSeconds(10);
             });
+            services.AddScoped<kgs_api.Services.Voice.VoiceUsageService>();
             services.AddScoped<IListingReportService, ListingReportService>();
             services.AddScoped<IListingViewTracker, ListingViewTracker>();
             services.AddScoped<IListingAnalyticsService, ListingAnalyticsService>();
