@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using kgs_api.Data;
 using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
@@ -383,7 +383,8 @@ namespace kgs_api.Services.Seeding
         private static string? PickLegal(AssetDomainType t, Place p, Random r)
         {
             var x = r.NextDouble();
-            var hanoi = p.City == "Thành phố Hà Nội";
+            // Miền Bắc (Hà Nội, Hải Phòng) quen gọi sổ đỏ cho nhà riêng.
+            var hanoi = p.City is "Thành phố Hà Nội" or "Thành phố Hải Phòng";
             return t switch
             {
                 AssetDomainType.Apartment => x < 0.6 ? "Sổ hồng riêng" : x < 0.85 ? "Hợp đồng mua bán" : "Đang chờ sổ",
