@@ -1,3 +1,5 @@
+using System.Text.Json;
+using kgs_api.Dtos;
 using kgs_api.Extensions;
 using kgs_api.Services.Voice;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +18,7 @@ namespace kgs_api.Controllers
         private readonly VoiceSessionService _voice;
         private readonly VoiceUsageService _usage;
         private readonly ILogger<VoiceController> _logger;
+        private static readonly JsonSerializerOptions ReportJson = new(JsonSerializerDefaults.Web);
 
         public VoiceController(VoiceSessionService voice, VoiceUsageService usage, ILogger<VoiceController> logger)
         {
@@ -51,6 +54,29 @@ namespace kgs_api.Controllers
                 return StatusCode(StatusCodes.Status503ServiceUnavailable,
                     new { message = "Trợ lý giọng nói hiện chưa sẵn sàng." });
             return Ok(new { id, token = s.Token, model = s.Model, expiresAt = s.ExpiresAt });
+        }
+
+        /// <summary>Tóm tắt phiên khi kết thúc: 204 khi nhận, 404 khi không (không nói lý do).
+        ///
+        /// Trình duyệt gửi bằng sendBeacon kiểu text/plain — kiểu application/json bị trình duyệt
+        /// chặn khi web và API khác nguồn (máy dev) — nên tự đọc JSON trong thân, bỏ qua
+        /// Content-Type.</summary>
+        [HttpPost("session/{id:guid}/report")]
+        public async Task<IActionResult> Report(Guid id, CancellationToken ct)
+        {
+            VoiceSessionReport? report;
+            try
+            {
+                if (Request.ContentLength is > 1024) return NotFound();
+                report = await JsonSerializer.DeserializeAsync<VoiceSessionReport>(
+                    Request.Body, ReportJson, ct);
+            }
+            catch (JsonException)
+            {
+                return NotFound();
+            }
+
+            return report is not null && await _usage.ReportAsync(id, report, ct) ? NoContent() : NotFound();
         }
     }
 }
