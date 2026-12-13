@@ -88,4 +88,39 @@ public class ShowcaseCatalogTests
         Assert.Equal(5_200_000m, ShowcaseCatalog.NearPriceBudget(5_500_000m));
         Assert.Equal(3_000_000m, ShowcaseCatalog.NearPriceBudget(3_200_000m));
     }
+
+    [Fact]
+    public void TrangThai_MoiBonMuoiTin()
+    {
+        var s = Enumerable.Range(0, 40).Select(ShowcaseCatalog.StatusFor).ToList();
+        Assert.Equal(2, s.Count(x => x == ListingStatus.Pending));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.Draft));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.ChangesRequested));
+        Assert.Equal(1, s.Count(x => x == ListingStatus.Rejected));
+        Assert.Equal(2, s.Count(x => x == ListingStatus.Closed));
+        Assert.Equal(33, s.Count(x => x == ListingStatus.Approved));
+    }
+
+    [Fact]
+    public void TinDong_DuCacLyDo()
+    {
+        var reasons = Enumerable.Range(0, 200).Where(i => ShowcaseCatalog.StatusFor(i) == ListingStatus.Closed)
+            .Select(ShowcaseCatalog.CloseReasonFor).ToHashSet();
+        Assert.Superset(new HashSet<ListingCloseReason> { ListingCloseReason.TakenViaKgs, ListingCloseReason.TakenElsewhere,
+            ListingCloseReason.Withdrawn, ListingCloseReason.Expired }, reasons);
+    }
+
+    /// <summary>Tin tự đóng sau 60 ngày hiển thị (ListingExpiryJob): đăng tối đa 35 ngày trước lúc
+    /// tạo thì tạo dữ liệu bất kỳ ngày nào trong 25 ngày trước buổi bảo vệ cũng không mất tin.</summary>
+    [Fact]
+    public void NgayDang_KhongHetHanTruocBuoiBaoVe()
+        => Assert.All(Enumerable.Range(0, 300), i => Assert.InRange(ShowcaseCatalog.PublishedDaysAgo(i), 1, 35));
+
+    [Fact]
+    public void HanNhuCau_TrongMotThang()
+    {
+        var d = Enumerable.Range(0, 60).Select(ShowcaseCatalog.DemandOpenDays).ToList();
+        Assert.All(d, x => Assert.InRange(x, 4, 30));
+        Assert.Contains(d, x => x <= 7);   // còn ca "sắp hết hạn" để trình diễn Gia hạn
+    }
 }

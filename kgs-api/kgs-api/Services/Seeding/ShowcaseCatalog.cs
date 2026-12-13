@@ -253,6 +253,43 @@ namespace kgs_api.Services.Seeding
             ("cho nuôi thú cưng", "Chủ nhà cho nuôi thú cưng nhỏ."),
         };
 
+        // ==================== Trạng thái và mốc thời gian ====================
+        //
+        // Hàm thuần theo số thứ tự tin — tất định giữa các lần tạo, và test kiểm được phân bổ mà
+        // không cần cơ sở dữ liệu.
+
+        /// <summary>Trạng thái tin nguyên căn thứ <paramref name="idx"/>. Mỗi 40 tin: 2 chờ duyệt (hàng
+        /// đợi kiểm duyệt), 1 nháp, 1 cần sửa (tab "Cần chỉnh sửa" của chủ tin), 1 bị từ chối, 2 đã
+        /// đóng — khoảng 17%, đủ cho khu quản trị mà không lấn tin công khai.</summary>
+        public static ListingStatus StatusFor(int idx) => (idx % 40) switch
+        {
+            3 or 23 => ListingStatus.Pending,
+            11 => ListingStatus.Draft,
+            13 => ListingStatus.ChangesRequested,
+            35 => ListingStatus.Rejected,
+            19 or 39 => ListingStatus.Closed,
+            _ => ListingStatus.Approved,
+        };
+
+        /// <summary>Lý do đóng của tin đã đóng — đủ các loại để thẻ "kết quả tin đã đóng" có số liệu.
+        /// Tin đóng rơi vào idx % 20 == 19, nên xoay theo idx / 20 (tin đóng thứ mấy).</summary>
+        public static ListingCloseReason CloseReasonFor(int idx) => (idx / 20 % 5) switch
+        {
+            0 or 1 => ListingCloseReason.TakenViaKgs,
+            2 => ListingCloseReason.TakenElsewhere,
+            3 => ListingCloseReason.Withdrawn,
+            _ => ListingCloseReason.Expired,
+        };
+
+        /// <summary>Tin nguyên căn được duyệt bao nhiêu ngày trước lúc tạo dữ liệu: 1–35. Tin tự đóng
+        /// sau 60 ngày hiển thị (ListingExpiryJob), nên mọi tin còn hiển thị ít nhất 25 ngày sau khi
+        /// tạo — trước đây rải tới 55 ngày và tin hết hạn dần chỉ vài tuần sau.</summary>
+        public static int PublishedDaysAgo(int idx) => 1 + idx * 13 % 35;
+
+        /// <summary>Nhu cầu mở cho chủ nhà còn hạn bao nhiêu ngày: 4–30 (hạn tối đa là 30 ngày —
+        /// DemandExpiry). Vài nhu cầu hạn ngắn để trình diễn nút Gia hạn.</summary>
+        public static int DemandOpenDays(int index) => 4 + index * 7 % 27;
+
         // ==================== Toà nhà có mô hình 3D ====================
 
         /// <param name="Units">Theo tầng: danh sách (tên căn, diện tích). Rỗng = tầng không chia căn.</param>
