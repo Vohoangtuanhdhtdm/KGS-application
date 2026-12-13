@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -87,7 +88,7 @@ namespace kgs_api.Services.Assistant
             sb.AppendLine($"Today: {DateTime.UtcNow.AddHours(7):yyyy-MM-dd}.");
             sb.AppendLine("Rules:");
             sb.AppendLine("- type 1=buy (mua/bán), 2=rent (thuê).");
-            sb.AppendLine("- Money in VND: 7 triệu/7tr=7000000; 2tr5=2500000; 3 tỷ/3 tỏi=3000000000; 2 tỷ 5=2500000000; 500k=500000. dưới/tối đa X → priceMax; trên/từ X → priceMin; khoảng/tầm/cỡ X → priceApprox X (leave priceMin/priceMax null).");
+            sb.AppendLine("- Money in VND: 7 triệu/7tr=7000000; 2tr5=2500000; 3 tỷ/3 tỏi=3000000000; 2 tỷ 5=2500000000; 500k=500000. dưới/tối đa/X đổ lại/X trở xuống → priceMax; trên/từ/X trở lên → priceMin; khoảng/tầm/cỡ X → priceApprox X (leave priceMin/priceMax null).");
             sb.AppendLine("- Rent: plain rent price → priceMax. Only when user says tổng chi phí / bao gồm phí / tất cả → totalCostMax.");
             sb.AppendLine("- 2PN=bedroomsMin 2; 2WC=bathroomsMin 2; 3 tầng/3 lầu=floorsMin 3; mặt tiền/ngang 5m=frontageMin 5; 80-120m2=areaMin/areaMax.");
             sb.AppendLine("- propertyTypes codes: 1 nhà riêng, 2 căn hộ/chung cư, 3 đất/đất nền, 4 biệt thự, 5 nhà mặt phố/shophouse, 6 văn phòng, 7 phòng trọ, 8 mặt bằng kinh doanh, 9 kho/xưởng. Generic \"nhà\" when buying → [1,5,4]; \"phòng/trọ\" when renting → [7].");
@@ -215,7 +216,18 @@ namespace kgs_api.Services.Assistant
             {
                 var cities = areas.Where(a => Key(a.City) == Key(rawCity)).Select(a => a.City).Distinct().ToList();
                 if (cities.Count == 1) city = cities[0];
-                else if (cities.Count == 0) unrecognized.Add($"Tỉnh/thành \"{rawCity}\" chưa có tin nào");
+                else if (cities.Count == 0)
+                {
+                    // Thành phố trực thuộc tỉnh (Nha Trang, Biên Hòa, Thủ Dầu Một…) là cấp quận trong
+                    // dữ liệu, nhưng mô hình hay điền vào ô tỉnh/thành.
+                    var asDistrict = areas.Where(a => Key(a.District) == Key(rawCity)).ToList();
+                    if (asDistrict.Count > 0)
+                    {
+                        district = asDistrict[0].District;
+                        city = asDistrict.Select(h => h.City).Distinct().Count() == 1 ? asDistrict[0].City : null;
+                    }
+                    else unrecognized.Add($"Tỉnh/thành \"{rawCity}\" chưa có tin nào");
+                }
             }
 
             decimal? Money(string k) => Num(o, k) is double v && v > 0 && v < 1e14 ? (decimal)Math.Round(v) : null;
@@ -234,13 +246,27 @@ namespace kgs_api.Services.Assistant
             // giá cho thấy mô hình thường chỉ điền priceMax = X, làm mất nửa dưới của khoảng.
             if (Fix(Money("priceApprox")) is decimal approx && priceMin is null && priceMax is null)
             {
-                priceMin = Math.Round(approx * 0.9m);
-                priceMax = Math.Round(approx * 1.1m);
+                // "khoảng 8 tỷ đổ lại / trở xuống" là trần, "trở lên" là sàn — không phải ±10%.
+                var said = SoftPreferences.Unaccent(req.Message).ToLowerInvariant();
+                if (Regex.IsMatch(said, @"\b(do|tro) (lai|xuong)\b")) priceMax = approx;
+                else if (Regex.IsMatch(said, @"\b(tro|do) len\b")) priceMin = approx;
+                else
+                {
+                    priceMin = Math.Round(approx * 0.9m);
+                    priceMax = Math.Round(approx * 1.1m);
+                }
             }
             if (priceMin > priceMax) (priceMin, priceMax) = (priceMax, priceMin);
             var areaMin = Positive("areaMin", 1_000_000);
             var areaMax = Positive("areaMax", 1_000_000);
             if (areaMin > areaMax) (areaMin, areaMax) = (areaMax, areaMin);
+            // Một con số ("khoảng 120 m²") mà mô hình điền cả hai đầu: lọc đúng 120 m² gần như luôn
+            // ra 0 căn. Hiểu là khoảng ±15%.
+            if (areaMin is double a1 && areaMin == areaMax)
+            {
+                areaMin = Math.Round(a1 * 0.85);
+                areaMax = Math.Round(a1 * 1.15);
+            }
 
             var propertyTypes = Ints(o, "propertyTypes")
                 .Where(v => Enum.IsDefined(typeof(AssetDomainType), v) && v != (int)AssetDomainType.Other)
