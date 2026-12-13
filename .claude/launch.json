@@ -13,6 +13,20 @@
       "port": 5247
     },
     {
+      "name": "kgs-api-eval",
+      "cwd": "kgs-api/kgs-api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--launch-profile",
+        "https",
+        "--",
+        "--RateLimits:Assistant=2000",
+        "--RateLimits:Voice=200"
+      ],
+      "port": 5247
+    },
+    {
       "name": "kgs-web",
       "cwd": "quanly-tai-san",
       "runtimeExecutable": "npm",

@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using kgs_api.Domain.Rules;
 using kgs_api.Dtos;
 using kgs_api.Services.Assistant;
@@ -15,6 +15,7 @@ public class SearchAssistantTests
         ("TP. Hồ Chí Minh", "Quận 3"),
         ("TP. Hồ Chí Minh", "Quận Bình Thạnh"),
         ("Bình Dương", "TP. Thủ Dầu Một"),
+        ("Tỉnh Khánh Hòa", "Thành phố Nha Trang"),
     };
 
     private static AssistantSearchRequest Req(string msg = "x") => new(msg, null, null, null);
@@ -37,6 +38,47 @@ public class SearchAssistantTests
         var r = Run("""{"type":2,"district":"Quận 12"}""");
         Assert.Null(r.Criteria.District);
         Assert.Contains(r.Unrecognized, u => u.Contains("Quận 12"));
+    }
+
+    [Theory]
+    [InlineData("Thành phố Nha Trang")]
+    [InlineData("Nha Trang")]
+    public void ThanhPhoTrucThuocTinh_MoHinhDienVaoTinhThanh_DuocHieuLaQuan(string rawCity)
+    {
+        // Bài đánh giá giọng nói: "thuê căn hộ ở Nha Trang" → mô hình điền city = "Thành phố Nha
+        // Trang", trong khi Nha Trang là cấp quận của Khánh Hòa → báo "chưa có tin" dù có tin.
+        var r = Run($$"""{"type":2,"city":"{{rawCity}}"}""");
+        Assert.Equal("Tỉnh Khánh Hòa", r.Criteria.City);
+        Assert.Equal("Thành phố Nha Trang", r.Criteria.District);
+        Assert.Empty(r.Unrecognized);
+    }
+
+    [Theory]
+    [InlineData("mua nhà khoảng 8 tỷ đổ lại")]
+    [InlineData("tầm 8 tỷ trở xuống thôi")]
+    public void KhoangGia_KemDoLai_LaGiaToiDa(string msg)
+    {
+        // "khoảng 8 tỷ đổ lại" là tối đa 8 tỷ, không phải 7,2–8,8 tỷ.
+        var r = Run("""{"type":1,"priceApprox":8000000000}""", Req(msg));
+        Assert.Null(r.Criteria.PriceMin);
+        Assert.Equal(8_000_000_000m, r.Criteria.PriceMax);
+    }
+
+    [Fact]
+    public void DienTichMotCon_So_DuocNoiThanhKhoang()
+    {
+        // Bài đánh giá giọng nói: "khoảng 120 m²" → areaMin = areaMax = 120 → 0 căn.
+        var r = Run("""{"type":1,"areaMin":120,"areaMax":120}""");
+        Assert.Equal(102, r.Criteria.AreaMin);
+        Assert.Equal(138, r.Criteria.AreaMax);
+    }
+
+    [Fact]
+    public void KhoangGia_KemTroLen_LaGiaToiThieu()
+    {
+        var r = Run("""{"type":2,"priceApprox":10000000}""", Req("căn hộ khoảng 10 triệu trở lên"));
+        Assert.Equal(10_000_000m, r.Criteria.PriceMin);
+        Assert.Null(r.Criteria.PriceMax);
     }
 
     [Fact]

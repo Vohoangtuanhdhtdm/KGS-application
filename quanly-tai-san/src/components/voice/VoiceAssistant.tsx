@@ -9,7 +9,12 @@ import { assistantApi, type AssistantResult } from "@/lib/api/assistant";
 import { listingsApi } from "@/lib/api/listings";
 import { voiceApi } from "@/lib/api/voice";
 import { saveHandoff } from "@/lib/voice/handoff";
-import { runCapNhatNhuCau, type KiGiToolPayload } from "@/lib/voice/kigiTools";
+import {
+  moKetQua,
+  runCapNhatNhuCau,
+  type KiGiToolPayload,
+  type KiGiTurn,
+} from "@/lib/voice/kigiTools";
 import { useGeminiLive, type VoiceState } from "@/lib/voice/useGeminiLive";
 import { KiGiMascot } from "./KiGiMascot";
 import { voiceErrorText } from "./voiceErrorText";
@@ -45,6 +50,7 @@ export function VoiceAssistant({ focusTyping }: { focusTyping: () => void }) {
     enabled: supported(),
   });
   const last = useRef<AssistantResult | null>(null);
+  const lastTurn = useRef<KiGiTurn | null>(null);
   const [payload, setPayload] = useState<KiGiToolPayload | null>(null);
 
   const openResults = () => {
@@ -64,9 +70,12 @@ export function VoiceAssistant({ focusTyping }: { focusTyping: () => void }) {
   const voice = useGeminiLive({
     onToolCall: async (name, args) => {
       if (name === "mo_ket_qua") {
-        if (!last.current) return { loi: "Bạn chưa nói điều kiện nào" };
-        openResults();
-        return { ok: true };
+        const m = moKetQua(lastTurn.current);
+        if (m.open) {
+          last.current = m.open;
+          openResults();
+        }
+        return m.response;
       }
       const r = await runCapNhatNhuCau(String(args.mo_ta ?? ""), last.current, {
         searchIntent: assistantApi.searchIntent,
@@ -74,6 +83,7 @@ export function VoiceAssistant({ focusTyping }: { focusTyping: () => void }) {
       });
       if ("loi" in r) return r;
       last.current = r.result;
+      lastTurn.current = r;
       setPayload(r.payload);
       return r.payload as unknown as Record<string, unknown>;
     },
@@ -93,6 +103,7 @@ export function VoiceAssistant({ focusTyping }: { focusTyping: () => void }) {
 
   const begin = async () => {
     last.current = null;
+    lastTurn.current = null;
     setPayload(null);
     await voice.start();
   };
@@ -148,7 +159,7 @@ export function VoiceAssistant({ focusTyping }: { focusTyping: () => void }) {
               <Mic className="mr-1.5 h-4 w-4" /> {TALK_LABEL[voice.state] ?? "Chạm để nói"}
             </Button>
           )}
-          {payload && payload.so_can > 0 && (
+          {payload && (payload.so_can ?? 0) > 0 && (
             <Button type="button" variant="outline" className="h-10" onClick={openResults}>
               Xem {payload.uoc_tinh ? "khoảng " : ""}
               {payload.so_can} căn
