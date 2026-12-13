@@ -119,8 +119,11 @@ public class ShowcaseCatalogTests
     [Fact]
     public void HanNhuCau_TrongMotThang()
     {
-        var d = Enumerable.Range(0, 60).Select(ShowcaseCatalog.DemandOpenDays).ToList();
-        Assert.All(d, x => Assert.InRange(x, 4, 30));
+        // Tạo dữ liệu 26/12 thì hạn ≥ 5 ngày còn mở qua 30/12; nhu cầu đầu tiên (khoa — kịch bản
+        // ghép đôi chính) không được là nhu cầu hạn ngắn nhất.
+        var d = Enumerable.Range(0, ShowcaseCatalog.Demands.Length).Select(ShowcaseCatalog.DemandOpenDays).ToList();
+        Assert.All(d, x => Assert.InRange(x, 5, 30));
+        Assert.True(d[0] >= 14);
         Assert.Contains(d, x => x <= 7);   // còn ca "sắp hết hạn" để trình diễn Gia hạn
     }
 
@@ -156,13 +159,28 @@ public class ShowcaseCatalogTests
     public void PhanBo_MoiQuanItNhatHaiTinCongKhai()
     {
         var pub = Public();
-        foreach (var d in ShowcaseCatalog.Places.Select(p => (p.City, p.District)).Distinct())
-            Assert.True(pub.Count(x => x.Place.City == d.City && x.Place.District == d.District) >= 2,
-                $"{d.District} ({d.City}) thiếu tin công khai");
+        var thieu = ShowcaseCatalog.Places.Select(p => (p.City, p.District)).Distinct()
+            .Where(d => pub.Count(x => x.Place.City == d.City && x.Place.District == d.District) < 2)
+            .Select(d => $"{d.District} ({d.City})").ToList();
+        Assert.True(thieu.Count == 0, "Thiếu tin công khai: " + string.Join("; ", thieu));
     }
 
     [Fact]
     public void TinDong_DongSauKhiDang()
         => Assert.All(Enumerable.Range(0, 400).Where(i => ShowcaseCatalog.StatusFor(i) == ListingStatus.Closed),
             i => Assert.InRange(ShowcaseCatalog.ClosedDaysAgo(i), 0, ShowcaseCatalog.PublishedDaysAgo(i) - 1));
+
+    /// <summary>Mọi nhu cầu mở cho chủ nhà phải có tin công khai cùng khu vực, cùng hình thức và
+    /// loại hình — nếu không, lời mời trong kịch bản ghép đôi lặng lẽ biến mất và Nhịp cầu chỉ
+    /// toàn nhu cầu không có nguồn cung.</summary>
+    [Fact]
+    public void NhuCau_DeuCoTinCongKhaiPhuHop()
+    {
+        var pub = Public();
+        var thieu = OpenDemands
+            .Where(d => !pub.Any(x => x.Place.City == d.City && (d.District == null || x.Place.District == d.District)
+                    && x.Spec.Mode == d.Type && (d.Types == null || d.Types.Contains(x.Spec.Type))))
+            .Select(d => $"{d.Person}: {d.Name}").ToList();
+        Assert.True(thieu.Count == 0, "Nhu cầu không có tin công khai phù hợp: " + string.Join("; ", thieu));
+    }
 }

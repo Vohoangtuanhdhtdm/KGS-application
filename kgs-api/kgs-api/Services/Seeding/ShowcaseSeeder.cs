@@ -71,10 +71,13 @@ namespace kgs_api.Services.Seeding
             }
 
             // ---- Toà nhà có mô hình 3D: mỗi căn trống một tin ----
+            // Bộ sinh ngẫu nhiên RIÊNG: dùng chung với tin nguyên căn thì mỗi lần chỉnh số tin trong
+            // Specs, số căn trống (và tin) của toà nhà cũng đổi theo — phân bổ đã cân bị lệch.
+            var unitRnd = new Random(RandomSeed + 2);
             var units = new List<AssetUnit>();
             foreach (var b in Buildings)
             {
-                var (asset, bUnits, bListings) = BuildBuilding(b, places[b.Place], rnd, now);
+                var (asset, bUnits, bListings) = BuildBuilding(b, places[b.Place], unitRnd, now);
                 asset.UserId = OwnerId(b.Owner);
                 assets.Add(asset);
                 units.AddRange(bUnits);
