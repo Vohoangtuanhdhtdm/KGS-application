@@ -17,3 +17,7 @@ export function formatTokens(n: number): string {
   if (n < 1_000_000) return `${Math.round(n / 1000).toLocaleString("vi-VN")} nghìn`;
   return `${(n / 1_000_000).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} triệu`;
 }
+
+/** Có cấu hình giới hạn (số dương) hay không — luôn trả boolean để dùng an toàn trong JSX. */
+export const hasLimit = (limit: number | null | undefined): limit is number =>
+  typeof limit === "number" && limit > 0;

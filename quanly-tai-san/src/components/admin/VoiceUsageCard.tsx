@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { adminVoiceUsageApi, type VoiceUsage } from "@/lib/api/admin";
 import { getErrorMessage } from "@/lib/api/errors";
-import { formatTokens, usageLevel } from "@/lib/voiceUsageLevel";
+import { formatTokens, hasLimit, usageLevel } from "@/lib/voiceUsageLevel";
 
 const LEVEL_CLASS = {
   ok: "",
@@ -62,10 +62,9 @@ function VoiceUsageBody({ u }: { u: VoiceUsage }) {
   const rows: { label: string; today: string; week: string; cls?: string }[] = [
     {
       label: "Phiên đã mở",
-      today:
-        u.dailySessionLimit && u.dailySessionLimit > 0
-          ? `${u.today.sessions} / ${u.dailySessionLimit}`
-          : String(u.today.sessions),
+      today: hasLimit(u.dailySessionLimit)
+        ? `${u.today.sessions} / ${u.dailySessionLimit}`
+        : String(u.today.sessions),
       week: String(u.last7Days.sessions),
       cls: sessionLevel ? LEVEL_CLASS[sessionLevel] : "",
     },
@@ -76,10 +75,9 @@ function VoiceUsageBody({ u }: { u: VoiceUsage }) {
     },
     {
       label: "Token Gemini",
-      today:
-        u.dailyTokenLimit && u.dailyTokenLimit > 0
-          ? `${formatTokens(u.today.tokens)} / ${formatTokens(u.dailyTokenLimit)}`
-          : formatTokens(u.today.tokens),
+      today: hasLimit(u.dailyTokenLimit)
+        ? `${formatTokens(u.today.tokens)} / ${formatTokens(u.dailyTokenLimit)}`
+        : formatTokens(u.today.tokens),
       week: formatTokens(u.last7Days.tokens),
       cls: tokenLevel ? LEVEL_CLASS[tokenLevel] : "",
     },
@@ -131,7 +129,7 @@ function VoiceUsageBody({ u }: { u: VoiceUsage }) {
             Lần cuối Gemini báo hết hạn mức: {vnTime(u.lastQuotaErrorAt)}
           </p>
         )}
-        {(u.dailySessionLimit || u.dailyTokenLimit) && (
+        {(hasLimit(u.dailySessionLimit) || hasLimit(u.dailyTokenLimit)) && (
           <p className="mt-1 text-xs text-muted-foreground">
             Giới hạn ngày theo cấu hình máy chủ; từ 80% đổi màu cảnh báo.
           </p>

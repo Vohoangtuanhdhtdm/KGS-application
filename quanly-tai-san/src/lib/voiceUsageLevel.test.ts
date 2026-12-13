@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatTokens, usageLevel } from "./voiceUsageLevel";
+import { formatTokens, hasLimit, usageLevel } from "./voiceUsageLevel";
 
 describe("usageLevel", () => {
   it("dưới 80% giới hạn là bình thường", () => expect(usageLevel(79, 100)).toBe("ok"));
@@ -19,4 +19,15 @@ describe("formatTokens", () => {
   it("dưới một nghìn giữ nguyên", () => expect(formatTokens(950)).toBe("950"));
   it("hàng nghìn làm tròn", () => expect(formatTokens(210_400)).toBe("210 nghìn"));
   it("hàng triệu một chữ số thập phân", () => expect(formatTokens(1_250_000)).toBe("1,3 triệu"));
+});
+
+describe("hasLimit", () => {
+  // Trả boolean thật: dùng trong JSX `cond && <p/>`, số 0 sẽ bị React in ra màn hình.
+  it("chỉ đúng khi giới hạn dương", () => {
+    expect(hasLimit(40)).toBe(true);
+    expect(hasLimit(0)).toBe(false);
+    expect(hasLimit(-1)).toBe(false);
+    expect(hasLimit(null)).toBe(false);
+    expect(hasLimit(undefined)).toBe(false);
+  });
 });
