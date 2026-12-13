@@ -26,6 +26,7 @@ namespace kgs_api.Data
         public DbSet<ListingModerationEvent> ListingModerationEvents => Set<ListingModerationEvent>();
         public DbSet<ListingView> ListingViews => Set<ListingView>();
         public DbSet<DemandOpening> DemandOpenings => Set<DemandOpening>();
+        public DbSet<VoiceSessionLog> VoiceSessionLogs => Set<VoiceSessionLog>();
 
         // Khoá ASP.NET Data Protection dùng chung cho mọi máy chạy api (xem ApplicationServiceExtensions).
         public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();

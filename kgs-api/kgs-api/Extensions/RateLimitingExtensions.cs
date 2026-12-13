@@ -61,6 +61,29 @@ namespace kgs_api.Extensions
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
                 options.OnRejected = async (ctx, ct) =>
                 {
+                    var policy = ctx.HttpContext.GetEndpoint()?.Metadata
+                        .GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
+
+                    // Lần xin phiên giọng nói bị chặn cũng đếm vào nhật ký hạn mức, để quản trị
+                    // viên thấy có ai đang dội yêu cầu. Ghi lỗi không được làm hỏng phản hồi 429.
+                    var services = ctx.HttpContext.RequestServices;
+                    if (policy == Voice
+                        && services?.GetService<Microsoft.Extensions.Caching.Memory.IMemoryCache>() is { } cache
+                        && services.GetService<kgs_api.Services.Voice.VoiceUsageService>() is { } usage
+                        && kgs_api.Services.Voice.VoiceUsage.ShouldRecordRateLimited(cache, PartitionKey(ctx.HttpContext)))
+                    {
+                        try
+                        {
+                            await usage.RecordAsync(kgs_api.Services.Voice.VoiceSessionOutcome.RateLimited, ct);
+                        }
+                        catch (Exception ex) when (ex is not OperationCanceledException)
+                        {
+                            services.GetService<ILoggerFactory>()
+                                ?.CreateLogger(nameof(RateLimitingExtensions))
+                                .LogWarning(ex, "Không ghi được lần xin phiên giọng nói bị chặn.");
+                        }
+                    }
+
                     // LUÔN gửi Retry-After. Ưu tiên metadata của lease nếu limiter có cung cấp
                     // (cửa sổ trượt thì không); nếu không, tính từ cấu hình của chính sách đã
                     // chặn yêu cầu; nếu không xác định được chính sách, lấy giá trị lớn nhất
@@ -70,8 +93,6 @@ namespace kgs_api.Extensions
                         seconds = (int)Math.Ceiling(retryAfter.TotalSeconds);
                     else
                     {
-                        var policy = ctx.HttpContext.GetEndpoint()?.Metadata
-                            .GetMetadata<EnableRateLimitingAttribute>()?.PolicyName;
                         seconds = policy is not null && retryAfterByPolicy.TryGetValue(policy, out var s)
                             ? s
                             : retryAfterByPolicy.Values.DefaultIfEmpty(60).Max();
@@ -125,14 +146,7 @@ namespace kgs_api.Extensions
         {
             return ctx =>
             {
-                var userId = ctx.User?.FindFirst(
-                    System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-
-                var key = !string.IsNullOrEmpty(userId)
-                    ? $"u:{userId}"
-                    : $"ip:{ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
-
-                return RateLimitPartition.GetSlidingWindowLimiter(key, _ => new SlidingWindowRateLimiterOptions
+                return RateLimitPartition.GetSlidingWindowLimiter(PartitionKey(ctx), _ => new SlidingWindowRateLimiterOptions
                 {
                     PermitLimit = limit,
                     Window = TimeSpan.FromMinutes(minutes),
@@ -140,6 +154,17 @@ namespace kgs_api.Extensions
                     QueueLimit = 0   // vượt hạn mức thì từ chối ngay, không bắt chờ
                 });
             };
+        }
+
+        /// <summary>Khoá chia ngăn: "u:{id}" khi đã đăng nhập, "ip:{địa chỉ}" khi chưa.</summary>
+        internal static string PartitionKey(HttpContext ctx)
+        {
+            var userId = ctx.User?.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            return !string.IsNullOrEmpty(userId)
+                ? $"u:{userId}"
+                : $"ip:{ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
         }
     }
 }

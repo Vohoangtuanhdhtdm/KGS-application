@@ -3,6 +3,7 @@ import { GoogleGenAI, Modality, type LiveServerMessage, type Session } from "@go
 import { voiceApi } from "@/lib/api/voice";
 import { ApiError } from "@/lib/auth/types";
 import { floatToPcm16Base64, pcm16Base64ToFloat, rms, SPEECH_RMS } from "./pcm";
+import { addUsage, emptyStats, sessionReport } from "./usage";
 
 /**
  * Phiên nói chuyện với Gemini Live — micro, loa, trạng thái, lời gọi công cụ.
@@ -73,6 +74,11 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
     silenceTimer: 0 as ReturnType<typeof setTimeout> | 0,
     thinkingTimer: 0 as ReturnType<typeof setTimeout> | 0,
     raf: 0,
+    /** Mã lần xin phiên ở máy chủ; còn giá trị nghĩa là chưa gửi tóm tắt. */
+    reportId: null as string | null,
+    stats: emptyStats(),
+    /** Lỗi làm phiên dừng — state `error` chưa kịp cập nhật khi stop() chạy. */
+    lastError: null as VoiceError | null,
   });
 
   const clearSilence = () => {
@@ -88,6 +94,12 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
     const c = r.current;
     c.stopping = true;
     c.gen++;
+    // Mọi đường dừng (Kết thúc, hết giờ, im lặng, lỗi, rời trang) đều qua đây: gửi tóm tắt đúng
+    // một lần rồi xoá mã, lần stop() sau (StrictMode, gọi lặp) không gửi lại.
+    if (c.reportId) {
+      voiceApi.report(c.reportId, sessionReport(c.stats, Date.now(), c.lastError));
+      c.reportId = null;
+    }
     if (c.maxTimer) clearTimeout(c.maxTimer);
     clearSilence();
     clearThinking();
@@ -124,6 +136,7 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
 
   const fail = useCallback(
     (e: VoiceError) => {
+      r.current.lastError = e;
       setError(e);
       setState("error");
       stop();
@@ -194,6 +207,7 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
     setLevel(0);
     c.session?.sendRealtimeInput({ activityEnd: {} });
     if (c.heardSpeech) {
+      c.stats = { ...c.stats, turns: c.stats.turns + 1 };
       // KiGi sắp trả lời lượt mới: xoá câu cũ để chữ không nối tiếp vào lời trước.
       c.agentTurnOpen = true;
       setAgentText("");
@@ -228,7 +242,9 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
     const c = r.current;
     if (g !== c.gen) return;
     clearThinking();
+    if (m.usageMetadata) c.stats = addUsage(c.stats, m.usageMetadata.totalTokenCount);
     if (m.toolCall?.functionCalls?.length) {
+      c.stats = { ...c.stats, toolCalls: c.stats.toolCalls + m.toolCall.functionCalls.length };
       c.toolRunning = true;
       setState("thinking");
       for (const fc of m.toolCall.functionCalls) {
@@ -287,6 +303,9 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
     const g = ++c.gen;
     const stale = () => g !== c.gen;
     c.stopping = false;
+    c.lastError = null;
+    c.reportId = null;
+    c.stats = emptyStats();
     setError(null);
     setUserText("");
     setAgentText("");
@@ -310,13 +329,19 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
 
     let token: string;
     let model: string;
+    let id: string | null;
     try {
-      ({ token, model } = await voiceApi.session());
+      ({ id, token, model } = await voiceApi.session());
     } catch (e) {
       if (!stale()) fail(e instanceof ApiError && e.status === 429 ? "quota" : "unavailable");
       return;
     }
-    if (stale()) return;
+    // Đã dừng trong lúc xin phiên: phiên không bao giờ mở, vẫn báo 0 giây cho khớp số đếm.
+    if (stale()) {
+      if (id) voiceApi.report(id, sessionReport(emptyStats(), Date.now(), null));
+      return;
+    }
+    c.reportId = id ?? null;
 
     try {
       const micCtx = new AudioContext({ sampleRate: 16000 });
@@ -359,6 +384,7 @@ export function useGeminiLive(o: UseGeminiLiveOptions) {
         return;
       }
       c.session = session;
+      c.stats = { ...c.stats, startedAt: Date.now() };
     } catch {
       if (!stale()) fail("network");
       return;

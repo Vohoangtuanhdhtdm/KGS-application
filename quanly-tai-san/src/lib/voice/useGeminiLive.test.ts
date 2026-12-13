@@ -56,9 +56,19 @@ vi.mock("@google/genai", () => ({
   },
 }));
 
-const sessionApi = vi.fn(async () => ({ token: "auth_tokens/x", model: "m", expiresAt: "" }));
+const sessionApi = vi.fn(async () => ({
+  id: "phien-1" as string | null,
+  token: "auth_tokens/x",
+  model: "m",
+  expiresAt: "",
+}));
+const reportApi = vi.fn();
 vi.mock("@/lib/api/voice", () => ({
-  voiceApi: { session: () => sessionApi(), status: async () => ({ enabled: true }) },
+  voiceApi: {
+    session: () => sessionApi(),
+    status: async () => ({ enabled: true }),
+    report: (...a: unknown[]) => reportApi(...a),
+  },
 }));
 
 const workletPorts: { onmessage: ((e: { data: Float32Array }) => void) | null }[] = [];
@@ -103,6 +113,7 @@ beforeEach(async () => {
   workletPorts.length = 0;
   connectGate = null;
   sessionApi.mockClear();
+  reportApi.mockClear();
   gum = [];
   vi.stubGlobal("AudioContext", FakeAudioContext);
   vi.stubGlobal("AudioWorkletNode", FakeWorkletNode);
@@ -179,6 +190,78 @@ describe("dừng khi start() còn đang chờ", () => {
     await act(async () => sessions[0].callbacks.onclose({ code: 1000, reason: "" }));
     expect(api.state).not.toBe("error");
     expect(api.error).toBeNull();
+  });
+});
+
+describe("tóm tắt phiên cho trang quản trị", () => {
+  const open = async () => {
+    await act(async () => void api.start());
+    await act(async () => gum[0].resolve(fakeStream().stream));
+    await flush();
+  };
+
+  test("gửi đúng một lần khi dừng, với số lượt nói, lời gọi công cụ và tổng token", async () => {
+    await open();
+    await act(async () =>
+      sessions[0].callbacks.onmessage({
+        serverContent: { turnComplete: true },
+        usageMetadata: { totalTokenCount: 100 },
+      }),
+    );
+    // Một lượt nói có tiếng.
+    await act(async () => api.talk());
+    await act(async () => workletPorts[0].onmessage!({ data: new Float32Array(1600).fill(0.2) }));
+    await act(async () => api.talk());
+    await act(async () =>
+      sessions[0].callbacks.onmessage({
+        toolCall: { functionCalls: [{ id: "1", name: "cap_nhat_nhu_cau", args: {} }] },
+      }),
+    );
+    await act(async () =>
+      sessions[0].callbacks.onmessage({
+        serverContent: { turnComplete: true },
+        usageMetadata: { totalTokenCount: 250 },
+      }),
+    );
+    await act(async () => api.stop());
+    await act(async () => api.stop());
+
+    expect(reportApi).toHaveBeenCalledTimes(1);
+    expect(reportApi).toHaveBeenCalledWith(
+      "phien-1",
+      expect.objectContaining({ turns: 1, toolCalls: 1, totalTokens: 350, error: null }),
+    );
+  });
+
+  test("bị từ chối micro: chưa xin phiên nên không gửi gì", async () => {
+    Object.defineProperty(navigator, "mediaDevices", {
+      configurable: true,
+      value: { getUserMedia: () => Promise.reject(new Error("denied")) },
+    });
+    await act(async () => void api.start());
+    await flush();
+    expect(api.error).toBe("mic-denied");
+    expect(reportApi).not.toHaveBeenCalled();
+  });
+
+  test("Gemini đóng phiên vì hết hạn mức: báo cáo mang mã lỗi quota", async () => {
+    await open();
+    await act(async () => sessions[0].callbacks.onclose({ code: 1011, reason: "Quota exceeded" }));
+    expect(api.error).toBe("quota");
+    expect(reportApi).toHaveBeenCalledTimes(1);
+    expect(reportApi).toHaveBeenCalledWith("phien-1", expect.objectContaining({ error: "quota" }));
+  });
+
+  test("máy chủ không trả mã phiên: không gửi gì", async () => {
+    sessionApi.mockResolvedValueOnce({
+      id: null,
+      token: "auth_tokens/x",
+      model: "m",
+      expiresAt: "",
+    });
+    await open();
+    await act(async () => api.stop());
+    expect(reportApi).not.toHaveBeenCalled();
   });
 });
 

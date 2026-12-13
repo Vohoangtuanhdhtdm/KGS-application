@@ -14,5 +14,12 @@ namespace kgs_api.Services.Voice
 
         /// <summary>Thời lượng tối đa một phiên; token còn hiệu lực thêm 1 phút cho chắc.</summary>
         public int SessionMinutes { get; set; } = 3;
+
+        /// <summary>Giới hạn số phiên mỗi ngày để trang quản trị so sánh. Mặc định null: chỉ hiện
+        /// số đếm — hạn mức thật của gói miễn phí xem trên Google AI Studio.</summary>
+        public int? DailySessionLimit { get; set; }
+
+        /// <summary>Giới hạn token mỗi ngày để trang quản trị so sánh. Mặc định null.</summary>
+        public long? DailyTokenLimit { get; set; }
     }
 }

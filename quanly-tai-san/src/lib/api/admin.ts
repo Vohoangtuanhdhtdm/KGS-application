@@ -360,6 +360,35 @@ export const adminOverviewApi = {
 };
 
 // ============================================================
+// Trợ lý giọng nói KiGi — hạn mức Gemini
+// ============================================================
+
+export interface VoiceUsagePeriod {
+  /** Phiên mở được. Phút và token chỉ có ở phiên đã gửi tóm tắt. */
+  sessions: number;
+  minutes: number;
+  tokens: number;
+  geminiQuota: number;
+  geminiErrors: number;
+  rateLimited: number;
+}
+
+export interface VoiceUsage {
+  today: VoiceUsagePeriod;
+  last7Days: VoiceUsagePeriod;
+  /** 14 ngày theo giờ Việt Nam, cũ → mới; date dạng yyyy-MM-dd. */
+  daily: { date: string; sessions: number; tokens: number }[];
+  dailySessionLimit: number | null;
+  dailyTokenLimit: number | null;
+  lastQuotaErrorAt: string | null;
+  trackingSince: string | null;
+}
+
+export const adminVoiceUsageApi = {
+  get: () => api<VoiceUsage>("/admin/voice-usage"),
+};
+
+// ============================================================
 // Toà nhà 3D — góc nhìn quản trị
 // ============================================================
 

@@ -15,15 +15,23 @@ namespace kgs_api.Controllers
     {
         private readonly AdminManagementService _svc;
         private readonly AdminOverviewService _overview;
-        public AdminManagementController(AdminManagementService svc, AdminOverviewService overview)
+        private readonly kgs_api.Services.Voice.VoiceUsageService _voiceUsage;
+        public AdminManagementController(AdminManagementService svc, AdminOverviewService overview,
+            kgs_api.Services.Voice.VoiceUsageService voiceUsage)
         {
-            _svc = svc; _overview = overview;
+            _svc = svc; _overview = overview; _voiceUsage = voiceUsage;
         }
 
         /// <summary>Số liệu trang tổng quan, <paramref name="days"/> ngày gần nhất (7–180).</summary>
         [HttpGet("overview")]
         public async Task<ActionResult<AdminOverviewDto>> Overview([FromQuery] int days = 30, CancellationToken ct = default)
             => Ok(await _overview.GetAsync(days, ct));
+
+        /// <summary>Số phiên, phút nói, token Gemini của trợ lý giọng nói KiGi: hôm nay, 7 ngày và
+        /// 14 ngày theo giờ Việt Nam. Số do BigFortune tự đếm, không phải số của Google.</summary>
+        [HttpGet("voice-usage")]
+        public async Task<ActionResult<VoiceUsageDto>> VoiceUsage(CancellationToken ct)
+            => Ok(await _voiceUsage.SummaryAsync(ct));
 
         // -------------------- Tin đăng --------------------
 
