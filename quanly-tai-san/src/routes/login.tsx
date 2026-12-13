@@ -1,10 +1,10 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Building, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { ApiError } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,7 +56,7 @@ function LoginPage() {
       toast.success("Đăng nhập thành công");
       navigate({ to: (redirect as string) || AFTER_AUTH_PATH, replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Đăng nhập thất bại.");
+      setError(getErrorMessage(err, "Đăng nhập không thành công. Vui lòng thử lại."));
     } finally {
       setBusy(false);
     }

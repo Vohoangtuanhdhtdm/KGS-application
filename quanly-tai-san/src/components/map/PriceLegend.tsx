@@ -65,7 +65,7 @@ export function PriceLegend({
       <p className="text-muted-foreground">Đơn vị: {unit}</p>
 
       {error ? (
-        <p className="mt-1.5 text-destructive">Chưa tải được lớp giá — thử kéo bản đồ lại.</p>
+        <p className="mt-1.5 text-destructive">Chưa tải được lớp giá. Hãy thử kéo bản đồ lại.</p>
       ) : ranges ? (
         <ul className="mt-1.5 space-y-0.5">
           {ranges.map((r, i) => (
@@ -87,14 +87,14 @@ export function PriceLegend({
         </ul>
       ) : grid ? (
         <p className="mt-1.5 text-muted-foreground">
-          Quá ít tin có diện tích để chia mức giá — ô chỉ hiện số tin.
+          Quá ít tin có diện tích để chia mức giá nên ô chỉ hiện số tin.
         </p>
       ) : null}
 
       {grid && (
         <p className="mt-1.5 border-t pt-1.5 text-muted-foreground">
-          {grid.totalInView} tin trong khung nhìn. Mức màu so trên {grid.totalMatched} tin khớp bộ
-          lọc — giá chào trên tin đăng, không phải giá giao dịch. Bấm một ô để phóng tới.
+          {grid.totalInView} tin trong khung nhìn. Mức màu được so trên {grid.totalMatched} tin phù
+          hợp bộ lọc, theo giá rao chứ không phải giá giao dịch. Chọn một ô để phóng tới.
         </p>
       )}
     </div>

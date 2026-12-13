@@ -415,7 +415,7 @@ namespace kgs_api.Services
             catch (InvalidJwtException ex)
             {
                 _logger.LogWarning(ex, "Token Google không hợp lệ");
-                throw new ValidationFailedException($"Token Google không hợp lệ: {ex.Message}");
+                throw new ValidationFailedException("Đăng nhập Google không thành công. Vui lòng thử lại.");
             }
         }
 

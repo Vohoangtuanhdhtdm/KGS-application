@@ -50,8 +50,8 @@ export function DemandPulseLine({
       <p className={`flex items-start gap-1.5 text-sm ${className}`}>
         <Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <span>
-          Có <span className="font-medium">{p.people} người</span> {seekingVerb(p.type)} ở {place} —
-          tin của bạn sẽ được giới thiệu tới họ sau khi duyệt.
+          Có <span className="font-medium">{p.people} người</span> {seekingVerb(p.type)} ở {place}.
+          Tin của bạn sẽ được giới thiệu tới họ sau khi duyệt.
         </span>
       </p>
     );

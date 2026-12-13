@@ -59,7 +59,7 @@ export function ListingTermsFields({
       {isRent && (
         <>
           <div className="space-y-3">
-            <p className="text-sm font-medium">Chi phí — người thuê hỏi đầu tiên</p>
+            <p className="text-sm font-medium">Chi phí người thuê quan tâm nhất</p>
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="Tiền cọc (tháng)">
                 <Input
@@ -139,7 +139,7 @@ export function ListingTermsFields({
             </div>
             <p className="text-xs text-muted-foreground">
               Phí dịch vụ, gửi xe và internet được cộng vào tổng chi phí hiển thị cho người thuê.
-              Điện và nước tính theo mức dùng nên không cộng — hiện riêng.
+              Điện và nước tính theo mức sử dụng nên được hiển thị riêng.
             </p>
           </div>
 

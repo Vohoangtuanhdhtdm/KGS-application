@@ -198,7 +198,7 @@ export function NearbyAmenities({
           <p className="text-xs text-muted-foreground">
             Trong khoảng {formatDistance(data.coveredMeters)} quanh nhà. Khoảng cách theo đường chim
             bay, phút đi bộ là ước tính
-            {walkMinutes != null && "; riêng vùng đi bộ trên bản đồ tính theo đường đi thật"}. Dữ
+            {walkMinutes != null && ", riêng vùng đi bộ trên bản đồ tính theo đường đi thực tế"}. Dữ
             liệu từ bản đồ Mapbox / OpenStreetMap, có thể thiếu những điểm chưa ai đưa lên bản đồ.
           </p>
         </>
@@ -260,7 +260,7 @@ function WalkScore({
       </span>
       {missing.length > 0 && (
         <span className="w-full text-xs text-muted-foreground">
-          {reach.partial ? "Chưa thấy trong phần đã quét: " : "Chưa có trong vùng: "}
+          {reach.partial ? "Chưa thấy trong phạm vi đã tìm: " : "Chưa có trong vùng: "}
           {/* Chấm phẩy: tên nhóm "Xe buýt, metro" đã có dấu phẩy. */}
           {missing.join("; ").toLowerCase()}.
         </span>

@@ -1,10 +1,11 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, LogOut } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { api } from "@/lib/auth/api";
-import { ApiError, type AuthUser } from "@/lib/auth/types";
+import { type AuthUser } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,7 +51,7 @@ function ProfilePage() {
       updateUser({ name: form.name });
       toast.success("Đã lưu hồ sơ");
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.detail : "Không lưu được hồ sơ.");
+      toast.error(getErrorMessage(err, "Không lưu được hồ sơ. Vui lòng thử lại."));
     } finally {
       setSavingProfile(false);
     }
@@ -58,8 +59,8 @@ function ProfilePage() {
 
   const changePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pw.next.length < 8) return toast.error("Mật khẩu mới tối thiểu 8 ký tự.");
-    if (pw.next !== pw.confirm) return toast.error("Xác nhận mật khẩu không khớp.");
+    if (pw.next.length < 8) return toast.error("Mật khẩu mới cần ít nhất 8 ký tự.");
+    if (pw.next !== pw.confirm) return toast.error("Mật khẩu xác nhận không khớp.");
     setSavingPw(true);
     try {
       await api("/account/change-password", {
@@ -69,7 +70,7 @@ function ProfilePage() {
       setPw({ current: "", next: "", confirm: "" });
       toast.success("Đã đổi mật khẩu");
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.detail : "Không đổi được mật khẩu.");
+      toast.error(getErrorMessage(err, "Không đổi được mật khẩu. Vui lòng thử lại."));
     } finally {
       setSavingPw(false);
     }
@@ -82,7 +83,7 @@ function ProfilePage() {
       toast.success("Đã đăng xuất mọi thiết bị");
       navigate({ to: "/login", replace: true });
     } catch {
-      toast.error("Không đăng xuất được.");
+      toast.error("Không đăng xuất được. Vui lòng thử lại.");
     } finally {
       setLoadingAll(false);
     }

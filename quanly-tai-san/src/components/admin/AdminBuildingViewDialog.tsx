@@ -55,7 +55,7 @@ export function AdminBuildingViewDialog({
             <BuildingExplorer model={model} height="clamp(340px, 62vh, 620px)" editorPreview />
           ) : (
             <p className="py-10 text-center text-sm text-muted-foreground">
-              Toà nhà chưa có khung 3D — chủ nhà chưa dựng mô hình.
+              Toà nhà chưa có khung 3D vì chủ nhà chưa dựng mô hình.
             </p>
           )
         ) : q.isError ? (

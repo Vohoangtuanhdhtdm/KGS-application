@@ -60,7 +60,7 @@ function MyDemandsPage() {
             <Handshake className="mx-auto h-8 w-8 text-primary" />
             <p className="mt-2 font-medium">Bạn chưa đăng nhu cầu nào</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Cho biết bạn cần căn thế nào — chủ nhà phù hợp sẽ mời bạn đi xem.
+              Cho biết bạn cần căn thế nào để chủ nhà phù hợp mời bạn đi xem.
             </p>
             <Button className="mt-4" onClick={() => setOpen(true)}>
               Đăng nhu cầu

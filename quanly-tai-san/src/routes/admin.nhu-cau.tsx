@@ -67,7 +67,7 @@ function AdminDemandsPage() {
   const approve = useMutation({
     mutationFn: adminDemandsApi.approve,
     onSuccess: () => {
-      toast.success("Đã duyệt — chủ nhà phù hợp giờ đã thấy nhu cầu này.");
+      toast.success("Đã duyệt. Chủ nhà phù hợp giờ đã thấy nhu cầu này.");
       refresh();
     },
     onError: fail,
@@ -115,8 +115,8 @@ function AdminDemandsPage() {
           Duyệt nhu cầu
         </h1>
         <p className="text-sm text-muted-foreground">
-          Nhu cầu bị bộ lọc tự động giữ lại. Chủ nhà chưa thấy chúng cho tới khi được duyệt; nhu cầu
-          sạch đã được duyệt ngay khi đăng.
+          Nhu cầu bị bộ lọc tự động giữ lại. Chủ nhà chưa thấy chúng cho tới khi được duyệt. Nhu cầu
+          hợp lệ đã được duyệt ngay khi đăng.
         </p>
       </div>
 

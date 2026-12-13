@@ -212,7 +212,7 @@ export function ListingLocationMap({
               </div>
               {(geo.status === "denied" || geo.status === "unsupported") && (
                 <p className="text-xs text-destructive">
-                  Không lấy được vị trí — hãy bấm trực tiếp lên bản đồ.
+                  Không lấy được vị trí. Hãy chọn trực tiếp trên bản đồ.
                 </p>
               )}
             </div>
@@ -289,7 +289,7 @@ export function ListingLocationMap({
               </div>
               {profile === "driving-traffic" && (
                 <p className="text-xs text-muted-foreground">
-                  Ước tính theo ô tô có tính kẹt xe — bản đồ chưa có chế độ xe máy.
+                  Ước tính theo ô tô, có tính kẹt xe. Bản đồ chưa hỗ trợ chế độ xe máy.
                 </p>
               )}
             </div>

@@ -45,8 +45,8 @@ export function CloseOutcomesCard({
           <Handshake className="h-4 w-4 text-emerald-600" /> Kết quả tin đã đóng
         </CardTitle>
         <CardDescription>
-          {total} tin đã đóng {scope}. Người đăng chọn lý do khi đóng tin; hết hạn và đóng theo phản
-          ánh do hệ thống ghi.
+          {total} tin đã đóng {scope}. Người đăng chọn lý do khi đóng tin. Các trường hợp hết hạn
+          hoặc đóng theo phản ánh do hệ thống ghi nhận.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

@@ -77,7 +77,7 @@ export function MyDemandCard({ search }: { search: SavedSearchDto }) {
       done(
         s.discoverableByOwners
           ? "Đã mở cho chủ nhà phù hợp mời bạn."
-          : "Đã tắt — chủ nhà không còn thấy nhu cầu này.",
+          : "Đã tắt. Chủ nhà sẽ không còn thấy nhu cầu này.",
       )();
     },
     onError: fail("Chưa đổi được"),
@@ -146,8 +146,8 @@ export function MyDemandCard({ search }: { search: SavedSearchDto }) {
         >
           <Users className="h-4 w-4" />
           {search.matchingListings > 0
-            ? `Đang khớp ${search.matchingListings} căn của ${search.matchingOwners} chủ nhà`
-            : "Chưa có căn nào khớp — chủ nhà đăng sau vẫn mời được bạn"}
+            ? `Có ${search.matchingListings} căn phù hợp từ ${search.matchingOwners} chủ nhà`
+            : "Chưa có căn phù hợp. Chủ nhà đăng tin sau vẫn có thể mời bạn"}
         </Link>
 
         {search.demandNote && !editing && (

@@ -1,8 +1,8 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { api } from "@/lib/auth/api";
-import { ApiError } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,7 +27,7 @@ function ForgotPasswordPage() {
       await api("/account/forgot-password", { method: "POST", body: { email }, skipAuth: true });
       setSent(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Không gửi được yêu cầu.");
+      setError(getErrorMessage(err, "Không gửi được yêu cầu. Vui lòng thử lại."));
     } finally {
       setBusy(false);
     }

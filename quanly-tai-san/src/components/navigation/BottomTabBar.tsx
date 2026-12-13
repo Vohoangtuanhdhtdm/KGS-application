@@ -33,7 +33,7 @@ const TABS: Record<Exclude<Workspace, "admin">, { left: TabConfig[]; right: TabC
   seeker: {
     left: [
       { id: "search", label: "Tìm nhà", icon: Search, path: "/tin-dang" },
-      { id: "valuation", label: "Định giá", icon: Calculator, path: "/dinh-gia" },
+      { id: "valuation", label: "Ước tính giá", icon: Calculator, path: "/dinh-gia" },
     ],
     right: [
       { id: "saved", label: "Đã lưu", icon: Heart, path: "/da-luu" },

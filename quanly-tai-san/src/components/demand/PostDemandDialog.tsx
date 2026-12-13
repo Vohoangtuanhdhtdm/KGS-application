@@ -128,7 +128,7 @@ export function PostDemandDialog({
       qc.invalidateQueries({ queryKey: ["saved-searches"] });
       onOpenChange(false);
       if (toastIfPendingReview(s)) return;
-      toast.success("Đã đăng — chủ nhà phù hợp có thể mời bạn", {
+      toast.success("Đã đăng nhu cầu. Chủ nhà phù hợp có thể mời bạn", {
         description:
           "Bạn không cần để lại số điện thoại. Chỉ khi bạn nhận lời mời, chủ nhà mới biết bạn là ai.",
         action: { label: "Xem nhu cầu", onClick: () => void navigate({ to: "/nhu-cau" }) },
@@ -270,7 +270,7 @@ export function PostDemandDialog({
 
           <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={notify} onCheckedChange={(v) => setNotify(v === true)} />
-            Báo tôi khi có tin mới khớp
+            Báo tôi khi có tin mới phù hợp
           </label>
         </div>
 

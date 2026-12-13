@@ -1,9 +1,9 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { api } from "@/lib/auth/api";
-import { ApiError } from "@/lib/auth/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const searchSchema = z.object({ userId: z.string().optional(), token: z.string().optional() });
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/confirm-email")({
 function ConfirmEmailPage() {
   const { userId, token } = useSearch({ from: "/confirm-email" });
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
-  const [message, setMessage] = useState("Đang xác thực email...");
+  const [message, setMessage] = useState("Đang xác thực email…");
 
   useEffect(() => {
     if (!userId || !token) {
@@ -36,7 +36,7 @@ function ConfirmEmailPage() {
         setMessage("Email đã được xác thực thành công.");
       } catch (err) {
         setState("error");
-        setMessage(err instanceof ApiError ? err.detail : "Không xác thực được email.");
+        setMessage(getErrorMessage(err, "Không xác thực được email."));
       }
     })();
   }, [userId, token]);

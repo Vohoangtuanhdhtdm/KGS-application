@@ -61,7 +61,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Nền tảng tìm kiếm và kết nối bất động sản tích hợp AI: mô tả căn bạn cần bằng một câu, xem tổng chi phí thật và toà nhà 3D trước khi đi xem.",
+          "Tìm nhà theo tổng chi phí hằng tháng. Mô tả căn bạn cần bằng một câu, xem rõ các khoản phí và toà nhà 3D trước khi đi xem.",
       },
     ],
   }),
@@ -153,21 +153,21 @@ function Hero({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
       <div className="relative mx-auto grid max-w-[1200px] gap-10 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:py-16">
         <div className="space-y-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border bg-card/80 px-3 py-1 text-xs font-medium text-primary shadow-sm backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5" /> Tìm nhà bằng một câu — trợ lý AI hiểu tiếng Việt
+            <Sparkles className="h-3.5 w-3.5" /> Tìm nhà bằng một câu mô tả
           </span>
           <h1 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance lg:text-5xl lg:leading-[1.1]">
             Nói căn bạn cần.{" "}
-            <span className="text-price">BigFortune tìm căn hợp với tổng chi phí thật.</span>
+            <span className="text-price">BigFortune tìm căn phù hợp theo tổng chi phí thực tế</span>
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-            Mỗi tin ghi rõ điện, nước, phí dịch vụ, nội quy — nhiều toà nhà còn xem được 3D đến từng
-            căn trống trước khi bạn đi xem.
+            Mỗi tin ghi rõ điện, nước, phí dịch vụ và nội quy. Nhiều toà nhà còn xem được 3D đến
+            từng căn trống trước khi bạn đi xem.
           </p>
 
           <div className="max-w-2xl rounded-2xl border bg-card p-2 shadow-[--shadow-e2]">
             <div className="flex gap-1 p-1" role="tablist" aria-label="Cách tìm">
               <TabButton active={tab === "ai"} onClick={() => setTab("ai")}>
-                <Sparkles className="h-3.5 w-3.5" /> Hỏi trợ lý AI
+                <Sparkles className="h-3.5 w-3.5" /> Mô tả nhu cầu
               </TabButton>
               <TabButton active={tab === "area"} onClick={() => setTab("area")}>
                 <MapPin className="h-3.5 w-3.5" /> Tìm theo khu vực
@@ -193,7 +193,7 @@ function Hero({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => void }) {
                     maxLength={300}
                   />
                   <Button type="submit" className="h-12 px-6">
-                    <Sparkles className="mr-1.5 h-4 w-4" /> Tìm với AI
+                    <Sparkles className="mr-1.5 h-4 w-4" /> Tìm nhà
                   </Button>
                 </form>
                 <VoiceAssistant focusTyping={() => askRef.current?.focus()} />
@@ -549,7 +549,7 @@ function LatestListings({ mode, setMode }: { mode: Mode; setMode: (m: Mode) => v
     <section className="space-y-5">
       <SectionHead
         title="Tin đăng mới nhất"
-        sub="Vừa được duyệt — giá đã cộng sẵn các khoản phí cố định."
+        sub="Tin vừa được duyệt, giá đã gồm các khoản phí cố định."
         action={
           <div className="flex items-center gap-2">
             <ModeToggle mode={mode} setMode={setMode} />
@@ -627,8 +627,8 @@ function Showcase3D() {
             Thấy cả toà nhà trước khi đi xem
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Tầng nào còn căn trống, căn của tin nằm ở góc nào, toà nhà sát những nhà nào — chủ nhà
-            dựng mô hình, bạn xoay và bấm từng căn.
+            Xem tầng nào còn căn trống, căn trong tin nằm ở vị trí nào và xung quanh có gì. Chủ nhà
+            dựng mô hình, bạn xoay và chọn từng căn.
           </p>
           <Button asChild className="w-fit">
             <Link to="/tin-dang" search={{ has3D: true, type: 2 }}>
@@ -691,7 +691,7 @@ function HotAreas({ mode }: { mode: Mode }) {
     <section className="space-y-5">
       <SectionHead
         title={mode === "rent" ? "Khu vực nhiều tin cho thuê" : "Khu vực nhiều tin mua bán"}
-        sub="Bấm để xem ngay các tin đang hiển thị ở khu vực đó."
+        sub="Chọn một khu vực để xem các tin đang hiển thị."
       />
       {query.isLoading ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -743,17 +743,17 @@ function WhyKgs() {
     {
       icon: Wallet,
       title: "Tổng chi phí, không chỉ giá thuê",
-      body: "Phí dịch vụ, gửi xe, internet được cộng sẵn. Phòng 7 triệu kèm 500k phí đắt hơn phòng 7,2 triệu trọn gói — con số trên tin đã tính giúp bạn.",
+      body: "Phí dịch vụ, gửi xe và internet đã được cộng sẵn. Phòng 7 triệu kèm 500 nghìn phí sẽ đắt hơn phòng 7,2 triệu trọn gói, và con số trên tin đã tính giúp bạn.",
     },
     {
       icon: Sparkles,
-      title: "Trợ lý AI hiểu điều bạn nói",
-      body: "Gõ như nói chuyện: “gần chỗ làm 15 phút xe máy, cho nuôi mèo”. Trợ lý đổi thành bộ lọc, bạn thấy rõ nó hiểu thế nào và sửa được từng điều kiện.",
+      title: "Mô tả nhu cầu như khi trò chuyện",
+      body: "Ví dụ “gần chỗ làm 15 phút xe máy, cho nuôi mèo”. Trợ lý chuyển câu của bạn thành bộ lọc để bạn xem lại và chỉnh từng điều kiện.",
     },
     {
       icon: ShieldCheck,
-      title: "Tin được duyệt trước khi hiện",
-      body: "Mỗi tin qua kiểm duyệt; tin sai bị báo cáo sẽ được xử lý và chủ tin được báo rõ lý do. Nội quy — thú cưng, giờ giấc, ở chung chủ — khai rõ có hay không.",
+      title: "Tin được duyệt trước khi hiển thị",
+      body: "Mỗi tin đều được kiểm duyệt. Tin sai bị báo cáo sẽ được xử lý và chủ tin được thông báo rõ lý do. Nội quy về thú cưng, giờ giấc và ở chung chủ đều được ghi rõ.",
     },
   ];
   return (
@@ -774,14 +774,14 @@ function WhyKgs() {
         <ToolLink
           to="/dinh-gia"
           icon={Calculator}
-          title="Định giá một căn nhà"
-          body="AI của BigFortune học từ hơn 600.000 tin rao bán — không cần tài khoản."
+          title="Ước tính giá một căn nhà"
+          body="Xem khoảng giá tham khảo dựa trên hơn 600.000 tin rao bán, không cần tài khoản."
         />
         <ToolLink
           to="/chi-so-gia"
           icon={LineChart}
           title="Chỉ số giá theo tuần"
-          body="Giá ở quận bạn quan tâm đang lên hay xuống."
+          body="Xem giá ở quận bạn quan tâm đang tăng hay giảm."
         />
       </div>
     </section>
@@ -825,8 +825,8 @@ function OwnerBand() {
         <div className="max-w-xl space-y-2">
           <h2 className="text-2xl font-semibold tracking-tight">Có nhà cho thuê hoặc bán?</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Đăng tin trong 4 bước, AI viết sẵn tiêu đề và mô tả từ thông số, gợi ý giá cho tin bán,
-            và báo ngay khi có người hỏi thuê. Miễn phí.
+            Đăng tin trong 4 bước. BigFortune soạn sẵn tiêu đề và mô tả từ thông số, gợi ý giá tham
+            khảo cho tin bán và báo ngay khi có người hỏi thuê. Miễn phí.
           </p>
         </div>
         <Button size="lg" asChild className="bg-ws-owner text-white hover:bg-ws-owner/90">
@@ -848,7 +848,7 @@ function SiteFooter() {
         <div className="space-y-2">
           <p className="font-semibold">BigFortune</p>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Nền tảng hỗ trợ tìm kiếm và kết nối bất động sản tích hợp AI.
+            Nền tảng hỗ trợ tìm kiếm và kết nối bất động sản.
           </p>
         </div>
         <nav className="space-y-2 text-sm" aria-label="Tìm nhà">
@@ -859,7 +859,7 @@ function SiteFooter() {
         </nav>
         <nav className="space-y-2 text-sm" aria-label="Công cụ">
           <p className="font-medium">Công cụ</p>
-          <FooterLink to="/dinh-gia">Định giá</FooterLink>
+          <FooterLink to="/dinh-gia">Ước tính giá</FooterLink>
           <FooterLink to="/chi-so-gia">Chỉ số giá</FooterLink>
           {!isAdmin && <FooterLink to="/dang-tin">Đăng tin</FooterLink>}
         </nav>

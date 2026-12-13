@@ -74,7 +74,7 @@ export function FloorPlan({
   if (!plan)
     return (
       <div className="grid h-full place-items-center text-sm text-muted-foreground">
-        Toà nhà chưa có khung — chưa vẽ được mặt bằng.
+        Toà nhà chưa có khung nên chưa vẽ được mặt bằng.
       </div>
     );
 

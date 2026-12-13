@@ -116,7 +116,8 @@ export function ListingDemandsSheet({
 
       {d.matchKind === 2 && d.overBudgetPercent != null && (
         <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
-          Ngân sách thấp hơn giá tin {d.overBudgetPercent}% — một giá ưu đãi có thể chốt được.
+          Ngân sách thấp hơn giá tin {d.overBudgetPercent}%. Một mức giá ưu đãi có thể giúp chốt
+          được.
         </p>
       )}
 
@@ -230,7 +231,7 @@ export function ListingDemandsSheet({
             </p>
           ) : rows.length === 0 ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
-              Hiện chưa có ai đang tìm nhà khớp tin này.
+              Hiện chưa có ai đang tìm nhà phù hợp với tin này.
             </p>
           ) : (
             <>
@@ -245,9 +246,10 @@ export function ListingDemandsSheet({
               )}
               {near.length > 0 && (
                 <section className="space-y-3">
-                  <h3 className="text-sm font-semibold">Gần khớp theo giá ({near.length})</h3>
+                  <h3 className="text-sm font-semibold">Gần phù hợp về giá ({near.length})</h3>
                   <p className="text-xs text-muted-foreground">
-                    Mọi điều kiện khác đều khớp, chỉ có giá tin cao hơn ngân sách của họ một chút.
+                    Mọi điều kiện khác đều phù hợp, chỉ có giá tin cao hơn ngân sách của họ một
+                    chút.
                   </p>
                   {near.map(card)}
                 </section>
@@ -264,7 +266,7 @@ function InvitationState({ demand: d }: { demand: AnonymousDemand }) {
   if (d.invitationStatus === 2)
     return (
       <p className="flex items-center gap-1.5 text-sm text-success">
-        <Check className="h-4 w-4" /> Đã nhận lời — xem yêu cầu ở trang Yêu cầu
+        <Check className="h-4 w-4" /> Đã nhận lời. Xem yêu cầu ở trang Yêu cầu
       </p>
     );
   if (d.invitationStatus === 3)

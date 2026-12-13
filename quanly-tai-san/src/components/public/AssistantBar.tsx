@@ -49,8 +49,8 @@ export function AssistantBar({
       onResult(r);
     },
     onError: (e) =>
-      toast.error(getErrorMessage(e, "Trợ lý tạm thời không dùng được"), {
-        description: "Bạn vẫn có thể lọc bằng tay ở nút Bộ lọc.",
+      toast.error(getErrorMessage(e, "Trợ lý tạm thời chưa hoạt động"), {
+        description: "Bạn vẫn có thể lọc bằng nút Bộ lọc.",
       }),
   });
 
@@ -150,14 +150,14 @@ export function AssistantBar({
           {result.unrecognized.length > 0 && (
             <p className="flex items-start gap-1.5 text-xs text-warning">
               <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
-              <span>Chưa áp dụng được: {result.unrecognized.join("; ")}.</span>
+              <span>Chưa áp dụng được: {result.unrecognized.join(", ")}.</span>
             </p>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
             <span>
-              Điều kiện cứng lọc danh sách; mục “ưu tiên” chỉ đẩy tin phù hợp lên trước. Gỡ từng
-              điều kiện ở hàng chip bên dưới.
+              Điều kiện bắt buộc dùng để lọc danh sách. Mục “ưu tiên” chỉ đưa tin phù hợp lên trước.
+              Bạn có thể gỡ từng điều kiện ở hàng bên dưới.
             </span>
             <button
               type="button"

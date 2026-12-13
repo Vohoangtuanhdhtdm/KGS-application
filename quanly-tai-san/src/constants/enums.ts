@@ -95,7 +95,7 @@ export const OWNER_CLOSE_REASONS: { value: ListingCloseReasonCode; label: string
   [
     {
       value: 1,
-      label: "Đã cho thuê / bán — khách tìm thấy trên BigFortune",
+      label: "Đã cho thuê/bán qua BigFortune",
       hint: "Khách liên hệ hoặc gửi yêu cầu xem nhà qua BigFortune",
     },
     {

@@ -230,7 +230,7 @@ function AllListingsPage() {
             {data?.items.length === 0 && (
               <TableRow>
                 <TableCell colSpan={8} className="py-10 text-center text-sm text-muted-foreground">
-                  Không có tin nào khớp bộ lọc.
+                  Không có tin phù hợp với bộ lọc.
                 </TableCell>
               </TableRow>
             )}
