@@ -68,6 +68,25 @@ public class VoiceUsageTests
         Assert.Equal("network", VoiceUsage.CleanError("network"));
     }
 
+    // -------------------- Đọc thân báo cáo --------------------
+
+    [Fact]
+    public async Task ThanBaoCao_VuaDuGioiHan_DocDuoc()
+    {
+        var body = new MemoryStream(new byte[1024]);
+        var read = await VoiceUsage.ReadLimitedAsync(body, 1024, CancellationToken.None);
+        Assert.NotNull(read);
+        Assert.Equal(1024, read!.Length);
+    }
+
+    [Fact]
+    public async Task ThanBaoCao_QuaGioiHan_BiBo_KeCaKhiKhongCoContentLength()
+    {
+        // Yêu cầu chunked không có Content-Length: chỉ đếm byte thật mới chặn được.
+        var body = new MemoryStream(new byte[1025]);
+        Assert.Null(await VoiceUsage.ReadLimitedAsync(body, 1024, CancellationToken.None));
+    }
+
     // -------------------- Lần bị bộ giới hạn chặn --------------------
 
     [Fact]

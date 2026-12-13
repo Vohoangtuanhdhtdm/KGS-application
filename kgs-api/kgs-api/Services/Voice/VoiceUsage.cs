@@ -92,6 +92,18 @@ namespace kgs_api.Services.Voice
             return true;
         }
 
+        /// <summary>Đọc thân yêu cầu tối đa <paramref name="maxBytes"/> byte; dài hơn thì trả null.
+        /// Đếm byte thật chứ không tin Content-Length — yêu cầu chunked không có trường đó.</summary>
+        public static async Task<byte[]?> ReadLimitedAsync(Stream body, int maxBytes, CancellationToken ct)
+        {
+            var buffer = new byte[maxBytes + 1];
+            var total = 0;
+            int n;
+            while (total < buffer.Length && (n = await body.ReadAsync(buffer.AsMemory(total), ct)) > 0)
+                total += n;
+            return total > maxBytes ? null : buffer[..total];
+        }
+
         /// <summary>Chỉ giữ mã lỗi đã biết; chuỗi lạ bỏ đi chứ không làm hỏng cả báo cáo.</summary>
         public static string? CleanError(string? error) =>
             error is not null && KnownErrors.Contains(error) ? error : null;

@@ -19,6 +19,7 @@ namespace kgs_api.Controllers
         private readonly VoiceUsageService _usage;
         private readonly ILogger<VoiceController> _logger;
         private static readonly JsonSerializerOptions ReportJson = new(JsonSerializerDefaults.Web);
+        private const int MaxReportBytes = 1024;
 
         public VoiceController(VoiceSessionService voice, VoiceUsageService usage, ILogger<VoiceController> logger)
         {
@@ -67,9 +68,10 @@ namespace kgs_api.Controllers
             VoiceSessionReport? report;
             try
             {
-                if (Request.ContentLength is > 1024) return NotFound();
-                report = await JsonSerializer.DeserializeAsync<VoiceSessionReport>(
-                    Request.Body, ReportJson, ct);
+                if (Request.ContentLength is > MaxReportBytes) return NotFound();
+                var body = await VoiceUsage.ReadLimitedAsync(Request.Body, MaxReportBytes, ct);
+                if (body is null) return NotFound();
+                report = JsonSerializer.Deserialize<VoiceSessionReport>(body, ReportJson);
             }
             catch (JsonException)
             {
