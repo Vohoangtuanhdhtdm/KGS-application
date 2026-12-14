@@ -1,14 +1,14 @@
-# Phân tích và thiết kế cơ sở dữ liệu KGS
+# Phân tích và thiết kế cơ sở dữ liệu BigFortune
 
-> Tài liệu này **được sinh tự động** từ `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` — tức là từ chính mô hình EF Core đang tạo ra CSDL — nên kiểu dữ liệu, khoá, chỉ mục và ràng buộc luôn khớp với hệ thống thật. Các hình tương ứng nằm trong `SoDo_KGS_VoHoangTuan_v4.drawio` (Hình 2.20a, 2.20, Bảng 2.y1 → 2.y6). Giải thích chung của toàn hệ thống: [thiet-ke-he-thong.md](thiet-ke-he-thong.md).
+> Tài liệu này được dựng từ `kgs-api/kgs-api/Migrations/ApplicationDbContextModelSnapshot.cs` — tức là từ chính mô hình EF Core đang tạo ra CSDL — nên kiểu dữ liệu, khoá, chỉ mục và ràng buộc luôn khớp với hệ thống thật. Đối chiếu lại với snapshot ngày 14/12/2026 (bảng, cột, chỉ mục, khoá ngoại). Các hình tương ứng nằm trong `SoDo_BigFortune_VoHoangTuan_v6_ban-in.drawio` (Hình 3.13, 3.14, Bảng 3.2, 3.3, C.1 → C.4). Giải thích chung của toàn hệ thống: [thiet-ke-he-thong.md](thiet-ke-he-thong.md).
 
 ## 1. Quy trình thiết kế ba mức
 
 | Mức | Câu hỏi trả lời | Sản phẩm | Hình |
 |---|---|---|---|
-| Khái niệm | Hệ thống cần nhớ **những gì**, chúng liên quan ra sao? | Thực thể nghiệp vụ + mối kết hợp + bản số | 2.20a |
-| Logic | Tổ chức thành **những bảng** nào, khoá gì, nối ra sao? | ERD chân chim, lược đồ quan hệ, chuẩn hoá | 2.20, Bảng 2.y1 |
-| Vật lý | Trên **PostgreSQL** cụ thể thế nào? | Kiểu dữ liệu, NULL, chỉ mục, CHECK, quy tắc xoá | Bảng 2.y2 → 2.y6 |
+| Khái niệm | Hệ thống cần nhớ **những gì**, chúng liên quan ra sao? | Thực thể nghiệp vụ + mối kết hợp + bản số | Hình 3.13 |
+| Logic | Tổ chức thành **những bảng** nào, khoá gì, nối ra sao? | ERD chân chim, lược đồ quan hệ, chuẩn hoá | Hình 3.14, Bảng 3.2 |
+| Vật lý | Trên **PostgreSQL** cụ thể thế nào? | Kiểu dữ liệu, NULL, chỉ mục, CHECK, quy tắc xoá | Bảng C.1 → C.4, Bảng 3.3 |
 
 Đi từ mô hình lớp lĩnh vực (Hình 2.5, 2.6): mỗi lớp thực thể → một bảng; value object (`Address`, `ListingTerms`, `StoredFile`) → nhóm cột nhúng trong bảng chủ; quan hệ N–M «lưu tin» → bảng kết hợp `SavedListings`.
 
@@ -123,6 +123,10 @@ erDiagram
   FileDeletionQueueItems {
     uuid Id PK
   }
+  VoiceSessionLogs {
+    uuid Id PK
+    int Outcome
+  }
   AspNetUsers ||--o{ RefreshTokens : "UserId"
   AspNetUsers ||--o{ Notifications : "UserId"
   AspNetUsers ||--o{ SavedSearches : "UserId"
@@ -146,7 +150,7 @@ erDiagram
   Listings ||--o{ ListingViews : "ListingId"
 ```
 
-`DemandOpenings` và `FileDeletionQueueItems` không có khoá ngoại — có chủ ý: dòng nhật ký phải sống sót sau khi nhu cầu/ảnh bị xoá.
+`DemandOpenings` và `FileDeletionQueueItems` không có khoá ngoại — có chủ ý: dòng nhật ký phải sống sót sau khi nhu cầu/ảnh bị xoá. `VoiceSessionLogs` cũng đứng riêng: chỉ đếm phiên giọng nói, không gắn với người dùng.
 
 ### 3.2 Lược đồ quan hệ
 
@@ -168,6 +172,7 @@ Ký hiệu: **gạch chân** = khoá chính, `#` = khoá ngoại.
 - **ListingModerationEvents**(<u>Id</u>, Action, CreatedAt, CreatedBy, #ListingId, #ModeratorUserId, Note, Reasons, Round, UpdatedAt, UpdatedBy)
 - **ListingViews**(<u>Id</u>, #ListingId, ViewedAt, ViewedOn, ViewerHash, ViewerUserId)
 - **FileDeletionQueueItems**(<u>Id</u>, Attempts, EnqueuedAt, LastAttemptAt, LastError, PublicId, ResourceType)
+- **VoiceSessionLogs**(<u>Id</u>, ClientError, CreatedAt, DurationSeconds, Outcome, ReportedAt, ToolCalls, TotalTokens, Turns)
 
 ### 3.3 Chuẩn hoá
 
@@ -186,7 +191,7 @@ Các bảng đạt **dạng chuẩn 3 (3NF)**: mọi cột là giá trị nguyê
 
 Hệ quản trị: **PostgreSQL + PostGIS**. Khoá chính dùng `uuid` (sinh ở ứng dụng, không lộ số thứ tự); thời gian lưu `timestamptz` (UTC); tiền tệ `decimal(18,2)`; trạng thái lưu `integer` ánh xạ enum C#.
 
-### `AspNetUsers` — Tài khoản người dùng (ASP.NET Identity + cột riêng của KGS)
+### `AspNetUsers` — Tài khoản người dùng (ASP.NET Identity + cột riêng của BigFortune)
 
 _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp, LockoutEnabled, LockoutEnd, NormalizedEmail, NormalizedUserName, PhoneNumberConfirmed, SecurityStamp, TwoFactorEnabled._
 
@@ -330,7 +335,7 @@ _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp,
 | `AssetId` | uuid | NOT NULL | FK → Assets (Cascade) | Tài sản được rao |
 | `AssetUnitId` | uuid | NULL | FK → AssetUnits (Cascade) | Căn được rao (null = cả tài sản) |
 | `BumpedAt` | timestamptz | NULL |  | Lần đẩy tin gần nhất (24 giờ/lần) |
-| `CloseReason` | integer | NULL |  | 1 thuê qua KGS · 2 thuê nơi khác · 3 rút tin · 4 hết hạn · 5 bị báo đã cho thuê |
+| `CloseReason` | integer | NULL |  | 1 thuê qua BigFortune · 2 thuê nơi khác · 3 rút tin · 4 hết hạn · 5 bị báo đã cho thuê |
 | `ClosedAt` | timestamptz | NULL |  | Thời điểm đóng |
 | `CreatedAt` | timestamptz | NOT NULL |  | Thời điểm tạo (UTC) |
 | `CreatedBy` | text | NULL |  | Id người tạo |
@@ -483,6 +488,22 @@ _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp,
 | `PublicId` | text | NOT NULL |  | Mã file trên Cloudinary |
 | `ResourceType` | text | NOT NULL |  | Loại tài nguyên |
 
+### `VoiceSessionLogs` — Nhật ký mỗi lần xin phiên giọng nói KiGi (theo dõi hạn mức Gemini)
+
+Không lưu lời nói, không lưu IP hay người dùng. Các cột tóm tắt do trình duyệt gửi **một lần** khi phiên kết thúc; phiên đóng tab đột ngột thì để trống.
+
+| Cột | Kiểu | NULL | Ràng buộc | Ý nghĩa |
+|---|---|---|---|---|
+| `Id` | uuid | NOT NULL | PK | Khoá chính, cũng là mã trình duyệt dùng để gửi tóm tắt |
+| `CreatedAt` | timestamptz | NOT NULL |  | Thời điểm xin phiên (UTC) |
+| `Outcome` | integer | NOT NULL |  | 1 phiên bắt đầu · 2 Gemini hết hạn mức · 3 Gemini lỗi · 4 bị bộ giới hạn tần suất chặn |
+| `ReportedAt` | timestamptz | NULL |  | Lúc nhận tóm tắt; có giá trị thì không nhận thêm |
+| `DurationSeconds` | integer | NULL |  | Thời lượng phiên |
+| `Turns` | integer | NULL |  | Số lượt nói |
+| `ToolCalls` | integer | NULL |  | Số lần KiGi gọi công cụ |
+| `TotalTokens` | bigint | NULL |  | Tổng token Gemini |
+| `ClientError` | varchar(20) | NULL |  | Mã lỗi phía trình duyệt (vài giá trị đã biết, vd. mic-denied, quota) |
+
 ## 5. Chỉ mục
 
 | Bảng | Cột | Loại | Điều kiện | Mục đích |
@@ -505,7 +526,7 @@ _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp,
 | Listings | AssetUnitId | BTREE |  | Khoá ngoại / lọc theo cột |
 | Listings | SearchVector | GIN |  | Tìm kiếm toàn văn |
 | Listings | Slug | BTREE | UNIQUE  | Mở tin theo đường dẫn |
-| Listings | AssetId, AssetUnitId | BTREE | UNIQUE `WHERE "Status" IN (1, 2)` | BR-01: một chỗ chỉ một tin đang sống |
+| Listings | AssetId, AssetUnitId | BTREE | UNIQUE `WHERE "Status" IN (1, 2)`, `NULLS NOT DISTINCT` | BR-01: một chỗ chỉ một tin đang sống |
 | Listings | Status, Type | BTREE |  | Lọc tin công khai theo trạng thái, loại |
 | ListingImages | ListingId | BTREE |  | Khoá ngoại / lọc theo cột |
 | SavedListings | ListingId | BTREE |  | Khoá ngoại / lọc theo cột |
@@ -525,10 +546,11 @@ _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp,
 | ListingModerationEvents | ListingId, CreatedAt | BTREE |  | Khoá ngoại / lọc theo cột |
 | ListingViews | ListingId, ViewedOn | BTREE |  | Khoá ngoại / lọc theo cột |
 | ListingViews | ListingId, ViewerHash, ViewedOn | BTREE | UNIQUE  | Bảo đảm duy nhất |
+| VoiceSessionLogs | CreatedAt | BTREE |  | Đếm phiên theo ngày cho thẻ KiGi ở trang quản trị |
 
 - **GIST** trên `Assets.Location`: truy vấn không gian PostGIS (bán kính, khung bản đồ, vùng đi được).
 - **GIN** trên `Listings.SearchVector` và `Listings.Amenities`: tìm kiếm toàn văn và lọc mảng.
-- **`UX_Listings_OneLivePerSlot`**: chỉ mục duy nhất *có điều kiện* `Status IN (1, 2)` — hiện thực quy tắc BR-01 «mỗi tài sản/căn chỉ có một tin đang sống» ngay ở CSDL, kể cả khi hai request đến cùng lúc.
+- **`UX_Listings_OneLivePerSlot`**: chỉ mục duy nhất *có điều kiện* `Status IN (1, 2)` — hiện thực quy tắc BR-01 «mỗi tài sản/căn chỉ có một tin đang sống» ngay ở CSDL, kể cả khi hai request đến cùng lúc. Đặt `NULLS NOT DISTINCT` (migration `OneLiveListingPerWholeProperty`) để hai tin rao cả tài sản (`AssetUnitId` rỗng) cũng bị coi là trùng; yêu cầu thua cuộc đua nhận 409.
 
 ## 6. Khoá ngoại, quy tắc xoá và ràng buộc kiểm tra
 
@@ -564,3 +586,4 @@ _Lược bớt các cột Identity chuẩn: AccessFailedCount, ConcurrencyStamp,
 
 - 6 bảng của ASP.NET Identity: `AspNetRoles`, `AspNetRoleClaims`, `AspNetUserClaims`, `AspNetUserLogins` (đăng nhập Google), `AspNetUserRoles` (vai trò Admin), `AspNetUserTokens`.
 - Các bảng của Hangfire (schema riêng) lưu lịch và lịch sử chạy tác vụ nền.
+- `DataProtectionKeys` (`Id` int, `FriendlyName`, `Xml`): khoá mã hoá của ASP.NET Data Protection, lưu trong CSDL để mọi máy sau load balancer dùng chung một bộ khoá. Hình 3.14 v6 có vẽ bảng này, đứng riêng không quan hệ.
