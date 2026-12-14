@@ -1,8 +1,12 @@
-# Thiết kế hệ thống KGS — đọc hiểu bộ sơ đồ
+# Thiết kế hệ thống BigFortune — đọc hiểu bộ sơ đồ
 
-Tài liệu này đi kèm file sơ đồ `SoDo_KGS_VoHoangTuan_v4.drawio` (51 trang) và giải thích **từng hình** theo
-cùng thứ tự: hình đó nói gì, đọc nó thế nào, vì sao hệ thống được thiết kế như vậy, và phần tương
-ứng nằm ở đâu trong mã nguồn. Mọi con số và tên lớp ở đây đã được đối chiếu với code trên nhánh `main`.
+Tài liệu này đi kèm file sơ đồ `SoDo_BigFortune_VoHoangTuan_v6_ban-in.drawio` (54 trang) và giải thích **từng hình**:
+hình đó nói gì, đọc nó thế nào, vì sao hệ thống được thiết kế như vậy, và phần tương ứng nằm ở đâu trong mã
+nguồn. Số hình theo đúng tên trang trong file sơ đồ, tức theo chương của báo cáo. Mọi con số và tên lớp ở đây
+đã được đối chiếu với code trên nhánh `final_bctn_bigfortune` (ngày 14/12/2026).
+
+Tên sản phẩm là **BigFortune**. **KGS** là tên nội bộ, vẫn còn trong tên thư mục, namespace và một số
+tên kỹ thuật (`kgs-api`, `kgs_api`).
 Phần cơ sở dữ liệu có tài liệu riêng, sinh tự động từ mô hình EF Core: [thiet-ke-co-so-du-lieu.md](thiet-ke-co-so-du-lieu.md).
 
 > **Cách dùng:** đọc Phần 0 để có bức tranh tổng thể, rồi [Bộ sơ đồ theo quy trình OOAD](#bộ-sơ-đồ-theo-quy-trình-ooad)
@@ -13,19 +17,19 @@ Phần cơ sở dữ liệu có tài liệu riêng, sinh tự động từ mô h
 
 ## Mục lục
 
-- [Phần 0. KGS là gì — bức tranh trong một trang](#phần-0-kgs-là-gì--bức-tranh-trong-một-trang)
-- [Phần 1. Bối cảnh và quy trình](#phần-1-bối-cảnh-và-quy-trình) — Hình 1.1, 2.2
+- [Phần 0. BigFortune là gì — bức tranh trong một trang](#phần-0-bigfortune-là-gì--bức-tranh-trong-một-trang)
+- [Phần 1. Bối cảnh và quy trình](#phần-1-bối-cảnh-và-quy-trình) — Hình 2.1
 - [Bộ sơ đồ theo quy trình OOAD](#bộ-sơ-đồ-theo-quy-trình-ooad)
-- [Phần 2. Yêu cầu: tác nhân và ca sử dụng](#phần-2-yêu-cầu-tác-nhân-và-ca-sử-dụng) — Hình 2.3, 2.4, 2.4a → 2.4e
-- [Phần 3. Mô hình lĩnh vực](#phần-3-mô-hình-lĩnh-vực) — Hình 2.5, 2.6
-- [Phần 3b. Lớp phân tích Boundary – Control – Entity](#phần-3b-lớp-phân-tích-boundary--control--entity) — Hình 2.6a, 2.6b
-- [Phần 4. Vòng đời các đối tượng](#phần-4-vòng-đời-các-đối-tượng) — Hình 2.7, 2.8
-- [Phần 5. Luồng hoạt động và tuần tự](#phần-5-luồng-hoạt-động-và-tuần-tự) — Hình 2.9 → 2.9c, 2.10 → 2.15f
-- [Phần 6. Kiến trúc](#phần-6-kiến-trúc) — Hình 2.16, 2.17
-- [Phần 7. Thiết kế lớp chi tiết](#phần-7-thiết-kế-lớp-chi-tiết) — Hình 2.18, 2.19, 2.19a → 2.19e
-- [Phần 8. Phân tích và thiết kế cơ sở dữ liệu](#phần-8-phân-tích-và-thiết-kế-cơ-sở-dữ-liệu) — Hình 2.20a, 2.20, Bảng 2.y1 → 2.y6
-- [Phần 9. Giao diện và điều hướng](#phần-9-giao-diện-và-điều-hướng) — Hình 2.21
-- [Phần 10. Triển khai](#phần-10-triển-khai) — Hình 2.23
+- [Phần 2. Yêu cầu: tác nhân và ca sử dụng](#phần-2-yêu-cầu-tác-nhân-và-ca-sử-dụng) — Hình 2.2 → 2.8
+- [Phần 3. Mô hình lĩnh vực](#phần-3-mô-hình-lĩnh-vực) — Hình 2.9, 2.10
+- [Phần 3b. Lớp phân tích Boundary – Control – Entity](#phần-3b-lớp-phân-tích-boundary--control--entity) — Hình 2.11, 2.12
+- [Phần 4. Vòng đời các đối tượng](#phần-4-vòng-đời-các-đối-tượng) — Hình 2.17, 2.18
+- [Phần 5. Luồng hoạt động và tuần tự](#phần-5-luồng-hoạt-động-và-tuần-tự) — Hình 2.13 → 2.16, 3.4 → 3.9, B.1 → B.6
+- [Phần 6. Kiến trúc](#phần-6-kiến-trúc) — Hình 3.2, 3.3, 4.3
+- [Phần 7. Thiết kế lớp chi tiết](#phần-7-thiết-kế-lớp-chi-tiết) — Hình 3.10, 4.1, 3.11, 3.12, B.7 → B.10
+- [Phần 8. Phân tích và thiết kế cơ sở dữ liệu](#phần-8-phân-tích-và-thiết-kế-cơ-sở-dữ-liệu) — Hình 3.13, 3.14, Bảng 3.2, 3.3, C.1 → C.4
+- [Phần 9. Giao diện và điều hướng](#phần-9-giao-diện-và-điều-hướng) — Hình 3.15
+- [Phần 10. Triển khai](#phần-10-triển-khai) — Hình 3.16, 3.17, 5.1
 - [Phụ lục A. Quy tắc nghiệp vụ và con số quan trọng](#phụ-lục-a-quy-tắc-nghiệp-vụ-và-con-số-quan-trọng)
 - [Phụ lục B. Thuật ngữ](#phụ-lục-b-thuật-ngữ)
 - [Phụ lục C. Câu hỏi hội đồng hay hỏi](#phụ-lục-c-câu-hỏi-hội-đồng-hay-hỏi)
@@ -33,9 +37,9 @@ Phần cơ sở dữ liệu có tài liệu riêng, sinh tự động từ mô h
 
 ---
 
-## Phần 0. KGS là gì — bức tranh trong một trang
+## Phần 0. BigFortune là gì — bức tranh trong một trang
 
-KGS là **sàn giao dịch bất động sản cho thuê và mua bán** tập trung vào sự minh bạch: mỗi tin ghi rõ
+BigFortune là **sàn giao dịch bất động sản cho thuê và mua bán** tập trung vào sự minh bạch: mỗi tin ghi rõ
 tổng chi phí thật (điện, nước, phí dịch vụ, nội quy), toà nhà có thể xem 3D đến từng căn trống, và
 người dùng được hỗ trợ bằng AI ở ba chỗ:
 
@@ -43,9 +47,9 @@ người dùng được hỗ trợ bằng AI ở ba chỗ:
 |---|---|---|
 | Trợ lý tìm nhà (gõ) | Gõ "phòng trọ dưới 5 triệu ở Bình Thạnh" → hệ thống tự dựng bộ lọc | LLM Groq trả JSON điều kiện |
 | KiGi (giọng nói) | Nói chuyện với linh vật KiGi, nó hỏi lại và đếm số căn khớp | Gemini Live qua WebSocket |
-| Định giá | Nhập thông số → giá ước tính kèm khoảng giá và độ tin cậy | Dịch vụ Python LightGBM |
+| Ước tính giá | Nhập thông số → giá ước tính kèm khoảng giá tham khảo và độ tin cậy | Dịch vụ Python LightGBM |
 
-Ngoài tìm–đăng tin, KGS có **ghép đôi hai chiều**: người tìm nhà *đăng nhu cầu* ẩn danh, chủ nhà có
+Ngoài tìm–đăng tin, BigFortune có **ghép đôi hai chiều**: người tìm nhà *đăng nhu cầu* ẩn danh, chủ nhà có
 tin phù hợp chủ động *mời* họ xem nhà. Mọi tin đăng và mọi nhu cầu đều qua **kiểm duyệt** (tin luôn
 có người duyệt; nhu cầu sạch được duyệt tự động, nhu cầu có dấu hiệu spam chờ quản trị).
 
@@ -68,16 +72,16 @@ một tác nhân hệ thống là **bộ hẹn giờ** (Hangfire) chạy các vi
 
 ## Phần 1. Bối cảnh và quy trình
 
-### Hình 1.1 — Cơ cấu tổ chức nơi thực tập
+### Cơ cấu tổ chức nơi thực tập (hình trong báo cáo, không thuộc file sơ đồ)
 
 Hình cây cho biết đồ án được thực hiện trong **Nhóm kỹ thuật viên** của Công ty TNHH Thương Mại Kỹ
 Thuật Không Gian Số, nhánh có nhiệm vụ "khảo sát, thử nghiệm công nghệ mới (AI)". Hình này không mô
 tả phần mềm; nó trả lời câu hỏi "đồ án sinh ra trong bối cảnh nào".
 
-### Hình 2.2 — Quy trình phát triển lặp
+### Quy trình phát triển lặp (hình trong báo cáo, không thuộc file sơ đồ)
 
 **Đọc hình:** sáu bước nối thành vòng tròn: Khảo sát → Phân tích, thiết kế → Cài đặt (nhánh tính
-năng) → Kiểm thử (xUnit, Vitest) → Tích hợp (Pull Request + CI) → Phản hồi → quay lại Khảo sát.
+năng) → Kiểm thử (xUnit, Vitest, pytest) → Tích hợp (Pull Request + CI) → Phản hồi → quay lại Khảo sát.
 
 **Ý nghĩa:** mỗi vòng tạo ra **một phần tăng** dùng được, tương ứng một nhóm Pull Request. Đây là mô
 hình *lặp – tăng dần* (iterative-incremental), không phải thác nước.
@@ -85,8 +89,24 @@ hình *lặp – tăng dần* (iterative-incremental), không phải thác nư�
 **Đối chiếu thực tế:**
 - Mỗi tính năng có tài liệu thiết kế và kế hoạch trong `docs/superpowers/specs/` và `docs/superpowers/plans/`
   (bước 1–2), được cài trên nhánh riêng như `feat/duyet-nhu-cau` (bước 3).
-- Kiểm thử tự động: backend dùng xUnit (`kgs-api/kgs-api.Tests`), frontend dùng Vitest (bước 4).
-- `.github/workflows/ci.yml` chạy kiểm thử trên mỗi Pull Request (bước 5).
+- Kiểm thử tự động: backend dùng xUnit (`kgs-api/kgs-api.Tests`, 319 ca), frontend dùng Vitest (93 ca), dịch vụ
+  định giá dùng pytest (49 ca) (bước 4).
+- `.github/workflows/ci.yml` chạy kiểm thử trên mỗi Pull Request (bước 5); chi tiết ở Hình 5.1.
+
+### Hình 2.1 — Quy trình nghiệp vụ đề xuất
+
+**Đọc hình:** bốn làn bơi — Người tìm nhà, Người đăng tin, Hệ thống BigFortune, Quản trị viên.
+
+- **Phía người đăng:** đăng tin 4 bước → hệ thống kiểm tra mỗi bất động sản/căn chỉ có một tin đang sống →
+  quản trị duyệt (hoặc yêu cầu sửa / từ chối kèm lý do) → tin công khai, chủ tin được báo số nhu cầu đang khớp.
+- **Phía người tìm:** nêu điều kiện bằng lời (trợ lý gõ hoặc KiGi dịch thành bộ lọc) hoặc chọn bộ lọc, vùng
+  đi lại trên bản đồ → xem kết quả, so sánh, giá tham khảo, toà nhà 3D. Không có tin phù hợp thì đăng nhu cầu
+  ẩn danh; nhu cầu có dấu hiệu lạm dụng phải qua quản trị duyệt.
+- **Hai luồng gặp nhau:** chủ tin xem nhu cầu khớp, gửi lời mời (kèm ưu đãi tuỳ chọn); người tìm nhận lời thì
+  tạo yêu cầu xem nhà và lúc đó mới lộ danh tính. Chủ tin dẫn xem nhà rồi đóng tin kèm lý do.
+
+**Ý chính:** tin đã duyệt là dữ liệu chung cho cả tìm kiếm lẫn ghép đôi, nên hai bên dùng cùng một định nghĩa
+"khớp" (Hình 4.1).
 
 ---
 
@@ -96,26 +116,27 @@ Bộ sơ đồ đi đúng trình tự phân tích – thiết kế hướng đ�
 
 | Bước | Câu hỏi | Hình |
 |---|---|---|
-| 1. Yêu cầu | Ai dùng hệ thống, làm được gì? | 2.3 (tổng quát, mã UC01–UC24) → 2.4, 2.4a → 2.4e (chi tiết theo từng phân hệ) |
-| 2. Mô hình lĩnh vực | Hệ thống nói về những khái niệm nào? | 2.5, 2.6 |
-| 3. Phân tích ca sử dụng | Ca sử dụng được thực hiện bởi những đối tượng nào? | 2.6a, 2.6b (Boundary – Control – Entity) |
-| 4. Hành vi | Luồng nghiệp vụ, tương tác, vòng đời ra sao? | Hoạt động 2.9 → 2.9c · Tuần tự 2.10 → 2.15f · Trạng thái 2.7, 2.8 |
-| 5. Kiến trúc | Chia thành những khối, tầng nào? | 2.16 (thành phần), 2.17 (phân tầng) |
-| 6. Thiết kế lớp | Lớp, interface, phụ thuộc cụ thể? | 2.18, 2.19, 2.19a → 2.19e |
-| 7. Thiết kế dữ liệu | Lưu trữ thế nào — khái niệm → logic → vật lý? | 2.20a → 2.20 → Bảng 2.y1 → 2.y6 |
-| 8. Giao diện, triển khai | Người dùng đi qua những trang nào, chạy ở đâu? | 2.21, 2.23 |
-| Truy vết | Mỗi ca sử dụng nằm ở những sơ đồ nào? | Bảng 2.x (Phụ lục D) |
+| 1. Yêu cầu | Ai dùng hệ thống, làm được gì? | 2.1 (quy trình nghiệp vụ) → 2.2 (tổng quát, mã UC01–UC24) → 2.3 → 2.8 (chi tiết theo từng phân hệ) |
+| 2. Mô hình lĩnh vực | Hệ thống nói về những khái niệm nào? | 2.9, 2.10 |
+| 3. Phân tích ca sử dụng | Ca sử dụng được thực hiện bởi những đối tượng nào? | 2.11, 2.12 (Boundary – Control – Entity) |
+| 4. Hành vi | Luồng nghiệp vụ, tương tác, vòng đời ra sao? | Hoạt động 2.13 → 2.16 · Tuần tự 3.4 → 3.9, B.1 → B.6 · Trạng thái 2.17, 2.18 |
+| 5. Kiến trúc | Chia thành những khối, tầng nào? | 3.2 (thành phần), 3.3 (phân tầng), 4.3 (quy trình AVM) |
+| 6. Thiết kế lớp | Lớp, interface, phụ thuộc cụ thể? | 3.10 → 3.12, 4.1, B.7 → B.10 |
+| 7. Thiết kế dữ liệu | Lưu trữ thế nào — khái niệm → logic → vật lý? | 3.13 → 3.14 → Bảng 3.2, 3.3 → Bảng C.1 → C.4 |
+| 8. Giao diện, triển khai | Người dùng đi qua những trang nào, chạy ở đâu? | 3.15, 3.16, 3.17, 5.1 |
+| Truy vết | Mỗi ca sử dụng nằm ở những sơ đồ nào? | Bảng 6.5 (Phụ lục D) |
 
-Các hình có hậu tố a/b/c… là hình bổ sung, giữ nguyên số của các hình gốc để không lệch tham chiếu trong báo cáo;
-khi chốt báo cáo nên đánh số lại liên tục.
+Số hình theo chương của báo cáo: chương 2 là phân tích (2.x), chương 3 là thiết kế (3.x), chương 4–5 là cài
+đặt và triển khai (4.1, 4.3, 5.1). Hình và bảng phụ đặt ở phụ lục B (tuần tự, lớp thiết kế phụ) và phụ lục C
+(từ điển dữ liệu).
 
 ---
 
 ## Phần 2. Yêu cầu: tác nhân và ca sử dụng
 
-### Hình 2.3 — Use case tổng quát
+### Hình 2.2 — Use case tổng quát
 
-**Đọc hình:** khung chữ nhật lớn "Hệ thống KGS" là ranh giới hệ thống; hình người bên ngoài là tác
+**Đọc hình:** khung chữ nhật lớn "Hệ thống BigFortune" là ranh giới hệ thống; hình người bên ngoài là tác
 nhân; mỗi hình elip là một ca sử dụng (việc người dùng làm được). Đường nối tác nhân – elip nghĩa là
 "tác nhân này thực hiện ca này".
 
@@ -133,10 +154,10 @@ Tác nhân con **thừa hưởng mọi ca** của tác nhân cha. Ví dụ Ngư�
 
 | Tác nhân | Ca sử dụng | Ghi chú |
 |---|---|---|
-| Khách | UC01 Tìm kiếm, xem tin · UC02 Tìm bằng trợ lý AI/giọng nói · UC03 Định giá, xem chỉ số giá · UC04 Xem toà nhà 3D · UC05 Đăng ký, đăng nhập | Không cần tài khoản |
-| Người tìm nhà | UC06 Lưu tin, lưu bộ lọc · **UC07 Đăng nhu cầu cho chủ nhà mời** · UC08 Gửi yêu cầu xem nhà · UC09 Trả lời lời mời · UC10 Báo vi phạm | "Đăng nhu cầu" khác "lưu bộ lọc": bộ lọc chỉ để nhận báo tin mới; nhu cầu thì chủ nhà nhìn thấy (ẩn danh) và mời được |
+| Khách | UC01 Tìm kiếm trên bản đồ và theo vùng đi lại · UC02 Tìm bằng ngôn ngữ tự nhiên · UC03 Định giá tham khảo, xem chỉ số giá · UC04 Xem toà nhà 3D · UC05 Đăng ký, đăng nhập | Không cần tài khoản |
+| Người tìm nhà | UC06 Lưu tin, lưu bộ lọc · **UC07 Đăng nhu cầu** · UC08 Gửi yêu cầu xem nhà · UC09 Phản hồi lời mời · UC10 Báo vi phạm | "Đăng nhu cầu" khác "lưu bộ lọc": bộ lọc chỉ để nhận báo tin mới; nhu cầu thì chủ nhà nhìn thấy (ẩn danh) và mời được |
 | Thành viên | UC11 Quản lý hồ sơ cá nhân · UC12 Xem thông báo | Chung cho mọi người đã đăng nhập |
-| Người đăng tin | UC13 Đăng tin · UC14 Quản lý vòng đời tin · UC15 Quản lý toà nhà, dựng 3D · UC16 Xử lý yêu cầu xem nhà · UC17 Ghép đôi: gửi lời mời · UC18 Xem hiệu quả tin | |
+| Người đăng tin | UC13 Đăng tin · UC14 Quản lý vòng đời tin · UC15 Quản lý toà nhà, dựng 3D · UC16 Xử lý yêu cầu xem nhà · UC17 Gửi lời mời · UC18 Xem hiệu quả tin | |
 | Hệ thống hẹn giờ | UC19 Đóng tin hết hạn, báo tin mới khớp, nhắc nhu cầu | Tác nhân «hệ thống» — không phải con người |
 | Quản trị viên | UC20 Kiểm duyệt tin · **UC21 Duyệt nhu cầu** · UC22 Xử lý báo vi phạm · UC23 Quản lý người dùng, tin · UC24 Xem tổng quan | |
 
@@ -146,7 +167,7 @@ Mã UC dùng xuyên suốt mọi sơ đồ sau và trong ma trận truy vết (P
 quá 60 ngày tự đóng, sáng nào cũng gửi email tin mới khớp bộ lọc). Vẽ nó thành tác nhân giúp thấy rõ
 những việc đó khởi phát từ đâu.
 
-### Hình 2.4 — Use case chi tiết "Đăng tin"
+### Hình 2.5 — Use case chi tiết "Đăng tin"
 
 **Đọc hình:** hai ca lớn là **UC13 Đăng tin** (bốn bước của biểu mẫu) và **UC14 Vòng đời tin** (các
 việc sau khi tin đã tồn tại). Hai tác nhân hệ thống bên ngoài là **ML-service** và **Groq LLM**.
@@ -164,24 +185,24 @@ sử kiểm duyệt.
 **Code:** biểu mẫu `quanly-tai-san/src/routes/dang-tin.tsx`; nghiệp vụ `Services/ListingService.cs`;
 AI viết tin `Services/Assistant/ListingWriterService.cs`.
 
-### Hình 2.4a → 2.4e — Use case chi tiết cho từng phân hệ
+### Hình 2.3, 2.4, 2.6 → 2.8 — Use case chi tiết cho từng phân hệ
 
 Mỗi hình là một **phân hệ** (khung lớn), ca chính màu xanh có mã UC, ca con viền trắng nối bằng «include»
 (luôn xảy ra) hoặc «extend» (tuỳ chọn, mũi tên chỉ về ca được mở rộng). Hệ thống ngoài vẽ thành tác nhân «hệ thống».
 
 | Hình | Phân hệ | Điểm đáng chú ý |
 |---|---|---|
-| **2.4a** Tìm kiếm & AI | UC01–UC04 | Lọc theo bản đồ/isochrone, so sánh, tiện ích lân cận «extend» UC01. UC02 «include» "Dịch câu thành bộ lọc" và «include» UC01 — **trợ lý dùng chung truy vấn tìm kiếm**. KiGi «extend» UC02. Tác nhân ngoài: Mapbox, Groq, Gemini, ML-service |
-| **2.4b** Nhu cầu & ghép đôi | UC07, UC09, UC17, UC19, UC21 | UC07 «include» "Tự kiểm tra dấu hiệu spam"; "Sửa lời nhắn" và "Gia hạn" «extend» UC07 (sửa lời nhắn cũng kiểm tra lại). "Nhận lời → tạo yêu cầu xem nhà" «extend» UC09. UC17 «include» "Xem nhu cầu khớp (ẩn danh)" |
-| **2.4c** Quản trị | UC20–UC24 | UC20 «include» xem chi tiết + ra quyết định có lý do; xử lý hàng loạt «extend». UC22 có 4 kết cục «extend» (gỡ / trả sửa / đóng / bỏ qua). UC23: khoá–mở khoá có lý do, gỡ–khôi phục tin, cấp quyền, ẩn/hiện mô hình 3D |
-| **2.4d** Tài khoản | UC05, UC11, UC12 | Đăng ký «include» xác thực email (SMTP); đăng nhập Google, quên mật khẩu và làm mới phiên (xoay vòng token, khi access token hết hạn — khung `opt` ở Hình 2.10) «extend» đăng nhập |
-| **2.4e** Tương tác & toà nhà | UC06, UC08, UC10, UC15, UC16, UC18 | Email tin mới «extend» UC06; đề xuất giá/thời gian «extend» UC08; UC15 «include» vẽ mặt bằng + số tầng, công bố/ẩn 3D «extend»; UC16 «include» cập nhật trạng thái (mỗi lần đổi đều báo người hỏi) |
+| **2.4** Tìm kiếm & AI | UC01–UC04 | Lọc theo bản đồ/isochrone, so sánh, tiện ích lân cận «extend» UC01. UC02 «include» "Dịch câu thành bộ lọc" và «include» UC01 — **trợ lý dùng chung truy vấn tìm kiếm**. KiGi «extend» UC02. Tác nhân ngoài: Mapbox, Groq, Gemini, ML-service |
+| **2.6** Nhu cầu & ghép đôi | UC07, UC09, UC17, UC19, UC21 | UC07 «include» "Tự kiểm tra dấu hiệu spam"; "Sửa lời nhắn" và "Gia hạn" «extend» UC07 (sửa lời nhắn cũng kiểm tra lại). "Nhận lời → tạo yêu cầu xem nhà" «extend» UC09. UC17 «include» "Xem nhu cầu khớp (ẩn danh)" |
+| **2.8** Quản trị | UC20–UC24 | UC20 «include» xem chi tiết + ra quyết định có lý do; xử lý hàng loạt «extend». UC22 có 4 kết cục «extend» (gỡ / trả sửa / đóng / bỏ qua). UC23: khoá–mở khoá có lý do, gỡ–khôi phục tin, cấp quyền, ẩn/hiện mô hình 3D |
+| **2.3** Tài khoản | UC05, UC11, UC12 | Đăng ký «include» xác thực email (SMTP); đăng nhập Google, quên mật khẩu và làm mới phiên (xoay vòng token, khi access token hết hạn — khung `opt` ở Hình 3.9) «extend» đăng nhập |
+| **2.7** Tương tác & toà nhà | UC06, UC08, UC10, UC15, UC16, UC18 | Email tin mới «extend» UC06; đề xuất giá/thời gian «extend» UC08; UC15 «include» vẽ mặt bằng + số tầng, công bố/ẩn 3D «extend»; UC16 «include» cập nhật trạng thái (mỗi lần đổi đều báo người hỏi) |
 
 ---
 
 ## Phần 3. Mô hình lĩnh vực
 
-Hai hình 2.5–2.6 là **sơ đồ lớp lĩnh vực** (domain model): các khái niệm nghiệp vụ và quan hệ giữa
+Hai hình 2.9–2.10 là **sơ đồ lớp lĩnh vực** (domain model): các khái niệm nghiệp vụ và quan hệ giữa
 chúng, chưa quan tâm đến controller hay service.
 
 **Đọc ký pháp:**
@@ -191,7 +212,7 @@ chúng, chưa quan tâm đến controller hay service.
 - Mũi tên tam giác rỗng: kế thừa. «value object»: đối tượng giá trị, không có định danh riêng, sống
   bên trong đối tượng chủ.
 
-### Hình 2.5 — Lớp lĩnh vực 1: người dùng, tài sản, tin đăng
+### Hình 2.9 — Lớp lĩnh vực 1: người dùng, tài sản, tin đăng
 
 ```mermaid
 classDiagram
@@ -222,7 +243,7 @@ classDiagram
 - **ApplicationUser** — người dùng (kế thừa `IdentityUser` của ASP.NET Identity), thêm `Name`,
   `AvatarUrl`, `Bio`, và `AdminLockReason`/`AdminLockedAt` để quản trị khoá tài khoản kèm lý do.
 - **RefreshToken** — phiên đăng nhập dài hạn; `RevokedAt` và `ReplacedByToken` phục vụ cơ chế xoay vòng
-  token (xem Hình 2.10).
+  token (xem Hình 3.9).
 - **Address** (value object) — lưu **cả địa chỉ cũ** (Tỉnh/Quận/Phường) **lẫn mã mới** sau sắp xếp đơn
   vị hành chính 2025 (`NewProvinceCode`, `NewWardCode`), để tìm được bằng cả hai cách gọi.
 - **ListingTerms** (value object) — điều khoản thuê: số tháng cọc, giá điện, giá nước, phí dịch vụ, nuôi
@@ -232,7 +253,7 @@ classDiagram
 
 **Code:** `kgs-api/kgs-api/Domain/Entity/`, `Domain/ValueObjects/`, `Common/BaseAuditableEntity.cs`.
 
-### Hình 2.6 — Lớp lĩnh vực 2: tương tác quanh tin đăng
+### Hình 2.10 — Lớp lĩnh vực 2: tương tác quanh tin đăng
 
 Hình xoay quanh **ApplicationUser** (trên) và **Listing** (dưới); mọi lớp ở giữa là một kiểu tương
 tác giữa người dùng và tin.
@@ -254,7 +275,7 @@ tác giữa người dùng và tin.
 - `DiscoverableByOwners` bật → trở thành **nhu cầu**: chủ nhà có tin phù hợp thấy được (ẩn danh), đọc
   được `DemandNote` (lời nhắn), và mời được. Nhu cầu có hạn 30 ngày (`DiscoverableUntil`).
 - `DemandReview` / `DemandReviewReason` — kết quả kiểm duyệt nhu cầu (Approved / Pending / Rejected)
-  và lý do (xem Hình 2.8).
+  và lý do (xem Hình 2.18).
 
 **Kế thừa (ghi chú dưới hình):** Notification, SavedSearch, ListingReport, ListingInquiry,
 ListingInvitation, ListingModerationEvent kế thừa BaseAuditableEntity. SavedListing, ListingView,
@@ -275,9 +296,9 @@ lớp phân tích (còn gọi là sơ đồ robustness), trước khi nghĩ tớ
 
 **Quy tắc giao tiếp:** tác nhân chỉ nói với lớp biên; lớp biên chỉ gọi lớp điều khiển; chỉ lớp điều khiển
 chạm tới lớp thực thể; lớp điều khiển có thể gọi lớp điều khiển khác. Quy tắc này chính là lý do kiến trúc
-có tầng Controller → Service → Repository (Hình 2.17).
+có tầng Controller → Service → Repository (Hình 3.3).
 
-### Hình 2.6a — Đăng tin & kiểm duyệt (UC13, UC14, UC20)
+### Hình 2.11 — Đăng tin & kiểm duyệt (UC13, UC14, UC20)
 
 - **Biên:** Trang Đăng tin 4 bước, Trang Tin của tôi, Trang Duyệt tin; Cổng ML-service, Cổng Groq LLM.
 - **Điều khiển:** ĐK gợi ý giá, ĐK viết tin bằng AI, ĐK đăng tin, ĐK kiểm duyệt, ĐK thông báo.
@@ -286,12 +307,12 @@ có tầng Controller → Service → Repository (Hình 2.17).
   ĐK đăng tin → `ListingService` · ĐK kiểm duyệt → `AdminListingsController` · ĐK thông báo →
   `CompositeNotificationSender` · ĐK gợi ý giá → `ValuationService` · ĐK viết tin → `ListingWriterService`.
 
-### Hình 2.6b — Nhu cầu & ghép đôi (UC07, UC09, UC17, UC21)
+### Hình 2.12 — Nhu cầu & ghép đôi (UC07, UC09, UC17, UC21)
 
 - **Biên:** Trang Nhu cầu & lời mời, Ô ghép đôi ở Tin của tôi, Trang Duyệt nhu cầu.
 - **Điều khiển:** ĐK nhu cầu, ĐK sàng lọc spam, ĐK ghép đôi, ĐK duyệt nhu cầu, ĐK thông báo.
 - **Thực thể:** SavedSearch, DemandOpening, Listing, ListingInvitation, ListingInquiry, Notification.
-- **Ánh xạ sang thiết kế (Hình 2.19a):** ĐK nhu cầu → `SavedSearchService` · ĐK sàng lọc spam →
+- **Ánh xạ sang thiết kế (Hình 3.12):** ĐK nhu cầu → `SavedSearchService` · ĐK sàng lọc spam →
   `DemandScreening` «static» · ĐK ghép đôi → `MatchmakingService` · ĐK duyệt nhu cầu → `AdminDemandService`.
 
 ---
@@ -301,7 +322,7 @@ có tầng Controller → Service → Repository (Hình 2.17).
 **Đọc ký pháp sơ đồ trạng thái:** chấm đen đặc là điểm bắt đầu; chấm có viền là điểm kết thúc; hộp bo
 góc là trạng thái; mũi tên là chuyển trạng thái, nhãn trên mũi tên là sự kiện gây ra nó.
 
-### Hình 2.7 — Trạng thái tin đăng
+### Hình 2.17 — Trạng thái tin đăng
 
 ```mermaid
 stateDiagram-v2
@@ -339,7 +360,7 @@ stateDiagram-v2
 đẩy tin); `Services/Admin/AdminManagementService.cs` (gỡ, khôi phục); `Domain/Rules/ReportOutcomes.cs`
 (báo vi phạm → trạng thái); `ListingExpiryJob.cs` (đóng sau 60 ngày).
 
-### Hình 2.8 — Trạng thái các đối tượng khác
+### Hình 2.18 — Trạng thái các đối tượng khác
 
 Hình có **bốn máy trạng thái** độc lập.
 
@@ -383,7 +404,7 @@ stateDiagram-v2
 
 ## Phần 5. Luồng hoạt động và tuần tự
 
-### Hình 2.9 — Sơ đồ hoạt động "Đăng tin"
+### Hình 2.13 — Sơ đồ hoạt động "Đăng tin"
 
 **Đọc hình:** ba làn bơi (swimlane) — **Người đăng tin**, **Hệ thống**, **Quản trị viên** — cho biết ai
 làm bước nào. Hình thoi là điểm rẽ nhánh.
@@ -402,7 +423,7 @@ làm bước nào. Hình thoi là điểm rẽ nhánh.
 **Vì sao kiểm BR-01 lúc gửi chứ không lúc tạo:** bản nháp không hiện ra ngoài, nên cho phép nhiều bản
 nháp; chỉ khi muốn *lên sóng* mới cần bảo đảm "một chỗ chỉ có một tin đang sống" để không có tin trùng.
 
-### Hình 2.9a — Hoạt động "Đăng nhu cầu và kiểm duyệt" (UC07, UC21)
+### Hình 2.14 — Hoạt động "Đăng nhu cầu và kiểm duyệt" (UC07, UC21)
 
 Ba làn bơi: Người tìm nhà · Hệ thống · Quản trị viên.
 1. Người tìm chọn điều kiện, bật "Mở cho chủ nhà mời", viết lời nhắn, gửi.
@@ -414,7 +435,7 @@ Ba làn bơi: Người tìm nhà · Hệ thống · Quản trị viên.
    **Từ chối** (Rejected + lý do, thông báo).
 6. Bị từ chối → người tìm sửa lời nhắn, gửi lại → quay về bước 3 và **luôn chờ duyệt lại**.
 
-### Hình 2.9b — Hoạt động "Xử lý báo vi phạm" (UC10, UC22)
+### Hình 2.15 — Hoạt động "Xử lý báo vi phạm" (UC10, UC22)
 
 1. Người tìm bấm "Báo vi phạm", chọn lý do, ghi chi tiết.
 2. Hệ thống chặn **tự báo tin của mình** và **bỏ qua báo trùng** (đã có báo cáo Pending của cùng người cho cùng tin).
@@ -423,7 +444,7 @@ Ba làn bơi: Người tìm nhà · Hệ thống · Quản trị viên.
    (ChangesRequested) · **đã cho thuê → đóng tin** (Closed) · **không vi phạm → Dismissed**.
 5. Ba kết cục đầu hội về "Report = Resolved, thông báo chủ tin kèm lý do".
 
-### Hình 2.9c — Hoạt động "Tác vụ định kỳ" (UC19)
+### Hình 2.16 — Hoạt động "Tác vụ định kỳ" (UC19)
 
 Một làn: Hệ thống hẹn giờ (Hangfire).
 - **08:00 — ListingExpiryJob:** tin Approved hiển thị quá 60 ngày → đóng (Expired), ghi lý do vào ghi chú kiểm
@@ -435,13 +456,13 @@ Một làn: Hệ thống hẹn giờ (Hangfire).
   RefreshTokenCleanupJob (hằng ngày). Ngoài lịch: **DemandMatchNotifyJob** được đưa vào hàng đợi mỗi khi
   quản trị duyệt một tin, báo chủ tin số nhu cầu đang khớp.
 
-### Cách đọc các sơ đồ tuần tự (Hình 2.10 → 2.15f)
+### Cách đọc các sơ đồ tuần tự (Hình 3.4 → 3.9, B.1 → B.6)
 
 - Mỗi cột là một **đối tượng tham gia**, đường đứt dọc là đường đời của nó.
 - Mũi tên liền có số thứ tự là **lời gọi**; mũi tên đứt là **kết quả trả về**.
 - Khung `alt` = rẽ nhánh (chỉ một nhánh xảy ra); `opt` = tuỳ chọn (có thể không xảy ra); `loop` = lặp.
 
-### Hình 2.10 — Đăng nhập và làm mới phiên
+### Hình 3.9 — Đăng nhập và làm mới phiên
 
 Tham gia: Người dùng → Web SPA → `AccountController` → `AuthService` → `TokenService` → PostgreSQL.
 
@@ -458,7 +479,7 @@ Tham gia: Người dùng → Web SPA → `AccountController` → `AuthService` �
 nằm trong CSDL nên **thu hồi được**. Xoay vòng (mỗi lần làm mới cấp token mới, huỷ token cũ) giúp
 phát hiện token bị đánh cắp: token cũ dùng lại sẽ không hợp lệ.
 
-### Hình 2.11 — Trợ lý AI tìm nhà (gõ)
+### Hình 3.5 — Trợ lý AI tìm nhà (gõ)
 
 Tham gia: Khách → Web SPA → `AssistantController` → `SearchAssistantService` → `GroqChatClient` → Groq
 LLM; sau đó `ListingsController`.
@@ -479,7 +500,7 @@ LLM; sau đó `ListingsController`.
 **Vì sao LLM chỉ dịch câu thành bộ lọc, không trả về tin:** kết quả luôn đến từ CSDL thật qua cùng một
 truy vấn tìm kiếm → AI không thể "bịa" ra căn nhà không tồn tại.
 
-### Hình 2.12 — Kiểm duyệt tin (thời gian thực)
+### Hình 3.4 — Kiểm duyệt tin (thời gian thực)
 
 Tham gia: người đăng và web của họ, `ListingsController/ListingService`, PostgreSQL,
 **NotificationsHub (SignalR)**, `AdminListingsController`, web quản trị, quản trị viên.
@@ -495,7 +516,7 @@ Tham gia: người đăng và web của họ, `ListingsController/ListingService
 **Vì sao cần SignalR:** khi nhiều quản trị cùng làm, ai cũng thấy hàng đợi mới nhất → không hai người
 cùng duyệt một tin; người đăng biết kết quả ngay thay vì phải tải lại trang.
 
-### Hình 2.13 — Định giá
+### Hình 3.7 — Định giá (trên giao diện: «Ước tính giá»)
 
 Tham gia: Khách → Web SPA → `ValuationController/ValuationService` → ML-service (FastAPI).
 
@@ -513,7 +534,7 @@ không thể để mỗi lần gõ phải chờ 5 giây. Gặp lỗi kết nối
 **Phạm vi:** mô hình học từ dữ liệu **tin bán** (nguồn dữ liệu công khai không có tin thuê), nên chỉ
 định giá mảng mua bán.
 
-### Hình 2.14 — KiGi, trợ lý giọng nói
+### Hình 3.6 — KiGi, trợ lý giọng nói
 
 Tham gia: Khách → Trình duyệt (`useGeminiLive`) → `VoiceController` → Gemini Live; sau đó
 `AssistantController` và `ListingsController`.
@@ -522,19 +543,25 @@ Tham gia: Khách → Trình duyệt (`useGeminiLive`) → `VoiceController` → 
      sống 4 phút, **khoá cứng mô hình + lời dặn + danh sách công cụ** → trả token cho trình duyệt.
 6–7. Trình duyệt mở **WebSocket trực tiếp tới Gemini** bằng token tạm, gửi âm thanh **PCM 16 kHz**;
      KiGi chào bằng âm thanh **24 kHz**.
-8. Người dùng nói nhu cầu; **im 1,2 giây** được coi là hết lượt.
+8. Người dùng **chạm để nói**: lượt nói do trình duyệt đánh dấu (`activityStart` / `activityEnd`), kết thúc
+   khi im **1,2 giây** hoặc nói quá 15 giây. Ngoài lượt nói, micro không gửi gì, nên tiếng ồn hay tiếng loa của
+   KiGi không kích hoạt nhầm. Im lặng 20 giây thì KiGi chào tạm biệt và đóng phiên.
 9–13. Gemini gọi công cụ `cap_nhat_nhu_cau(mô tả)` → trình duyệt chạy **cùng pipeline với trợ lý gõ**
-      (Hình 2.11) để ra điều kiện, rồi đếm số căn (nếu 0 căn thì gợi ý nới điều kiện).
+      (Hình 3.5) để ra điều kiện, rồi đếm số căn (nếu 0 căn thì gợi ý nới điều kiện).
 14–15. Kết quả công cụ (điều kiện, số căn, còn thiếu gì) gửi lại Gemini → KiGi đọc số căn, hỏi bù.
-16–17. Bấm "Xem N căn" → sang trang Tìm nhà với bộ lọc đã dựng.
+16–17. Người dùng đồng ý xem (Gemini gọi công cụ `mo_ket_qua`) hoặc bấm "Xem N căn" → sang trang Tìm nhà
+       với bộ lọc đã dựng (bàn giao qua sessionStorage).
+18. Phiên kết thúc → trình duyệt gửi **tóm tắt một lần** (thời lượng, số lượt, số lần gọi công cụ, token) tới
+    `POST /api/voice/session/{id}/report`; máy chủ ghi vào bảng `VoiceSessionLogs` để trang Tổng quan quản trị
+    theo dõi hạn mức Gemini (`GET /api/admin/voice-usage`). Không lưu lời nói, không lưu IP.
 
 **Vì sao thiết kế như vậy:**
 - **Khoá API không bao giờ xuống trình duyệt** — chỉ token tạm, lộ cũng gần như vô dụng.
-- **Âm thanh đi thẳng trình duyệt ↔ Google**, không qua máy chủ KGS → độ trễ thấp, máy chủ nhẹ.
+- **Âm thanh đi thẳng trình duyệt ↔ Google**, không qua máy chủ BigFortune → độ trễ thấp, máy chủ nhẹ.
 - **Tái dùng pipeline trợ lý gõ** → nói hay gõ đều ra cùng bộ lọc, chỉ phải bảo trì một chỗ.
 - Giới hạn 5 phiên / 10 phút để bảo vệ hạn mức Gemini miễn phí.
 
-### Hình 2.15 — Ghép đôi chủ nhà ↔ người tìm nhà
+### Hình 3.8 — Ghép đôi chủ nhà ↔ người tìm nhà
 
 Tham gia: Người đăng tin → `MatchmakingController/MatchmakingService` → `SavedSearchService` →
 PostgreSQL → Người tìm nhà.
@@ -554,7 +581,7 @@ truy vấn đó thì "khớp" có nghĩa y như khi người tìm tự bấm Tì
 **Bảo vệ người tìm nhà:** danh tính ẩn tới khi họ nhận lời; mỗi chủ nhà gửi tối đa 30 lời mời/ngày; lời
 mời hết hạn sau 14 ngày; trần 300 nhu cầu mỗi lần quét để truy vấn luôn nhanh.
 
-### Hình 2.15a — Đăng nhu cầu và duyệt nhu cầu (UC07, UC21)
+### Hình B.1 — Đăng nhu cầu và duyệt nhu cầu (UC07, UC21)
 
 Tham gia: Người tìm nhà → Web SPA → `SavedSearchesController/SavedSearchService` → `DemandScreening` «static»
 → PostgreSQL → `AdminDemandsController/AdminDemandService` → Quản trị viên.
@@ -565,21 +592,21 @@ sách dấu hiệu → `Decide(dấu hiệu, trạng thái cũ)` trả `(Approve
 13–19. Quản trị `GET /api/admin/demands/pending` (đã bỏ toạ độ ghim — quyền riêng tư) → `POST /{id}/reject`
 → kiểm **còn Pending không** (không → 409, tránh xử lý trùng) → lưu Rejected + lý do → thông báo người tìm → 204.
 
-### Hình 2.15b — Đăng tin và tải ảnh (UC13, UC14)
+### Hình B.2 — Đăng tin và tải ảnh (UC13, UC14)
 
 1–4. Bước 1 → `POST /api/listings` → tạo `Asset` (nếu mới, kèm toạ độ PostGIS) + `Listing (Draft)` → 201.
 5–6. Bước 2–4 → `PUT /api/listings/{id}`; nếu tin đang Approved thì tự quay về Pending.
 **loop [mỗi ảnh]:** `POST /{id}/images` → đếm ảnh hiện có (tối đa 20) → `CloudinaryFileStorageService.UploadAsync`
 → Cloudinary trả `url, publicId` → lưu `ListingImage`. 16. Gửi duyệt → tiếp ở Hình 2.12.
 
-### Hình 2.15c — Yêu cầu xem nhà (UC08, UC16)
+### Hình B.3 — Yêu cầu xem nhà (UC08, UC16)
 
 1–7. `POST /api/listings/{slug}/inquiries` → **alt [hợp lệ]:** tin còn Approved, không phải tin của mình, chưa có
 yêu cầu đang mở → lưu `ListingInquiry (New)` → `INotificationSender` báo chủ tin (chuông + email) → 201.
 8–12. Chủ tin `PUT /api/inquiries/{id}/status` (Contacted / Viewed / Closed) → cập nhật → báo người hỏi câu
 tương ứng ("đã ghi nhận", "đã dẫn đi xem", "đã đóng").
 
-### Hình 2.15d — Xử lý báo vi phạm (UC10, UC22)
+### Hình B.4 — Xử lý báo vi phạm (UC10, UC22)
 
 1–4. `POST /api/listings/{slug}/reports` → kiểm không tự báo, không trùng → lưu `ListingReport (Pending)` → 204.
 5–14. Quản trị `POST /api/admin/listing-reports/{id}/resolve {TakeDown | RequestChanges | MarkTaken}` →
@@ -587,14 +614,14 @@ tương ứng ("đã ghi nhận", "đã dẫn đi xem", "đã đóng").
 hướng xử lý thì dùng `DefaultAction(lý do báo)`) trả trạng thái tin + hành
 động kiểm duyệt → cập nhật `Listing.Status`, ghi `ListingModerationEvent`, Report = Resolved → báo chủ tin.
 
-### Hình 2.15e — Báo tin mới định kỳ (UC06, UC19)
+### Hình B.5 — Báo tin mới định kỳ (UC06, UC19)
 
 Hangfire gọi `SavedSearchAlertJob.RunAsync()` lúc 08:30 → `ProcessDemandExpiryAsync` → lấy các bộ lọc bật báo tin →
 **loop [mỗi bộ lọc]:** `SavedSearchService.BuildMatchQuery` → đếm + lấy vài tin sau `LastCheckedAt` →
 **opt [có tin mới]:** `INotificationSender.SendAsync` (email + chuông) → cập nhật `LastCheckedAt`.
 Lỗi ở một bộ lọc chỉ bỏ qua bộ lọc đó, không dừng cả lượt.
 
-### Hình 2.15f — Dựng mô hình 3D (UC15, UC04)
+### Hình B.6 — Dựng mô hình 3D (UC15, UC04)
 
 1–5. Chủ tin vẽ mặt bằng trên bản đồ, khai số tầng, chiều cao tầng → `PUT /api/assets/{id}/building-model` →
 `ValidateFootprint()` (đa giác hợp lệ, đúng chủ) → lưu `FootprintJson` (làm tròn 7 chữ số), `Floors`, `Published`.
@@ -605,7 +632,7 @@ Lỗi ở một bộ lọc chỉ bỏ qua bộ lọc đó, không dừng cả l�
 
 ## Phần 6. Kiến trúc
 
-### Hình 2.16 — Sơ đồ thành phần
+### Hình 3.2 — Sơ đồ thành phần
 
 Ba vùng: **Trình duyệt**, **Máy chủ ứng dụng**, **Dịch vụ bên ngoài**. Nét liền là gọi đồng bộ, nét
 đứt là kết nối thời gian thực (WebSocket).
@@ -615,8 +642,8 @@ Ba vùng: **Trình duyệt**, **Máy chủ ứng dụng**, **Dịch vụ bên ng
 | Web SPA | React 19, TanStack Router/Query | 30 trang, chia 3 không gian theo vai trò |
 | useGeminiLive | Web Audio API | Thu micro, phát âm thanh, nói chuyện với Gemini |
 | Mapbox GL / Leaflet | | Bản đồ, vùng đi được trong X phút (isochrone), dựng 3D toà nhà |
-| API nghiệp vụ | ASP.NET Core 8 | 24 controller, 118 điểm cuối — trung tâm của hệ thống |
-| ML-service | Python, FastAPI, LightGBM | Định giá và chỉ số giá |
+| API nghiệp vụ | ASP.NET Core 8 | 24 controller (3 chỉ bật ở môi trường dev), 120 điểm cuối — trung tâm của hệ thống |
+| ML-service | Python, FastAPI, LightGBM | Ước tính giá và chỉ số giá |
 | PostgreSQL + PostGIS | | Dữ liệu nghiệp vụ; PostGIS cho truy vấn không gian (bán kính, khung nhìn bản đồ) |
 | NotificationsHub | SignalR | Đẩy thông báo và cập nhật hàng đợi theo thời gian thực |
 | Hangfire | | 4 tác vụ định kỳ (xem dưới) |
@@ -634,7 +661,7 @@ Ba vùng: **Trình duyệt**, **Máy chủ ứng dụng**, **Dịch vụ bên ng
 **Vì sao ML-service là dịch vụ riêng:** hệ sinh thái máy học sống ở Python; mô hình huấn luyện lại theo
 nhịp khác với tính năng; và **hỏng độc lập** — ML-service chết thì sàn vẫn chạy.
 
-### Hình 2.17 — Phân tầng API
+### Hình 3.3 — Phân tầng API
 
 ```
 Tầng trình diễn        Controllers, Hubs, DTO, kiểm tra đầu vào
@@ -656,7 +683,7 @@ Rate limiting · Middleware lỗi · Options cấu hình · Logging
 **Điểm hay của cách tổ chức này:**
 - **Quy tắc nghiệp vụ là hàm thuần trong `Domain/Rules/`** (ví dụ `DemandScreening`, `DemandExpiry`,
   `ReportOutcomes`, `ListingSearchFilter`) → kiểm thử được mà không cần CSDL, đó là lý do phần lớn trong
-  hơn 250 bài test backend chạy dưới một giây.
+  319 bài test backend chạy trong khoảng 2 giây.
 - **Repository + Unit of Work** che EF Core khỏi service: service làm việc với `IRepository<T>` và gọi
   `SaveChangesAsync` một lần cho cả nghiệp vụ.
 - **Middleware lỗi** đổi ngoại lệ nghiệp vụ thành mã HTTP thống nhất: không tìm thấy → 404, xung đột →
@@ -668,13 +695,29 @@ Rate limiting · Middleware lỗi · Options cấu hình · Logging
 
 ---
 
+### Hình 4.3 — Quy trình AVM (ước tính giá)
+
+Bốn làn: chuẩn bị dữ liệu (`prepare_data.py`) → huấn luyện (`train.py`, `calibrate_interval.py`) → `ml-service`
+(FastAPI) → `kgs-api` (`ValuationService`).
+
+1. **Chuẩn bị:** tải bộ dữ liệu công khai `tinixai/vietnam-real-estates` (Parquet, HuggingFace) → chuẩn hoá tên tỉnh
+   → làm sạch (giá, diện tích, giá/m² ngoài ngưỡng; thiếu tỉnh/quận) → bỏ tin trùng theo 7 trường.
+2. **Huấn luyện:** chia theo **thời gian** (15% tin mới nhất làm tập kiểm tra), mục tiêu là `log(giá)`; ba mô hình nền
+   (trung vị giá/m² toàn quốc, theo quận, Ridge) và LightGBM dừng sớm; đo cả bốn trên cùng tập kiểm tra.
+3. **Hiệu chỉnh khoảng giá** bằng split conformal theo từng mức tin cậy, đo lại độ phủ 80% trên tập kiểm tra.
+4. **Phục vụ:** nạp `avm.txt`, `avm.meta.joblib`, `avm.report.json`, bảng giá theo quận → `POST /valuation` chuẩn hoá
+   địa danh, dựng đặc trưng, dự đoán, dựng khoảng giá và mức tin cậy theo cỡ mẫu khu vực.
+
+**Kết quả trên tập kiểm tra (95.532 tin):** LightGBM đạt MdAPE 17,4% và PPE10 31,1%; mô hình nền tốt nhất (Ridge) đạt
+MdAPE 26,8%. Số liệu đầy đủ trong `ml-service/models/avm.report.json` (không đưa lên git).
+
 ## Phần 7. Thiết kế lớp chi tiết
 
 **Đọc ký pháp:** mũi tên **rỗng nét đứt** = lớp *hiện thực* interface; mũi tên **mở nét liền** = phụ
 thuộc qua thuộc tính (được tiêm vào constructor); «use» = chỉ dùng tạm trong một phương thức; «static»
 = lớp tĩnh; tiền tố `-` là riêng tư, `+` là công khai.
 
-### Hình 2.18 — Lớp thiết kế: nhóm Tin đăng
+### Hình 3.10 — Lớp thiết kế: nhóm Tin đăng
 
 ```mermaid
 classDiagram
@@ -710,7 +753,26 @@ classDiagram
 **Vì sao nhiều interface như vậy:** đổi cách hiện thực không phải sửa nơi dùng (ví dụ thay Cloudinary
 bằng S3 chỉ cần một lớp mới), và khi kiểm thử có thể thay bằng bản giả.
 
-### Hình 2.19 — Lớp thiết kế: nhóm AI
+### Hình 4.1 — Một bộ lọc, năm nơi dùng
+
+Hình cho thấy vì sao "khớp" có cùng một nghĩa ở mọi nơi: cả năm luồng đều đi qua **một** hàm
+`ListingSearchFilter.Apply` (`Domain/Rules/`), trả về một `IQueryable<Listing>` chưa thực thi, rồi EF Core +
+NetTopologySuite dịch sang SQL chạy trên PostgreSQL + PostGIS.
+
+| Nơi dùng | Việc |
+|---|---|
+| Trợ lý AI / KiGi (`SearchAssistantService`) | Trả bộ lọc cứng (Criteria) cho trình duyệt, trình duyệt gọi lại `GET /api/listings/search` |
+| `ListingService.SearchPublicAsync` | Trang tìm kiếm: dựng tâm tìm và vùng đi lại trước khi lọc, rồi mới sắp xếp và phân trang |
+| `ListingService.GetPriceGridAsync` | Lớp giá/m² trên bản đồ: bỏ điều kiện vị trí, giữ mọi bộ lọc khác |
+| `MatchmakingService` | Ghép nhu cầu với tin của chủ nhà, kể cả bản nới giá `NearMatch.Relax` |
+| `SavedSearchAlertJob` | Mỗi ngày báo người đã lưu bộ lọc khi có tin mới khớp (qua `SavedSearchService.BuildMatchQuery`) |
+
+**Bên trong bộ lọc:** chỉ tin Approved; loại tin; tên tỉnh/quận đã chuẩn hoá (`AdministrativeNames`) và mã tỉnh/phường
+mới; giá, diện tích, số phòng, hướng, pháp lý, nội thất; điều kiện thuê (tổng chi phí, thú cưng, số người, giờ giấc);
+tiện nghi (toán tử `@>` trên chỉ mục GIN); từ khoá; bán kính (`ST_DWithin`) và vùng đi lại (`ST_Intersects`).
+Sắp xếp và phân trang **không** nằm trong bộ lọc.
+
+### Hình 3.11 — Lớp thiết kế: nhóm AI
 
 Ba nhóm theo cùng mẫu **Controller → Service → Client**:
 
@@ -723,17 +785,17 @@ Ba nhóm theo cùng mẫu **Controller → Service → Client**:
 **Chỉ định giá có interface** vì cần thay thế khi kiểm thử và khi ML-service đang ngắt mạch. Hai nhóm
 còn lại dùng lớp cụ thể để giữ đơn giản (YAGNI).
 
-### Hình 2.19a → 2.19e — Lớp thiết kế các phân hệ còn lại
+### Hình 3.12, B.7 → B.10 — Lớp thiết kế các phân hệ còn lại
 
-Cùng ký pháp với Hình 2.18; tên lớp và phương thức lấy đúng từ code.
+Cùng ký pháp với Hình 3.10; tên lớp và phương thức lấy đúng từ code.
 
 | Hình | Phân hệ | Lớp chính | Điểm thiết kế |
 |---|---|---|---|
-| **2.19a** Nhu cầu & ghép đôi | UC07, UC09, UC17, UC21 | `SavedSearchesController` → `ISavedSearchService` ← `SavedSearchService`; `MatchmakingController` → `IMatchmakingService` ← `MatchmakingService`; `AdminDemandsController` → `AdminDemandService`; `DemandScreening`, `DemandExpiry`, `ListingSearchFilter` «static» | Quy tắc là **hàm thuần** trong lớp tĩnh → kiểm thử không cần CSDL. `MatchmakingService` «use» `BuildMatchQuery` của `SavedSearchService` nên "khớp" có đúng một định nghĩa. Hằng số nghiệp vụ hiện trên lớp: 300 nhu cầu/lần, 30 lời mời/ngày, 14 ngày, BurstLimit = 3, 30 ngày |
-| **2.19b** Xác thực | UC05, UC11 | `AccountController` → `IAuthService` ← `AuthService` → `ITokenService` ← `TokenService`; `AuthSettings`, `RefreshToken`, `IEmailSender` | `AuthService` «create / revoke» `RefreshToken` — xoay vòng token; JWT 60 phút, refresh 7 ngày |
-| **2.19c** Tương tác & báo vi phạm | UC06, UC08, UC10, UC16, UC22 | `MarketplaceEngagementController/Service` (tin đã lưu, yêu cầu xem nhà); `AdminListingReportsController` → `IListingReportService` ← `ListingReportService` «use» `ReportOutcomes` | Ánh xạ "kết cục báo vi phạm → trạng thái tin" tách thành lớp tĩnh `ReportOutcomes` để kiểm thử riêng |
-| **2.19d** Quản trị & tác vụ nền | UC19, UC20, UC23, UC24 | `AdminManagementController` → `AdminManagementService`, `AdminOverviewService`; `AdminListingsController` «enqueue» `DemandMatchNotifyJob`; `IRecurringJobManager` (Hangfire) lập lịch `ListingExpiryJob`, `SavedSearchAlertJob`, `FileCleanupJob`, `RefreshTokenCleanupJob` | Việc chậm (báo nhu cầu khớp) đẩy sang hàng đợi nền để nút Duyệt trả về ngay |
-| **2.19e** Toà nhà 3D & thống kê | UC04, UC15, UC18 | `BuildingModelController/Service`, `OwnerBuildingsController/Service`, `ListingAnalyticsController` → `IListingAnalyticsService`, `IListingViewTracker` ← `ListingViewTracker` | Lượt xem khử trùng "một người – một tin – một ngày" bằng băm IP + trình duyệt + muối theo ngày (không lưu IP thô) |
+| **3.12** Nhu cầu & ghép đôi | UC07, UC09, UC17, UC21 | `SavedSearchesController` → `ISavedSearchService` ← `SavedSearchService`; `MatchmakingController` → `IMatchmakingService` ← `MatchmakingService`; `AdminDemandsController` → `AdminDemandService`; `DemandScreening`, `DemandExpiry`, `ListingSearchFilter` «static» | Quy tắc là **hàm thuần** trong lớp tĩnh → kiểm thử không cần CSDL. `MatchmakingService` «use» `BuildMatchQuery` của `SavedSearchService` nên "khớp" có đúng một định nghĩa. Hằng số nghiệp vụ hiện trên lớp: 300 nhu cầu/lần, 30 lời mời/ngày, 14 ngày, BurstLimit = 3, 30 ngày |
+| **B.7** Xác thực | UC05, UC11 | `AccountController` → `IAuthService` ← `AuthService` → `ITokenService` ← `TokenService`; `AuthSettings`, `RefreshToken`, `IEmailSender` | `AuthService` «create / revoke» `RefreshToken` — xoay vòng token; JWT 60 phút, refresh 7 ngày |
+| **B.8** Tương tác & báo vi phạm | UC06, UC08, UC10, UC16, UC22 | `MarketplaceEngagementController/Service` (tin đã lưu, yêu cầu xem nhà); `AdminListingReportsController` → `IListingReportService` ← `ListingReportService` «use» `ReportOutcomes` | Ánh xạ "kết cục báo vi phạm → trạng thái tin" tách thành lớp tĩnh `ReportOutcomes` để kiểm thử riêng |
+| **B.9** Quản trị & tác vụ nền | UC19, UC20, UC23, UC24 | `AdminManagementController` → `AdminManagementService`, `AdminOverviewService`; `AdminListingsController` «enqueue» `DemandMatchNotifyJob`; `IRecurringJobManager` (Hangfire) lập lịch `ListingExpiryJob`, `SavedSearchAlertJob`, `FileCleanupJob`, `RefreshTokenCleanupJob` | Việc chậm (báo nhu cầu khớp) đẩy sang hàng đợi nền để nút Duyệt trả về ngay |
+| **B.10** Toà nhà 3D & thống kê | UC04, UC15, UC18 | `BuildingModelController/Service`, `OwnerBuildingsController/Service`, `ListingAnalyticsController` → `IListingAnalyticsService`, `IListingViewTracker` ← `ListingViewTracker` | Lượt xem khử trùng "một người – một tin – một ngày" bằng băm IP + trình duyệt + muối theo ngày (không lưu IP thô) |
 
 ---
 
@@ -745,15 +807,15 @@ ràng buộc, sơ đồ ER dạng Mermaid) ở tài liệu riêng **[thiet-ke-co
 
 | Mức | Hình | Nội dung |
 |---|---|---|
-| Khái niệm | **2.20a** | Thực thể nghiệp vụ (tên tiếng Việt) + mối kết hợp hình thoi + bản số; chưa có khoá, chưa có kiểu |
-| Logic | **2.20** + **Bảng 2.y1** | ERD chân chim; lược đồ quan hệ (gạch chân = PK, # = FK); chuẩn hoá 3NF và các chỗ phi chuẩn hoá có chủ ý |
-| Vật lý | **Bảng 2.y2 → 2.y5** | Từ điển dữ liệu 16 bảng: kiểu PostgreSQL, NULL, PK/FK kèm quy tắc xoá, UNIQUE, CHECK, ý nghĩa và giá trị mã |
-| Vật lý | **Bảng 2.y6** | Chỉ mục (B-tree, GIST, GIN, duy nhất có điều kiện), khoá ngoại và quy tắc xoá, ràng buộc CHECK |
+| Khái niệm | **3.13** | Thực thể nghiệp vụ (tên tiếng Việt) + mối kết hợp hình thoi + bản số; chưa có khoá, chưa có kiểu |
+| Logic | **3.14** + **Bảng 3.2** | ERD chân chim; lược đồ quan hệ (gạch chân = PK, # = FK); chuẩn hoá 3NF và các chỗ phi chuẩn hoá có chủ ý |
+| Vật lý | **Bảng C.1 → C.4** | Từ điển dữ liệu 16 bảng (tài liệu CSDL có thêm `VoiceSessionLogs`, chưa có trong file sơ đồ): kiểu PostgreSQL, NULL, PK/FK kèm quy tắc xoá, UNIQUE, CHECK, ý nghĩa và giá trị mã |
+| Vật lý | **Bảng 3.3** | Chỉ mục (B-tree, GIST, GIN, duy nhất có điều kiện), khoá ngoại và quy tắc xoá, ràng buộc CHECK |
 
-**Từ mô hình lớp sang bảng:** mỗi lớp thực thể (Hình 2.5–2.6) → một bảng; value object `Address`, `ListingTerms`,
+**Từ mô hình lớp sang bảng:** mỗi lớp thực thể (Hình 2.9–2.10) → một bảng; value object `Address`, `ListingTerms`,
 `StoredFile` → nhóm cột nhúng (`City…`, `Terms_*`, `File_*`); quan hệ N–M "lưu tin" → bảng kết hợp `SavedListings`.
 
-### Hình 2.20a — Mô hình dữ liệu khái niệm
+### Hình 3.13 — Mô hình dữ liệu khái niệm
 
 14 thực thể: NGƯỜI DÙNG, PHIÊN ĐĂNG NHẬP, THÔNG BÁO, NHU CẦU, LẦN MỞ NHU CẦU, TÀI SẢN, CĂN/PHÒNG, TIN ĐĂNG,
 ẢNH TIN, LƯỢT XEM, SỰ KIỆN KIỂM DUYỆT, LỜI MỜI, YÊU CẦU XEM NHÀ, BÁO VI PHẠM. Mối kết hợp (hình thoi) ghi bản số
@@ -761,7 +823,7 @@ hai đầu, ví dụ Người dùng **1–N** Tài sản, Căn **0..1–N** Tin 
 tính SavedAt), Lời mời **0..1–0..1** Yêu cầu xem nhà ("tạo ra" khi nhận lời).
 
 
-### Hình 2.20 — Sơ đồ thực thể – liên kết (ERD)
+### Hình 3.14 — Sơ đồ thực thể – liên kết (ERD)
 
 **Đọc ký pháp chân chim:** `‖` đúng một · `o|` không hoặc một · `o<` không hoặc nhiều. **PK** khoá
 chính (gạch chân), **FK** khoá ngoại, **UK** duy nhất.
@@ -786,6 +848,8 @@ chính (gạch chân), **FK** khoá ngoại, **UK** duy nhất.
 | ListingViews | FK ListingId | `ViewerHash` + `ViewedOn` (cột ngày tách riêng để khoá duy nhất chạy trên index) |
 | ListingModerationEvents | FK ListingId, FK ModeratorUserId | Lịch sử kiểm duyệt |
 | FileDeletionQueueItems | PK Id; không FK | Hàng đợi xoá ảnh trên Cloudinary, có số lần thử và lỗi gần nhất |
+| VoiceSessionLogs | PK Id; không FK | Nhật ký mỗi lần xin phiên KiGi (kết quả, thời lượng, lượt nói, token) để theo dõi hạn mức Gemini. **Chưa vẽ trong Hình 3.14 v6** |
+| DataProtectionKeys | PK Id (int); không FK | Khoá mã hoá của ASP.NET Data Protection, dùng chung giữa các máy sau load balancer |
 
 **Ba lựa chọn kỹ thuật đáng nói khi bảo vệ:**
 1. **PostGIS `geography`** — tìm tin trong bán kính, trong khung bản đồ, trong vùng isochrone bằng SQL,
@@ -798,25 +862,28 @@ chính (gạch chân), **FK** khoá ngoại, **UK** duy nhất.
 Các bảng phụ của Identity (AspNetRoles, AspNetUserRoles…) và của Hangfire không vẽ để hình gọn.
 
 
-### Bảng 2.y1 — Lược đồ quan hệ và chuẩn hoá
+### Bảng 3.2 — Lược đồ quan hệ và chuẩn hoá
 
 Liệt kê mọi bảng dạng `Tên(khoá, cột…)`. Các bảng đạt **3NF**; phi chuẩn hoá có chủ ý gồm: `Listings.ViewCount`
 (bộ đếm, khớp với `ListingViews`), `Listings.SearchVector` (cột tính sẵn), `SavedSearches.CriteriaJson` (jsonb —
 tiêu chí còn mở rộng), `Listings.Amenities` (mảng text có chỉ mục GIN), và các value object nhúng.
 
-### Bảng 2.y2 → 2.y5 — Từ điển dữ liệu
+### Bảng C.1 → C.4 — Từ điển dữ liệu
 
 Bốn trang theo nhóm: Người dùng & nhu cầu · Tài sản & tin đăng · Tương tác · Kiểm duyệt & vận hành. Mỗi cột
 ghi kiểu PostgreSQL (`uuid`, `timestamptz`, `decimal(18,2)`, `jsonb`, `text[]`, `tsvector`, `geography(Point,4326)`),
 NULL/NOT NULL, ràng buộc, ý nghĩa — các cột trạng thái ghi rõ **giá trị mã** (ví dụ `Listings.Status`:
 1 Pending · 2 Approved · 3 Rejected · 4 Closed · 5 Draft · 6 ChangesRequested).
 
-### Bảng 2.y6 — Chỉ mục và ràng buộc
+### Bảng 3.3 — Chỉ mục và ràng buộc
 
 - **GIST** `Assets.Location` — truy vấn không gian (bán kính, khung bản đồ, isochrone).
 - **GIN** `Listings.SearchVector`, `Listings.Amenities` — tìm kiếm toàn văn và lọc mảng.
-- **UNIQUE có điều kiện** `UX_Listings_OneLivePerSlot (AssetId, AssetUnitId) WHERE Status IN (1, 2)` — hiện thực
-  **BR-01** ngay ở CSDL, kể cả khi hai request đến cùng lúc.
+- **UNIQUE có điều kiện** `UX_Listings_OneLivePerSlot (AssetId, AssetUnitId) WHERE Status IN (1, 2)`, đặt
+  `NULLS NOT DISTINCT` — hiện thực **BR-01** ngay ở CSDL, kể cả khi hai request đến cùng lúc. `NULLS NOT DISTINCT`
+  (thêm ở migration `OneLiveListingPerWholeProperty`) làm hai tin rao **cả tài sản** (`AssetUnitId` rỗng) cũng bị
+  coi là trùng; trước đó PostgreSQL coi hai giá trị rỗng là khác nhau nên lọt. Yêu cầu thua cuộc đua nhận 409
+  (`ListingSlotConflict`), không phải lỗi 500.
 - **CHECK** `CK_Listing_Price`: `Price >= 0`.
 - **Quy tắc xoá:** Cascade cho dữ liệu "thuộc về" (ảnh của tin, căn của toà nhà); Restrict/SetNull khi bản ghi con
   phải giữ làm lịch sử (người báo, người kiểm duyệt; lời mời khi nhu cầu bị xoá).
@@ -827,14 +894,14 @@ NULL/NOT NULL, ràng buộc, ý nghĩa — các cột trạng thái ghi rõ **gi
 
 ## Phần 9. Giao diện và điều hướng
 
-### Hình 2.21 — Sơ đồ trang (sitemap)
+### Hình 3.15 — Sơ đồ trang (sitemap)
 
 Từ **Trang chủ** (có trợ lý AI và KiGi) đi ra hai nhánh: **Công khai** và **Tài khoản**. Sau khi đăng
 nhập, mỗi vai vào **không gian riêng**.
 
 | Không gian | Trang |
 |---|---|
-| Công khai (Khách) | `/tin-dang` Tìm nhà → `/tin-dang/:slug` Chi tiết tin → `/so-sanh` So sánh, `/nguoi-dang/:id` Hồ sơ người đăng · `/dinh-gia` Định giá · `/chi-so-gia` Chỉ số giá |
+| Công khai (Khách) | `/tin-dang` Tìm nhà → `/tin-dang/:slug` Chi tiết tin → `/so-sanh` So sánh, `/nguoi-dang/:id` Hồ sơ người đăng · `/dinh-gia` Ước tính giá · `/chi-so-gia` Chỉ số giá |
 | Tài khoản | `/login`, `/register` · `/forgot-password`, `/reset-password`, `/confirm-email` · `/profile` |
 | Tìm nhà | `/da-luu` Tin đã lưu · `/nhu-cau` Nhu cầu & lời mời · `/thong-bao` Thông báo |
 | Đăng tin | `/dang-tin` Đăng tin 4 bước · `/tin-cua-toi` · `/toa-nha`, `/toa-nha/:id` Toà nhà & 3D · `/yeu-cau` Người hỏi thuê/mua · `/thong-ke-tin` Hiệu quả tin |
@@ -851,7 +918,21 @@ file, ví dụ `tin-dang.$slug.tsx` ↔ `/tin-dang/:slug`).
 
 ## Phần 10. Triển khai
 
-### Hình 2.23 — Kiến trúc triển khai AWS (dự kiến)
+### Hình 3.16 — Sơ đồ triển khai UML
+
+Ký pháp UML: «device» là phần cứng, «executionEnvironment» là môi trường chạy, «artifact» là thứ được triển khai.
+
+- **Máy người dùng:** trình duyệt chạy Web SPA (React 19, TanStack).
+- **Application Load Balancer** (2 AZ, cổng 443; cổng 80 tự chuyển sang 443): `/api/*`, `/hubs/*`, `/health` đi
+  sang api, còn lại đi sang web.
+- **Auto Scaling group** 2–4 máy EC2 t3.small (Amazon Linux 2023), mỗi máy chạy Docker Compose với ba hiện vật:
+  `web` (nginx phát bản SPA, cổng 80), `api` (ASP.NET Core 8 + Hangfire + SignalR, cổng 8080), `ml` (FastAPI +
+  LightGBM, cổng 8000, chỉ api gọi được). Mô hình định giá `avm.*` đồng bộ từ S3, gắn chỉ đọc.
+- **Amazon RDS** db.t4g.micro, PostgreSQL 16 + PostGIS, trong private subnet, api nối qua TCP 5432.
+- **Dịch vụ ngoài:** Groq, Cloudinary, SMTP, Google Sign-In, Mapbox (bản đồ, Isochrone, Tilequery, Directions),
+  Gemini Live (trình duyệt nối thẳng bằng WebSocket và token tạm).
+
+### Hình 3.17 — Kiến trúc triển khai AWS
 
 Sơ đồ chi tiết: `deploy/kien-truc-aws.drawio`; ghi chú thiết kế: `deploy/kien-truc-aws.md`.
 
@@ -859,9 +940,9 @@ Sơ đồ chi tiết: `deploy/kien-truc-aws.drawio`; ghi chú thiết kế: `dep
 Người dùng ─► Route 53 (app.<tên-miền>) ─alias─► ALB (HTTPS, chứng chỉ ACM) — vùng ap-southeast-1
                  /api/*, /hubs/*, /health → api        còn lại → web (nginx + bản build React)
                     ├─► EC2 t3.small · AZ A ─┐  Docker: web + api (.NET 8) + ml (FastAPI, chỉ api gọi)
-                    └─► EC2 t3.small · AZ B ─┘  một Auto Scaling group: min 2, co giãn theo CPU
-                              api ──TCP 5432──► RDS PostgreSQL + PostGIS (private subnet, Multi-AZ khi demo)
-CI/CD: GitHub Actions (OIDC) → ECR → ASG instance refresh (thay lần lượt từng máy)
+                    └─► EC2 t3.small · AZ B ─┘  một Auto Scaling group: min 2, max 4, co giãn theo CPU
+                              api ──TCP 5432──► RDS PostgreSQL 16 + PostGIS (private subnet, Multi-AZ khi demo)
+CI/CD: GitHub Actions (OIDC) → ECR → Parameter Store → ASG instance refresh (thay lần lượt từng máy)
 ```
 
 **Ý tưởng:** **tính sẵn sàng cao** nhờ hai máy ở hai vùng sẵn sàng (AZ) sau load balancer — một máy
@@ -869,8 +950,32 @@ hoặc một AZ hỏng thì ALB chỉ gửi yêu cầu tới máy còn lại, Au
 **Một tên miền duy nhất** cho cả giao diện và API nên không phải cấu hình CORS; chứng chỉ HTTPS đặt
 một chỗ trên ALB. Không dùng CloudFront vì tài khoản AWS gói Free bị từ chối dịch vụ này.
 
-**Trạng thái:** đây là **kiến trúc dự kiến**, dựng ở giai đoạn cuối đồ án bằng Terraform; hiện hệ thống
-chạy cục bộ. Quy trình chi tiết có trong `deploy/README.md`.
+**Hạ tầng bằng mã:** Terraform chia hai phần. `deploy/terraform/bootstrap/` giữ lâu dài (hosted zone, chứng chỉ ACM,
+ECR, bucket, role GitHub OIDC, CloudTrail, Budgets). `deploy/terraform/app/` dựng hoặc xoá theo nhu cầu (VPC,
+security group, ALB, ASG, RDS, CloudWatch, SNS). Bí mật nằm trong SSM Parameter Store, máy mới tự đọc khi khởi động
+(`deploy/start.sh`).
+
+**Trạng thái:** hệ thống **đang chạy thật trên AWS** từ 12/12/2026 và giữ tới buổi bảo vệ. Đã thử tắt hẳn một máy EC2
+(trang vẫn trả 200) và thử xoá rồi khôi phục CSDL từ snapshot. Quy trình chi tiết trong `deploy/README.md`.
+
+### Hình 5.1 — Pipeline CI/CD
+
+**`ci.yml`** chạy trên mọi Pull Request, mọi lần đẩy lên `main`, và được `deploy.yml` gọi lại làm cổng chặn. Năm
+job chạy song song:
+
+| Job | Việc làm |
+|---|---|
+| api · .NET 8 | `dotnet restore`, build Release, `dotnet test` |
+| web · React + TanStack | `npm ci`, `tsc --noEmit`, lint (chỉ cảnh báo), Vitest, dựng bản SPA |
+| ml · Python 3.12 | cài phụ thuộc, `pytest` (không cần mô hình đã huấn luyện) |
+| infra · Terraform | `terraform fmt -check`, `init -backend=false` + `validate` cho bootstrap và app |
+| web-image · nginx | dựng thử ảnh nginx, chạy container, gọi `/tin-dang` phải trả trang vỏ SPA |
+
+**`deploy.yml`** chạy khi đẩy lên `final_bctn_bigfortune` (hoặc bấm tay): job `test` gọi lại `ci.yml` → hỏng thì
+dừng, không dựng ảnh nào → `build` dựng ba ảnh `kgs-web`, `kgs-api`, `kgs-ml` bằng Buildx, gắn thẻ SHA, đẩy lên ECR
+(đăng nhập AWS bằng OIDC, không có khoá dài hạn) → `release` ghi thẻ vào Parameter Store và kích hoạt **instance
+refresh**: thay từng máy, chờ ALB báo khoẻ rồi mới thay máy tiếp theo. **Quay lui:** bấm tay kèm `image_tag` của bản
+cũ thì bỏ qua test và build, chỉ đổi thẻ rồi thay máy.
 
 ---
 
@@ -878,7 +983,7 @@ chạy cục bộ. Quy trình chi tiết có trong `deploy/README.md`.
 
 | Quy tắc | Giá trị | Nằm ở |
 |---|---|---|
-| BR-01: mỗi bất động sản/căn chỉ có một tin đang sống | kiểm lúc gửi duyệt | `ListingService` |
+| BR-01: mỗi bất động sản/căn chỉ có một tin đang sống | kiểm lúc gửi duyệt, chặn lần cuối bằng chỉ mục duy nhất | `ListingService`, `UX_Listings_OneLivePerSlot` |
 | Tin tự đóng sau | 60 ngày hiển thị | `ListingExpiryJob` |
 | Đẩy tin | 24 giờ một lần | `ListingService.BumpCooldown` |
 | Ảnh mỗi tin | tối đa 20 | `ListingService.MaxImagesPerListing` |
@@ -889,13 +994,13 @@ chạy cục bộ. Quy trình chi tiết có trong `deploy/README.md`.
 | Số nhu cầu quét mỗi lần ghép | 300 | `MatchmakingService.MaxDemandsScanned` |
 | Access token / Refresh token | 60 phút / 7 ngày | `TokenService`, `AuthSettings` |
 | Trợ lý AI timeout | 20 giây | `GroqChatClient` |
-| Định giá timeout / cầu dao | 5 giây / 30 giây | `ValuationService` |
+| Ước tính giá: timeout / cầu dao | 5 giây / 30 giây | `ValuationService` |
 | Phiên giọng nói | 3 phút (token 4 phút), 5 phiên/10 phút | `GeminiSettings`, `RateLimitingExtensions` |
 | Duyệt nhu cầu — giữ lại khi | liên kết · SĐT · email · Zalo/Facebook/Telegram · rao vặt · chưa xác thực email · mở > 3 nhu cầu/24 giờ | `DemandScreening` |
 
 ## Phụ lục B. Thuật ngữ
 
-| Thuật ngữ | Nghĩa trong KGS |
+| Thuật ngữ | Nghĩa trong BigFortune |
 |---|---|
 | Tin đăng (Listing) | Một lần rao một tài sản hoặc một căn |
 | Tài sản (Asset) | Bất động sản thật: nhà, toà nhà |
@@ -916,51 +1021,52 @@ chạy cục bộ. Quy trình chi tiết có trong `deploy/README.md`.
 
 | Câu hỏi | Gợi ý trả lời (dẫn tới hình) |
 |---|---|
-| Vì sao tách Asset và Listing? | Một tài sản rao nhiều lần; căn trong toà nhà rao riêng; lịch sử không mất (Hình 2.5) |
-| Làm sao chống người đăng sửa nội dung sau khi được duyệt? | Sửa tin Approved → về Pending (Hình 2.7) |
-| AI có bịa ra căn nhà không? | Không — LLM chỉ dịch câu thành bộ lọc, kết quả lấy từ CSDL qua cùng truy vấn tìm kiếm; có bước `Validate` (Hình 2.11) |
-| Lộ khoá Gemini thì sao? | Khoá không xuống trình duyệt; chỉ có token tạm dùng 1 lần, 4 phút, khoá cứng cấu hình (Hình 2.14) |
-| ML-service chết thì sao? | Cầu dao 30 giây, trả "chưa có giá tham khảo", sàn vẫn chạy (Hình 2.13, 2.16) |
-| Người tìm nhà có bị lộ thông tin khi đăng nhu cầu? | Ẩn danh tới khi tự nhận lời mời (Hình 2.15) |
-| Chống spam nhu cầu thế nào? | Bộ lọc tự động + duyệt tay, gửi lại sau khi bị từ chối luôn chờ duyệt (Hình 2.8) |
-| Vì sao không dùng Elasticsearch? | `tsvector` + PostGIS trong PostgreSQL đủ cho quy mô, bớt một hệ thống phải vận hành (Hình 2.20) |
-| Nhiều quản trị cùng duyệt có giẫm chân nhau? | Hàng đợi cập nhật thời gian thực qua SignalR; duyệt tin đã xử lý trả 409 (Hình 2.12) |
-| Kiểm thử thế nào? | Quy tắc nghiệp vụ là hàm thuần, kiểm bằng xUnit; giao diện bằng Vitest; CI chạy trên mỗi PR (Hình 2.2, 2.17) |
-| CSDL có chuẩn hoá không? | Đạt 3NF; phi chuẩn hoá có chủ ý ở ViewCount, SearchVector, CriteriaJson, Amenities — mỗi chỗ có lý do (Bảng 2.y1) |
-| Quy tắc "một chỗ một tin" có bị phá khi hai người bấm cùng lúc? | Không — chỉ mục duy nhất có điều kiện `UX_Listings_OneLivePerSlot` chặn ngay ở CSDL (Bảng 2.y6) |
+| Vì sao tách Asset và Listing? | Một tài sản rao nhiều lần; căn trong toà nhà rao riêng; lịch sử không mất (Hình 2.9) |
+| Làm sao chống người đăng sửa nội dung sau khi được duyệt? | Sửa tin Approved → về Pending (Hình 2.17) |
+| AI có bịa ra căn nhà không? | Không — LLM chỉ dịch câu thành bộ lọc, kết quả lấy từ CSDL qua cùng truy vấn tìm kiếm; có bước `Validate` (Hình 3.5) |
+| Lộ khoá Gemini thì sao? | Khoá không xuống trình duyệt; chỉ có token tạm dùng 1 lần, 4 phút, khoá cứng cấu hình (Hình 3.6) |
+| ML-service chết thì sao? | Cầu dao 30 giây, trả "chưa có giá tham khảo", sàn vẫn chạy (Hình 3.7, 3.2) |
+| Người tìm nhà có bị lộ thông tin khi đăng nhu cầu? | Ẩn danh tới khi tự nhận lời mời (Hình 3.8) |
+| Chống spam nhu cầu thế nào? | Bộ lọc tự động + duyệt tay, gửi lại sau khi bị từ chối luôn chờ duyệt (Hình 2.18) |
+| Vì sao không dùng Elasticsearch? | `tsvector` + PostGIS trong PostgreSQL đủ cho quy mô, bớt một hệ thống phải vận hành (Hình 3.14) |
+| Nhiều quản trị cùng duyệt có giẫm chân nhau? | Hàng đợi cập nhật thời gian thực qua SignalR; duyệt tin đã xử lý trả 409 (Hình 3.4) |
+| Kiểm thử thế nào? | Quy tắc nghiệp vụ là hàm thuần, kiểm bằng xUnit; giao diện bằng Vitest; định giá bằng pytest; CI chạy trên mỗi PR (Hình 3.3, 5.1) |
+| CSDL có chuẩn hoá không? | Đạt 3NF; phi chuẩn hoá có chủ ý ở ViewCount, SearchVector, CriteriaJson, Amenities — mỗi chỗ có lý do (Bảng 3.2) |
+| Quy tắc "một chỗ một tin" có bị phá khi hai người bấm cùng lúc? | Không — chỉ mục duy nhất có điều kiện `UX_Listings_OneLivePerSlot` chặn ngay ở CSDL (Bảng 3.3) |
 | Thiết kế đi từ phân tích sang code thế nào? | Use case → lớp B–C–E → tuần tự → lớp thiết kế → bảng; mỗi bước có hình và ma trận truy vết (Phụ lục D) |
 
 ## Phụ lục D. Ma trận truy vết ca sử dụng
 
-Mỗi ca sử dụng nằm ở những sơ đồ nào (cùng nội dung với trang "Bảng 2.x" trong file draw.io).
+Mỗi ca sử dụng nằm ở những sơ đồ nào, theo đánh số v6. Lưu ý: trang "Bảng 6.5" trong file draw.io v6 vẫn ghi số
+hình kiểu cũ (2.3, 2.4a, 2.15…); bảng dưới đây là bản đã đổi sang số mới.
 
 | Mã | Ca sử dụng | Use case | Hoạt động | Tuần tự | Lớp phân tích | Lớp thiết kế | Trạng thái | Bảng dữ liệu |
 |---|---|---|---|---|---|---|---|---|
-| UC01 | Tìm kiếm, xem tin | 2.3, 2.4a | — | 2.11 (b.12) | — | 2.18 | — | Listings, Assets |
-| UC02 | Tìm bằng trợ lý AI / giọng nói | 2.3, 2.4a | — | 2.11, 2.14 | — | 2.19 | — | Listings |
-| UC03 | Định giá, xem chỉ số giá | 2.3, 2.4a | — | 2.13 | — | 2.19 | — | — (ML-service) |
-| UC04 | Xem toà nhà 3D | 2.3, 2.4a | — | 2.15f | — | 2.19e | — | Assets, AssetUnits |
-| UC05 | Đăng ký, đăng nhập | 2.3, 2.4d | — | 2.10 | — | 2.19b | — | AspNetUsers, RefreshTokens |
-| UC06 | Lưu tin, lưu bộ lọc | 2.3, 2.4e | 2.9c | 2.15e | — | 2.19a, 2.19c | — | SavedListings, SavedSearches |
-| UC07 | Đăng nhu cầu cho chủ nhà mời | 2.3, 2.4b | 2.9a | 2.15a | 2.6b | 2.19a | 2.8 | SavedSearches, DemandOpenings |
-| UC08 | Gửi yêu cầu xem nhà | 2.3, 2.4e | — | 2.15c | — | 2.19c | 2.8 | ListingInquiries |
-| UC09 | Trả lời lời mời | 2.3, 2.4b | — | 2.15 | 2.6b | 2.19a | 2.8 | ListingInvitations, ListingInquiries |
-| UC10 | Báo vi phạm | 2.3, 2.4e | 2.9b | 2.15d | — | 2.19c | 2.8 | ListingReports |
-| UC11 | Quản lý hồ sơ cá nhân | 2.3, 2.4d | — | — | — | 2.19b | — | AspNetUsers |
-| UC12 | Xem thông báo | 2.3, 2.4d | — | 2.12 (b.11–14) | — | 2.18 | — | Notifications |
-| UC13 | Đăng tin | 2.3, 2.4 | 2.9 | 2.15b, 2.12 | 2.6a | 2.18 | 2.7 | Assets, Listings, ListingImages |
-| UC14 | Quản lý vòng đời tin | 2.3, 2.4 | — | 2.15b (b.5–6) | 2.6a | 2.18 | 2.7 | Listings |
-| UC15 | Quản lý toà nhà, dựng 3D | 2.3, 2.4e | — | 2.15f | — | 2.19e | — | Assets, AssetUnits |
-| UC16 | Xử lý yêu cầu xem nhà | 2.3, 2.4e | — | 2.15c | — | 2.19c | 2.8 | ListingInquiries |
-| UC17 | Ghép đôi: gửi lời mời | 2.3, 2.4b | — | 2.15 | 2.6b | 2.19a | 2.8 | ListingInvitations |
-| UC18 | Xem hiệu quả tin | 2.3, 2.4e | — | — | — | 2.19e | — | ListingViews |
-| UC19 | Tác vụ định kỳ (hẹn giờ) | 2.3, 2.4b | 2.9c | 2.15e | — | 2.19d | 2.7, 2.8 | Listings, SavedSearches, FileDeletionQueueItems |
-| UC20 | Kiểm duyệt tin | 2.3, 2.4c | 2.9 | 2.12 | 2.6a | 2.18, 2.19d | 2.7 | Listings, ListingModerationEvents |
-| UC21 | Duyệt nhu cầu | 2.3, 2.4b, 2.4c | 2.9a | 2.15a | 2.6b | 2.19a | 2.8 | SavedSearches |
-| UC22 | Xử lý báo vi phạm | 2.3, 2.4c | 2.9b | 2.15d | — | 2.19c | 2.7, 2.8 | ListingReports, Listings |
-| UC23 | Quản lý người dùng, tin | 2.3, 2.4c | — | — | — | 2.19d | 2.7 | AspNetUsers, Listings |
-| UC24 | Xem tổng quan | 2.3, 2.4c | — | — | — | 2.19d | — | (tổng hợp) |
+| UC01 | Tìm kiếm trên bản đồ và theo vùng đi lại | 2.2, 2.4 | — | 3.5 (b.12) | — | 3.10 | — | Listings, Assets |
+| UC02 | Tìm bằng ngôn ngữ tự nhiên | 2.2, 2.4 | — | 3.5, 3.6 | — | 3.11 | — | Listings |
+| UC03 | Định giá tham khảo, xem chỉ số giá | 2.2, 2.4 | — | 3.7 | — | 3.11 | — | — (ML-service) |
+| UC04 | Xem toà nhà 3D | 2.2, 2.4 | — | B.6 | — | B.10 | — | Assets, AssetUnits |
+| UC05 | Đăng ký, đăng nhập | 2.2, 2.3 | — | 3.9 | — | B.7 | — | AspNetUsers, RefreshTokens |
+| UC06 | Lưu tin, lưu bộ lọc | 2.2, 2.7 | 2.16 | B.5 | — | 3.12, B.8 | — | SavedListings, SavedSearches |
+| UC07 | Đăng nhu cầu | 2.2, 2.6 | 2.14 | B.1 | 2.12 | 3.12 | 2.18 | SavedSearches, DemandOpenings |
+| UC08 | Gửi yêu cầu xem nhà | 2.2, 2.7 | — | B.3 | — | B.8 | 2.18 | ListingInquiries |
+| UC09 | Phản hồi lời mời | 2.2, 2.6 | — | 3.8 | 2.12 | 3.12 | 2.18 | ListingInvitations, ListingInquiries |
+| UC10 | Báo vi phạm | 2.2, 2.7 | 2.15 | B.4 | — | B.8 | 2.18 | ListingReports |
+| UC11 | Quản lý hồ sơ cá nhân | 2.2, 2.3 | — | — | — | B.7 | — | AspNetUsers |
+| UC12 | Xem thông báo | 2.2, 2.3 | — | 3.4 (b.11–14) | — | 3.10 | — | Notifications |
+| UC13 | Đăng tin | 2.2, 2.5 | 2.13 | B.2, 3.4 | 2.11 | 3.10 | 2.17 | Assets, Listings, ListingImages |
+| UC14 | Quản lý vòng đời tin | 2.2, 2.5 | — | B.2 (b.5–6) | 2.11 | 3.10 | 2.17 | Listings |
+| UC15 | Quản lý toà nhà, dựng 3D | 2.2, 2.7 | — | B.6 | — | B.10 | — | Assets, AssetUnits |
+| UC16 | Xử lý yêu cầu xem nhà | 2.2, 2.7 | — | B.3 | — | B.8 | 2.18 | ListingInquiries |
+| UC17 | Gửi lời mời | 2.2, 2.6 | — | 3.8 | 2.12 | 3.12 | 2.18 | ListingInvitations |
+| UC18 | Xem hiệu quả tin | 2.2, 2.7 | — | — | — | B.10 | — | ListingViews |
+| UC19 | Đóng tin hết hạn, báo tin mới khớp, nhắc nhu cầu | 2.2, 2.6 | 2.16 | B.5 | — | B.9 | 2.17, 2.18 | Listings, SavedSearches, FileDeletionQueueItems |
+| UC20 | Kiểm duyệt tin | 2.2, 2.8 | 2.13 | 3.4 | 2.11 | 3.10, B.9 | 2.17 | Listings, ListingModerationEvents |
+| UC21 | Duyệt nhu cầu | 2.2, 2.6, 2.8 | 2.14 | B.1 | 2.12 | 3.12 | 2.18 | SavedSearches |
+| UC22 | Xử lý báo vi phạm | 2.2, 2.8 | 2.15 | B.4 | — | B.8 | 2.17, 2.18 | ListingReports, Listings |
+| UC23 | Quản lý người dùng, tin | 2.2, 2.8 | — | — | — | B.9 | 2.17 | AspNetUsers, Listings |
+| UC24 | Xem tổng quan | 2.2, 2.8 | — | — | — | B.9 | — | (tổng hợp) |
 
 Mọi ca đều có ít nhất một sơ đồ use case, một lớp thiết kế và bảng dữ liệu tương ứng. Ca có luồng nhiều bước hoặc
 nhiều tác nhân có thêm sơ đồ hoạt động/tuần tự; ca có vòng đời đối tượng có sơ đồ trạng thái. Các ca thao tác dữ liệu
-đơn giản (UC11, UC18, UC23, UC24) đi theo khuôn chung Controller → Service → Repository (Hình 2.17).
+đơn giản (UC11, UC18, UC23, UC24) đi theo khuôn chung Controller → Service → Repository (Hình 3.3).
