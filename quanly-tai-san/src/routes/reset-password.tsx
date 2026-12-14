@@ -1,10 +1,10 @@
+import { getErrorMessage } from "@/lib/api/errors";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { api } from "@/lib/auth/api";
-import { ApiError } from "@/lib/auth/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,8 +31,8 @@ function ResetPasswordPage() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (password.length < 8) return setError("Mật khẩu tối thiểu 8 ký tự.");
-    if (password !== confirm) return setError("Xác nhận mật khẩu không khớp.");
+    if (password.length < 8) return setError("Mật khẩu cần ít nhất 8 ký tự.");
+    if (password !== confirm) return setError("Mật khẩu xác nhận không khớp.");
     setBusy(true);
     try {
       await api("/account/reset-password", {
@@ -43,7 +43,7 @@ function ResetPasswordPage() {
       toast.success("Đặt lại mật khẩu thành công. Vui lòng đăng nhập.");
       navigate({ to: "/login", replace: true });
     } catch (err) {
-      setError(err instanceof ApiError ? err.detail : "Không đặt lại được mật khẩu.");
+      setError(getErrorMessage(err, "Không đặt lại được mật khẩu. Vui lòng thử lại."));
     } finally {
       setBusy(false);
     }

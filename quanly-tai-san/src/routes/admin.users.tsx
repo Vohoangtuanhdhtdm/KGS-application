@@ -128,8 +128,8 @@ function UsersPage() {
           <Users className="h-5 w-5 text-muted-foreground" /> Người dùng
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Xem ai đăng gì và vi phạm bao nhiêu lần; khoá tài khoản lừa đảo (gỡ luôn tin của họ), cấp
-          hoặc thu quyền quản trị.
+          Xem ai đăng gì và vi phạm bao nhiêu lần. Khoá tài khoản lừa đảo (gỡ luôn tin của họ), cấp
+          hoặc thu hồi quyền quản trị.
         </p>
       </div>
 
@@ -192,7 +192,7 @@ function UsersPage() {
             {data?.items.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-10 text-center text-sm text-muted-foreground">
-                  Không có người dùng nào khớp.
+                  Không có người dùng phù hợp.
                 </TableCell>
               </TableRow>
             )}
@@ -653,8 +653,8 @@ function UnlockDialog({ user, onClose }: { user: AdminUserRow; onClose: () => vo
           <span>
             Khôi phục các tin đã bị gỡ lúc khoá
             <span className="block text-xs text-muted-foreground">
-              Tin đang hiển thị lúc đó hiện lại; tin còn chờ duyệt quay về hàng đợi duyệt. Tin bị gỡ
-              vì lý do khác giữ nguyên.
+              Tin đang hiển thị lúc đó sẽ hiện lại, tin còn chờ duyệt quay về hàng đợi duyệt. Tin bị
+              gỡ vì lý do khác giữ nguyên.
             </span>
           </span>
         </label>

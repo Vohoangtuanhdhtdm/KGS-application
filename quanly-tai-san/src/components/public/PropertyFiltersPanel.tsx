@@ -227,7 +227,7 @@ export function PropertyFiltersPanel({
         <span className="text-xs">
           <span className="font-medium">Chỉ tin chính chủ</span>
           <span className="block text-muted-foreground">
-            Người đăng tự khai là chủ nhà — khai sai có thể bị báo vi phạm.
+            Người đăng tự khai là chủ nhà. Khai sai có thể bị báo vi phạm.
           </span>
         </span>
       </label>

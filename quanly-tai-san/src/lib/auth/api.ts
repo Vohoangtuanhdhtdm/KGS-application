@@ -1,3 +1,4 @@
+import { NETWORK_ERROR_TEXT } from "@/lib/api/errors";
 import { ApiError, type AuthResponse, type ProblemDetails } from "./types";
 import { clearAuth, loadAuth, saveAuth } from "./storage";
 import { isPublicPath } from "@/lib/publicPaths";
@@ -118,8 +119,10 @@ export async function api<T = unknown>(path: string, opts: ApiOptions = {}): Pro
     throw new ApiError(0, {
       status: 0,
       title: "Không kết nối được máy chủ",
-      detail:
-        "Không thể kết nối tới máy chủ. Nếu đang dev, hãy mở https://localhost:7129/swagger một lần để chấp nhận chứng chỉ tự ký.",
+      // Gợi ý chứng chỉ tự ký chỉ có nghĩa với người phát triển — bản thật chỉ báo mất kết nối.
+      detail: import.meta.env.DEV
+        ? `${NETWORK_ERROR_TEXT} Nếu đang dev, hãy mở https://localhost:7129/swagger một lần để chấp nhận chứng chỉ tự ký.`
+        : NETWORK_ERROR_TEXT,
     });
   }
 

@@ -34,7 +34,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import CountUp from "@/components/reactbits/CountUp";
 
 export const Route = createFileRoute("/dinh-gia")({
-  head: () => ({ meta: [{ title: "Định giá bất động sản — BigFortune" }] }),
+  head: () => ({ meta: [{ title: "Ước tính giá nhà đất — BigFortune" }] }),
   component: ValuationPage,
 });
 
@@ -113,7 +113,7 @@ function ValuationPage() {
 
       <div className="mx-auto max-w-[1200px] px-4 pt-8 lg:pt-12">
         <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ws-seeker uppercase">
-          Tra cứu · không cần đăng tin
+          Không cần đăng tin, không cần tài khoản
         </p>
         <BlurText
           as="h1"
@@ -121,16 +121,15 @@ function ValuationPage() {
           className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         />
         <p className="mt-3 max-w-[62ch] text-muted-foreground">
-          Nhập vị trí và vài thông số, AI của BigFortune cho bạn một khoảng giá và cho biết nó chắc chắn
-          tới đâu.
+          Nhập vị trí và vài thông số để xem khoảng giá tham khảo cùng mức độ tin cậy của ước tính.
           {mdape != null && (
             <>
               {" "}
-              Thường lệch khoảng{" "}
+              Kết quả thường chênh khoảng{" "}
               <span className="font-medium text-foreground tabular-nums">
                 {Math.round(mdape)}%
               </span>{" "}
-              so với giá thật — đủ làm mốc so sánh, không thay được thẩm định.
+              so với giá rao thực tế, đủ để làm mốc so sánh nhưng không thay thế thẩm định.
             </>
           )}
         </p>
@@ -139,14 +138,14 @@ function ValuationPage() {
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ws-seeker hover:underline"
         >
           <LineChart className="h-4 w-4" />
-          Xem thị trường đang lên hay xuống
+          Xem xu hướng giá thị trường
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
 
         {serviceDown && (
           <div className="mt-6 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
             <Info className="mt-0.5 h-4 w-4 shrink-0" />
-            Dịch vụ định giá đang tạm dừng. Bạn vẫn xem được{" "}
+            Tính năng ước tính giá đang tạm dừng. Bạn vẫn có thể xem{" "}
             <Link to="/chi-so-gia" className="font-medium underline">
               chỉ số giá thị trường
             </Link>
@@ -160,7 +159,7 @@ function ValuationPage() {
             <fieldset className="space-y-3">
               <legend className="mb-1 text-sm font-semibold">Vị trí</legend>
               <p className="-mt-1 text-xs text-muted-foreground">
-                Tỉnh và quận là bắt buộc. Phường không bắt buộc nhưng giúp khoanh vùng giá sát hơn.
+                Chọn tỉnh và quận. Chọn thêm phường để kết quả sát hơn.
               </p>
               <VietnamAddressPicker
                 city={city}
@@ -259,10 +258,10 @@ function ValuationPage() {
             </fieldset>
 
             <fieldset className="space-y-2">
-              <legend className="mb-1 text-sm font-semibold">So với một mức giá</legend>
+              <legend className="mb-1 text-sm font-semibold">So sánh với một mức giá</legend>
               <p className="-mt-1 text-xs text-muted-foreground">
-                Không bắt buộc. Nhập giá đang rao của một tin bạn thấy, hoặc giá bạn định bán — kết
-                quả sẽ nói mức đó nằm trong, trên hay dưới khoảng tham khảo.
+                Không bắt buộc. Nhập giá rao của một tin bạn quan tâm hoặc giá bạn định bán để biết mức
+                đó cao hơn, thấp hơn hay nằm trong khoảng giá tham khảo.
               </p>
               <CurrencyInput
                 value={askPrice}
@@ -278,12 +277,12 @@ function ValuationPage() {
                 ) : (
                   <Calculator className="mr-1.5 h-4 w-4" />
                 )}
-                Định giá
+                Ước tính giá
               </Button>
               <span className="text-xs text-muted-foreground">
                 {ready
-                  ? "Khai càng đủ phòng ngủ, số tầng, mặt tiền thì khoảng ước tính càng hẹp."
-                  : "Cần tỉnh, quận và diện tích để bắt đầu."}
+                  ? "Nhập thêm số phòng ngủ, số tầng và mặt tiền để khoảng giá hẹp hơn."
+                  : "Chọn tỉnh, quận và nhập diện tích để bắt đầu."}
               </span>
             </div>
           </form>
@@ -301,7 +300,7 @@ function ValuationPage() {
               <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-sm">
                 {getErrorMessage(
                   estimate.error,
-                  "Không tính được giá ước tính. Thử lại sau ít phút.",
+                  "Chưa ước tính được giá. Vui lòng thử lại sau ít phút.",
                 )}
               </div>
             ) : estimate.data ? (
@@ -351,15 +350,16 @@ function EmptyResult() {
       <p className="text-sm font-semibold">Kết quả sẽ hiện ở đây</p>
       <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
         <li>
-          <span className="font-medium text-foreground">Giá ước tính</span> — điểm giữa của khoảng.
+          <span className="font-medium text-foreground">Giá ước tính</span> là mức giữa của khoảng
+          giá tham khảo.
         </li>
         <li>
-          <span className="font-medium text-foreground">Khoảng tham khảo</span> — hẹp khi BigFortune chắc
-          chắn, rộng khi khu vực ít tin đăng hoặc bạn nhập ít thông tin.
+          <span className="font-medium text-foreground">Khoảng giá tham khảo</span> hẹp khi có nhiều
+          căn tương tự để so sánh, rộng hơn khi khu vực ít tin đăng hoặc bạn nhập ít thông tin.
         </li>
         <li>
-          <span className="font-medium text-foreground">Mặt bằng khu vực</span> — giá phổ biến mỗi
-          m² ở quận đó, để bạn tự đối chiếu.
+          <span className="font-medium text-foreground">Mặt bằng khu vực</span> là giá phổ biến mỗi
+          m² tại quận đó, giúp bạn tự đối chiếu.
         </li>
       </ul>
     </div>
@@ -474,27 +474,26 @@ function ResultCard({
               ) : (
                 <TrendingDown className="h-4 w-4" />
               )}
-              {dev.huong === "cao" ? "Cao hơn" : "Thấp hơn"} ước tính {dev.phanTram}% — nằm ngoài
-              khoảng tham khảo
+              {dev.huong === "cao" ? "Cao hơn" : "Thấp hơn"} giá ước tính {dev.phanTram}%, ngoài
+              khoảng giá tham khảo
             </p>
             <p className="mt-1 text-muted-foreground">
               {dev.huong === "cao"
                 ? dev.manh
-                  ? "Lệch khá xa mặt bằng khu vực. Nếu đây là giá rao bạn đang cân nhắc mua, có dư địa để thương lượng — hoặc căn nhà có điểm đặc biệt mà BigFortune chưa biết."
-                  : "Nhỉnh hơn khoảng tham khảo một chút — chưa đủ để kết luận là đắt."
+                  ? "Cao hơn khá nhiều so với mặt bằng khu vực. Nếu bạn đang cân nhắc mua, có thể còn dư địa thương lượng, hoặc căn nhà có ưu điểm mà thông tin bạn nhập chưa thể hiện."
+                  : "Chỉ cao hơn khoảng giá tham khảo một chút, chưa đủ để kết luận là đắt."
                 : dev.manh
-                  ? "Thấp hơn hẳn mặt bằng. Đáng kiểm tra kỹ pháp lý và hiện trạng trước khi coi đây là món hời — hoặc kiểm tra lại đơn vị giá."
-                  : "Thấp hơn khoảng tham khảo một chút."}
+                  ? "Thấp hơn hẳn mặt bằng khu vực. Hãy kiểm tra kỹ pháp lý, hiện trạng và đơn vị giá trước khi xem đây là món hời."
+                  : "Chỉ thấp hơn khoảng giá tham khảo một chút."}
             </p>
           </div>
         ) : r.confidence === "thấp" ? (
           <p className="rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
-            Ở khu vực này BigFortune chưa đủ chắc chắn, nên chưa so mức giá bạn nhập — kết luận dựa trên
-            một ước tính không chắc chắn còn tệ hơn không kết luận.
+            Khu vực này có ít căn tương tự để so sánh nên BigFortune chưa đối chiếu mức giá bạn nhập.
           </p>
         ) : (
           <p className="rounded-lg bg-success/10 p-3 text-sm">
-            Mức giá bạn nhập nằm trong khoảng tham khảo.
+            Mức giá bạn nhập nằm trong khoảng giá tham khảo.
           </p>
         ))}
 
@@ -504,7 +503,7 @@ function ResultCard({
           <span className="font-medium text-foreground tabular-nums">
             {formatCurrency(r.areaMedianPricePerM2, { compact: true })}/m²
           </span>{" "}
-          (giá phổ biến của {r.areaSampleSize.toLocaleString("vi-VN")} tin).
+          (giá phổ biến từ {r.areaSampleSize.toLocaleString("vi-VN")} tin đăng)
         </p>
       )}
 
@@ -530,27 +529,27 @@ function ResultCard({
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         <p className="text-xs text-muted-foreground">
-          Đây là giá người bán đưa ra, chưa phải giá chốt mua bán. Dùng làm mốc tham khảo, không
-          phải giá thẩm định.
+          Ước tính dựa trên giá rao bán, chưa phải giá giao dịch thực tế. Kết quả chỉ để tham khảo
+          và không thay thế thẩm định.
         </p>
         <HowCalculated>
           <p>
-            AI của BigFortune đã học từ hơn 600.000 tin rao bán: nó xem những căn giống căn của bạn — cùng
-            khu vực, diện tích, loại nhà, số phòng — được rao bao nhiêu, rồi suy ra khoảng giá.
+            BigFortune so sánh căn của bạn với hơn 600.000 tin rao bán tương tự về khu vực, diện
+            tích, loại nhà và số phòng để đưa ra khoảng giá tham khảo.
           </p>
           {mdape != null && (
             <p>
-              Khi thử đoán giá những tin BigFortune chưa từng thấy, kết quả thường lệch khoảng{" "}
-              {Math.round(mdape)}% so với giá rao thật: một nửa số lần lệch ít hơn, một nửa lệch
-              nhiều hơn.
+              Khi kiểm tra trên các tin chưa dùng để tính, ước tính thường chênh khoảng{" "}
+              {Math.round(mdape)}% so với giá rao thực tế.
             </p>
           )}
           <p>
-            Độ tin cậy cao nghĩa là quanh đó có nhiều căn tương tự để so; thấp nghĩa là khu vực ít
-            tin hoặc căn nhà khá khác thường, nên khoảng giá sẽ rộng hơn.
+            Độ tin cậy cao nghĩa là quanh đó có nhiều căn tương tự để so sánh. Độ tin cậy thấp
+            thường do khu vực ít tin đăng hoặc căn nhà có đặc điểm khác thường, nên khoảng giá rộng
+            hơn.
           </p>
           <p>
-            "Giá phổ biến mỗi m²" là mức giá ở giữa: một nửa số tin trong quận rẻ hơn, một nửa đắt
+            Giá phổ biến mỗi m² là mức ở giữa, với một nửa số tin trong quận rẻ hơn và một nửa đắt
             hơn.
           </p>
         </HowCalculated>

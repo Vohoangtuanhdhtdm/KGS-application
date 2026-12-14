@@ -48,8 +48,9 @@ function BuildingsPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Toà nhà &amp; khu trọ</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Có nhiều căn ở cùng một chỗ? Khai toà nhà một lần, dựng mô hình 3D, rồi đăng tin cho
-            từng căn — người tìm nhà xoay toà nhà, thấy tầng nào còn trống và căn của tin nằm ở đâu.
+            Có nhiều căn ở cùng một chỗ? Khai toà nhà một lần, dựng mô hình 3D rồi đăng tin cho từng
+            căn. Người tìm nhà có thể xoay toà nhà, xem tầng nào còn trống và căn trong tin nằm ở
+            đâu.
           </p>
         </div>
         <Button onClick={() => setCreating(true)}>
@@ -105,9 +106,11 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
       <div className="space-y-3">
         <h2 className="text-lg font-semibold">Chưa có toà nhà nào</h2>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
-          <li>Nhập địa chỉ, số tầng và số căn mỗi tầng — hệ thống tạo sẵn P.201, P.202…</li>
-          <li>Mở mô hình 3D: khung toà nhà được lấy tự động từ bản đồ, chỉnh nếu cần.</li>
-          <li>Đăng tin cho căn trống — tin hiện đúng chỗ trên mô hình.</li>
+          <li>Nhập địa chỉ, số tầng và số căn mỗi tầng. Hệ thống tạo sẵn P.201, P.202…</li>
+          <li>
+            Mở mô hình 3D. Khung toà nhà được lấy tự động từ bản đồ, bạn có thể chỉnh nếu cần.
+          </li>
+          <li>Đăng tin cho căn trống. Tin sẽ hiện đúng vị trí trên mô hình.</li>
         </ol>
         <Button onClick={onCreate}>
           <Plus className="mr-1.5 h-4 w-4" /> Thêm toà nhà đầu tiên
@@ -240,7 +243,7 @@ function CreateBuildingDialog({
     onSuccess: (b) => {
       qc.invalidateQueries({ queryKey: ["owner-buildings"] });
       toast.success(`Đã tạo ${b.units.length} căn`, {
-        description: "Giờ dựng mô hình 3D — khung toà nhà được lấy tự động từ bản đồ.",
+        description: "Bước tiếp theo là dựng mô hình 3D. Khung toà nhà được lấy tự động từ bản đồ.",
       });
       onOpenChange(false);
       navigate({ to: "/toa-nha/$id", params: { id: b.assetId }, search: { tab: "3d" } });
@@ -257,7 +260,7 @@ function CreateBuildingDialog({
         <DialogHeader>
           <DialogTitle>Thêm toà nhà / khu trọ</DialogTitle>
           <DialogDescription>
-            Khai một lần — các căn được tạo sẵn để đăng tin và hiện trên mô hình 3D.
+            Chỉ cần khai một lần. Các căn được tạo sẵn để đăng tin và hiện trên mô hình 3D.
           </DialogDescription>
         </DialogHeader>
 
@@ -321,7 +324,7 @@ function CreateBuildingDialog({
               <p className="text-sm font-medium">
                 Ghim vị trí toà nhà *{" "}
                 <span className="font-normal text-muted-foreground">
-                  — để lấy khung toà nhà trên bản đồ
+                  (để lấy khung toà nhà trên bản đồ)
                 </span>
               </p>
               <LocationPinField value={pin} onChange={setPin} />

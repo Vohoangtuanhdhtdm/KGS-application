@@ -250,7 +250,7 @@ function ListingAnalyticsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Lượt xem 30 ngày qua — tất cả tin</CardTitle>
+          <CardTitle className="text-base">Lượt xem 30 ngày qua của tất cả tin</CardTitle>
         </CardHeader>
         <CardContent>
           <ViewChart data={s.dailyViews} />
@@ -327,7 +327,7 @@ function ListingAnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              {detail.isLoading ? "Đang tải..." : (d?.title ?? "Chi tiết")}
+              {detail.isLoading ? "Đang tải…" : (d?.title ?? "Chi tiết")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -360,8 +360,7 @@ function ListingAnalyticsPage() {
                       // Nói thẳng vì sao không có số, thay vì hiện một ô trống. Người dùng
                       // thấy ô trống sẽ tưởng hệ thống hỏng.
                       <p className="text-sm">
-                        Khu vực mới có {d.areaListingCount} tin cùng loại — chưa đủ để so sánh giá
-                        một cách có nghĩa.
+                        Khu vực mới có {d.areaListingCount} tin cùng loại, chưa đủ để so sánh giá.
                       </p>
                     ) : (
                       <>

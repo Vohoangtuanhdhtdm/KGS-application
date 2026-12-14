@@ -39,7 +39,7 @@ export function VoiceUsageCard() {
           <Mic className="h-4 w-4" /> Trợ lý giọng nói KiGi
         </CardTitle>
         <p className="text-xs text-muted-foreground">
-          Số do BigFortune tự đếm; hạn mức thật xem trên Google AI Studio.
+          Số liệu do BigFortune tự đếm. Hạn mức thực tế xem trên Google AI Studio.
         </p>
       </CardHeader>
       <CardContent>
@@ -131,7 +131,7 @@ function VoiceUsageBody({ u }: { u: VoiceUsage }) {
         )}
         {(hasLimit(u.dailySessionLimit) || hasLimit(u.dailyTokenLimit)) && (
           <p className="mt-1 text-xs text-muted-foreground">
-            Giới hạn ngày theo cấu hình máy chủ; từ 80% đổi màu cảnh báo.
+            Giới hạn ngày theo cấu hình máy chủ. Từ 80% trở lên sẽ đổi màu cảnh báo.
           </p>
         )}
       </div>

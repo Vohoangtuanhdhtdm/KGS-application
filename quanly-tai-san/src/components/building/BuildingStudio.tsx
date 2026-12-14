@@ -142,19 +142,19 @@ function Studio({ data }: { data: BuildingModel }) {
                   setMode(null);
                   setAutoNote(
                     isNew && mode == null
-                      ? "Đã tự lấy khung toà nhà tại vị trí tài sản. Kiểm tra lại — nếu chưa đúng, chọn toà khác hoặc vẽ tay."
+                      ? "Đã tự lấy khung toà nhà tại vị trí này. Hãy kiểm tra lại, nếu chưa đúng thì chọn toà khác hoặc vẽ tay."
                       : null,
                   );
                 } else if (mode === "building") {
                   toast.info(
-                    "Bản đồ không có dữ liệu toà nhà ở điểm này — hãy vẽ tay hoặc dùng hình chữ nhật.",
+                    "Bản đồ chưa có khung toà nhà ở điểm này. Hãy vẽ tay hoặc dùng hình chữ nhật.",
                   );
                 } else if (isNew && location) {
                   // Không có khối nhà tại vị trí: bắt đầu bằng một hình chữ nhật để vẫn thấy ngay 3D.
                   setRing(rectangleFootprint(location, rect.w, rect.d, rect.r));
                   setShowRect(true);
                   setAutoNote(
-                    "Bản đồ không có dữ liệu toà nhà tại vị trí này nên tạm dựng khung chữ nhật — chỉnh kích thước hoặc vẽ tay cho đúng.",
+                    "Bản đồ chưa có khung toà nhà tại vị trí này nên hệ thống tạm dựng khung chữ nhật. Hãy chỉnh kích thước hoặc vẽ tay cho đúng.",
                   );
                 }
               }}
@@ -316,7 +316,7 @@ function Studio({ data }: { data: BuildingModel }) {
             <p className="col-span-2 text-xs text-muted-foreground">
               {data.units.length
                 ? `${data.units.length} căn đã khai được xếp theo tầng tự động.`
-                : "Chưa khai căn nào — mỗi tầng hiện là một khối. Khai căn ở tab Tầng/Phòng để chia từng căn."}
+                : "Chưa khai căn nào nên mỗi tầng hiện là một khối. Khai căn ở tab Tầng/Phòng để chia từng căn."}
               {unplaced.length > 0 && ` ${unplaced.length} căn chưa ghi số tầng nên chưa hiện.`}
             </p>
           </CardContent>

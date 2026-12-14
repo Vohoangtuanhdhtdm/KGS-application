@@ -6,10 +6,10 @@ import type { VoiceError } from "@/lib/voice/useGeminiLive";
 export function voiceErrorText(e: Exclude<VoiceError, "mic-denied">): string {
   switch (e) {
     case "quota":
-      return "Bạn đã hết lượt nói với KiGi lúc này — thử lại sau vài phút, hoặc gõ vào ô phía trên nhé.";
+      return "Bạn đã hết lượt nói với KiGi. Hãy thử lại sau vài phút hoặc gõ vào ô phía trên.";
     case "network":
-      return "Mất kết nối với KiGi — kiểm tra mạng rồi bấm Nói lại nhé.";
+      return "Mất kết nối với KiGi. Hãy kiểm tra mạng rồi bấm Nói lại.";
     case "unavailable":
-      return "Trợ lý giọng nói đang tạm nghỉ — bạn gõ vào ô phía trên nhé.";
+      return "Trợ lý giọng nói đang tạm dừng. Bạn có thể gõ vào ô phía trên.";
   }
 }

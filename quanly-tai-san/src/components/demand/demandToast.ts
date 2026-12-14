@@ -7,7 +7,7 @@ import type { SavedSearchDto } from "@/lib/api/savedSearches";
  */
 export function toastIfPendingReview(s: SavedSearchDto): boolean {
   if (!s.discoverableByOwners || s.demandReview !== 2) return false;
-  toast.info("Đã gửi — đang chờ duyệt", {
+  toast.info("Đã gửi, đang chờ duyệt", {
     description: `Lý do: ${s.demandReviewReason ?? "cần kiểm tra thêm"}. Bạn sẽ nhận thông báo khi có kết quả.`,
   });
   return true;

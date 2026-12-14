@@ -88,13 +88,13 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
           onClick={() => estimate.mutate()}
         >
           {estimate.isPending && <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />}
-          {r ? "Tính lại" : "Xem giá tham khảo"}
+          {r ? "Ước tính lại" : "Xem giá tham khảo"}
         </Button>
       </div>
 
       {!ready && (
         <p className="text-xs text-muted-foreground">
-          Điền diện tích và địa chỉ (tỉnh/thành, quận/huyện) để xem mức giá thị trường của khu vực.
+          Nhập diện tích và chọn tỉnh/thành, quận/huyện để xem giá tham khảo.
         </p>
       )}
 
@@ -127,8 +127,8 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
             {r.areaMedianPricePerM2 != null && r.areaSampleSize > 0 && (
               <>
                 {" "}
-                Mặt bằng khu vực: {formatCurrency(r.areaMedianPricePerM2, { compact: true })}/m² (
-                {r.areaSampleSize.toLocaleString("vi-VN")} tin).
+                Mặt bằng khu vực {formatCurrency(r.areaMedianPricePerM2, { compact: true })}/m² (từ{" "}
+                {r.areaSampleSize.toLocaleString("vi-VN")} tin đăng).
               </>
             )}
           </p>
@@ -146,8 +146,8 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
                   <TrendingDown className="h-3.5 w-3.5 shrink-0 mt-0.5 text-info" />
                 )}
                 <span>
-                  Giá bạn nhập {doLech.huong === "cao" ? "cao hơn" : "thấp hơn"} ước tính{" "}
-                  {doLech.phanTram}% — nằm ngoài khoảng tham khảo.
+                  Giá bạn nhập {doLech.huong === "cao" ? "cao hơn" : "thấp hơn"} giá ước tính{" "}
+                  {doLech.phanTram}%, ngoài khoảng giá tham khảo.
                 </span>
               </p>
               {/* Nói hậu quả, không chỉ nói con số. Người đăng cần biết điều này ảnh hưởng
@@ -155,9 +155,9 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
               <p className="mt-1 text-muted-foreground">
                 {doLech.manh
                   ? doLech.huong === "cao"
-                    ? "Lệch khá xa mặt bằng. Tin đặt giá cao hơn hẳn khu vực thường ít người liên hệ, và có thể bị trả về khi duyệt."
-                    : "Thấp hơn hẳn mặt bằng. Nếu không cố ý thì nên kiểm lại đơn vị — nhầm triệu với nghìn là lỗi hay gặp."
-                  : "Vẫn có thể hợp lý nếu căn nhà có điểm đặc biệt mà BigFortune chưa biết. Nếu vậy, hãy nói rõ điểm đó trong phần mô tả."}
+                    ? "Cao hơn khá nhiều so với mặt bằng khu vực. Tin có giá cao hơn hẳn thường ít người liên hệ và có thể bị trả về khi duyệt."
+                    : "Thấp hơn hẳn mặt bằng khu vực. Nếu không cố ý, hãy kiểm tra lại đơn vị giá vì nhầm triệu với nghìn là lỗi thường gặp."
+                  : "Mức giá này vẫn có thể hợp lý nếu căn nhà có ưu điểm riêng. Hãy nêu rõ ưu điểm đó trong phần mô tả."}
               </p>
             </div>
           )}
@@ -170,9 +170,9 @@ export function PriceSuggestion({ input, currentPrice }: Props) {
 
           {info.data.mdape != null && (
             <p className="text-[11px] text-muted-foreground border-t pt-2">
-              AI của BigFortune học từ hơn 600.000 tin rao bán, thường lệch khoảng{" "}
-              {Math.round(info.data.mdape)}% so với giá thật — hãy dùng làm mốc tham khảo, không
-              phải giá thẩm định.
+              Ước tính dựa trên hơn 600.000 tin rao bán và thường chênh khoảng{" "}
+              {Math.round(info.data.mdape)}% so với giá rao thực tế. Kết quả chỉ để tham khảo, không
+              thay thế thẩm định.
             </p>
           )}
         </div>

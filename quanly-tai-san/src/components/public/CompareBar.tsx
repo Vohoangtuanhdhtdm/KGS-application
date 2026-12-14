@@ -63,7 +63,7 @@ export function CompareBar({
           {items.length}/{max} tin
         </span>
         <Button variant="ghost" size="sm" onClick={clear} className="text-muted-foreground">
-          Xoá hết
+          Xoá tất cả
         </Button>
         {items.length < 2 ? (
           // Link luôn "bấm được" nên chưa đủ 2 tin thì không render Link — render nút

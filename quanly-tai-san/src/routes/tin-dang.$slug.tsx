@@ -187,7 +187,7 @@ function PublicListingDetailPage() {
       await navigator.clipboard.writeText(p.ownerPhone);
       toast.success("Đã sao chép số điện thoại");
     } catch {
-      toast.error("Không sao chép được — hãy copy thủ công.");
+      toast.error("Không sao chép được. Hãy sao chép thủ công.");
     }
   };
 
@@ -502,8 +502,8 @@ function DecisionCard({
             </div>
           ) : (
             <p className="rounded-md border border-dashed px-3 py-2.5 text-sm text-muted-foreground">
-              Người đăng chưa để lại số điện thoại. Hãy gửi yêu cầu xem nhà — họ nhận được thông tin
-              liên hệ của bạn.
+              Người đăng chưa để lại số điện thoại. Hãy gửi yêu cầu xem nhà để người đăng nhận được
+              thông tin liên hệ của bạn.
             </p>
           )}
           <EngagementActions listingId={p.id} slug={p.slug} />
@@ -666,7 +666,7 @@ function EngagementActions({
               Huỷ
             </Button>
             <Button disabled={ask.isPending} onClick={() => ask.mutate()}>
-              {ask.isPending ? "Đang gửi..." : "Gửi yêu cầu"}
+              {ask.isPending ? "Đang gửi…" : "Gửi yêu cầu"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -770,8 +770,8 @@ function TermsCard({ listing: p }: { listing: PublicListingDetailDto }) {
           {theoMucDung.length > 0 && (
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               <span className="font-medium text-foreground">Chưa gồm</span>{" "}
-              {theoMucDung.join(" · ")} — hai khoản này tính theo mức dùng nên không cộng thành một
-              con số cố định được.
+              {theoMucDung.join(" · ")}. Hai khoản này tính theo mức sử dụng nên không cộng vào chi
+              phí cố định.
             </p>
           )}
           {theoMucDung.length === 0 && (

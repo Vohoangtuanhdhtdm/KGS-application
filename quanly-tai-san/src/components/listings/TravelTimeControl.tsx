@@ -215,8 +215,8 @@ export function TravelTimeControl({
           </div>
           <ul className="list-disc space-y-0.5 pl-4 text-[11px] leading-snug text-muted-foreground">
             <li>
-              Vùng tô trên bản đồ là nơi đi tới được trong thời gian đó; danh sách chỉ còn nhà trong
-              vùng.
+              Vùng tô trên bản đồ là nơi đi tới được trong thời gian đó. Danh sách chỉ giữ lại nhà
+              trong vùng này.
             </li>
             <li>Bấm vào giá một căn để xem thời gian đi chính xác. Kéo ghim để đổi điểm.</li>
             {travel.profile === "driving-traffic" && (

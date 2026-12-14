@@ -12,7 +12,7 @@ import type { Workspace } from "@/lib/workspace";
  */
 export const PUBLIC_NAV = [
   { to: "/tin-dang", label: "Tìm nhà", icon: Search, authOnly: false },
-  { to: "/dinh-gia", label: "Định giá", icon: Calculator, authOnly: false },
+  { to: "/dinh-gia", label: "Ước tính giá", icon: Calculator, authOnly: false },
   { to: "/chi-so-gia", label: "Chỉ số giá", icon: LineChart, authOnly: false },
   { to: "/da-luu", label: "Đã lưu", icon: Heart, authOnly: true },
   { to: "/nhu-cau", label: "Nhu cầu", icon: Handshake, authOnly: true },

@@ -3,7 +3,6 @@ import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { ApiError } from "@/lib/auth/types";
 
 const CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string) || "";
 
@@ -21,7 +20,7 @@ export function GoogleLoginSection({ onSuccess }: { onSuccess: () => void }) {
 
   const handleCredential = async (idToken: string | undefined) => {
     if (!idToken) {
-      toast.error("Đăng nhập Google thất bại.");
+      toast.error("Đăng nhập Google không thành công. Vui lòng thử lại.");
       return;
     }
     setBusy(true);
@@ -32,8 +31,7 @@ export function GoogleLoginSection({ onSuccess }: { onSuccess: () => void }) {
       onSuccess();
     } catch (err) {
       // 400 từ backend (VD: không lấy được email đã xác thực) → hiện rõ + gợi ý fallback
-      const detail =
-        err instanceof ApiError && err.detail ? err.detail : "Đăng nhập Google thất bại.";
+      const detail = "Đăng nhập Google không thành công. Vui lòng thử lại.";
       setError(`${detail} Bạn có thể thử đăng nhập bằng email/mật khẩu thay thế.`);
     } finally {
       setBusy(false);
@@ -52,7 +50,7 @@ export function GoogleLoginSection({ onSuccess }: { onSuccess: () => void }) {
           <div className={`w-full [&>div]:!w-full ${busy ? "pointer-events-none opacity-60" : ""}`}>
             <GoogleLogin
               onSuccess={(cred) => handleCredential(cred.credential)}
-              onError={() => toast.error("Đăng nhập Google thất bại.")}
+              onError={() => toast.error("Đăng nhập Google không thành công. Vui lòng thử lại.")}
               width="368"
               text="continue_with"
             />

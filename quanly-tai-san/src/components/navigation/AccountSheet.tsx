@@ -69,7 +69,7 @@ export function AccountSheet({
   groups.push({
     title: "Tra cứu thị trường",
     items: [
-      { label: "Định giá bất động sản", icon: Calculator, path: "/dinh-gia" },
+      { label: "Ước tính giá nhà đất", icon: Calculator, path: "/dinh-gia" },
       { label: "Chỉ số giá theo tuần", icon: LineChart, path: "/chi-so-gia" },
     ],
   });

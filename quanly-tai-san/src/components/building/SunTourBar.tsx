@@ -159,14 +159,14 @@ export function SunTourBar({
           </div>
           <p className="text-xs text-muted-foreground">
             Bóng đổ tính theo vị trí mặt trời thật ở toạ độ này (giờ Việt Nam). Nhà xung quanh lấy
-            từ dữ liệu bản đồ nên có nơi thiếu — xem như mô phỏng minh hoạ.
+            từ dữ liệu bản đồ nên có thể thiếu, chỉ nên xem như mô phỏng minh hoạ.
           </p>
         </div>
       )}
 
       {facade && houseDirection && (
         <div className="border-t pt-2.5">
-          <p className="font-medium">Mặt tiền hướng {houseDirection} — nắng rọi thẳng vào nhà:</p>
+          <p className="font-medium">Mặt tiền hướng {houseDirection}, nắng rọi thẳng vào nhà</p>
           <ul className="mt-1 space-y-0.5 text-xs">
             {facade.map((d) => (
               <li key={d.key} className="flex gap-2">

@@ -91,7 +91,7 @@ function ShareButton({ title }: { title: string }) {
       await navigator.clipboard.writeText(url);
       toast.success("Đã sao chép liên kết tin đăng");
     } catch {
-      toast.error("Không sao chép được — hãy copy từ thanh địa chỉ.");
+      toast.error("Không sao chép được. Hãy sao chép từ thanh địa chỉ.");
     }
   };
 
