@@ -177,7 +177,12 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
         updated.status === 2 ? "Đã nhận lời. Chủ nhà sẽ liên hệ với bạn" : "Đã từ chối lời mời",
       );
     },
-    onError: (e) => toast.error(getErrorMessage(e, "Không gửi được câu trả lời")),
+    onError: (e) => {
+      toast.error(getErrorMessage(e, "Không gửi được câu trả lời"));
+      // Lỗi thường là 409: đã trả lời ở thiết bị khác, lời mời vừa hết hạn, hoặc tin đã đóng.
+      // Tải lại để thẻ hiện đúng trạng thái thay vì giữ nút bấm cũ.
+      void qc.invalidateQueries({ queryKey: INVITATIONS_KEY });
+    },
   });
 
   const pending = inv.status === 1 && !inv.expired;
