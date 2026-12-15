@@ -15,6 +15,14 @@ namespace kgs_api.Interfaces
 
         // ---- Yêu cầu xem nhà ----
         Task<SentInquiryDto> CreateInquiryAsync(string slug, CreateInquiryRequest request, CancellationToken ct = default);
+
+        /// <summary>Lưu yêu cầu xem nhà nhưng CHƯA báo chủ tin. Dành cho luồng chạy trong transaction
+        /// (nhận lời mời): thông báo mang tên và số điện thoại người tìm, nên chỉ được gửi sau khi
+        /// transaction đã commit — gọi <see cref="NotifyOwnerOfInquiryAsync"/> lúc đó.</summary>
+        Task<Guid> CreateInquiryWithoutNotifyAsync(string slug, CreateInquiryRequest request, CancellationToken ct = default);
+
+        /// <summary>Báo chủ tin có yêu cầu xem nhà mới (kèm tên, số điện thoại người gửi).</summary>
+        Task NotifyOwnerOfInquiryAsync(Guid inquiryId, CancellationToken ct = default);
         Task<IReadOnlyList<SentInquiryDto>> GetSentInquiriesAsync(CancellationToken ct = default);
         Task<IReadOnlyList<ReceivedInquiryDto>> GetReceivedInquiriesAsync(InquiryStatus? status, CancellationToken ct = default);
         Task<ReceivedInquiryDto> UpdateInquiryStatusAsync(Guid inquiryId, UpdateInquiryStatusRequest request, CancellationToken ct = default);

@@ -1,3 +1,4 @@
+using kgs_api.Common;
 using kgs_api.Domain.Entity.SubEntity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -31,6 +32,7 @@ namespace kgs_api.Data.Configurations
             // không có đường mời lại.
             b.HasIndex(x => new { x.ListingId, x.SavedSearchId })
              .IsUnique()
+             .HasDatabaseName(UniqueConflicts.InvitationOncePerDemand)
              .HasFilter("\"SavedSearchId\" IS NOT NULL");
 
             // Hai truy vấn nóng: hộp lời mời của người tìm, và hạn mức lời mời mỗi ngày của chủ tin.
