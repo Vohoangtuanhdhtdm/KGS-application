@@ -9,7 +9,7 @@ Phạm vi bản scan: dừng ở p29 (biểu mẫu BM05 - Phiếu theo dõi ti�
 
 1. Font Times New Roman, chữ thường, cỡ 13, căn đều hai bên; dãn đoạn trên 6pt và dưới 6pt; dãn dòng "1,2 lines" (p10).
 2. Giấy A4 đứng; lề trái 3,5 cm; lề phải, đầu trang, cuối trang đều 2 cm (p09).
-3. Trích dẫn và Tài liệu tham khảo theo kiểu APA (tác giả - năm), sách tham chiếu "Publication Manual of the American Psychological Association, 6th edition"; không dùng số thứ tự kiểu IEEE (p12-p22).
+3. Trích dẫn và Tài liệu tham khảo theo chuẩn IEEE, đánh số [1], [2]… theo thứ tự xuất hiện. Đây là thông báo mới của trường (nhận ngày 15/12/2026), thay cho quy định APA trong bản scan (p12-p22). Chi tiết ở mục 6 và 7.
 4. Phần nội dung chính tối thiểu 3 chương; CTĐT được tăng số chương. Gợi ý: Ch.1 Tổng quan tài liệu, Ch.2 Phương pháp nghiên cứu, Ch.3 Kết quả nghiên cứu và thảo luận (p08-p09).
 5. Đề mục đánh số tối đa 4 chữ số (ví dụ 4.1.1.1); bảng, hình, công thức đánh số theo chương (Bảng 4.1, Hình 2.2, công thức (3.1)) (p10-p12).
 6. Số trang: La Mã thường (i, ii, iii...) từ trang bìa phụ đến hết Danh mục từ viết tắt; số Ả Rập (1, 2, 3...) từ Mở đầu đến hết Tài liệu tham khảo, canh giữa cuối trang; không đánh số bìa và phụ lục (p12).
@@ -79,7 +79,7 @@ Tên đề tài (p06, Điều 8): phải viết ngắn gọn, từ ngữ cụ th
 | Tiêu đề cột trong bảng | 12 | Chữ thường, in đậm | Trái |
 | Tên hình | 12 | Đậm | Trái hoặc giữa, dưới hình |
 | Số trang | 13 | Chữ thường | Giữa |
-| Tài liệu tham khảo | 12 | Kiểu APA | (để trống) |
+| Tài liệu tham khảo | 12 | Kiểu IEEE (bản scan ghi APA, đã thay theo thông báo 15/12/2026) | (để trống) |
 
 ## 4. Đánh số đề mục (p10)
 
@@ -99,28 +99,32 @@ Tên đề tài (p06, Điều 8): phải viết ngắn gọn, từ ngữ cụ th
 - Công thức (p12): lùi vào 2 cm; số công thức theo số chương, trong ngoặc đơn đặt bên phải, dạng (3.1), (3.2): số đầu là số chương, số sau là thứ tự công thức trong chương.
 - Tên khoa học: nghiêng (p10). Chú thích cuối bảng: cỡ 10, nghiêng (p10).
 
-## 6. Trích dẫn (p12-p17, p20-p21)
+## 6. Trích dẫn
 
-- Kiểu APA: Hội Tâm lý học Hoa Kỳ, "Publication Manual of American Psychological Asspciation, 6th edition" (nguyên văn có lỗi chính tả "Asspciation", p12). Việc trích dẫn và lập danh mục TLTK theo APA.
-- Trích trong văn bản: trong ngoặc đơn (Alexander, 2018); trong câu Alexander (2018). Hai tác giả: "&" trong ngoặc, "và" trong câu (Salas & D'Agostino, 2020; Salas và D'Agostino (2020)); ba tác giả trở lên: tên tác giả đầu + "nnk." (Martin và nnk. (2020); Martin & nnk., 2020) (p15-p16).
-- Hai loại trích dẫn (p14-p15): trực tiếp (nguyên văn, trong dấu ngoặc kép, có số trang "tr.", ví dụ (Trần Ngọc Thêm, 1999, tr.96)) và gián tiếp (diễn đạt lại, cần số trang tùy chọn).
-- Nguyên tắc ghi tác giả (p15-p16): tác giả có thể là cá nhân, nhiều người, cơ quan hoặc tổ chức; cơ quan tổ chức có chữ viết tắt thì lần đầu ghi đầy đủ kèm chữ viết tắt trong ngoặc vuông [NIMH], các lần sau chỉ chữ viết tắt; không rõ tác giả thì dùng tiêu đề thay tên tác giả.
-- Nguyên tắc ghi năm xuất bản (p16): năm trong trích dẫn phải khớp năm trong danh mục TLTK; chưa có năm xuất bản dùng "n.d." thay năm; chưa xuất bản dùng "đang in".
-- Trích nhiều TLTK trong cùng ngoặc đơn: xếp theo thứ tự bảng chữ cái tác giả, phân cách dấu chấm phẩy; cùng tác giả cùng năm thêm a, b, c (2018a, 2018b) (p16-p17).
-- Trích phần cụ thể (p17): ghi trang (tr.), chương, đoạn, hình, bảng, chú thích; ví dụ (Stoddard & nnk., 2020, tr. 47), (Merenda, 2018, Chương 14), (Lazer, 2020, Hình 4).
-- Nguyên tắc đưa nguồn: ưu tiên tài liệu gốc, tránh trích thứ cấp; không trích nguồn không rõ ràng hay chưa công bố (p13).
+**Cập nhật 15/12/2026:** trường thông báo "trích dẫn theo [1], [2] chuẩn IEEE thay cho chuẩn APA". Quy định APA trong bản scan (p12-p22) không còn áp dụng cho trích dẫn và danh mục tài liệu tham khảo. Các nguyên tắc chung về nguồn trong bản scan vẫn giữ.
 
-## 7. Danh mục tài liệu tham khảo (p17-p23)
+- Trích trong văn bản bằng số trong ngoặc vuông [n]. Số được đánh theo thứ tự tài liệu xuất hiện lần đầu trong báo cáo. Lần sau trích lại tài liệu đó thì dùng lại số cũ.
+- Nhiều tài liệu cùng chỗ: [2], [5] hoặc [2]–[4] cho dãy liên tiếp.
+- Trích phần cụ thể: ghi vị trí sau số, ví dụ [3, Điều 4], [18, tr. 47], [12, Hình 4].
+- Khi nêu tên tác giả trong câu: viết tên rồi đến số, ví dụ "Martin [15] nhấn mạnh…". Tổ chức có chữ viết tắt thì lần đầu ghi đầy đủ kèm viết tắt trong ngoặc đơn, ví dụ "International Association of Assessing Officers (IAAO) [8]", các lần sau chỉ ghi chữ viết tắt.
+- Trích dẫn trực tiếp (nguyên văn) đặt trong dấu ngoặc kép và ghi số trang (p14-p15, vẫn áp dụng).
+- Nguyên tắc đưa nguồn (p13, vẫn áp dụng): ưu tiên tài liệu gốc, tránh trích thứ cấp; không trích nguồn không rõ ràng hay chưa công bố.
 
-- Danh mục TLTK có đủ nguồn đã trích trong văn bản, và mọi nguồn trong danh mục phải được trích trong văn bản (p13).
-- Gồm bốn thành phần chính: tác giả, ngày/năm xuất bản, tiêu đề, nguồn; giữa các phần cách bằng dấu chấm; viết theo phong cách APA (p17).
-- Tác giả: người Việt ghi Tên, các chữ cái đầu của họ và tên lót viết hoa kèm dấu chấm (Châu, N.B.); người nước ngoài ghi Họ, chữ cái đầu của phần tên còn lại (Lenin, V.I.); hai tác giả trở lên dùng "&" trước tác giả cuối cùng; tổ chức ghi tên đầy đủ, không viết tắt (p20).
-- Thời gian xuất bản: chỉ năm với sách; ngày, tháng, năm với báo, tin; không xác định thì "n.d."; "đang in" (p20).
-- Tiêu đề: sách, báo cáo, luận văn... in nghiêng; tên bài báo thường (không nghiêng), tên tạp chí in nghiêng; chữ hoa chỉ ở chữ cái đầu của tiêu đề (p20-p21).
-- Nguồn: nhà xuất bản (sách), tạp chí/số/tập/trang (bài báo); DOI hay URL nếu có; "Không thêm dấu chấm vào cuối DOI hay URL để tránh gây nhầm lẫn đường link" (p21-p22). Số trang dùng gạch nối giữa số trang đầu và cuối (p21).
-- Sắp xếp (p22): chia riêng hai khối, tiếng Việt xếp trước, tiếng nước ngoài xếp sau. Tác giả nước ngoài mà tài liệu đã chuyển ngữ sang tiếng Việt thì xếp vào khối tiếng Việt; tác giả người Việt nhưng tài liệu viết bằng tiếng nước ngoài thì xếp vào khối tiếng nước ngoài. Trong mỗi khối: theo thứ tự chữ cái tên tác giả đầu tiên (người Việt: theo tên; người nước ngoài: theo họ); cùng tác giả thì xếp theo thời gian xuất bản; cùng tác giả cùng năm thì thêm a, b, c (2024a, 2024b). Mẫu không đánh số thứ tự.
-- Trình bày: các dòng sau của mỗi mục "lùi vào 0,5 inch so với dòng đầu tiên" (hanging indent) (p22).
-- Mẫu ghi theo loại tài liệu (p18-p19): Sách: "Tác giả, A. (Năm). *Tựa đề* (phiên bản). Địa điểm: Nhà xuất bản."; chương sách; bài tạp chí "Tác giả, A. A. (Năm). Tựa đề bài báo. *Tên tạp chí, số (quyển)*, trang."; bài báo điện tử có DOI; sách điện tử; báo mạng; luận văn "Nguyen, T. (2019). *The effects of ...* (Master's thesis, ...)". Mẫu ví dụ tiếng Việt ở p22-p23, tiếng Anh ở p23.
+## 7. Danh mục tài liệu tham khảo
+
+- Danh mục có đủ mọi nguồn đã trích trong văn bản, và mọi nguồn trong danh mục phải được trích trong văn bản (p13, vẫn áp dụng).
+- Một danh sách duy nhất, đánh số [1], [2]… theo thứ tự trích dẫn. Không chia khối tiếng Việt và tiếng nước ngoài, không xếp theo chữ cái như mẫu APA (p22).
+- Trình bày: số thứ tự [n] ở lề trái, nội dung lùi đều sau số (hanging indent). Cỡ chữ 12 theo bảng định dạng (p10).
+- Tác giả: chữ cái đầu của tên riêng và tên lót rồi đến họ, ví dụ "E. F. Codd", "V. Q. Khánh". Hai tác giả nối bằng "and" (tiếng Việt: "và"); từ bảy tác giả trở lên ghi tác giả đầu kèm "et al.". Tổ chức ghi tên đầy đủ.
+- Tiêu đề bài báo, chương sách, trang web đặt trong ngoặc kép; tên sách, tên tạp chí, tên kỷ yếu và tên bộ tài liệu in nghiêng.
+- Mẫu theo loại tài liệu:
+  - Sách: A. Tác giả, *Tên sách*, xb. Nơi xuất bản: Nhà xuất bản, năm.
+  - Bài tạp chí: A. Tác giả, "Tên bài," *Tên tạp chí*, vol. x, no. y, pp. a–b, năm, doi: ….
+  - Bài hội nghị: A. Tác giả, "Tên bài," in *Tên kỷ yếu*, năm.
+  - Tài liệu trực tuyến: Tổ chức, "Tên trang," *Tên bộ tài liệu*. [Online]. Available: URL (accessed Mon. d, yyyy).
+  - Văn bản pháp luật: Cơ quan ban hành, *Tên văn bản*, số hiệu, năm. [Trực tuyến]. Địa chỉ: URL (truy cập ngày dd/mm/yyyy).
+- Tài liệu tiếng Việt dùng từ tiếng Việt: "tập", "số", "tr.", "[Trực tuyến]. Địa chỉ:", "truy cập ngày". Tài liệu tiếng nước ngoài dùng "vol.", "no.", "pp.", "[Online]. Available:", "accessed".
+- Bản scan p17-p23 (mẫu APA: tác giả, năm, tiêu đề, nguồn; chia hai khối; xếp chữ cái) chỉ còn giá trị tham khảo.
 
 ## 8. Quy trình nộp, quy định khác
 
@@ -141,6 +145,6 @@ Tên đề tài (p06, Điều 8): phải viết ngắn gọn, từ ngữ cụ th
 | Dãn dòng 1,5 | "1,2 lines" (p10) | MÂU THUẪN |
 | Thụt đầu dòng 1,27 cm | Không quy định (p10) | Không có quy định |
 | Dãn đoạn trước 0 / sau 6 pt | Trên 6pt, dưới 6pt (p10) | MÂU THUẪN (trước phải 6pt) |
-| Trích dẫn IEEE số | APA tác giả - năm (p12-p22) | MÂU THUẪN |
+| Trích dẫn IEEE số | IEEE số theo thông báo 15/12/2026 (bản scan p12-p22 ghi APA) | Khớp |
 | 6 chương | Tối thiểu 3 chương, được tăng (p08) | Khớp |
 | Lề | Trái 3,5; phải, trên, dưới 2 cm (p09) | Cần kiểm tra lại cấu hình |
