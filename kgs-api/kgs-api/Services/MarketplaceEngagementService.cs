@@ -1,3 +1,4 @@
+using kgs_api.Common;
 using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Dtos;
@@ -115,6 +116,15 @@ namespace kgs_api.Services
 
         public async Task<SentInquiryDto> CreateInquiryAsync(string slug, CreateInquiryRequest request, CancellationToken ct = default)
         {
+            var inquiryId = await CreateInquiryWithoutNotifyAsync(slug, request, ct);
+            await NotifyOwnerOfInquiryAsync(inquiryId, ct);
+            return await ProjectSent(_inquiries.Query().AsNoTracking().Where(i => i.Id == inquiryId))
+                .FirstAsync(ct);
+        }
+
+        public async Task<Guid> CreateInquiryWithoutNotifyAsync(
+            string slug, CreateInquiryRequest request, CancellationToken ct = default)
+        {
             var userId = _currentUser.UserId;
 
             var listing = await _listings.Query().AsNoTracking()
@@ -135,7 +145,7 @@ namespace kgs_api.Services
                     || i.Status == InquiryStatus.Contacted
                     || i.Status == InquiryStatus.Viewed), ct);
             if (hasOpen)
-                throw new ConflictException("Bạn đã gửi một yêu cầu cho tin đăng này và chủ nhà chưa xử lý xong.");
+                throw new ConflictException(UniqueConflicts.InquiryOpenPerUserMessage);
 
             var inquiry = new ListingInquiry
             {
@@ -151,13 +161,26 @@ namespace kgs_api.Services
 
             await _inquiries.AddAsync(inquiry, ct);
             await _uow.SaveChangesAsync(ct);
+            return inquiry.Id;
+        }
 
-            /* Báo cho CHỦ TIN.
-               Trước đây không có bước này: yêu cầu nằm im trong cơ sở dữ liệu cho tới khi chủ
-               tin tự nhớ ra mà vào /yeu-cau. Người hỏi thì chờ một cuộc gọi không bao giờ tới.
-               Đó là mắt xích đứt giữa hai phía của cả sàn giao dịch này. */
+        /* Báo cho CHỦ TIN.
+           Trước đây không có bước này: yêu cầu nằm im trong cơ sở dữ liệu cho tới khi chủ
+           tin tự nhớ ra mà vào /yeu-cau. Người hỏi thì chờ một cuộc gọi không bao giờ tới.
+           Đó là mắt xích đứt giữa hai phía của cả sàn giao dịch này. */
+        public async Task NotifyOwnerOfInquiryAsync(Guid inquiryId, CancellationToken ct = default)
+        {
+            var inquiry = await _inquiries.Query().AsNoTracking()
+                .Where(i => i.Id == inquiryId)
+                .Select(i => new
+                {
+                    i.FromUserId, i.ToUserId, i.Message, i.PreferredViewingAt, ListingTitle = i.Listing.Title
+                })
+                .FirstOrDefaultAsync(ct);
+            if (inquiry is null) return;
+
             var nguoiHoi = await _users.Query().AsNoTracking()
-                .Where(u => u.Id == userId)
+                .Where(u => u.Id == inquiry.FromUserId)
                 .Select(u => new { u.Name, u.PhoneNumber })
                 .FirstOrDefaultAsync(ct);
 
@@ -172,13 +195,10 @@ namespace kgs_api.Services
                 chiTiet.Add(new(EmailIcon.Message, "Lời nhắn", $"“{inquiry.Message}”"));
 
             await BaoAsync(
-                listing.OwnerId,
-                $"Có người hỏi thuê: {listing.Title}",
+                inquiry.ToUserId,
+                $"Có người hỏi thuê: {inquiry.ListingTitle}",
                 $"{ten} vừa gửi yêu cầu xem nhà cho tin của bạn.",
                 "/yeu-cau", "Xem yêu cầu", ct, chiTiet);
-
-            return await ProjectSent(_inquiries.Query().AsNoTracking().Where(i => i.Id == inquiry.Id))
-                .FirstAsync(ct);
         }
 
         public async Task<IReadOnlyList<SentInquiryDto>> GetSentInquiriesAsync(CancellationToken ct = default)

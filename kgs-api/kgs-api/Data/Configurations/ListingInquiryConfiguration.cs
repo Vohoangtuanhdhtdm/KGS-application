@@ -1,4 +1,5 @@
-﻿using kgs_api.Domain.Entity.SubEntity;
+﻿using kgs_api.Common;
+using kgs_api.Domain.Entity.SubEntity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -26,7 +27,7 @@ namespace kgs_api.Data.Configurations
             // Partial unique index — yêu cầu đã Đóng/Đã chuyển không chặn gửi lại.
             b.HasIndex(x => new { x.ListingId, x.FromUserId })
              .IsUnique()
-             .HasDatabaseName("UX_ListingInquiries_OpenPerUser")
+             .HasDatabaseName(UniqueConflicts.InquiryOpenPerUser)
              .HasFilter("\"Status\" IN (1, 2, 3)");
         }
     }

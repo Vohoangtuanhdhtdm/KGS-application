@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using kgs_api.Common;
 using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
 using kgs_api.Domain.Rules;
@@ -23,11 +24,13 @@ namespace kgs_api.Services
     {
         /// <summary>Lời mời chưa trả lời quá chừng này ngày thì coi như hết hạn: chủ tin có thể
         /// đã cho thuê, người tìm có thể đã tìm được nhà.</summary>
-        public static readonly TimeSpan InvitationLifetime = TimeSpan.FromDays(14);
+        public static readonly TimeSpan InvitationLifetime = InvitationClaim.Lifetime;
 
         /// <summary>Trần lời mời mỗi chủ tin trong 24 giờ — đủ cho người có vài tin làm việc
         /// nghiêm túc, không đủ để rải lời mời hàng loạt.</summary>
         public const int MaxInvitationsPerDay = 30;
+
+        private const string AlreadyAnswered = "Bạn đã trả lời lời mời này rồi.";
 
         /// <summary>Số nhu cầu tối đa đem ra đối chiếu mỗi lần (mới bật trước). Mỗi nhu cầu là
         /// một truy vấn, nên phải có trần cứng — giống MaxPerUser của bộ lọc đã lưu.</summary>
@@ -158,7 +161,7 @@ namespace kgs_api.Services
 
             if (await _invitations.Query().AnyAsync(
                     i => i.ListingId == listingId && i.SavedSearchId == demand.Id, ct))
-                throw new ConflictException("Bạn đã mời nhu cầu này cho tin này rồi.");
+                throw new ConflictException(UniqueConflicts.InvitationOncePerDemandMessage);
 
             var since = DateTime.UtcNow.AddDays(-1);
             var today = await _invitations.Query()
@@ -212,71 +215,107 @@ namespace kgs_api.Services
             Guid invitationId, RespondInvitationRequest request, CancellationToken ct = default)
         {
             var uid = _currentUser.UserId;
-            var inv = await _invitations.Query()
-                .Include(i => i.Listing)
-                .FirstOrDefaultAsync(i => i.Id == invitationId && i.SeekerUserId == uid, ct)
+            // Đọc KHÔNG theo dõi: trạng thái lời mời chỉ được đổi qua câu UPDATE có điều kiện bên
+            // dưới, không qua change tracker (đọc rồi ghi thì hai yêu cầu đồng thời cùng thấy "Chờ").
+            var inv = await _invitations.Query().AsNoTracking()
+                .Where(i => i.Id == invitationId && i.SeekerUserId == uid)
+                .Select(i => new
+                {
+                    i.ListingId, i.Status, i.CreatedAt, i.OfferPrice, i.OfferNote,
+                    ListingStatus = i.Listing.Status, i.Listing.Slug, i.Listing.Price
+                })
+                .FirstOrDefaultAsync(ct)
                 ?? throw new NotFoundException("Không tìm thấy lời mời.");
 
+            // Kiểm trước để trả lỗi dễ hiểu trong trường hợp thường gặp; chốt chặn thật là câu
+            // UPDATE có điều kiện trong transaction.
             if (inv.Status != InvitationStatus.Pending)
-                throw new ConflictException("Bạn đã trả lời lời mời này rồi.");
+                throw new ConflictException(AlreadyAnswered);
             if (IsExpired(inv.CreatedAt))
                 throw new ConflictException("Lời mời đã hết hạn.");
+            if (request.Accept && (inv.ListingStatus != ListingStatus.Approved || inv.Slug is null))
+                throw new ConflictException("Tin này không còn hiển thị — chủ nhà có thể đã cho thuê.");
 
-            if (request.Accept)
+            var now = DateTime.UtcNow;
+            var target = request.Accept ? InvitationStatus.Accepted : InvitationStatus.Declined;
+            Guid? newInquiryId = null;
+
+            await using (var tx = await _uow.BeginTransactionAsync(ct))
             {
-                if (inv.Listing.Status != ListingStatus.Approved || inv.Listing.Slug is null)
-                    throw new ConflictException("Tin này không còn hiển thị — chủ nhà có thể đã cho thuê.");
+                // Chiếm lời mời: chỉ một yêu cầu đổi được Chờ → Nhận lời/Từ chối. Câu UPDATE giữ khoá
+                // dòng tới khi commit, nên yêu cầu đồng thời phải chờ rồi thấy 0 dòng → 409. Lỗi ở
+                // bất kỳ bước nào sau đây thì transaction rollback, lời mời quay về "Chờ".
+                var claimed = await _invitations.Query()
+                    .Where(InvitationClaim.Claimable(invitationId, uid, now))
+                    .ExecuteUpdateAsync(s => s
+                        .SetProperty(i => i.Status, target)
+                        .SetProperty(i => i.RespondedAt, (DateTime?)now)
+                        // ExecuteUpdate bỏ qua AuditableEntityInterceptor: tự điền dấu vết sửa.
+                        .SetProperty(i => i.UpdatedAt, (DateTime?)now)
+                        .SetProperty(i => i.UpdatedBy, uid), ct);
+                if (claimed == 0)
+                    throw new ConflictException(AlreadyAnswered);
 
-                // Nhận lời = gửi một yêu cầu xem nhà bình thường. Nhờ vậy chủ tin nhận nó ở
-                // đúng hộp thư quen thuộc, kèm liên hệ của người tìm, và luồng hẹn xem nhà chạy
-                // tiếp mà không cần đường riêng.
-                var message = "Nhận lời mời xem nhà của bạn."
-                              + (string.IsNullOrWhiteSpace(request.Message) ? "" : " " + request.Message.Trim());
-                Guid inquiryId;
-                try
+                if (request.Accept)
                 {
-                    var created = await _engagement.CreateInquiryAsync(
-                        inv.Listing.Slug, new CreateInquiryRequest(message, request.PreferredViewingAt), ct);
-                    inquiryId = created.Id;
-                }
-                catch (ConflictException)
-                {
-                    // Người tìm đã tự gửi yêu cầu cho tin này từ trước và chủ tin chưa xử lý
-                    // xong: gắn lời mời vào chính yêu cầu đó thay vì báo lỗi.
-                    inquiryId = await _inquiries.Query()
-                        .Where(i => i.ListingId == inv.ListingId && i.FromUserId == uid
-                                    && (i.Status == InquiryStatus.New
-                                        || i.Status == InquiryStatus.Contacted
-                                        || i.Status == InquiryStatus.Viewed))
-                        .Select(i => i.Id)
-                        .FirstAsync(ct);
-                }
-                inv.Status = InvitationStatus.Accepted;
-                inv.InquiryId = inquiryId;
-
-                // Ghi cứng ưu đãi vào yêu cầu xem nhà: cả hai bên cùng thấy đúng con số đã hứa
-                // trong hộp thư, kể cả khi tin đổi giá sau đó.
-                // Giá ưu đãi chỉ ghi khi còn thấp hơn giá tin lúc nhận lời (xem InvitationOffer.Effective).
-                var offerPrice = InvitationOffer.Effective(inv.OfferPrice, inv.Listing.Price);
-                if (offerPrice is not null || inv.OfferNote is not null)
-                {
-                    var inquiry = await _inquiries.Query().FirstAsync(i => i.Id == inquiryId, ct);
-                    if (inquiry.OfferPrice is null && inquiry.OfferNote is null)
+                    // Nhận lời = gửi một yêu cầu xem nhà bình thường. Nhờ vậy chủ tin nhận nó ở
+                    // đúng hộp thư quen thuộc, kèm liên hệ của người tìm, và luồng hẹn xem nhà chạy
+                    // tiếp mà không cần đường riêng. Chưa báo chủ tin ở đây: thông báo mang danh
+                    // tính người tìm, chỉ gửi sau khi commit.
+                    var message = "Nhận lời mời xem nhà của bạn."
+                                  + (string.IsNullOrWhiteSpace(request.Message) ? "" : " " + request.Message.Trim());
+                    Guid inquiryId;
+                    try
                     {
-                        inquiry.OfferPrice = offerPrice;
-                        inquiry.OfferNote = inv.OfferNote;
+                        inquiryId = await _engagement.CreateInquiryWithoutNotifyAsync(
+                            inv.Slug!, new CreateInquiryRequest(message, request.PreferredViewingAt), ct);
+                        newInquiryId = inquiryId;
                     }
+                    catch (ConflictException)
+                    {
+                        // Người tìm đã tự gửi yêu cầu cho tin này từ trước và chủ tin chưa xử lý
+                        // xong: gắn lời mời vào chính yêu cầu đó thay vì báo lỗi.
+                        inquiryId = await _inquiries.Query()
+                            .Where(i => i.ListingId == inv.ListingId && i.FromUserId == uid
+                                        && (i.Status == InquiryStatus.New
+                                            || i.Status == InquiryStatus.Contacted
+                                            || i.Status == InquiryStatus.Viewed))
+                            .Select(i => i.Id)
+                            .FirstAsync(ct);
+                    }
+
+                    // Ghi cứng ưu đãi vào yêu cầu xem nhà: cả hai bên cùng thấy đúng con số đã hứa
+                    // trong hộp thư, kể cả khi tin đổi giá sau đó.
+                    // Giá ưu đãi chỉ ghi khi còn thấp hơn giá tin lúc nhận lời (xem InvitationOffer.Effective).
+                    var offerPrice = InvitationOffer.Effective(inv.OfferPrice, inv.Price);
+                    if (offerPrice is not null || inv.OfferNote is not null)
+                    {
+                        var inquiry = await _inquiries.Query().FirstAsync(i => i.Id == inquiryId, ct);
+                        if (inquiry.OfferPrice is null && inquiry.OfferNote is null)
+                        {
+                            inquiry.OfferPrice = offerPrice;
+                            inquiry.OfferNote = inv.OfferNote;
+                            await _uow.SaveChangesAsync(ct);
+                        }
+                    }
+
+                    await _invitations.Query()
+                        .Where(i => i.Id == invitationId)
+                        .ExecuteUpdateAsync(s => s
+                            .SetProperty(i => i.InquiryId, (Guid?)inquiryId)
+                            .SetProperty(i => i.UpdatedAt, (DateTime?)now)
+                            .SetProperty(i => i.UpdatedBy, uid), ct);
                 }
-            }
-            else
-            {
-                inv.Status = InvitationStatus.Declined;
+
+                await tx.CommitAsync(ct);
             }
 
-            inv.RespondedAt = DateTime.UtcNow;
-            await _uow.SaveChangesAsync(ct);
+            // Sau commit mới báo chủ tin (kèm tên, số điện thoại người tìm). Hỏng gửi thì yêu cầu
+            // xem nhà vẫn nằm trong hộp thư /yeu-cau của chủ tin.
+            if (newInquiryId is { } createdId)
+                await _engagement.NotifyOwnerOfInquiryAsync(createdId, ct);
 
-            return await ProjectSeeker(_invitations.Query().AsNoTracking().Where(i => i.Id == inv.Id))
+            return await ProjectSeeker(_invitations.Query().AsNoTracking().Where(i => i.Id == invitationId))
                 .FirstAsync(ct);
         }
 
