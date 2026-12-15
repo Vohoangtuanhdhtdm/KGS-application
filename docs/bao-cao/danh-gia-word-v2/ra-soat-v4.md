@@ -334,3 +334,14 @@ Theo yêu cầu, sơ đồ ca sử dụng tổng quát được vẽ lại cho d
   - Tách hai tác nhân SMTP và Google Sign-In bị chồng nhãn.
   - Bản sao lưu: `v7_truoc_a1.drawio`. Ảnh mới: `docs/bao-cao/hinh/pl-a-1-v7.png`.
   - Báo cáo và sơ đồ không còn tác nhân Thành viên.
+
+## Cập nhật toàn bộ hình từ drawio v7 (15/12/2026)
+
+Người dùng đã sửa chú thích và bỏ chữ thừa trong `SoDo_BigFortune_VoHoangTuan_v7_ban-in.drawio`. Bản lưu lúc 14:07 có 52 trang.
+
+- Xuất lại cả 52 trang và thay 47 hình vẽ bằng drawio trong báo cáo: 14 hình thân bài (2.1–2.4, 3.1–3.8, 4.4, 4.7) và 33 hình phụ lục (A.1–A.14, B.1–B.19).
+- Ghép trang với hình theo tên trang và nội dung. Mỗi cặp đều được đối chiếu với ảnh cũ: độ khác tối đa 4,7%, đúng với phần chữ đã sửa.
+- Giữ chiều rộng khung ảnh như cũ, chiều cao tính theo tỉ lệ ảnh mới.
+- Không thay ảnh chụp giao diện (4.1–4.3, 4.5, 4.6, C.1–C.16) và các biểu đồ (5.1, C.17–C.24).
+- Năm trang drawio không có hình tương ứng trong báo cáo: Bảng 6.5 và Bảng C.1–C.4. Các bảng này nằm trong Word dưới dạng bảng.
+- Thân bài vẫn 70 trang. Đã xem lại trang có Hình 2.2, 3.2, 3.6, 3.7, A.8 và B.14.
