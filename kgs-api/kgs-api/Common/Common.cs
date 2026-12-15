@@ -96,13 +96,14 @@ namespace kgs_api.Common
 
                     await WriteProblemAsync(context, status, title, ex.Message);
                 }
-                // Hai yêu cầu đồng thời cùng qua bước kiểm tra BR-01 của dịch vụ; chỉ mục duy
-                // nhất chặn yêu cầu ghi sau. Đó là xung đột nghiệp vụ (409), không phải lỗi máy
-                // chủ (500). Chỉ bắt đúng ràng buộc này — xem ListingSlotConflict.
-                catch (Exception ex) when (ListingSlotConflict.IsViolation(ex))
+                // Hai yêu cầu đồng thời cùng qua bước kiểm tra của dịch vụ (BR-01, mời trùng, gửi
+                // yêu cầu xem nhà trùng); chỉ mục duy nhất chặn yêu cầu ghi sau. Đó là xung đột
+                // nghiệp vụ (409), không phải lỗi máy chủ (500). Chỉ bắt đúng các ràng buộc đã
+                // khai — xem UniqueConflicts.
+                catch (Exception ex) when (UniqueConflicts.TryGetMessage(ex, out var conflictMessage))
                 {
                     await WriteProblemAsync(context, StatusCodes.Status409Conflict, "Conflict",
-                        ListingSlotConflict.Message);
+                        conflictMessage);
                 }
             }
 
