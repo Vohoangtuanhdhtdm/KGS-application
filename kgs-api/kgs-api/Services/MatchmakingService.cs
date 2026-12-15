@@ -32,9 +32,13 @@ namespace kgs_api.Services
 
         private const string AlreadyAnswered = "Bạn đã trả lời lời mời này rồi.";
 
-        /// <summary>Số nhu cầu tối đa đem ra đối chiếu mỗi lần (mới bật trước). Mỗi nhu cầu là
-        /// một truy vấn, nên phải có trần cứng — giống MaxPerUser của bộ lọc đã lưu.</summary>
+        /// <summary>Số nhu cầu tối đa đem ra đối chiếu mỗi lần (mới bật trước), tính SAU lọc sơ theo
+        /// loại tin và tỉnh/thành — trần cứng cho khối lượng truy vấn khớp.</summary>
         private const int MaxDemandsScanned = 300;
+
+        /// <summary>Số nhu cầu gộp vào một câu SQL (UNION ALL). 300 nhu cầu = 12 lượt hỏi CSDL thay
+        /// vì 300–600 như khi mỗi nhu cầu một truy vấn.</summary>
+        private const int MatchBatchSize = 25;
 
         private readonly IRepository<Listing> _listings;
         private readonly IRepository<SavedSearch> _searches;
@@ -78,23 +82,16 @@ namespace kgs_api.Services
             if (kinds.Count == 0)
                 return Array.Empty<ListingDemandCountDto>();
 
-            var counts = new Dictionary<Guid, int>();
-            foreach (var s in await LoadDemandsAsync(uid, ct))
-            {
-                var c = SavedSearchService.Deserialize(s.CriteriaJson);
-                // Không tin nào của tôi cùng loại, cùng tỉnh với nhu cầu này thì khỏi hỏi CSDL.
-                if (!kinds.Any(k => PassesPrefilter(c, k.Type, k.City))) continue;
+            // Không tin nào của tôi cùng loại, cùng tỉnh với nhu cầu thì khỏi đem đối chiếu.
+            var demands = await LoadCandidateDemandsAsync(
+                uid, c => kinds.Any(k => PassesPrefilter(c, k.Type, k.City)), ct);
 
-                // Một truy vấn cho mỗi nhu cầu, trả về những tin CỦA TÔI lọt vào nhu cầu đó. Dùng
-                // bản nới giá (nếu có) vì nó bao cả khớp hoàn toàn lẫn gần khớp — đúng hai nhóm
-                // chủ tin thấy khi mở danh sách.
-                var ids = await SavedSearchService
-                    .BuildMatchQuery(mine, NearMatch.Relax(c) ?? c, _geometryFactory)
-                    .Select(l => l.Id)
-                    .ToListAsync(ct);
-                foreach (var id in ids) counts[id] = counts.GetValueOrDefault(id) + 1;
-            }
-            return counts.Select(kv => new ListingDemandCountDto(kv.Key, kv.Value)).ToList();
+            // Mỗi cặp (nhu cầu, tin CỦA TÔI lọt vào nhu cầu đó), theo bản nới giá — bao cả khớp
+            // hoàn toàn lẫn gần khớp, đúng hai nhóm chủ tin thấy khi mở danh sách.
+            var hits = await MatchAsync(mine, demands, ct);
+            return hits.GroupBy(h => h.ListingId)
+                .Select(g => new ListingDemandCountDto(g.Key, g.Count()))
+                .ToList();
         }
 
         public async Task<IReadOnlyList<AnonymousDemandDto>> GetDemandsForListingAsync(
@@ -107,13 +104,17 @@ namespace kgs_api.Services
                 .Where(i => i.ListingId == listingId && i.SavedSearchId != null)
                 .ToDictionaryAsync(i => i.SavedSearchId!.Value, ct);
 
+            var demands = await LoadCandidateDemandsAsync(
+                uid, c => PassesPrefilter(c, listing.Type, listing.City), ct);
+            var matched = await MatchedDemandIdsAsync(listingId, demands, ct);
+
             var result = new List<AnonymousDemandDto>();
-            foreach (var s in await LoadDemandsAsync(uid, ct))
+            foreach (var (s, c) in demands)
             {
-                var c = SavedSearchService.Deserialize(s.CriteriaJson);
-                if (await ClassifyAsync(c, listing, ct) is not { } match) continue;
+                if (!matched.Contains(s.Id)) continue;
                 invited.TryGetValue(s.Id, out var inv);
-                result.Add(ToAnonymous(s, c, listing.Location, inv, match));
+                result.Add(ToAnonymous(s, c, listing.Location, inv,
+                    ClassifyByPrice(c, listing.Price, listing.MonthlyCost)));
             }
             // Chưa mời lên trước, rồi khớp hoàn toàn trước gần khớp, rồi nhu cầu mới bật trước —
             // chủ tin nhìn vào là thấy việc cần làm.
@@ -129,11 +130,9 @@ namespace kgs_api.Services
             var listing = await LoadListingAsync(listingId, ownerId: null, ct);
             if (listing.Status != ListingStatus.Approved) return 0;
 
-            var n = 0;
-            foreach (var s in await LoadDemandsAsync(listing.OwnerId, ct))
-                if (await ClassifyAsync(SavedSearchService.Deserialize(s.CriteriaJson), listing, ct) is not null)
-                    n++;
-            return n;
+            var demands = await LoadCandidateDemandsAsync(
+                listing.OwnerId, c => PassesPrefilter(c, listing.Type, listing.City), ct);
+            return (await MatchedDemandIdsAsync(listingId, demands, ct)).Count;
         }
 
         public async Task<AnonymousDemandDto> InviteAsync(
@@ -321,13 +320,81 @@ namespace kgs_api.Services
 
         // ==================== Nội bộ ====================
 
-        private Task<List<SavedSearch>> LoadDemandsAsync(string ownerId, CancellationToken ct)
-            => _searches.Query().AsNoTracking()
+        /// <summary>Nhu cầu đang mở (trừ của chính chủ tin), đã lọc sơ, tối đa
+        /// <see cref="MaxDemandsScanned"/> nhu cầu mới bật nhất.
+        ///
+        /// Đọc hết nhu cầu đang mở rồi mới lọc sơ và cắt trần: cắt trần trước (như trước đây) thì
+        /// 300 nhu cầu mới nhất ở một tỉnh đẩy mất mọi nhu cầu ở tỉnh khác. Tiêu chí nằm trong jsonb
+        /// nên lọc tỉnh/loại tin bằng SQL cần chỉ mục riêng; số nhu cầu đang mở có trần tự nhiên vì
+        /// mỗi nhu cầu chỉ mở 30 ngày.</summary>
+        private async Task<List<(SavedSearch Demand, PublicListingSearchQuery Criteria)>> LoadCandidateDemandsAsync(
+            string ownerId, Func<PublicListingSearchQuery, bool> passesPrefilter, CancellationToken ct)
+        {
+            var newestFirst = await _searches.Query().AsNoTracking()
                 .Where(DemandExpiry.OpenAt(DateTime.UtcNow))
                 .Where(s => s.UserId != ownerId)
                 .OrderByDescending(s => s.DiscoverableSince)
-                .Take(MaxDemandsScanned)
                 .ToListAsync(ct);
+            return SelectCandidates(newestFirst, passesPrefilter, MaxDemandsScanned);
+        }
+
+        /// <summary>Lọc sơ TRƯỚC, cắt trần SAU, giữ thứ tự mới bật trước.</summary>
+        public static List<(SavedSearch Demand, PublicListingSearchQuery Criteria)> SelectCandidates(
+            IEnumerable<SavedSearch> newestFirst, Func<PublicListingSearchQuery, bool> passesPrefilter, int max)
+            => newestFirst
+                .Select(s => (Demand: s, Criteria: SavedSearchService.Deserialize(s.CriteriaJson)))
+                .Where(x => passesPrefilter(x.Criteria))
+                .Take(max)
+                .ToList();
+
+        /// <summary>Một cặp (nhu cầu, tin) lọt bộ lọc nới giá của nhu cầu.</summary>
+        public sealed class DemandHit
+        {
+            public Guid DemandId { get; init; }
+            public Guid ListingId { get; init; }
+        }
+
+        /// <summary>Một câu SQL (UNION ALL) trả mọi cặp (nhu cầu, tin) khớp trong lô, theo bản nới giá
+        /// (nếu có) — bao cả khớp hoàn toàn lẫn gần khớp; phân loại sau bằng <see cref="ClassifyByPrice"/>.
+        /// Mỗi nhánh vẫn đi qua đúng <see cref="SavedSearchService.BuildMatchQuery"/>.</summary>
+        public static IQueryable<DemandHit> BuildDemandHitsQuery(
+            IQueryable<Listing> listings,
+            IReadOnlyList<(Guid DemandId, PublicListingSearchQuery Criteria)> demands,
+            GeometryFactory geometryFactory)
+        {
+            if (demands.Count == 0) throw new ArgumentException("Lô nhu cầu rỗng.", nameof(demands));
+            IQueryable<DemandHit>? query = null;
+            foreach (var (demandId, criteria) in demands)
+            {
+                var id = demandId;
+                var part = SavedSearchService
+                    .BuildMatchQuery(listings, NearMatch.Relax(criteria) ?? criteria, geometryFactory)
+                    .Select(l => new DemandHit { DemandId = id, ListingId = l.Id });
+                query = query is null ? part : query.Concat(part);
+            }
+            return query!;
+        }
+
+        private async Task<List<DemandHit>> MatchAsync(
+            IQueryable<Listing> listings,
+            IReadOnlyList<(SavedSearch Demand, PublicListingSearchQuery Criteria)> demands,
+            CancellationToken ct)
+        {
+            var hits = new List<DemandHit>();
+            foreach (var chunk in demands.Chunk(MatchBatchSize))
+                hits.AddRange(await BuildDemandHitsQuery(
+                        listings, chunk.Select(d => (d.Demand.Id, d.Criteria)).ToList(), _geometryFactory)
+                    .ToListAsync(ct));
+            return hits;
+        }
+
+        private async Task<HashSet<Guid>> MatchedDemandIdsAsync(
+            Guid listingId,
+            IReadOnlyList<(SavedSearch Demand, PublicListingSearchQuery Criteria)> demands,
+            CancellationToken ct)
+            => (await MatchAsync(_listings.Query().AsNoTracking().Where(l => l.Id == listingId), demands, ct))
+                .Select(h => h.DemandId)
+                .ToHashSet();
 
         private Task<bool> MatchesAsync(PublicListingSearchQuery c, Guid listingId, CancellationToken ct)
             => SavedSearchService
@@ -343,17 +410,29 @@ namespace kgs_api.Services
                    || AdministrativeNames.CanonicalCity(c.City) == AdministrativeNames.CanonicalCity(listingCity));
 
         /// <summary>Nhu cầu khớp tin này thế nào: hoàn toàn, gần khớp theo giá (kèm % vượt ngân
-        /// sách), hay không khớp (null). Tối đa hai truy vấn, chỉ sau khi đã qua lọc sơ.</summary>
+        /// sách), hay không khớp (null). Một truy vấn (bản nới giá), chỉ sau khi đã qua lọc sơ.</summary>
         private async Task<(DemandMatchKind Kind, int? OverBudgetPercent)?> ClassifyAsync(
             PublicListingSearchQuery c, ListingInfo l, CancellationToken ct)
         {
             if (!PassesPrefilter(c, l.Type, l.City)) return null;
-            if (await MatchesAsync(c, l.Id, ct)) return (DemandMatchKind.Exact, null);
-            if (NearMatch.Relax(c) is not { } relaxed || !await MatchesAsync(relaxed, l.Id, ct)) return null;
+            if (!await MatchesAsync(NearMatch.Relax(c) ?? c, l.Id, ct)) return null;
+            return ClassifyByPrice(c, l.Price, l.MonthlyCost);
+        }
+
+        /// <summary>Phân loại một tin ĐÃ lọt bộ lọc nới giá của nhu cầu. Bản nới chỉ khác bản gốc ở
+        /// trần giá và trần tổng chi phí (NearMatch.Relax), nên tin khớp bản gốc khi và chỉ khi nó
+        /// nằm trong cả hai trần — so trong bộ nhớ, đúng hai phép so của ListingSearchFilter
+        /// (Price ≤ PriceMax, tổng chi phí cố định ≤ TotalCostMax), khỏi một truy vấn thứ hai.</summary>
+        public static (DemandMatchKind Kind, int? OverBudgetPercent) ClassifyByPrice(
+            PublicListingSearchQuery c, decimal price, decimal monthlyCost)
+        {
+            var withinPrice = c.PriceMax is not { } pm || price <= pm;
+            var withinTotal = c.TotalCostMax is not { } tm || monthlyCost <= tm;
+            if (withinPrice && withinTotal) return (DemandMatchKind.Exact, null);
 
             var over = Math.Max(
-                c.PriceMax is { } pm ? NearMatch.OverBudgetPercent(l.Price, pm) : 0,
-                c.TotalCostMax is { } tm ? NearMatch.OverBudgetPercent(l.MonthlyCost, tm) : 0);
+                c.PriceMax is { } pm2 ? NearMatch.OverBudgetPercent(price, pm2) : 0,
+                c.TotalCostMax is { } tm2 ? NearMatch.OverBudgetPercent(monthlyCost, tm2) : 0);
             return (DemandMatchKind.NearPrice, over);
         }
 
@@ -397,9 +476,7 @@ namespace kgs_api.Services
             if (c.Latitude is not null && c.Longitude is not null && listingLocation is not null)
                 distance = Haversine(c.Latitude.Value, c.Longitude.Value, listingLocation.Y, listingLocation.X);
 
-            // Bỏ toạ độ trước khi trả cho chủ tin — điểm ghim thường là chỗ làm hay nhà người
-            // thân. Bán kính thì giữ: nó nói người này chịu đi xa tới đâu, không nói họ ở đâu.
-            var safe = c with { Latitude = null, Longitude = null, Within = null };
+            var safe = AnonymizeCriteria(c);
 
             return new AnonymousDemandDto(
                 s.Id, Alias(s.Id), safe, distance is null ? null : DistanceBand(distance.Value),
@@ -417,6 +494,29 @@ namespace kgs_api.Services
         /// các vị trí khác nhau, nhìn cùng một nhu cầu từ ba tin là đo tam giác ra được điểm
         /// người tìm ghim — thường chính là chỗ làm của họ. Dải thô đủ để chủ tin biết "người
         /// này tìm quanh đây", không đủ để định vị.</summary>
+        /// <summary>Tiêu chí như chủ tin được thấy. Bỏ toạ độ và vùng đi tới — điểm ghim thường là
+        /// chỗ làm hay nhà người thân.
+        ///
+        /// Bán kính cũng phải làm thô: tin đã khớp nghĩa là nó nằm trong bán kính quanh điểm ghim,
+        /// nên bán kính thật 300 m cho chủ tin biết điểm ghim cách tin mình dưới 300 m — chính thứ
+        /// dải khoảng cách thô đang che. Làm tròn LÊN theo cùng các dải (1 / 2 / 5 / 10 km, trên đó
+        /// bội 5 km) thì bán kính không nói gì hơn dải khoảng cách.</summary>
+        public static PublicListingSearchQuery AnonymizeCriteria(PublicListingSearchQuery c)
+            => c with
+            {
+                Latitude = null,
+                Longitude = null,
+                Within = null,
+                RadiusMeters = c.RadiusMeters is { } r ? CoarseRadius(r) : null,
+            };
+
+        private static double CoarseRadius(double meters)
+            => meters <= 1000 ? 1000
+                : meters <= 2000 ? 2000
+                : meters <= 5000 ? 5000
+                : meters <= 10000 ? 10000
+                : Math.Ceiling(meters / 5000) * 5000;
+
         private static double DistanceBand(double meters)
             => meters < 1000 ? 1000 : meters < 2000 ? 2000 : meters < 5000 ? 5000 : 10000;
 
