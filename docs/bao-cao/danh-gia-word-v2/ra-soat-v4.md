@@ -345,3 +345,27 @@ Người dùng đã sửa chú thích và bỏ chữ thừa trong `SoDo_BigFortu
 - Không thay ảnh chụp giao diện (4.1–4.3, 4.5, 4.6, C.1–C.16) và các biểu đồ (5.1, C.17–C.24).
 - Năm trang drawio không có hình tương ứng trong báo cáo: Bảng 6.5 và Bảng C.1–C.4. Các bảng này nằm trong Word dưới dạng bảng.
 - Thân bài vẫn 70 trang. Đã xem lại trang có Hình 2.2, 3.2, 3.6, 3.7, A.8 và B.14.
+
+## Rà soát lần cuối sau khi cập nhật hình v7 (15/12/2026)
+
+- Kiểm tra tự động đạt:
+  - Trích dẫn IEEE: 37 tài liệu, 77 chỗ trích.
+  - Tham chiếu hình, bảng đều có chú thích; chú thích đánh số liên tục.
+  - Tóm tắt 495 từ; lề đúng quy định ở mọi section.
+  - Không còn "giải pháp", "Thành viên", từ cảm tính hay câu bị động "được … bởi".
+- Đã sửa: 5 chỗ "báo cáo vi phạm" đổi thành "báo vi phạm", thống nhất với 24 chỗ còn lại.
+- Chữ trong hình v7:
+  - Không còn "giải pháp" hay tên lớp ngoài các sơ đồ thiết kế.
+  - Hình A.6 ghi "chi tiết ở Hình A.4", tham chiếu đúng.
+  - Hình A.13: nhãn chuyển trạng thái "thành viên báo" (trang 18 drawio) đã đổi thành "người tìm nhà báo" theo yêu cầu người dùng, khớp Bảng A.8. Đã xuất lại ảnh và thay vào báo cáo.
+- Giữ nguyên có chủ ý: dấu "—" trong ô trống của bảng đặc tả; hai câu dài trên 55 từ đã ghi nhận trước.
+- Thân bài 70 trang.
+
+## Rà soát in đậm, in nghiêng (15/12/2026)
+
+- Quét mọi đoạn và ô bảng, so định dạng từng đoạn chữ với kiểu đoạn.
+- Đã bỏ in đậm ở 3 chỗ vô ý:
+  - Mở đầu, gạch đầu dòng Chương 3 và Chương 4: chữ in đậm tràn qua sau dấu hai chấm (phát sinh khi đổi tên chương). Nay chỉ in đậm tên chương.
+  - Phụ lục C.2: "lần chạy Colab đã lưu".
+- Còn lại đều có chủ ý: bìa, nhãn đầu mục, dòng tiêu đề bảng, tên sách và tạp chí trong tài liệu tham khảo, các kiểu tiêu đề và chú thích. Không có chỗ in nghiêng vô ý.
+- Thân bài 70 trang.
