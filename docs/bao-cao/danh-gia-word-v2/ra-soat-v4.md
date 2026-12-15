@@ -302,3 +302,35 @@ Theo yêu cầu của người dùng, để đúng kiểu báo cáo tốt nghi�
   - Ngày truy cập trong danh mục tài liệu.
 
 Thân bài: 70 trang.
+
+## Hình 2.2: bỏ tác nhân Thành viên (15/12/2026)
+
+Theo yêu cầu, sơ đồ ca sử dụng tổng quát được vẽ lại cho dễ hiểu, không còn tác nhân trung gian Thành viên. Phần vẽ lại nằm ở trang 2 của tệp v7.
+
+**Thay đổi trong sơ đồ**
+- Người tìm nhà và Người đăng tin tổng quát hóa trực tiếp từ Khách.
+- UC11 (Quản lý hồ sơ cá nhân) và UC12 (Xem thông báo) nối với cả Người tìm nhà và Người đăng tin.
+- Dòng chú thích dưới hình đã sửa theo.
+- Bản sao lưu trước khi sửa: `v7_truoc_uc.drawio`, đặt trong thư mục tạm.
+- Ảnh mới: `docs/bao-cao/hinh/so-do-2-2-v7.png`.
+
+**Thay đổi trong báo cáo**
+- Mục 2.2.1:
+  - Bỏ gạch đầu dòng "Thành viên (Member)".
+  - Người tìm nhà và Người đăng tin nay được mô tả là "người dùng đã đăng nhập".
+  - Thêm câu: hai tác nhân này kế thừa mọi ca sử dụng của Khách và cùng dùng hồ sơ cá nhân, thông báo.
+- Bảng đặc tả ca sử dụng:
+  - Bảng 2.4, A.1, A.2, A.3: "Khách (và mọi thành viên)" thành "Khách, Người tìm nhà, Người đăng tin".
+  - Bảng A.8: "Người tìm nhà (mọi thành viên)" thành "Người tìm nhà".
+  - Bảng A.9, A.10: "Thành viên" thành "Người tìm nhà, Người đăng tin".
+- Mục 3.7: "dùng chung cho mọi thành viên" thành "dùng chung cho Người tìm nhà và Người đăng tin".
+- Thân bài vẫn 70 trang.
+
+**Chưa sửa**
+- Hình A.1 (trang 3 trong drawio, ca sử dụng Tài khoản) vẫn còn tác nhân Thành viên.
+- Hình A.1 (trang 3 drawio v7):
+  - Tác nhân Thành viên được thay bằng Người tìm nhà và Người đăng tin. Cả hai cùng nối với Đăng xuất, UC11 và UC12.
+  - Tên khung đổi thành "Phân hệ Tài khoản".
+  - Tách hai tác nhân SMTP và Google Sign-In bị chồng nhãn.
+  - Bản sao lưu: `v7_truoc_a1.drawio`. Ảnh mới: `docs/bao-cao/hinh/pl-a-1-v7.png`.
+  - Báo cáo và sơ đồ không còn tác nhân Thành viên.
