@@ -249,7 +249,10 @@ namespace kgs_api.Services
                     .Where(InvitationClaim.Claimable(invitationId, uid, now))
                     .ExecuteUpdateAsync(s => s
                         .SetProperty(i => i.Status, target)
-                        .SetProperty(i => i.RespondedAt, (DateTime?)now), ct);
+                        .SetProperty(i => i.RespondedAt, (DateTime?)now)
+                        // ExecuteUpdate bỏ qua AuditableEntityInterceptor: tự điền dấu vết sửa.
+                        .SetProperty(i => i.UpdatedAt, (DateTime?)now)
+                        .SetProperty(i => i.UpdatedBy, uid), ct);
                 if (claimed == 0)
                     throw new ConflictException(AlreadyAnswered);
 
@@ -298,7 +301,10 @@ namespace kgs_api.Services
 
                     await _invitations.Query()
                         .Where(i => i.Id == invitationId)
-                        .ExecuteUpdateAsync(s => s.SetProperty(i => i.InquiryId, (Guid?)inquiryId), ct);
+                        .ExecuteUpdateAsync(s => s
+                            .SetProperty(i => i.InquiryId, (Guid?)inquiryId)
+                            .SetProperty(i => i.UpdatedAt, (DateTime?)now)
+                            .SetProperty(i => i.UpdatedBy, uid), ct);
                 }
 
                 await tx.CommitAsync(ct);
