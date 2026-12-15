@@ -96,7 +96,12 @@ export function ListingDemandsSheet({
           "Họ nhận lời thì yêu cầu xem nhà sẽ hiện ở trang Yêu cầu, kèm thông tin liên hệ.",
       });
     },
-    onError: (e) => toast.error(getErrorMessage(e, "Không gửi được lời mời")),
+    onError: (e) => {
+      toast.error(getErrorMessage(e, "Không gửi được lời mời"));
+      // Lỗi thường là đã mời ở tab khác (409) hoặc nhu cầu vừa đóng/không còn khớp (404/400):
+      // tải lại để danh sách hiện đúng trạng thái thay vì giữ nút "Mời xem nhà".
+      void qc.invalidateQueries({ queryKey: key });
+    },
   });
 
   const rows = q.data ?? [];
