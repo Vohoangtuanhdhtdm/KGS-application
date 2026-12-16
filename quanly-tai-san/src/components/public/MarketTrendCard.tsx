@@ -5,6 +5,7 @@ import {
   AreaChart,
   CartesianGrid,
   Line,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -13,6 +14,12 @@ import {
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { priceIndexApi } from "@/lib/api/priceIndex";
 import { priceAxis } from "@/lib/priceAxis";
+import {
+  exampleSentence,
+  formatPercent,
+  indexToPercent,
+  summarySentence,
+} from "@/lib/priceIndexText";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HowCalculated } from "@/components/common/HowCalculated";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +32,12 @@ import { Skeleton } from "@/components/ui/skeleton";
    về GIÁ, nên nó dùng đúng màu giá của hệ thống. */
 const HEDONIC = "var(--color-price)";
 const NAIVE = "var(--color-muted-foreground)";
+
+/** Nhãn trục tung: "+4%", "−2%", "0%". */
+function axisPercent(t: number) {
+  const r = Math.round(t);
+  return r === 0 ? "0%" : `${r > 0 ? "+" : "−"}${Math.abs(r)}%`;
+}
 
 /** "16/06" — 17 mốc tuần, ghi đủ năm thì nhãn chồng lên nhau. */
 function shortWeek(iso: string) {
@@ -47,14 +60,20 @@ function naiveValues(rows: { naive: number | null }[]) {
  *
  * Nút "Xem cách tính" bật đường trung vị thô lên để người xem thấy tận mắt khoảng cách giữa
  * hai đường. Khoảng cách đó chính là phần biến động giả do đổi cơ cấu tin đăng.
+ *
+ * Người xem không cần biết "mốc 100": biểu đồ vẽ PHẦN TRĂM thay đổi so với tuần đầu, và đầu
+ * thẻ có một câu nói thẳng giá rao tăng hay giảm bao nhiêu, trong khoảng thời gian nào.
  */
 export function MarketTrendCard({
   city,
   district,
   chartHeight = 200,
+  detailed = false,
 }: {
   city: string;
   district: string;
+  /** Trang /chi-so-gia: thêm ví dụ quy ra tiền. Trang chi tiết tin chỉ cần câu tóm tắt. */
+  detailed?: boolean;
   /** Trên trang chi tiết tin đây là thông tin phụ nên thấp; trang /chi-so-gia cho nó cao hơn. */
   chartHeight?: number;
 }) {
@@ -71,7 +90,7 @@ export function MarketTrendCard({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Xu hướng giá khu vực</CardTitle>
+          <CardTitle className="text-base">Giá rao bán thay đổi thế nào</CardTitle>
         </CardHeader>
         <CardContent>
           <Skeleton className="h-48 w-full" />
@@ -89,10 +108,14 @@ export function MarketTrendCard({
   const change = d.changePoints ?? 0;
   const up = change >= 0;
 
-  const naiveByWeek = new Map(d.naivePoints.map((p) => [p.weekStart, p.index]));
+  const fromWeek = d.baseWeek ?? d.points[0].weekStart;
+  const toWeek = d.points[d.points.length - 1].weekStart;
+  const area = isDistrict ? district : "toàn quốc";
+
+  const naiveByWeek = new Map(d.naivePoints.map((p) => [p.weekStart, indexToPercent(p.index)]));
   const rows = d.points.map((p) => ({
     label: shortWeek(p.weekStart),
-    hedonic: p.index,
+    hedonic: indexToPercent(p.index),
     naive: naiveByWeek.get(p.weekStart) ?? null,
     n: p.count,
   }));
@@ -104,7 +127,7 @@ export function MarketTrendCard({
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <CardTitle className="text-base">
-            Xu hướng giá {isDistrict ? `khu vực ${district}` : "thị trường"}
+            Giá rao bán {isDistrict ? `khu vực ${district}` : "toàn quốc"}
           </CardTitle>
           <Badge
             variant="outline"
@@ -113,14 +136,17 @@ export function MarketTrendCard({
             }`}
           >
             {up ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
-            {up ? "+" : ""}
-            {change.toFixed(1).replace(".", ",")}%
+            {formatPercent(change)}
           </Badge>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Giá so với tuần {d.baseWeek ? shortWeek(d.baseWeek) : "đầu"} (mốc 100), đã so cùng loại
-          nhà, cùng diện tích và cùng khu vực.
+        <p className="text-sm text-foreground">
+          {summarySentence({ change, fromWeek, toWeek, area })}
         </p>
+        {detailed && (
+          <p className="text-sm text-muted-foreground">
+            {exampleSentence(change, fromWeek, toWeek)}
+          </p>
+        )}
       </CardHeader>
 
       <CardContent className="space-y-3">
@@ -148,11 +174,22 @@ export function MarketTrendCard({
               tick={{ fontSize: 11, fill: "var(--color-muted-foreground)" }}
               tickLine={false}
               axisLine={false}
-              width={40}
+              width={44}
               domain={axis.domain}
               ticks={axis.ticks}
               allowDecimals={false}
-              tickFormatter={(t: number) => String(Math.round(t))}
+              tickFormatter={axisPercent}
+            />
+            <ReferenceLine
+              y={0}
+              stroke="var(--color-muted-foreground)"
+              strokeDasharray="2 4"
+              label={{
+                value: "Tuần đầu",
+                position: "insideTopLeft",
+                fontSize: 11,
+                fill: "var(--color-muted-foreground)",
+              }}
             />
             {/* Tooltip mặc định của Recharts là hộp trắng viền xám cứng — ở giao diện tối nó
                 thành một mảng trắng chói giữa nền tối. Dựng lại bằng token. */}
@@ -169,8 +206,8 @@ export function MarketTrendCard({
               labelStyle={{ color: "var(--color-muted-foreground)", fontSize: 11 }}
               itemStyle={{ color: "var(--color-popover-foreground)" }}
               formatter={(v: number, name: string) => [
-                v?.toFixed(2),
-                name === "hedonic" ? "Chỉ số giá BigFortune" : "Giá phổ biến (chưa so cùng loại)",
+                `${formatPercent(v)} so với tuần đầu`,
+                name === "hedonic" ? "Cùng một kiểu nhà" : "Giá phổ biến (chưa so cùng loại)",
               ]}
               labelFormatter={(l) => `Tuần ${l}`}
             />
@@ -216,9 +253,10 @@ export function MarketTrendCard({
 
         <HowCalculated className="border-t pt-2">
           <p>
-            Chỉ số giá BigFortune so sánh các căn{" "}
-            <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua từng tuần, nên chỉ tăng khi
-            giá thực sự tăng.
+            BigFortune so sánh các căn <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua
+            từng tuần, nên con số chỉ tăng khi giá rao thực sự tăng. Về kỹ thuật đây là chỉ số giá
+            hedonic, lấy tuần đầu làm mốc 100: mức {formatPercent(change)} ứng với chỉ số{" "}
+            {(100 + change).toFixed(1).replace(".", ",")}.
           </p>
           {d.naivePoints.length > 0 && (
             <>

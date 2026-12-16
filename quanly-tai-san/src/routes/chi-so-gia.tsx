@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { ArrowRight, Calculator, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowRight, Calculator, Database, TrendingDown, TrendingUp } from "lucide-react";
 import { priceIndexApi, type PriceIndexAreaDto } from "@/lib/api/priceIndex";
 import { resolveAreaName, shortProvince } from "@/lib/areaNames";
 import { normDistrict, normProvince } from "@/lib/areaKey";
+import { formatPercent, fullWeek, stability, type StabilityLevel } from "@/lib/priceIndexText";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { MarketTrendCard } from "@/components/public/MarketTrendCard";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,7 +19,7 @@ import {
 import BlurText from "@/components/reactbits/BlurText";
 
 export const Route = createFileRoute("/chi-so-gia")({
-  head: () => ({ meta: [{ title: "Chỉ số giá bất động sản — BigFortune" }] }),
+  head: () => ({ meta: [{ title: "Giá rao bán thay đổi thế nào — BigFortune" }] }),
   // Khu vực nằm trên URL: trang định giá dẫn thẳng sang đúng quận vừa tra, và người dùng
   // chia sẻ được đường dẫn tới đúng biểu đồ họ đang xem.
   validateSearch: (s: Record<string, unknown>): { province?: string; district?: string } => ({
@@ -29,6 +30,12 @@ export const Route = createFileRoute("/chi-so-gia")({
 });
 
 const NATIONAL = "__national__";
+
+const STABILITY_CLASS: Record<StabilityLevel, string> = {
+  "on-dinh": "bg-success/10 text-success",
+  "trung-binh": "bg-muted text-muted-foreground",
+  "dao-dong": "bg-warning/15 text-warning",
+};
 
 interface AreaRow extends PriceIndexAreaDto {
   key: string;
@@ -47,6 +54,20 @@ interface AreaRow extends PriceIndexAreaDto {
 function PriceIndexPage() {
   const { province, district } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
+
+  // Cùng khoá với thẻ biểu đồ toàn quốc, nên không gọi thêm API: chỉ để lấy khoảng thời gian
+  // và số tin, ghi ngay dưới tiêu đề rằng đây là dữ liệu của giai đoạn nào.
+  const nationalQ = useQuery({
+    queryKey: ["price-index", "", ""],
+    queryFn: () => priceIndexApi.get("", ""),
+    staleTime: 30 * 60_000,
+    retry: false,
+  });
+  const nat = nationalQ.data?.available ? nationalQ.data : undefined;
+  const period =
+    nat && nat.points.length > 0
+      ? `${fullWeek(nat.baseWeek ?? nat.points[0].weekStart)} – ${fullWeek(nat.points[nat.points.length - 1].weekStart)}`
+      : null;
 
   const areasQ = useQuery({
     queryKey: ["price-index-areas"],
@@ -95,17 +116,27 @@ function PriceIndexPage() {
 
       <div className="mx-auto max-w-[1200px] px-4 pt-8 lg:pt-12">
         <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ws-seeker uppercase">
-          Chỉ số giá cập nhật theo tuần
+          Biến động giá rao bán
         </p>
         <BlurText
           as="h1"
-          text="Thị trường đang lên hay xuống?"
+          text="Giá rao bán đã tăng hay giảm bao nhiêu?"
           className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
         />
         <p className="mt-3 max-w-[64ch] text-muted-foreground">
-          Chỉ số giá BigFortune so sánh <em>cùng một kiểu căn nhà</em> (cùng khu vực, diện tích,
-          loại nhà và số phòng) qua từng tuần, nên chỉ tăng khi giá thực sự tăng. Tuần đầu tiên được
-          lấy làm mốc 100.
+          Chọn một khu vực để xem giá rao của <em>cùng một kiểu nhà</em> (cùng khu vực, loại nhà,
+          diện tích và số phòng) đã thay đổi bao nhiêu phần trăm qua từng tuần.
+        </p>
+        <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-card px-3 py-2 text-sm">
+          <Database className="h-4 w-4 text-ws-seeker" />
+          <span>
+            Dữ liệu
+            {nat?.rows ? <> {nat.rows.toLocaleString("vi-VN")} tin rao bán</> : null}
+            {period ? <>, giai đoạn {period}</> : null}
+          </span>
+          <span className="text-muted-foreground">
+            · Giá rao, không phải giá giao dịch · Không cập nhật theo thời gian thực
+          </span>
         </p>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -146,32 +177,39 @@ function PriceIndexPage() {
               city={selected?.provinceName ?? ""}
               district={selected?.districtName ?? ""}
               chartHeight={300}
+              detailed
             />
           </div>
 
           <aside className="space-y-4">
             <div className="rounded-xl border bg-card p-5">
-              <h2 className="text-sm font-semibold">Cách đọc chỉ số</h2>
+              <h2 className="text-sm font-semibold">Hiểu nhanh</h2>
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
-                  <dt className="font-medium">106 nghĩa là gì?</dt>
+                  <dt className="font-medium">+6% nghĩa là gì?</dt>
                   <dd className="text-muted-foreground">
-                    Cùng một kiểu căn, giá tuần đó cao hơn tuần đầu khoảng 6%. Đây không phải giá
-                    mỗi m².
+                    Cùng một kiểu nhà, tuần gần nhất được rao cao hơn tuần đầu khoảng 6%. Đây là mức
+                    thay đổi, không phải giá mỗi m².
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-medium">Vì sao không dùng giá trung bình của các tin?</dt>
+                  <dt className="font-medium">Dùng thông tin này để làm gì?</dt>
+                  <dd className="text-muted-foreground">
+                    Biết khu vực nào giá rao tăng nhanh, khu nào đi ngang, để cân nhắc khi chọn khu
+                    và khi thương lượng. Muốn biết giá một căn cụ thể, dùng Ước tính giá bên dưới.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium">Sao không lấy giá trung bình các tin?</dt>
                   <dd className="text-muted-foreground">
                     Tuần nào có nhiều tin ở khu đắt thì giá trung bình tự tăng dù không căn nào đổi
-                    giá. Mở mục Cách BigFortune tính dưới biểu đồ để xem sự khác biệt.
+                    giá. So cùng một kiểu nhà thì tránh được sai lệch này.
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-medium">Có dự báo giá tuần tới không?</dt>
+                  <dt className="font-medium">Có dự báo giá sắp tới không?</dt>
                   <dd className="text-muted-foreground">
-                    Số liệu hiện mới có vài tháng. Khi chưa đủ cơ sở, trang sẽ ghi rõ là chưa dự báo
-                    thay vì đưa ra một con số thiếu căn cứ.
+                    Không. Dữ liệu chỉ có vài tháng nên trang chỉ mô tả những gì đã xảy ra.
                   </dd>
                 </div>
               </dl>
@@ -198,12 +236,12 @@ function PriceIndexPage() {
         {/* ---------------- Bảng so sánh các quận ---------------- */}
         <section className="mt-12" aria-labelledby="csg-bang">
           <h2 id="csg-bang" className="text-lg font-semibold tracking-tight">
-            So sánh các quận
+            Quận nào giá rao tăng nhiều nhất?
           </h2>
           <p className="mt-1 max-w-[70ch] text-sm text-muted-foreground">
-            Xếp theo mức thay đổi giá từ tuần đầu tới tuần gần nhất. Cột <em>lên xuống mỗi tuần</em>{" "}
-            cho biết giá ở quận đó biến động nhiều hay ít. Biến động càng lớn thì mức thay đổi càng
-            chỉ nên xem là tín hiệu tham khảo.
+            Xếp theo mức thay đổi giá rao từ tuần đầu tới tuần cuối. Quận <em>dao động mạnh</em> có
+            giá lên xuống thất thường giữa các tuần, nên mức thay đổi ở đó chỉ nên xem là tham khảo.
+            Bấm tên quận để xem biểu đồ.
           </p>
 
           <div className="mt-4 overflow-x-auto rounded-xl border bg-card">
@@ -223,16 +261,16 @@ function PriceIndexPage() {
                   <tr className="border-b text-left text-xs tracking-wide text-muted-foreground uppercase">
                     <th className="px-4 py-2.5 font-medium">#</th>
                     <th className="px-4 py-2.5 font-medium">Quận</th>
-                    <th className="px-4 py-2.5 text-right font-medium">Thay đổi</th>
-                    <th className="px-4 py-2.5 text-right font-medium">Chỉ số gần nhất</th>
-                    <th className="px-4 py-2.5 text-right font-medium">Lên xuống mỗi tuần</th>
-                    <th className="px-4 py-2.5 text-right font-medium">Số tin</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Thay đổi giá rao</th>
+                    <th className="px-4 py-2.5 font-medium">Mức ổn định</th>
+                    <th className="px-4 py-2.5 text-right font-medium">Số tin dùng để tính</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r, i) => {
                     const up = r.changePoints >= 0;
                     const here = r.key === selected?.key;
+                    const st = stability(r.weeklyVolatility);
                     return (
                       <tr
                         key={r.key}
@@ -260,15 +298,16 @@ function PriceIndexPage() {
                             ) : (
                               <TrendingDown className="h-3.5 w-3.5" />
                             )}
-                            {up ? "+" : ""}
-                            {r.changePoints.toFixed(1).replace(".", ",")}%
+                            {formatPercent(r.changePoints)}
                           </span>
                         </td>
-                        <td className="px-4 py-2.5 text-right tabular-nums">
-                          {r.lastIndex.toFixed(1).replace(".", ",")}
-                        </td>
-                        <td className="px-4 py-2.5 text-right text-muted-foreground tabular-nums">
-                          {r.weeklyVolatility.toFixed(1).replace(".", ",")}
+                        <td className="px-4 py-2.5">
+                          <span
+                            title={st.hint}
+                            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${STABILITY_CLASS[st.level]}`}
+                          >
+                            {st.label}
+                          </span>
                         </td>
                         <td className="px-4 py-2.5 text-right text-muted-foreground tabular-nums">
                           {r.n.toLocaleString("vi-VN")}
