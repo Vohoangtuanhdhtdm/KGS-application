@@ -176,26 +176,22 @@ function PriceIndexPage() {
           tích và số phòng) qua từng tuần, và so sánh xu hướng giữa các khu vực.
         </p>
 
-        <div className="mt-5 flex max-w-[860px] items-start gap-3 rounded-xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
-          <History className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
-          <div>
-            <p className="font-semibold">Dữ liệu lịch sử, không phải giá hiện tại</p>
-            <p className="mt-0.5 text-muted-foreground">
-              Chỉ số phản ánh giá rao bán
-              {fromWeek && toWeek ? (
-                <>
-                  {" "}
-                  từ <span className="font-medium text-foreground">
-                    {fullWeek(fromWeek)}
-                  </span> đến{" "}
-                  <span className="font-medium text-foreground">{fullWeek(toWeek)}</span>
-                </>
-              ) : null}
-              {nat?.rows ? <>, tính trên {nat.rows.toLocaleString("vi-VN")} tin</> : null}. Đây là
-              giá rao, không phải giá giao dịch, và dữ liệu không cập nhật theo thời gian thực.
-            </p>
-          </div>
-        </div>
+        {/* Chú thích nhỏ, không làm khung nổi bật: đủ để người xem biết đây là dữ liệu của giai
+            đoạn nào mà không lấn át nội dung chính. */}
+        <p className="mt-3 flex max-w-[860px] items-start gap-1.5 text-xs text-muted-foreground">
+          <History className="mt-px h-3.5 w-3.5 shrink-0" />
+          <span>
+            Dữ liệu lịch sử
+            {fromWeek && toWeek ? (
+              <>
+                {" "}
+                từ {fullWeek(fromWeek)} đến {fullWeek(toWeek)}
+              </>
+            ) : null}
+            {nat?.rows ? <>, {nat.rows.toLocaleString("vi-VN")} tin rao bán</> : null}. Đây là giá
+            rao, không phải giá giao dịch hay giá hiện tại.
+          </span>
+        </p>
 
         {/* 02 · Bức tranh chung các khu vực */}
         {overview && (
