@@ -41,13 +41,6 @@ export function summarySentence(p: {
   return `${head} ${p.change > 0 ? "tăng" : "giảm"} khoảng ${vi1(Math.abs(p.change))}%.`;
 }
 
-/** Quy mức thay đổi ra tiền cho một căn 3 tỷ — mức giá dễ hình dung với người đi mua. */
-export function exampleSentence(change: number, fromWeek: string, toWeek: string): string {
-  const after = 3 * (1 + change / 100);
-  const ty = after.toFixed(2).replace(".", ",");
-  return `Ví dụ: một căn rao 3 tỷ vào tuần ${fullWeek(fromWeek)} thì tới tuần ${fullWeek(toWeek)}, căn tương tự được rao khoảng ${ty} tỷ.`;
-}
-
 export type StabilityLevel = "on-dinh" | "trung-binh" | "dao-dong";
 
 /**
@@ -105,6 +98,8 @@ export function marketOverview(areas: AreaChange[]): {
   down: number;
   top: AreaChange;
   bottom: AreaChange;
+  /** Nếu không khu vực nào giảm, ô cuối là khu "tăng ít nhất" chứ không phải "giảm nhiều nhất". */
+  bottomLabel: "Giảm nhiều nhất" | "Tăng ít nhất";
 } | null {
   if (areas.length === 0) return null;
   const sorted = [...areas].sort((a, b) => b.change - a.change);
@@ -114,6 +109,7 @@ export function marketOverview(areas: AreaChange[]): {
     down: areas.filter((a) => a.change < 0).length,
     top: sorted[0],
     bottom: sorted[sorted.length - 1],
+    bottomLabel: sorted[sorted.length - 1].change < 0 ? "Giảm nhiều nhất" : "Tăng ít nhất",
   };
 }
 

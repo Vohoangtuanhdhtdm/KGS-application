@@ -234,7 +234,7 @@ function PriceIndexPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-muted-foreground">Giảm nhiều nhất</dt>
+                <dt className="text-xs text-muted-foreground">{overview.bottomLabel}</dt>
                 <dd>
                   <button
                     type="button"

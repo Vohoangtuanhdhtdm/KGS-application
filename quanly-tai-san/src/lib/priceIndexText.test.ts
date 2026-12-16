@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 import {
-  exampleSentence,
   formatPercent,
   fullWeek,
   indexToPercent,
@@ -72,13 +71,7 @@ describe("câu tóm tắt bằng lời thường", () => {
   });
 });
 
-describe("ví dụ quy ra tiền", () => {
-  test("căn rao 3 tỷ, giá tăng 6% thì rao khoảng 3,18 tỷ", () => {
-    expect(exampleSentence(6, "2025-06-02", "2025-09-22")).toBe(
-      "Ví dụ: một căn rao 3 tỷ vào tuần 02/06/2025 thì tới tuần 22/09/2025, căn tương tự được rao khoảng 3,18 tỷ.",
-    );
-  });
-
+describe("ngày tháng", () => {
   test("ghi ngày đủ năm", () => {
     expect(fullWeek("2025-09-22")).toBe("22/09/2025");
   });
@@ -136,6 +129,18 @@ describe("bức tranh chung các khu vực", () => {
     expect(o).toMatchObject({ total: 4, up: 2, down: 2 });
     expect(o?.top).toEqual({ name: "Quận Ba Đình", change: 12 });
     expect(o?.bottom).toEqual({ name: "Quận Tân Bình", change: -2.4 });
+  });
+
+  test("có khu vực giảm thì ô cuối ghi 'Giảm nhiều nhất'", () => {
+    expect(marketOverview(areas)?.bottomLabel).toBe("Giảm nhiều nhất");
+  });
+
+  test("không khu vực nào giảm thì ô cuối ghi 'Tăng ít nhất', không ghi sai là giảm", () => {
+    const o = marketOverview([
+      { name: "A", change: 5 },
+      { name: "B", change: 1.2 },
+    ]);
+    expect(o?.bottomLabel).toBe("Tăng ít nhất");
   });
 
   test("không có khu vực nào thì trả về null", () => {
