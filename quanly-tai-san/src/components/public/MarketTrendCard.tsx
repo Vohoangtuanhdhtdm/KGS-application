@@ -15,10 +15,12 @@ import { TrendingDown, TrendingUp } from "lucide-react";
 import { priceIndexApi } from "@/lib/api/priceIndex";
 import { priceAxis } from "@/lib/priceAxis";
 import {
-  exampleSentence,
   formatPercent,
+  fullWeek,
   indexToPercent,
+  stability,
   summarySentence,
+  weekChanges,
 } from "@/lib/priceIndexText";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { HowCalculated } from "@/components/common/HowCalculated";
@@ -69,11 +71,16 @@ export function MarketTrendCard({
   district,
   chartHeight = 200,
   detailed = false,
+  sampleSize,
 }: {
   city: string;
   district: string;
-  /** Trang /chi-so-gia: thêm ví dụ quy ra tiền. Trang chi tiết tin chỉ cần câu tóm tắt. */
+  /** Trang /chi-so-gia: thêm hàng số liệu chính (mức thay đổi, giai đoạn, số tin, mức biến
+      động). Trang chi tiết tin chỉ cần câu tóm tắt và nhãn phần trăm nhỏ. */
   detailed?: boolean;
+  /** Số tin dùng tính chỉ số của khu vực (bảng quận đã có). Trường `rows` của API là tổng số
+      tin của cả lần dựng chỉ số, nên với một quận không dùng được. */
+  sampleSize?: number;
   /** Trên trang chi tiết tin đây là thông tin phụ nên thấp; trang /chi-so-gia cho nó cao hơn. */
   chartHeight?: number;
 }) {
@@ -90,7 +97,7 @@ export function MarketTrendCard({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Giá rao bán thay đổi thế nào</CardTitle>
+          <CardTitle className="text-base">Chỉ số giá rao bán</CardTitle>
         </CardHeader>
         <CardContent>
           <Skeleton className="h-48 w-full" />
@@ -113,12 +120,17 @@ export function MarketTrendCard({
   const area = isDistrict ? district : "toàn quốc";
 
   const naiveByWeek = new Map(d.naivePoints.map((p) => [p.weekStart, indexToPercent(p.index)]));
-  const rows = d.points.map((p) => ({
+  const wc = weekChanges(d.points.map((p) => p.index));
+  const rows = d.points.map((p, i) => ({
     label: shortWeek(p.weekStart),
+    week: fullWeek(p.weekStart),
     hedonic: indexToPercent(p.index),
+    vsPrev: wc[i].vsPrev,
     naive: naiveByWeek.get(p.weekStart) ?? null,
     n: p.count,
   }));
+  type Row = (typeof rows)[number];
+  const st = d.weeklyVolatility != null ? stability(d.weeklyVolatility) : null;
 
   const axis = priceAxis([...rows.map((r) => r.hedonic), ...(showNaive ? naiveValues(rows) : [])]);
 
@@ -127,26 +139,61 @@ export function MarketTrendCard({
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <CardTitle className="text-base">
-            Giá rao bán {isDistrict ? `khu vực ${district}` : "toàn quốc"}
+            Chỉ số giá rao bán · {isDistrict ? district : "Toàn quốc"}
           </CardTitle>
-          <Badge
-            variant="outline"
-            className={`font-normal gap-1 ${
-              up ? "text-success border-success/40" : "text-destructive border-destructive/40"
-            }`}
-          >
-            {up ? <TrendingUp className="h-3.5 w-3.5" /> : <TrendingDown className="h-3.5 w-3.5" />}
-            {formatPercent(change)}
-          </Badge>
+          {!detailed && (
+            <Badge
+              variant="outline"
+              className={`font-normal gap-1 ${
+                up ? "text-success border-success/40" : "text-destructive border-destructive/40"
+              }`}
+            >
+              {up ? (
+                <TrendingUp className="h-3.5 w-3.5" />
+              ) : (
+                <TrendingDown className="h-3.5 w-3.5" />
+              )}
+              {formatPercent(change)}
+            </Badge>
+          )}
         </div>
+        {/* Thông tin quan trọng nhất của trang phải thấy trong vài giây: mức thay đổi to,
+            đặt cạnh giai đoạn, số tin và mức biến động. */}
+        {detailed && (
+          <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 border-y py-3 sm:grid-cols-4">
+            <div>
+              <dt className="text-xs text-muted-foreground">Thay đổi trong kỳ</dt>
+              <dd
+                className={`mt-0.5 flex items-center gap-1.5 text-3xl font-semibold tabular-nums ${up ? "text-success" : "text-destructive"}`}
+              >
+                {up ? <TrendingUp className="h-6 w-6" /> : <TrendingDown className="h-6 w-6" />}
+                {formatPercent(change)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Giai đoạn thống kê</dt>
+              <dd className="mt-1 text-sm font-medium tabular-nums">
+                {fullWeek(fromWeek)}
+                <br />
+                đến {fullWeek(toWeek)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Số tin dùng tính chỉ số</dt>
+              <dd className="mt-1 text-xl font-semibold tabular-nums">
+                {(sampleSize ?? d.points.reduce((t, p) => t + p.count, 0)).toLocaleString("vi-VN")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Mức biến động giá</dt>
+              <dd className="mt-1 text-sm font-medium">{st ? st.label : "—"}</dd>
+              {st && <dd className="text-xs text-muted-foreground">{st.hint}</dd>}
+            </div>
+          </dl>
+        )}
         <p className="text-sm text-foreground">
           {summarySentence({ change, fromWeek, toWeek, area })}
         </p>
-        {detailed && (
-          <p className="text-sm text-muted-foreground">
-            {exampleSentence(change, fromWeek, toWeek)}
-          </p>
-        )}
       </CardHeader>
 
       <CardContent className="space-y-3">
@@ -195,32 +242,55 @@ export function MarketTrendCard({
                 thành một mảng trắng chói giữa nền tối. Dựng lại bằng token. */}
             <Tooltip
               cursor={{ stroke: "var(--color-border)", strokeWidth: 1 }}
-              contentStyle={{
-                background: "var(--color-popover)",
-                border: "1px solid var(--color-border)",
-                borderRadius: 8,
-                fontSize: 12,
-                color: "var(--color-popover-foreground)",
-                boxShadow: "var(--shadow-e2)",
+              content={({ active, payload }) => {
+                const r = active && payload?.[0] ? (payload[0].payload as Row) : null;
+                if (!r) return null;
+                return (
+                  <div
+                    className="rounded-lg border px-3 py-2 text-xs"
+                    style={{
+                      background: "var(--color-popover)",
+                      color: "var(--color-popover-foreground)",
+                      boxShadow: "var(--shadow-e2)",
+                    }}
+                  >
+                    <p className="mb-1 text-muted-foreground">Tuần {r.week}</p>
+                    <p>
+                      <span className="font-semibold tabular-nums">{formatPercent(r.hedonic)}</span>{" "}
+                      so với tuần đầu
+                    </p>
+                    {r.vsPrev != null && (
+                      <p>
+                        <span className="tabular-nums">{formatPercent(r.vsPrev)}</span> so với tuần
+                        trước
+                      </p>
+                    )}
+                    {showNaive && r.naive != null && (
+                      <p className="text-muted-foreground">
+                        Giá phổ biến chưa so cùng loại: {formatPercent(r.naive)}
+                      </p>
+                    )}
+                    <p className="text-muted-foreground">
+                      {r.n.toLocaleString("vi-VN")} tin trong tuần
+                    </p>
+                  </div>
+                );
               }}
-              labelStyle={{ color: "var(--color-muted-foreground)", fontSize: 11 }}
-              itemStyle={{ color: "var(--color-popover-foreground)" }}
-              formatter={(v: number, name: string) => [
-                `${formatPercent(v)} so với tuần đầu`,
-                name === "hedonic" ? "Cùng một kiểu nhà" : "Giá phổ biến (chưa so cùng loại)",
-              ]}
-              labelFormatter={(l) => `Tuần ${l}`}
             />
+            {/* Nối thẳng giữa các tuần: mỗi chấm là một tuần có số liệu. Đường cong làm mượt
+                gợi ý có giá ở giữa hai tuần trong khi không có. */}
             <Area
-              type="monotone"
+              type="linear"
               dataKey="hedonic"
               stroke={HEDONIC}
               strokeWidth={2}
               fill="url(#hedFill)"
+              dot={{ r: 2.5, fill: HEDONIC, strokeWidth: 0 }}
+              activeDot={{ r: 5 }}
             />
             {showNaive && (
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="naive"
                 stroke={NAIVE}
                 strokeWidth={1.5}
@@ -251,7 +321,7 @@ export function MarketTrendCard({
           </div>
         )}
 
-        <HowCalculated className="border-t pt-2">
+        <HowCalculated className="border-t pt-2" title="Phương pháp tính chỉ số giá">
           <p>
             BigFortune so sánh các căn <strong>cùng loại, cùng diện tích, cùng khu vực</strong> qua
             từng tuần, nên con số chỉ tăng khi giá rao thực sự tăng. Về kỹ thuật đây là chỉ số giá
