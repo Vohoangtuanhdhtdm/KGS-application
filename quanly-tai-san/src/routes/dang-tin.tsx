@@ -22,6 +22,7 @@ import {
 import { assistantApi } from "@/lib/api/assistant";
 import { buildingsApi, type OwnerBuilding, type OwnerBuildingUnit } from "@/lib/api/buildings";
 import { getErrorMessage } from "@/lib/api/errors";
+import { termsProblems } from "@/lib/listingTermsCheck";
 import {
   AMENITIES,
   AMENITY_LIST,
@@ -388,7 +389,9 @@ function CreateListingPage() {
     furnitureState: facts.furniture,
     latitude: pin?.lat ?? null,
     longitude: pin?.lng ?? null,
-    terms,
+    // Tin bán không có cọc, điện nước, nội quy. Ô điều kiện thuê bị ẩn khi đổi sang Bán, nên giá
+    // trị cũ (có thể sai) không được gửi kèm, kẻo API từ chối vì một ô người đăng không thấy.
+    terms: type === 2 ? terms : EMPTY_TERMS,
     amenities,
     assetId: building?.assetId ?? null,
     assetUnitId: unit?.id ?? null,
@@ -586,8 +589,10 @@ function CreateListingPage() {
   ];
   const score = Math.round((checks.filter((c) => c.xong).length / checks.length) * 100);
 
+  const termsIssues = type === 2 ? termsProblems(terms) : [];
   const missingForSubmit = [0, 1, 2].flatMap(stepProblems);
   if (images.length === 0) missingForSubmit.push("ít nhất 1 ảnh");
+  missingForSubmit.push(...termsIssues);
 
   const preview: PublicListingSummaryDto = {
     id: draftId ?? "preview",
@@ -1375,7 +1380,11 @@ function CreateListingPage() {
               <Button
                 variant="outline"
                 disabled={busy}
-                onClick={() =>
+                onClick={() => {
+                  if (termsIssues.length) {
+                    toast.error(`Kiểm tra lại: ${termsIssues.join(", ")}`);
+                    return;
+                  }
                   saveDraft.mutate(
                     { silent: false },
                     {
@@ -1384,8 +1393,8 @@ function CreateListingPage() {
                           getErrorMessage(e, "Không lưu được thay đổi. Vui lòng thử lại."),
                         ),
                     },
-                  )
-                }
+                  );
+                }}
               >
                 {saveDraft.isPending ? (
                   <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
