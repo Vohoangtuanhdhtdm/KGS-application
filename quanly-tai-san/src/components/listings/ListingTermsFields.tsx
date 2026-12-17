@@ -1,6 +1,7 @@
 import { cloneElement, isValidElement, useId, useState, type ReactElement } from "react";
 import { AMENITY_LIST, WATER_PRICING, type AmenityKey } from "@/constants/enums";
 import type { ListingTermsDto } from "@/lib/api/listings";
+import { termsFieldErrors } from "@/lib/listingTermsCheck";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ export function ListingTermsFields({
     onChange({ ...value, [key]: v });
 
   const num = (s: string): number | null => (s.trim() === "" ? null : Number(s));
+  const errors = termsFieldErrors(value);
 
   const toggleAmenity = (key: AmenityKey) =>
     onAmenitiesChange(
@@ -61,11 +63,12 @@ export function ListingTermsFields({
           <div className="space-y-3">
             <p className="text-sm font-medium">Chi phí người thuê quan tâm nhất</p>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Field label="Tiền cọc (tháng)">
+              <Field label="Cọc mấy tháng" error={errors.depositMonths}>
                 <Input
                   type="number"
                   min={0}
                   max={12}
+                  step={1}
                   value={value.depositMonths ?? ""}
                   onChange={(e) => set("depositMonths", num(e.target.value))}
                   placeholder="1"
@@ -158,21 +161,23 @@ export function ListingTermsFields({
                   }
                 />
               </Field>
-              <Field label="Thuê tối thiểu (tháng)">
+              <Field label="Thuê tối thiểu (tháng)" error={errors.minLeaseMonths}>
                 <Input
                   type="number"
                   min={1}
                   max={60}
+                  step={1}
                   value={value.minLeaseMonths ?? ""}
                   onChange={(e) => set("minLeaseMonths", num(e.target.value))}
                   placeholder="6"
                 />
               </Field>
-              <Field label="Ở tối đa (người)">
+              <Field label="Ở tối đa (người)" error={errors.maxOccupants}>
                 <Input
                   type="number"
                   min={1}
                   max={20}
+                  step={1}
                   value={value.maxOccupants ?? ""}
                   onChange={(e) => set("maxOccupants", num(e.target.value))}
                   placeholder="2"
@@ -264,11 +269,28 @@ export function ListingTermsFields({
 }
 
 /** Nhãn nối được với ô nhập bằng id sinh tự động — xem chú thích cùng tên ở dang-tin.tsx. */
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  /** Câu báo lỗi hiện ngay dưới ô; ô được đánh dấu aria-invalid để trình đọc màn hình đọc theo. */
+  error?: string;
+  children: React.ReactNode;
+}) {
   const id = useId();
+  const errorId = `${id}-loi`;
   const control =
     isValidElement(children) && !(children.props as { id?: string }).id
-      ? cloneElement(children as ReactElement<{ id?: string }>, { id })
+      ? cloneElement(
+          children as ReactElement<{
+            id?: string;
+            "aria-invalid"?: boolean;
+            "aria-describedby"?: string;
+          }>,
+          error ? { id, "aria-invalid": true, "aria-describedby": errorId } : { id },
+        )
       : children;
 
   return (
@@ -280,6 +302,11 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
         {label}
       </Label>
       {control}
+      {error && (
+        <p id={errorId} className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
