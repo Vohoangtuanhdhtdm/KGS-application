@@ -369,3 +369,173 @@ Người dùng đã sửa chú thích và bỏ chữ thừa trong `SoDo_BigFortu
   - Phụ lục C.2: "lần chạy Colab đã lưu".
 - Còn lại đều có chủ ý: bìa, nhãn đầu mục, dòng tiêu đề bảng, tên sách và tạp chí trong tài liệu tham khảo, các kiểu tiêu đề và chú thích. Không có chỗ in nghiêng vô ý.
 - Thân bài 70 trang.
+
+## Thay ảnh Hình C.11, C.12 theo giao diện Chỉ số giá mới (16/12/2026)
+
+- Sau khi PR #110 được merge, chụp lại trang `/chi-so-gia` trên máy (độ phân giải gấp đôi, khung 1343 px).
+- Hình C.11: đầu trang tới hết khối biểu đồ toàn quốc (tổng quan khu vực, số liệu chính, biểu đồ, điểm đáng chú ý, quy đổi giá).
+- Hình C.12: khối "So sánh biến động giá theo khu vực", đủ 20 khu vực.
+- Giữ bề rộng 15,5 cm, chiều cao theo tỉ lệ ảnh mới (14,05 cm và 13,81 cm). Chú thích giữ nguyên. Thân bài vẫn 70 trang.
+
+## Rà soát theo quy định trường và xác minh tài liệu tham khảo (16/12/2026)
+
+- Định dạng (khổ, lề, phông, giãn dòng, đề mục, tên bảng/hình, công thức, đánh số trang), Tóm tắt (495/500 từ), danh mục viết tắt (45 mục, đúng thứ tự chữ cái tiếng Việt, đều có dùng) và trích dẫn IEEE (37 tài liệu, trích đủ, đúng thứ tự) đều đạt.
+- 37/37 tài liệu tồn tại: 9 tài liệu có DOI hoặc bài hội nghị khớp qua OpenAlex/OpenAIRE; 5 sách khớp Open Library; 23 trang web mở được, tiêu đề khớp. [3] vbpl.vn và [19] omg.org chặn truy cập tự động (403) nhưng văn bản có thật.
+- Chưa xác nhận được: số trang 67–101 của [8]; ngày "October 20, 2026" của [30] (trang tải bằng JavaScript).
+- Điểm nhỏ còn mở: thứ tự phần đầu khác danh sách của trường; chỉ Bảng 5.7 có dòng "(Nguồn: …)"; [37] thiếu nơi xuất bản; [19], [35] chưa in nghiêng tên tài liệu; "et al." ở [9] đang in nghiêng; [27] đã chuyển sang địa chỉ mới.
+- Đã sửa trong v4 (16/12/2026): bỏ in nghiêng "et al." ở [9]; in nghiêng tên tài liệu ở [19] (bỏ ngoặc kép) và "Hugging Face" ở [35]; [27] đổi sang địa chỉ mới, ngày truy cập 16/12/2026; [37] thêm nơi xuất bản "Boston, MA, USA". Thân bài vẫn 70 trang. Bản trước khi sửa lưu ở scratchpad (v4_truoc_tltk.docx/.pdf).
+- Sửa quy-dinh-truong.md: ví dụ tên chương là "CĂN GIỮA" (bản scan p10), không phải căn trái.
+- Đã sửa trong v4 (16/12/2026), theo bảng định dạng trang 10 của quy định: 45 đoạn chữ cỡ 10 trong Bảng 5.1, 5.3, 5.6, A.22, A.24 nâng lên cỡ 12; mọi ô bảng (tiêu đề cột và cột số ở Bảng 1.2, 5.2–5.5, 5.7) chuyển về căn trái; chú thích (a)–(f) dưới Bảng 1.1 căn trái. Thân bài vẫn 70 trang. Bản trước khi sửa: scratchpad v4_truoc_bang.docx/.pdf.
+
+## Rà soát lần cuối theo quy định (16/12/2026)
+
+- Đạt: bìa phụ không khung; số trang ở chân trang căn giữa, cỡ 13; số La Mã bắt đầu từ phụ bìa (i).
+- Còn trống: 8 trang "[SINH VIÊN BỔ SUNG]" (QĐ giao đề tài, BM05, phiếu nhận xét/chấm, biên bản hội đồng, phiếu điểm, phiếu xác nhận điều chỉnh, BM11, xác nhận GVHD); ngày tháng ở Lời cam đoan.
+- Bìa chính chưa có khung, trong khi quy định nói phụ bìa "theo mẫu trang bìa nhưng không có khung" (mẫu BM07 không có trong bản scan).
+- Viết tắt chưa giải nghĩa ở lần dùng đầu (quy định p08): ECR, HTTP, HTTPS, IP, JSON, OIDC, PCM, RDS, SHA-256, SQL, UTC; AI, API, UML được giải nghĩa muộn hơn lần dùng đầu.
+- Đã sửa trong v4 (16/12/2026): thêm giải nghĩa "(tiếng Việt – tiếng Anh)" theo Danh mục từ viết tắt ở lần dùng đầu của AI, API, ECR, HTTP, HTTPS, IP, JSON, OIDC, PCM, RDS, SHA-256, SQL, UML, UTC; bỏ giải nghĩa lặp muộn của AI (mục 1.x) và UML. Thân bài vẫn 70 trang. Bản trước: scratchpad v4_truoc_viettat.docx/.pdf.
+- Rà soát câu mơ hồ và câu chỉ thẳng vào mã (16/12/2026): thân bài không còn tên tệp, tên lớp hay đường dẫn mã. Đã viết lại 28 chỗ dùng thuật ngữ cài đặt hoặc mô tả theo mã ở các mục 3.2.1, 3.2.2, 3.3.1, 3.3.3, 3.4.1, 3.4.3, 3.6.1, 3.8, 4.1, 4.6, 4.8, 5.5 và Bảng 5.1, 5.6, 5.7 (thuộc tính đánh dấu trên bộ điều khiển, bộ chặn EF Core, đối tượng yêu cầu, jsonb, uuid, clock skew, Data Protection, advisory lock, cột vector văn bản, STRtree, fill-extrusion, Dockerfile, EXPLAIN, 429/Retry-After, điểm cuối, bộ điều khiển quản trị). Thân bài vẫn 70 trang. Bản trước: scratchpad v4_truoc_vietlai.docx/.pdf. Bảng A.22, B.1, B.2 ở phụ lục giữ tên kỹ thuật theo quyết định trước.
+
+## Bỏ mục "Điều chỉnh phạm vi so với đề cương" (16/12/2026)
+
+- Theo yêu cầu người dùng: xoá tiêu đề mục và 8 đoạn (đoạn dẫn + 7 gạch đầu dòng) ở phần 3 của Mở đầu. Giữ câu "Sản phẩm được xây dựng dưới dạng ứng dụng web…", nay thuộc mục Phạm vi nghiên cứu.
+- Bỏ hai chỗ dẫn tới mục đã xoá: câu cuối đoạn đối chiếu đề cương ở mục 5.9 và đoạn "Ba phân hệ … như giải trình ở Mở đầu" ở Kết luận.
+- Thân bài còn 69 trang (tổng 149). Bản sao lưu: v4_truoc_bo_dieuchinh.*
+
+## Rà soát lần cuối sau khi bỏ mục điều chỉnh phạm vi (16/12/2026)
+
+- Đạt: trích dẫn [1]–[37] đúng thứ tự xuất hiện, đều được trích; 35 chú thích hình/bảng không trùng, đều được dẫn; mọi "mục x.y" trỏ tới mục có thật; không còn tên tệp mã, gạch dài, "chúng ta", "được … bởi", từ cảm tính; thân bài 69 trang.
+- Còn lại:
+  1. Đoạn trống thừa giữa hai đoạn "Ý nghĩa khoa học" (Mở đầu, trang 3).
+  2. Mục 3.8: "chỉ một bản sao thực hiện việc cập nhật lược đồ" → "chỉ một bản sao cập nhật lược đồ".
+  3. Câu "Sản phẩm được xây dựng dưới dạng ứng dụng web…" lặp ý với đoạn "Nội dung." ngay trên.
+  4. Lưu ý: Mục tiêu tổng quát (theo đề cương) có "giao dịch", phạm vi chỉ tới bước kết nối; sau khi bỏ mục điều chỉnh chỉ còn câu "Nền tảng hỗ trợ đến bước kết nối giữa hai bên" giải thích.
+- Báo giả của công cụ (không phải lỗi): câu bắt đầu "Hình 3.1 trình bày…" bị nhận nhầm là tên hình; "Đ" xếp sau "D" là đúng thứ tự chữ cái tiếng Việt; khoảng trắng quanh công thức toán.
+- Đã sửa cả 3 lỗi nhỏ (16/12/2026): bỏ đoạn trống ở "Ý nghĩa khoa học"; mục 3.8 "chỉ một bản sao cập nhật lược đồ"; gộp câu "không bao gồm ứng dụng di động" vào đoạn "Nội dung." và bỏ câu lặp. Thân bài vẫn 69 trang. Bản sao lưu: v4_truoc_sua3.*
+
+## Rà soát lần cuối sau khi sửa 3 lỗi nhỏ (16/12/2026)
+
+- Đạt: trích dẫn [1]–[37] đúng thứ tự; 35 chú thích hình/bảng không trùng, không dẫn hụt; tham chiếu mục đúng; không còn đoạn trống thừa, tên tệp mã, gạch dài, câu "được … bởi", "thực hiện việc"; PDF 149 trang, không lỗi tham chiếu trường; thân bài 69 trang.
+- Hai cụm lặp chữ đọc hơi vấp (chưa sửa): "quy trình trình bày ở mục 3.8 và 4.8" (Phạm vi nghiên cứu) và "đề nghị người dùng dùng bộ lọc thông thường" (mục 3.4, NFR-09).
+- Đã sửa hai cụm lặp chữ (16/12/2026): "quy trình được trình bày ở mục 3.8 và 4.8"; "đề nghị người dùng sử dụng bộ lọc thông thường". Thân bài 69 trang. Bản sao lưu: v4_truoc_sua2.*
+
+## Sửa theo nhận xét của giảng viên (17/12/2026)
+
+- Kẻ đủ viền cho cả 43 bảng: viền ngoài và đường kẻ trong cả ngang lẫn dọc.
+- Chuyển mục 1.5 "Công nghệ sử dụng và cơ sở lựa chọn" sang Chương 3, thành mục 3.2 "Lựa chọn công nghệ", đặt sau phần nguyên tắc và ràng buộc thiết kế. Bảng 3.2 có thêm cột "Yêu cầu đáp ứng" ghi mã FR, NFR, BR. Các mục 3.2–3.9 cũ thành 3.3–3.10; mọi tham chiếu đã được đổi theo.
+- Bỏ Chương 5 "Kiểm thử và đánh giá", thay bằng mục 4.9 ngắn: 4.9.1 Kiểm thử, 4.9.2 Đánh giá các chức năng trọng tâm (Bảng 4.1), 4.9.3 Giới hạn và mức độ hoàn thành mục tiêu. Đã xoá các bảng 5.1–5.6 và Hình 5.1; bỏ PPE10/PPE20 và RMSLE khỏi Danh mục từ viết tắt.
+- "Kết luận và kiến nghị" thành Chương 5 (5.1 Kết luận, 5.2 Hạn chế, 5.3 Kiến nghị và hướng phát triển). Đã sửa phần Bố cục, Phương pháp và mọi tham chiếu "Chương 5", "mục 5.x".
+- Đánh số lại trích dẫn IEEE theo thứ tự xuất hiện: [30] Mapbox thành [21], [21]–[29] thành [22]–[30].
+- Thân bài còn 61 trang, tổng 141 trang.
+- Bỏ tài liệu [3] (Luật Kinh doanh bất động sản 2023) theo góp ý của giảng viên. Cách trích "[3, Điều 4, 6 và 9]" gộp ba điều luật vào một chỗ. Điều 6 chỉ buộc doanh nghiệp công khai giấy tờ pháp lý, không nói về giá hay chi phí, nên không đỡ được ý của đoạn. Đoạn "Thông tin về giá và chi phí thiếu minh bạch" (mục 1.1) giờ dựa trên khảo sát ở mục 1.2.2 và tài liệu [1]. Tài liệu [4]–[37] được đánh số lại thành [3]–[36].
+- Bỏ viền dưới đậm (1,5 pt) ở hàng tiêu đề của mọi bảng (97 ô). Đưa mọi cạnh của 37 bảng về cùng nét mảnh 0,5 pt, như bảng lưới thông thường.
+
+## Rà soát sau tái cấu trúc (17/12/2026)
+
+- Đạt: 36 tài liệu được trích đủ, đúng thứ tự xuất hiện; mọi tham chiếu "mục x.y", "Bảng", "Hình" đều trỏ tới đề mục và chú thích có thật; PDF không có lỗi trường; thân bài 61 trang.
+- Đã sửa: Danh mục từ viết tắt "p50 / p95" thành "p95" (p50 không còn dùng sau khi rút gọn đánh giá). Gộp hai câu trùng ý ở 1.5 Tiểu kết.
+
+## Viết lại Mở đầu và đổi tên đề mục (17/12/2026)
+
+- Mở đầu: đánh số đề mục con (2.1, 2.2, 3.1, 3.2, 5.1, 5.2), đổi "Mục tiêu nghiên cứu" thành "Mục tiêu của đề tài", "Đối tượng và phạm vi nghiên cứu" thành "Đối tượng và phạm vi", "Bố cục của đồ án" thành "Bố cục của báo cáo". Viết lại mục tiêu tổng quát, mục tiêu cụ thể (giữ ba nhóm mục tiêu 1, 2, 3a, 3b của đề cương để khớp mục 4.9.3 và 5.1), đối tượng, phương pháp và ý nghĩa khoa học theo văn phong báo cáo kỹ thuật phần mềm.
+- 1.3.2 đổi thành "Tìm kiếm không gian theo thời gian di chuyển (Isochrone)"; viết lại đoạn đầu để nối lý thuyết với bài toán tìm nhà; bỏ thuật ngữ "vùng đẳng thời" (1.3.2, 1.4, 1.5), thống nhất dùng "vùng đi lại".
+- 2.3 đổi thành "Mô hình hóa và đặc tả ca sử dụng"; dòng Chương 2 ở Bố cục đổi theo.
+- 4.5 đổi thành "Xây dựng chỉ số giá rao bán bất động sản theo phương pháp Hedonic".
+- Phụ lục C đổi thành "Hình ảnh giao diện và kết quả thực nghiệm".
+- PDF: 0 lỗi trường, thân bài 61 trang, tổng 141 trang.
+- Đổi tên Phụ lục A thành "Tài liệu phân tích yêu cầu chi tiết", Phụ lục B thành "Tài liệu thiết kế hệ thống chi tiết" cho đồng bộ với Phụ lục C.
+
+## Rà soát lần cuối sau khi viết lại Mở đầu (17/12/2026)
+
+- Trích dẫn: 36 tài liệu, thứ tự IEEE đúng. Tham chiếu mục, bảng, hình: không hỏng. PDF: 0 lỗi trường.
+- Sửa: giải nghĩa AWS (Amazon Web Services) ở mục Phạm vi, 3D ở Lý do chọn đề tài, MdAPE ở ô đầu tiên dùng tới trong Bảng 4.1 (đoạn sau bảng chỉ còn viết tắt).
+- Sửa: tách câu dài ở gạch đầu dòng "Kiểm thử và thực nghiệm" (Phương pháp thực hiện).
+
+## Sửa lại Mở đầu: bỏ đề mục đánh số (17/12/2026)
+
+- Nhận xét yêu cầu Mở đầu không chia thành đề mục đánh số. Đã bỏ toàn bộ 17 đề mục và gạch đầu dòng phương pháp trong Mở đầu, viết thành văn xuôi liền mạch theo trình tự: lý do chọn đề tài, mục tiêu tổng quát và ba nhóm mục tiêu cụ thể (giữ danh sách 1, 2, 3 để khớp mục 4.9.3 và 5.1), đối tượng, phạm vi (nội dung, không gian, thời gian), phương pháp, ý nghĩa khoa học và thực tiễn, bố cục.
+- Mục lục chỉ còn một dòng "Mở đầu". Sửa lỗi in đậm cả dòng ở gạch đầu dòng Chương 2 và Chương 5 của phần bố cục.
+- PDF: 0 lỗi trường, thân bài 60 trang, tổng 140 trang.
+
+## Rà soát lần cuối sau khi bỏ đề mục ở Mở đầu (17/12/2026)
+
+- Trích dẫn 36/36, đúng thứ tự IEEE. Tham chiếu mục, bảng, hình: không hỏng. Không còn tên cũ (vùng đẳng thời, Bổ sung hiện thực, Chỉ số giá hedonic ở 4.5).
+- Viết tắt: đều giải nghĩa ở lần dùng đầu (SOLID có các nguyên lý viết bằng lời ngay trước). Viền bảng đều 0,5 pt. Không có đoạn in đậm cả đoạn ngoài trang bìa.
+- PDF: 140 trang, 0 lỗi trường, không có trang trống, không có đề mục hay tên bảng nằm cuối trang. Không cần sửa thêm.
+- Bố cục báo cáo (cuối Mở đầu): bỏ 5 gạch đầu dòng, viết thành một đoạn văn nối các chương theo mạch yêu cầu → thiết kế → hiện thực → kết luận. Thân bài vẫn 60 trang.
+
+## Dùng phần trang còn trống của thân bài (17/12/2026)
+
+- **Bỏ gạch đầu dòng:** 3.1.3 (năm nguyên tắc), 5.1 (đối chiếu mục tiêu) và 5.3 (năm hướng phát triển) chuyển sang đoạn văn liền mạch.
+- **Đặc tả ca sử dụng lên thân bài:** bảng UC02, nhóm UC07/UC17/UC09 và UC20 chuyển từ Phụ lục A lên mục 2.3.2 thành Bảng 2.5–2.7; Phụ lục A đánh số lại A.1–A.22.
+- **Minh chứng ở Chương 4:** chuyển 4 ảnh từ Phụ lục C vào thân bài, mỗi ảnh có đoạn dẫn: tổng chi phí cố định (Hình 4.2, mục 4.1), KiGi (Hình 4.4, mục 4.2), trang chỉ số giá (Hình 4.9, mục 4.5), hàng đợi kiểm duyệt (Hình 4.11, mục 4.7).
+- **Ảnh mới cho mục 4.3 (Hình 4.5):** phía người đăng tin xem nhu cầu ẩn danh phù hợp và nút Mời xem nhà. Chụp trên máy cục bộ với tài khoản chủ nhà demo, khổ 1440×900.
+- **Đánh số lại:** Hình 4.x (4.1–4.12) và Phụ lục C (C.1–C.20), kèm mọi chỗ dẫn chiếu.
+- **Kết quả kiểm tra:** thân bài 67 trang (trần 70), tổng 144 trang, không lỗi trường, 36/36 trích dẫn đúng thứ tự, không tham chiếu hỏng.
+- Rà soát lần cuối sau đợt này: tách 3 câu dài trong các đoạn mới viết (mục 4.1, 4.3, 4.5). Các cảnh báo còn lại đều là báo nhầm đã biết. Thân bài vẫn 67 trang, không lỗi trường.
+- 18/12/2026: đổi tên "3.2.1. Công nghệ theo yêu cầu" thành "3.2.1. Cơ sở lựa chọn công nghệ"; "Bảng 3.2. Công nghệ sử dụng và yêu cầu đáp ứng" thành "Bảng 3.2. Công nghệ của các thành phần hệ thống" (người dùng chọn).
+
+## Nhận xét của giảng viên về tên đề mục và thuật ngữ (18/12/2026)
+
+- **Đổi tên 56 đề mục** theo bảng đề xuất (Chương 1–5, Phụ lục A–C), gồm cả tên Chương 2 → "PHÂN TÍCH YÊU CẦU HỆ THỐNG".
+- **Mở đầu:** người dùng chọn giữ dạng văn xuôi, không thêm 6 đề mục như giảng viên gợi ý.
+- **Thống nhất thuật ngữ:**
+  - bộ lọc hợp nhất → bộ lọc dùng chung;
+  - chức năng/quy tắc/nhóm ca trọng tâm → chính;
+  - định giá tham khảo → ước tính giá bán tham khảo (cả tên UC03);
+  - lớp/mô hình lĩnh vực → miền nghiệp vụ;
+  - mã hạ tầng → hạ tầng dưới dạng mã (Infrastructure as Code);
+  - khoảng trống → hạn chế;
+  - tìm kiếm theo khả năng tiếp cận → tìm kiếm theo thời gian di chuyển.
+- **Bảng 4.1:** tên chức năng đổi cho khớp các mục ở Chương 4.
+- **Mục 10 của giảng viên:**
+  - Tóm tắt: "Tổng quan, đồ án" → "Nhìn chung, đồ án".
+  - Mở đầu Chương 1: bỏ câu nhắc cơ sở lựa chọn công nghệ.
+  - Đoạn dẫn Phụ lục C: bỏ câu nhắc hướng dẫn cài đặt.
+  - **Lỗi thật:** chú thích Phụ lục C còn giữ số cũ vì số hình bị tách thành nhiều đoạn chữ trong Word. Đã đánh số lại C.1–C.20 và khớp mọi đoạn dẫn.
+- **Drawio v7 (sửa thẳng theo yêu cầu):** trang 2, 4 ("Định giá tham khảo" → "Ước tính giá bán tham khảo") và trang 35 ("Bộ lọc hợp nhất" → "Bộ lọc dùng chung"). Đã xuất lại và thay vào Hình 2.2, Hình 3.3 và Hình A.2. Bản trước khi sửa lưu ở scratchpad `v7_truoc_sua_thuatngu.drawio`.
+- **Kết quả kiểm tra:** thân bài 67 trang, tổng 144, không lỗi trường, 36/36 trích dẫn đúng thứ tự.
+- Rà soát lần cuối (18/12/2026): thống nhất "định giá" → "ước tính giá"/"ước tính giá bán" ở 38 chỗ (mô hình, dịch vụ, trang, chức năng) cho khớp tên mục mới. Giữ "định giá" ở phần lý thuyết (định giá tự động, AVM, đề mục 1.3.4), tiêu chí khảo sát và tên tài liệu tham khảo. Hình B.16 đổi tên thành "Sơ đồ điều hướng của ứng dụng web" cho khớp mục B.4. Thân bài 67 trang, không lỗi trường, trích dẫn và tham chiếu đều đúng.
+
+## Tái cấu trúc Chương 2 và Chương 3 theo nhận xét giảng viên (18/12/2026)
+
+Thực hiện đúng đề xuất trong `tai-cau-truc-c2-c3.md` (đã được duyệt).
+
+- **Tên chương:** "CHƯƠNG 2: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG", "CHƯƠNG 3: THIẾT KẾ KIẾN TRÚC HỆ THỐNG".
+- **Chương 2:** gộp lớp miền và trạng thái tin thành 2.4; chuyển thiết kế chức năng (2.5.1–2.5.8), thiết kế hướng đối tượng (2.6), cơ sở dữ liệu (2.7), giao diện (2.8) từ Chương 3 sang.
+- **Chương 3:** 3.1 mục tiêu, nguyên tắc, ràng buộc; 3.2 công nghệ; 3.3 kiến trúc tổng thể; 3.4 máy chủ API (3.4.1–3.4.3); 3.5 tích hợp AI, bản đồ, học máy; 3.6 thời gian thực và tác vụ nền; 3.7 truy cập và lưu trữ dữ liệu; 3.8 bảo mật; 3.9 triển khai; 3.10 mở rộng, đánh đổi, giới hạn; 3.11 tiểu kết.
+- **Tách đoạn theo góc nhìn:** thời gian chờ Groq, token KiGi, ngắt mạch học máy chuyển sang 3.5; SOLID, Repository/Unit of Work, Bộ chuyển đổi chuyển sang 3.4.3; năm nguyên tắc cũ chia thành hai nguyên tắc chức năng (2.5.1) và ba nguyên tắc kiến trúc (3.1).
+- **Mục mới 3.5, 3.6, 3.7, 3.10** chỉ gom nội dung đã có trong báo cáo (Bảng quyết định kiến trúc, mục triển khai cũ, mục chức năng cũ); không thêm số liệu, chức năng hay kết quả mới.
+- **Đánh số lại:** Hình 3.3–3.7 → 2.5–2.9, Hình 3.8 → 3.3; Bảng 3.1 → 2.8, Bảng 3.2 → 3.1, Bảng 3.3 → 3.2; công thức (3.1) → (2.1). Đã sửa toàn bộ tham chiếu chéo trong Mở đầu, Chương 1, 4, Phụ lục B.
+- **Tài liệu tham khảo:** đánh số lại theo thứ tự trích mới (đổi số các mục cũ 21–30). Nội dung danh mục không đổi.
+- **Sửa kèm:** Bảng 2.8 (cũ 3.1) đổi "Khoảng trống" thành "Hạn chế"; giải nghĩa SQL chuyển về lần dùng đầu ở 2.5.2; Hình 2.9 (ERD) đặt sau đoạn giải thích chuẩn hóa để bớt khoảng trống.
+- **Kết quả kiểm tra:** thân bài 70 trang (đúng trần), tổng 147; không lỗi trường; 36/36 trích dẫn đúng thứ tự; mọi tham chiếu mục trỏ đúng đề mục. Bản trước khi tái cấu trúc lưu ở scratchpad `truoc_c23.docx`.
+- Rà soát sau tái cấu trúc (18/12/2026): 3.5 sửa câu viện dẫn "hai nguyên tắc ở mục 3.1" thành "nguyên tắc cô lập lỗi ở mục 3.1 và NFR-06" (3.1 không có nguyên tắc về khóa bí mật); 2.5.6 đổi "[11], [10]" thành "[10], [11]"; 3.10 bỏ ý lặp về khóa mã hóa (đã có ở 3.6, 3.7, 3.9); tách câu dài ở 3.1. Thân bài 70 trang, không lỗi trường, trích dẫn và tham chiếu đúng.
+- Mục lục (18/12/2026): dòng mục lục cấp 2 dài (1.1, 3.10) bị tràn xuống dòng và dòng tràn thụt bằng số mục. Đã đặt thụt treo cho kiểu toc 2 (dòng đầu 283, dòng tràn 850 twip) và toc 3 (dòng đầu 567, dòng tràn 1304 twip), nên dòng tràn thẳng hàng với chữ sau số mục. Vị trí dòng đầu và số trang không đổi; thân bài 70 trang.
+- Rà soát toàn bộ (19/12/2026): tách 22 câu dài nhất (từ 50 từ trở lên) ở Mở đầu, 1.3.3, tiểu kết Chương 1–4, 2.3.2, 2.5.5, 2.7.3, 3.1, 3.4.2, 3.4.3, 3.6, 3.9, 4.8, 5.3; không đổi nội dung, giữ nhãn mục tiêu (a), (b). Sửa 2 dấu chấm phẩy (chú thích Bảng khảo sát, đoạn Hình 4.5). Thu nhỏ Hình 2.7 còn 88% (13,6 × 15,0 cm) để hình lên cùng trang với đoạn dẫn, bỏ khoảng trống gần nửa trang. Các khoảng trống còn lại trước Hình 2.5, 2.9, 3.3 do hình lớn, chưa xử lý. Không lỗi trường, 36/36 trích dẫn đúng thứ tự, thân bài 70 trang. Bản trước khi đổi hình: scratchpad truoc_h27.docx.
+- Rà soát lập kế hoạch (19/12/2026): sửa cột "Mục" của Bảng 4.1 còn số mục cũ 3.4.1–3.4.7 thành 2.5.2–2.5.8 (sót từ đợt tái cấu trúc). Kế hoạch hoàn thiện ghi ở `ke-hoach-hoan-thien.md`.
+- Thực hiện kế hoạch hoàn thiện (19/12/2026):
+  - Tóm tắt viết lại còn 491 từ (trước 502), thay câu chung chung bằng số liệu đã có: MdAPE 17,44% so với 26,83%; 79% lên 91% trên bộ 43 câu; 381/381 ca tự động, 19/20 ca chức năng; bỏ "Nhìn chung".
+  - Bỏ "SHA-256" khỏi danh mục từ viết tắt (không dùng trong thân bài).
+  - 4.9.3 đổi tên "Giới hạn của đánh giá"; đoạn đối chiếu mục tiêu (trùng 5.1) thay bằng một câu dẫn sang 5.1. Sửa câu dẫn ở 5.1 và Mở đầu cho khớp.
+  - Mục 1.4 đổi tên "HƯỚNG TIẾP CẬN CỦA ĐỒ ÁN"; câu dẫn đầu Chương 1 bỏ "giải pháp đề xuất".
+  - Tách thêm khoảng 50 câu dài (từ 42 âm tiết), sửa 2 câu lỗi ngữ pháp sau khi tách. Còn 8 câu từ 42 âm tiết (đều là câu liệt kê), không còn câu từ 50 âm tiết.
+  - Rút gọn Mở đầu (bỏ câu "Cách triển khai này tạo cơ sở…", gọn câu Chương 3 trong bố cục) để thân bài về lại 70 trang.
+  - Kiểm tra: không lỗi trường, 36/36 trích dẫn đúng thứ tự, tham chiếu hợp lệ. Bản trước: scratchpad truoc_hoanthien.docx.
+- Rà soát lần cuối (19/12/2026): không phát hiện lỗi mới, không sửa gì. Không lỗi trường; 36/36 trích dẫn đúng thứ tự; tham chiếu hợp lệ; Tóm tắt 491 từ; danh mục viết tắt khớp thân bài; mục lục đã cập nhật tên 1.4 và 4.9.3; không còn câu từ 50 âm tiết; thân bài 70 trang, tổng 147 trang.
+- Thuật ngữ theo góp ý giảng viên (19/12/2026): "miền nghiệp vụ" đổi thành "mô hình hóa nghiệp vụ" / "mô hình lớp nghiệp vụ" ở 11 chỗ: đề mục 2.4, 2.4.1, A.7; chú thích Hình 2.3, A.14; Mở đầu, 1.3.6 (thêm "(domain model)" ở lần xuất hiện đầu), mở đầu và tiểu kết Chương 2, đoạn đầu 2.4.1, đoạn dẫn Hình A.14. Giữ "tầng miền" (domain layer) ở phần kiến trúc vì là khái niệm khác. Chữ trong ảnh drawio không có cụm này nên không phải xuất lại hình. Thân bài 70 trang. Bản trước: scratchpad truoc_mienv.docx.
+- Sửa lỗi chú thích Hình 2.3 (19/12/2026, người dùng phát hiện): lần đổi thuật ngữ trước làm mất trường đánh số SEQ trong chú thích, nên Word hiện "Sơ đồ lớp nghiệp vụ:3". Đã khôi phục đoạn chú thích từ bản trước (giữ trường SEQ) và chỉ bỏ chữ "miền". Danh mục hình 2.1–2.9 đúng thứ tự; cả 36 chú thích thân bài đều còn trường SEQ.
+- Bỏ văn phong tài liệu kỹ thuật (19/12/2026, theo yêu cầu người dùng): viết lại 17 chỗ. C.2 bỏ đường dẫn, tên notebook, "lần chạy Colab", tên tệp báo cáo mô hình; chú thích C.13–C.20 bỏ "(sổ tay 01/02)"; C.14 "lần chạy" → "quá trình huấn luyện"; 4.8 bỏ "nhánh", "mã commit", "chạy lại với nhãn"; 4.9.1 bỏ "lần chạy"; 4.4, 5.2, 5.3 "tệp" của bộ dữ liệu → "phần"; lời dẫn Phụ lục B, A.3, B.2 (ProblemDetails), B.11 (thêm tên tiếng Việt cho lớp). Giữ Bảng A.19, B.1, B.2 theo quyết định trước. Thân bài 70 trang. Bản trước: scratchpad truoc_vanphong.docx.
+- Ghi chú (19/12/2026): Tóm tắt và Mở đầu trong tệp hiện tại là bản được sửa trực tiếp trong Word sau lượt hoàn thiện (không phải bản 491 từ đã ghi ở trên). Tóm tắt hiện dài 564 từ, vượt mức 500. Đã thêm "(Amazon Web Services)" sau "AWS" ở Tóm tắt.
+- Rút gọn Tóm tắt (19/12/2026): từ 564 còn 483 từ, giữ nguyên ý và các khẳng định của bản người dùng sửa trong Word; gộp câu, bỏ chữ thừa và cụm "Nhìn chung". Bản trước: scratchpad truoc_tomtat.docx.
+- Rà soát lần cuối sau khi người dùng sửa Mở đầu và 1.3.6 trong Word (19/12/2026): sửa 15 chỗ trong hai phần này. Giải nghĩa viết tắt ở lần đầu trong thân bài (GIS, AI, UML, AWS, 3D) và bỏ giải nghĩa lặp UML ở 1.3.6; tách 7 câu từ 50 âm tiết; bỏ "góp phần" (3 chỗ), "một cách"; "giải pháp kỹ thuật" → "kỹ thuật". Kiểm tra tự động đạt, thân bài 70 trang. Bản trước: scratchpad truoc_modau2.docx.
+- Rà soát Phụ lục A và B (19/12/2026): viết lại 37 đoạn dẫn và ô bảng theo văn phong báo cáo (bỏ «include» trần, "gom", "chạm tới", "sống lâu", "nói chuyện trực tiếp", câu kiểu ghi chú); thống nhất thuật ngữ với thân bài: "tin đang sống" → "tin đang hoạt động", "chủ tin"/"chủ tòa"/"chủ nhà" → "người đăng tin", "người hỏi" → "người gửi yêu cầu", "người tìm" → "người tìm nhà", "vai" → "vai trò", "kiểm" → "kiểm tra", "tỉ lệ" → "tỷ lệ"; sửa lỗi "bất động rao bán"; tách 5 câu dài. Định danh trong đoạn văn B.4–B.12 được giữ kèm tên tiếng Việt. Định dạng: bỏ thuộc tính phông Consolas (eastAsia) ở 100 đoạn chữ, bỏ cỡ 11 pt ở 10 định danh trong đoạn văn, bỏ 18 ký tự U+200B ngoài bảng; giữ U+200B trong bảng để ngắt dòng. Giữ nguyên quy tắc nghiệp vụ, cột "Nơi hiện thực", Bảng B.1, B.2. Số hiệu hình A.1–A.14, B.1–B.19, bảng A.1–A.22, B.1–B.2 liên tục, đều được dẫn trước. Còn tồn: chữ trong ảnh sơ đồ A.9, A.11, B.3, B.5, B.6 vẫn có "đang sống", "chủ tin", "chủ nhà", "người hỏi". Bản trước: scratchpad truoc_plab.docx.
+- Sửa chữ trong sơ đồ (19/12/2026): drawio v7 trang 13 (Hình A.9: "tin đang sống" → "tin chưa đóng"/"tin đang hoạt động"), 15 (A.11: "chủ tin" → "người đăng tin"), 41 (B.5: "chủ tin", "người hỏi" → "người đăng tin", "người gửi yêu cầu"), 42 (B.6: "chủ tin" → "người đăng tin"). Giữ nguyên các chuỗi trong «» vì là chữ thật trên giao diện và thông báo của hệ thống (Hình B.3 "Mở cho chủ nhà mời", "Đang mở cho chủ nhà"; B.5 "Có người hỏi thuê", "Chủ nhà đã ghi nhận…"). Xuất lại 4 ảnh cùng kích thước, thay vào v4. Bản trước: scratchpad v7_truoc_thuatngu.drawio, truoc_anh_tn.docx.
+- Rà soát theo Quy định (19/12/2026): khổ A4 đứng, lề 3,5/2/2/2 cm ở cả 11 phần; Times New Roman 13, căn đều, giãn dòng 1,2, cách đoạn 6/6 pt; tên chương 14 in hoa đậm giữa; mục cấp 1 in hoa đậm, cấp 2 đậm, cấp 3 nghiêng; không đề mục nào có dấu câu cuối, không nhóm nào chỉ có một tiểu mục; tên bảng/hình 12 đậm, không dấu cuối, đánh số liên tục theo chương; chữ trong bảng 12, hàng tiêu đề đậm; chú thích nguồn 10 nghiêng; công thức thụt 2 cm, số (2.1); TLTK 12, 36/36 theo thứ tự IEEE; Tóm tắt 483 từ; thân bài 70 trang. Lỗi tìm thấy và đã sửa: phần Mở đầu không bắt đầu lại số trang (trang Mở đầu ghi 20, TLTK kết thúc ở 89); đã đặt phần này đánh số Ả Rập từ 1, nay Mở đầu = 1, TLTK kết thúc ở trang 70, phụ lục không đánh số. Còn chờ quyết định: thứ tự Danh mục từ viết tắt (quy định đặt sau Danh mục hình, ngay trước Mở đầu). Bản trước: scratchpad truoc_sotrang.docx.
+- Người dùng chọn chuyển theo quy định (19/12/2026): Danh mục từ viết tắt dời xuống sau Danh mục hình, ngay trước Mở đầu (trang xviii–xix). Thứ tự phần đầu: Tóm tắt, Mục lục, Danh mục bảng, Danh mục hình, Danh mục từ viết tắt. Số La Mã kết thúc ở cuối Danh mục từ viết tắt, Mở đầu = 1, thân bài 70 trang. Bản trước: scratchpad truoc_vt.docx.
+- Rà soát lần cuối toàn báo cáo (19/12/2026): sót thuật ngữ ở thân bài và Bảng 2.6, 2.7 đã sửa 22 chỗ: "người tìm" → "người tìm nhà", "người đăng" → "người đăng tin", "chủ tin" → "người đăng tin", "kiểm" → "kiểm tra", "gom tin" → "nhóm tin", "báo người…" → "thông báo cho người…", viết thường "người tìm nhà và người đăng tin" ở 3.x. Giữ U+200B trong URL của Tài liệu tham khảo để ngắt dòng. 35 câu trên 40 từ, phần lớn trong Mở đầu do người dùng viết, chưa tách. Kiểm tra: 36/36 trích dẫn đúng thứ tự, không tham chiếu hỏng, không lỗi trường, thân bài 70 trang. Bản trước: scratchpad truoc_cuoi.docx.
+- Người dùng chọn giữ nguyên các câu trên 40 từ (19/12/2026), không tách.
+- Căn chỉnh khung viền (19/12/2026): khung trang bìa trước đây sát chữ (cách 1 pt trên/dưới, 4 pt trái/phải), nay cách đều 12 pt cả bốn phía. Bỏ khung ở trang phụ bìa theo quy định ("Trang phụ bìa: theo mẫu trang bìa nhưng không có khung", p07). Xuất lại PDF (tệp PDF đã bị xóa trước đó). Bản trước: scratchpad truoc_khung.docx.
+- Người dùng yêu cầu thêm khung cho trang phụ bìa (19/12/2026): chép đúng khung của trang bìa (viền đôi, cách chữ 12 pt). Bật tùy chọn tài liệu "khung không bao đầu trang/chân trang" để khung phụ bìa không bao số trang "i"; hai khung nay trùng kích thước. Lưu ý: khác với dòng quy định "phụ bìa không có khung" (p07), đây là quyết định của người dùng. Bản trước: scratchpad truoc_khung2.docx.
+- Rà soát trước khi in (19/12/2026): đạt quy định về khổ giấy, lề, phông, đề mục, chú thích, đánh số trang (bìa không số; i–xix đến hết Danh mục từ viết tắt; 1–70 từ Mở đầu đến hết TLTK; phụ lục không số), 36/36 trích dẫn, Tóm tắt 483 từ; không có theo dõi thay đổi, ghi chú, chữ ẩn, chữ màu, trang trắng hay lỗi trường. Còn 8 trang giấy tờ hành chính chỉ có dòng giữ chỗ tô vàng "[SINH VIÊN BỔ SUNG: …]" (quyết định giao đề tài, BM05, phiếu nhận xét/chấm, biên bản hội đồng, phiếu điểm, phiếu điều chỉnh, BM11, xác nhận GVHD). 11 ảnh có độ phân giải in 96–142 dpi (Hình 4.1–4.3, 4.6, 4.8, C.12, C.14–C.18): vẫn đọc được, có thể hơi mờ.
+- Người dùng chọn xóa dòng giữ chỗ (19/12/2026): bỏ 8 dòng "[SINH VIÊN BỔ SUNG: …]" tô vàng; giữ trang và tiêu đề để kẹp bản giấy có chữ ký. Bản trước: scratchpad truoc_giucho.docx.
