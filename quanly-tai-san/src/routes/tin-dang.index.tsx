@@ -42,6 +42,7 @@ import {
 import { TravelTimeToOrigin } from "@/components/listings/TravelTimeToOrigin";
 import { useCommutePlace } from "@/hooks/useCommutePlace";
 import { distanceMeters } from "@/lib/mapEngine";
+import { createAnchorGate } from "@/lib/anchorGate";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { savedListingsApi } from "@/lib/api/engagement";
 import { useAuth } from "@/lib/auth/AuthContext";
@@ -843,18 +844,41 @@ function PublicListingsPage() {
   // Điểm neo ("làm ở Hàm Nghi"): tìm trên bản đồ rồi dùng đúng luồng tìm quanh điểm / theo thời
   // gian đi lại sẵn có. Chỉ trên bản đồ GL — kết quả geocoding và Isochrone của Mapbox phải
   // hiển thị trên bản đồ Mapbox.
+  //
+  // Câu hỏi từ trang chủ (?q=) và lượt bàn giao từ KiGi được xử lý trong effect lúc mở trang, tức
+  // trong closure của lần render đầu, khi bản đồ chưa báo mình chạy GL hay Leaflet. Vì vậy đọc
+  // loại bản đồ qua ref, và nếu chưa biết thì giữ điểm neo lại tới khi bản đồ sẵn sàng.
+  const mapEngineRef = useRef(mapEngine);
+  mapEngineRef.current = mapEngine;
+  const anchorGate = useRef(createAnchorGate<AssistantAnchor>()).current;
   const applyAnchor = async (a: AssistantAnchor | null) => {
-    if (!a) {
+    const action = anchorGate.offer(a, mapEngineRef.current);
+    if (action.kind === "clear") {
       if (centerFromAssistant.current) {
         clearMyLocationSearch();
         centerFromAssistant.current = false;
       }
       return;
     }
-    if (mapEngine !== "gl") {
-      toast.info(`Bản đồ đơn giản chưa hỗ trợ tìm quanh “${a.text}”.`);
+    if (action.kind === "defer") return;
+    if (action.kind === "unsupported") {
+      toast.info(`Bản đồ đơn giản chưa hỗ trợ tìm quanh “${action.anchor.text}”.`);
       return;
     }
+    await placeAnchor(action.anchor);
+  };
+  useEffect(() => {
+    if (!mapEngine) return;
+    const action = anchorGate.engineReady(mapEngine);
+    if (!action) return;
+    if (action.kind === "apply") void placeAnchor(action.anchor);
+    else if (action.kind === "unsupported")
+      toast.info(`Bản đồ đơn giản chưa hỗ trợ tìm quanh “${action.anchor.text}”.`);
+    // placeAnchor chỉ gọi setter của state, không cần theo dõi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapEngine]);
+
+  const placeAnchor = async (a: AssistantAnchor) => {
     const prox = searchCenter ?? { lat: DEFAULT_CENTER[0], lng: DEFAULT_CENTER[1] };
     const hit = await geocodeFirst(a.text, prox).catch(() => null);
     if (!hit) {
