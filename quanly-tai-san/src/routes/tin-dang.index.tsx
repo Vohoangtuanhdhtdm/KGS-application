@@ -74,6 +74,7 @@ import { AreaSearchBox } from "@/components/public/AreaSearchBox";
 import { adminUnitsApi } from "@/lib/api/adminUnits";
 import { useCompareList } from "@/hooks/useCompareList";
 import { formatCurrency } from "@/lib/format";
+import { rangeError } from "@/lib/inputChecks";
 import { CurrencyInput } from "@/components/CurrencyInput";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -474,7 +475,13 @@ function PublicListingsPage() {
   //
   // Bam vao mot tin roi quay lai: TanStack Query tra cache cho dung queryKey nen ca danh
   // sach da tai van con, khong bi keo ve dau trang.
+  // Khoảng ngược thì không gọi API (luôn ra 0 tin, và trong lúc đang gõ ô "Đến" khoảng thường
+  // ngược tạm thời) — báo cho người dùng biết phải đổi lại hai ô nào.
+  const filterError =
+    rangeError(priceMin, priceMax, "Giá") ?? rangeError(prop.areaMin, prop.areaMax, "Diện tích");
+
   const query = useInfiniteQuery({
+    enabled: !filterError,
     queryKey: ["public-listings", filters],
     queryFn: ({ pageParam }) => listingsApi.search({ ...filters, page: pageParam }),
     initialPageParam: 1,
@@ -1060,7 +1067,11 @@ function PublicListingsPage() {
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         {viewportKind !== "mobile" && (
           <p className="whitespace-nowrap text-sm text-muted-foreground tabular-nums">
-            {query.isLoading ? "Đang tải…" : `${totalCount} bất động sản`}
+            {filterError
+              ? "Kiểm tra lại bộ lọc"
+              : query.isLoading
+                ? "Đang tải…"
+                : `${totalCount} bất động sản`}
           </p>
         )}
         <div className="flex flex-wrap items-center gap-1">
@@ -1109,7 +1120,7 @@ function PublicListingsPage() {
       <DemandPulseLine type={type} city={city} district={district} />
       {/* Ít kết quả là lúc người tìm dễ bỏ đi nhất — và cũng là lúc đăng nhu cầu có ích nhất:
         căn hợp với họ có thể chưa được đăng, chủ nhà đăng sau sẽ tự tìm tới. */}
-      {!query.isLoading && totalCount < 5 && (
+      {!filterError && !query.isLoading && totalCount < 5 && (
         <div className="flex flex-col gap-2 rounded-lg border border-primary/30 bg-primary/[0.04] p-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
             <span className="font-medium">Chưa có nhiều căn phù hợp.</span> Đăng nhu cầu để chủ nhà
@@ -1192,6 +1203,9 @@ function PublicListingsPage() {
               }}
             />
           </div>
+          {rangeError(priceMin, priceMax, "Giá") && (
+            <p className="text-xs text-destructive">{rangeError(priceMin, priceMax, "Giá")}</p>
+          )}
         </PopoverContent>
       </Popover>
 
@@ -1301,7 +1315,11 @@ function PublicListingsPage() {
   // Skeleton phải dùng ĐÚNG lưới của danh sách thật. Trước đây nó cứng grid-cols-2 trong khi
   // danh sách thật đã chuyển sang container query — nên lúc dữ liệu về, bố cục nhảy từ 2 cột
   // sang 4 cột ngay trước mắt người dùng.
-  const listContent = query.isLoading ? (
+  const listContent = filterError ? (
+    <p role="alert" className="py-16 text-center text-sm text-destructive">
+      {filterError}
+    </p>
+  ) : query.isLoading ? (
     <div className="@container">
       <div className="grid grid-cols-1 gap-3 @5xl:grid-cols-2">
         {Array.from({ length: 8 }).map((_, i) => (
@@ -1419,7 +1437,7 @@ function PublicListingsPage() {
         <div className="h-full flex items-center justify-center text-sm text-muted-foreground bg-muted/30">
           <div className="text-center space-y-1">
             <MapPin className="h-8 w-8 mx-auto text-muted-foreground/40" />
-            <p>Chưa có tin nào hiển thị được trên bản đồ.</p>
+            <p>{filterError ?? "Chưa có tin nào hiển thị được trên bản đồ."}</p>
           </div>
         </div>
       ) : (

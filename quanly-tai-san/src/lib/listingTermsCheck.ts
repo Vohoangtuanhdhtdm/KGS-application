@@ -44,7 +44,7 @@ export function termsFieldErrors(terms: ListingTermsDto): Partial<Record<IntFiel
   return out;
 }
 
-/** Danh sách ngắn các ô sai, dùng trong thông báo "Bước 4: còn thiếu …". */
+/** Danh sách ngắn các ô sai, dùng trong thông báo "Bước 4: cần …". */
 export function termsProblems(terms: ListingTermsDto): string[] {
   return RULES.filter((r) => invalid(terms[r.field], r.min, r.max)).map((r) => r.short);
 }

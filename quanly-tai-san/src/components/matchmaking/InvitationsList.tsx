@@ -15,6 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { INVITATIONS_KEY, matchmakingApi, type SeekerInvitation } from "@/lib/api/matchmaking";
+import { toLocalInput, viewingTimeError } from "@/lib/inputChecks";
 import { formatListingPrice, listingsApi } from "@/lib/api/listings";
 import { getErrorMessage } from "@/lib/api/errors";
 import { formatCurrency, formatDateTime } from "@/lib/format";
@@ -158,6 +159,7 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
   const [accepting, setAccepting] = useState(false);
   const [message, setMessage] = useState("");
   const [when, setWhen] = useState("");
+  const whenError = viewingTimeError(when);
 
   const respond = useMutation({
     mutationFn: (accept: boolean) =>
@@ -271,9 +273,12 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
               <Input
                 id={`when-${inv.id}`}
                 type="datetime-local"
+                min={toLocalInput(new Date())}
                 value={when}
                 onChange={(e) => setWhen(e.target.value)}
+                aria-invalid={!!whenError}
               />
+              {whenError && <p className="text-xs text-destructive">{whenError}</p>}
             </div>
             <Textarea
               rows={2}
@@ -287,7 +292,11 @@ function InvitationCard({ inv }: { inv: SeekerInvitation }) {
               <Button variant="ghost" size="sm" onClick={() => setAccepting(false)}>
                 Huỷ
               </Button>
-              <Button size="sm" disabled={respond.isPending} onClick={() => respond.mutate(true)}>
+              <Button
+                size="sm"
+                disabled={respond.isPending || !!whenError}
+                onClick={() => respond.mutate(true)}
+              >
                 {respond.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
                 Gửi và nhận lời
               </Button>

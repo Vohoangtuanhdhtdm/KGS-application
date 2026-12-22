@@ -77,6 +77,15 @@ namespace kgs_api.Services
             if (listing.Status == ListingStatus.Closed)
                 throw new ConflictException("Tin đã đóng — không sửa được. Hãy đăng tin mới.");
 
+            InputRules.Defined(request.PosterType, "Tư cách người đăng");
+            InputRules.Defined(request.RentPaymentCycle, "Chu kỳ thanh toán");
+            InputRules.Defined(request.PropertyType, "Loại bất động sản");
+            InputRules.Price(request.Price);
+            InputRules.Area(request.Area);
+            InputRules.Description(request.Description);
+            InputRules.Terms(request.Terms, DateTime.UtcNow);
+            InputRules.Location(request.Latitude, request.Longitude);
+
             if (listing.Type == ListingType.Rent && request.RentPaymentCycle is null)
                 throw new ValidationFailedException("Tin cho thuê bắt buộc phải chọn chu kỳ thanh toán.");
 
@@ -129,6 +138,8 @@ namespace kgs_api.Services
 
         public async Task<PagedResult<PublicListingSummaryDto>> SearchPublicAsync(PublicListingSearchQuery query, CancellationToken ct = default)
         {
+            InputRules.Search(query);
+
             // Toa do phai dung truoc khi loc — GeometryFactory chi co o day, con
             // ListingSearchFilter thi cong dung cho ca job nen nen khong giu no.
             Point? origin = null;
@@ -145,7 +156,7 @@ namespace kgs_api.Services
 
             var total = await q.CountAsync(ct);
             var pageSize = Math.Clamp(query.PageSize, 1, 50);
-            var page = Math.Max(query.Page, 1);
+            var page = InputRules.Page(query.Page, pageSize);
 
             // Mặc định: có toạ độ thì gần nhất trước, không thì mới nhất trước.
             // "Nearest" mà không có toạ độ sẽ tự lùi về "Newest" — trả về thứ tự ngẫu nhiên
@@ -329,6 +340,16 @@ namespace kgs_api.Services
             CreateListingDirectRequest request, CancellationToken ct = default)
         {
             var userId = _currentUser.UserId;
+
+            InputRules.Defined(request.Type, "Loại tin");
+            InputRules.Defined(request.PosterType, "Tư cách người đăng");
+            InputRules.Defined(request.RentPaymentCycle, "Chu kỳ thanh toán");
+            InputRules.Defined(request.PropertyType, "Loại bất động sản");
+            InputRules.Price(request.Price);
+            InputRules.Area(request.Area);
+            InputRules.Description(request.Description);
+            InputRules.Terms(request.Terms, DateTime.UtcNow);
+            InputRules.Location(request.Latitude, request.Longitude);
 
             if (request.Type == ListingType.Rent && request.RentPaymentCycle is null)
                 throw new ValidationFailedException("Tin cho thuê bắt buộc phải chọn chu kỳ thanh toán.");
@@ -536,6 +557,9 @@ namespace kgs_api.Services
             if (imageCount == 0)
                 throw new ValidationFailedException("Cần ít nhất 1 ảnh trước khi gửi duyệt.");
 
+            if (listing.Title.Trim().Length < 10)
+                throw new ValidationFailedException("Tiêu đề cần ít nhất 10 ký tự.");
+
             if (string.IsNullOrWhiteSpace(listing.Description) || listing.Description.Trim().Length < 30)
                 throw new ValidationFailedException("Mô tả cần ít nhất 30 ký tự để người xem hiểu được tin.");
 
@@ -693,9 +717,6 @@ namespace kgs_api.Services
         private async Task ApplyPropertyFieldsAsync(
             Listing listing, UpdateListingRequest request, CancellationToken ct)
         {
-            if ((request.Latitude is null) != (request.Longitude is null))
-                throw new ValidationFailedException("Vị trí phải có đủ cả vĩ độ và kinh độ.");
-
             if (request.City is null && request.Area is null && request.PropertyType is null
                 && request.Latitude is null)
                 return;   // client không gửi phần này

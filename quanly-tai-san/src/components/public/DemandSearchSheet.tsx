@@ -8,6 +8,7 @@ import * as vietnamProvincesNs from "vietnam-provinces";
 import { toast } from "sonner";
 import type { ListingTypeCode } from "@/constants/enums";
 import { CurrencyInput } from "@/components/CurrencyInput";
+import { rangeError } from "@/lib/inputChecks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -125,6 +126,12 @@ export function DemandSearchSheet({
         return;
       }
       location = { kind: "myLocation", radiusKm: km };
+    }
+
+    const priceError = rangeError(priceMin, priceMax, "Giá");
+    if (priceError) {
+      toast.error(priceError);
+      return;
     }
 
     onApply({ type: demandType, priceMin, priceMax, bedroomsMin, location });

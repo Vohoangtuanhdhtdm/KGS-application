@@ -72,6 +72,7 @@ namespace kgs_api.Services
             // phải điều kiện khớp), lọc bỏ khoá tiện nghi lạ. Cất nguyên xi thứ client gửi
             // lên thì hai bộ lọc giống hệt nhau về nội dung lại khác nhau về JSON chỉ vì
             // người dùng đang đứng ở trang 2.
+            InputRules.Demand(request.Criteria, DateTime.UtcNow);
             var criteria = Sanitize(request.Criteria);
 
             var now = DateTime.UtcNow;

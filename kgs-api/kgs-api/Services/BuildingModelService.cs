@@ -1,6 +1,7 @@
 using System.Text.Json;
 using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
+using kgs_api.Domain.Rules;
 using kgs_api.Dtos;
 using kgs_api.Interfaces;
 using kgs_api.Repositories;
@@ -55,6 +56,7 @@ namespace kgs_api.Services
         {
             var asset = await OwnedAsync(assetId, ct);
             ValidateFootprint(req.Footprint);
+            InputRules.FootprintNear(req.Footprint, asset.Location?.Y, asset.Location?.X);
 
             asset.FootprintJson = JsonSerializer.Serialize(req.Footprint.Select(p => new[] { Math.Round(p[0], 7), Math.Round(p[1], 7) }));
             asset.Floors = req.Floors;
@@ -226,7 +228,7 @@ namespace kgs_api.Services
         /// 15 m² tới 0,2 km² (lớn hơn thì gần như chắc chắn là chọn nhầm cả một khu).</summary>
         public static void ValidateFootprint(List<double[]> ring)
         {
-            if (ring.Count < 3 || ring.Count > MaxFootprintPoints || ring.Any(p => p.Length != 2))
+            if (ring.Count < 3 || ring.Count > MaxFootprintPoints || ring.Any(p => p is null || p.Length != 2))
                 throw new ValidationFailedException($"Khung toà nhà phải có từ 3 đến {MaxFootprintPoints} điểm.");
             if (ring.Any(p => p[0] is < -180 or > 180 || p[1] is < -90 or > 90 || !double.IsFinite(p[0]) || !double.IsFinite(p[1])))
                 throw new ValidationFailedException("Khung toà nhà có toạ độ không hợp lệ.");
