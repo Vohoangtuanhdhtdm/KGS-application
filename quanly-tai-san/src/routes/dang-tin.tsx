@@ -22,6 +22,7 @@ import {
 import { assistantApi } from "@/lib/api/assistant";
 import { buildingsApi, type OwnerBuilding, type OwnerBuildingUnit } from "@/lib/api/buildings";
 import { getErrorMessage } from "@/lib/api/errors";
+import { propertyProblems } from "@/lib/inputChecks";
 import { termsProblems } from "@/lib/listingTermsCheck";
 import {
   AMENITIES,
@@ -515,8 +516,7 @@ function CreateListingPage() {
       out.push("chọn tỉnh/thành, quận/huyện, phường/xã");
     if (i === 0 && building && !unit) out.push("chọn căn trong toà nhà");
     if (i === 1) {
-      if (!(Number(area) > 0)) out.push("nhập diện tích");
-      if (!((price ?? 0) > 0)) out.push("nhập giá");
+      out.push(...propertyProblems({ ...facts, price }));
     }
     if (i === 2) {
       if (titleValue.trim().length < 10) out.push("tiêu đề từ 10 ký tự");
@@ -532,7 +532,7 @@ function CreateListingPage() {
         const p = stepProblems(i);
         if (p.length) {
           setStep(i);
-          toast.error(`Bước ${i + 1}: còn thiếu ${p.join(", ")}`);
+          toast.error(`Bước ${i + 1}: cần ${p.join(", ")}`);
           return;
         }
       }

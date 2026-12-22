@@ -1,6 +1,7 @@
 using kgs_api.Common;
 using kgs_api.Domain.Entity;
 using kgs_api.Domain.Entity.SubEntity;
+using kgs_api.Domain.Rules;
 using kgs_api.Dtos;
 using kgs_api.Interfaces;
 using kgs_api.Repositories;
@@ -153,9 +154,7 @@ namespace kgs_api.Services
                 FromUserId = userId,
                 ToUserId = listing.OwnerId,
                 Message = request.Message?.Trim(),
-                PreferredViewingAt = request.PreferredViewingAt is null
-                    ? null
-                    : DateTime.SpecifyKind(request.PreferredViewingAt.Value, DateTimeKind.Utc),
+                PreferredViewingAt = InputRules.ViewingTime(request.PreferredViewingAt, DateTime.UtcNow),
                 Status = InquiryStatus.New
             };
 
@@ -223,6 +222,7 @@ namespace kgs_api.Services
 
             // Converted thuộc luồng "chuyển thành khách thuê" của khu quản lý tài sản cũ — đã gỡ
             // cùng khu đó. Giá trị còn trong enum để không đổi nghĩa các số đã lưu.
+            InputRules.Defined(request.Status, "Trạng thái");
             if (request.Status == InquiryStatus.Converted)
                 throw new ValidationFailedException("Trạng thái này không còn được dùng.");
 

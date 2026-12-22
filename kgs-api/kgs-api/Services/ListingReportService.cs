@@ -35,6 +35,7 @@ namespace kgs_api.Services
 
         public async Task ReportAsync(string slug, CreateListingReportRequest request, CancellationToken ct = default)
         {
+            InputRules.Defined(request.Reason, "Lý do báo tin");
             var userId = _currentUser.UserId;
 
             var listing = await _listings.Query().AsNoTracking()
@@ -119,6 +120,7 @@ namespace kgs_api.Services
         public async Task<ResolveListingReportResultDto> ResolveAsync(
             Guid reportId, ResolveListingReportRequest request, CancellationToken ct = default)
         {
+            InputRules.Defined(request.Action, "Cách xử lý");
             var report = await _reports.Query().FirstOrDefaultAsync(r => r.Id == reportId, ct)
                 ?? throw new NotFoundException("Không tìm thấy báo cáo.");
 

@@ -15,6 +15,7 @@ import { getErrorMessage } from "@/lib/api/errors";
 import { formatCurrency } from "@/lib/format";
 import { comparePriceToBand } from "@/lib/priceBand";
 import { confidenceLabel } from "@/lib/confidenceLabel";
+import { valuationAreaError } from "@/lib/inputChecks";
 import { HowCalculated } from "@/components/common/HowCalculated";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { VietnamAddressPicker } from "@/components/assets/VietnamAddressPicker";
@@ -81,7 +82,8 @@ function ValuationPage() {
 
   const num = (s: string) => (s.trim() === "" ? null : Number(s));
   const areaN = Number(area);
-  const ready = !!city && !!district && areaN > 0;
+  const areaError = valuationAreaError(area);
+  const ready = !!city && !!district && areaN > 0 && !areaError;
 
   const estimate = useMutation({
     mutationFn: (body: ValuationRequest) => valuationApi.estimate(body),
@@ -184,7 +186,9 @@ function ValuationPage() {
                     value={area}
                     onChange={(e) => setArea(e.target.value.replace(/[^\d.]/g, ""))}
                     placeholder="Ví dụ: 80"
+                    aria-invalid={!!areaError}
                   />
+                  {areaError && <p className="text-xs text-destructive">{areaError}</p>}
                 </Field>
                 <Field id="dg-type" label="Loại hình">
                   <Select
@@ -260,8 +264,8 @@ function ValuationPage() {
             <fieldset className="space-y-2">
               <legend className="mb-1 text-sm font-semibold">So sánh với một mức giá</legend>
               <p className="-mt-1 text-xs text-muted-foreground">
-                Không bắt buộc. Nhập giá rao của một tin bạn quan tâm hoặc giá bạn định bán để biết mức
-                đó cao hơn, thấp hơn hay nằm trong khoảng giá tham khảo.
+                Không bắt buộc. Nhập giá rao của một tin bạn quan tâm hoặc giá bạn định bán để biết
+                mức đó cao hơn, thấp hơn hay nằm trong khoảng giá tham khảo.
               </p>
               <CurrencyInput
                 value={askPrice}
@@ -489,7 +493,8 @@ function ResultCard({
           </div>
         ) : r.confidence === "thấp" ? (
           <p className="rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
-            Khu vực này có ít căn tương tự để so sánh nên BigFortune chưa đối chiếu mức giá bạn nhập.
+            Khu vực này có ít căn tương tự để so sánh nên BigFortune chưa đối chiếu mức giá bạn
+            nhập.
           </p>
         ) : (
           <p className="rounded-lg bg-success/10 p-3 text-sm">
