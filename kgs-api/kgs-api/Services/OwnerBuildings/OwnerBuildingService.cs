@@ -104,6 +104,9 @@ namespace kgs_api.Services.OwnerBuildings
         {
             if (r.FirstUnitFloor > r.Floors)
                 throw new ValidationFailedException("Tầng bắt đầu có căn phải không cao hơn số tầng.");
+            InputRules.Defined(r.PropertyType, "Loại bất động sản");
+            InputRules.Area(r.UnitArea);
+            InputRules.Location(r.Latitude, r.Longitude);
 
             var userId = _currentUser.UserId;
             var city = AdministrativeNames.CanonicalCity(r.City)!;

@@ -22,6 +22,7 @@ import { savedSearchesApi, type SavedSearchCriteria } from "@/lib/api/savedSearc
 import { toastIfPendingReview } from "./demandToast";
 import { saveDemandDraft, withPostDemandFlag, type DemandDraft } from "@/lib/demandDraft";
 import { listingsApi } from "@/lib/api/listings";
+import { pastDateError, rangeError, toLocalInput } from "@/lib/inputChecks";
 import { CurrencyInput } from "@/components/CurrencyInput";
 import {
   Select,
@@ -111,6 +112,9 @@ export function PostDemandDialog({
     occupantsNum === null ||
     (Number.isInteger(occupantsNum) && occupantsNum >= 1 && occupantsNum <= 20);
 
+  const availableError = pastDateError(availableBy);
+  const budgetError = rangeError(base.priceMin, needsArea ? areaPriceMax : base.priceMax, "Giá");
+
   const fullCriteria = (): SavedSearchCriteria => ({
     ...base,
     ...(needsArea
@@ -149,7 +153,12 @@ export function PostDemandDialog({
   };
 
   const canSubmit =
-    name.trim().length > 0 && occupantsValid && (!needsArea || !!areaCity) && !post.isPending;
+    name.trim().length > 0 &&
+    occupantsValid &&
+    !availableError &&
+    !budgetError &&
+    (!needsArea || !!areaCity) &&
+    !post.isPending;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -241,12 +250,16 @@ export function PostDemandDialog({
               <Input
                 id="demand-available"
                 type="date"
+                min={toLocalInput(new Date()).slice(0, 10)}
                 value={availableBy}
                 onChange={(e) => setAvailableBy(e.target.value)}
+                aria-invalid={!!availableError}
               />
             </div>
           </div>
           {!occupantsValid && <p className="text-xs text-destructive">Số người ở từ 1 đến 20.</p>}
+          {availableError && <p className="text-xs text-destructive">{availableError}</p>}
+          {budgetError && <p className="text-xs text-destructive">{budgetError}</p>}
 
           <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={pets} onCheckedChange={(v) => setPets(v === true)} />

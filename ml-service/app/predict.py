@@ -164,14 +164,14 @@ class Model:
 
         if area_n == 0:
             notes.append(
-                "KGS chưa có tin đăng nào ở khu vực này để so — con số chỉ để tham khảo rất "
+                "BigFortune chưa có tin đăng nào ở khu vực này để so — con số chỉ để tham khảo rất "
                 "sơ bộ."
             )
             return "thấp", notes
 
         if area_n < _MIN_AREA_SAMPLE:
             notes.append(
-                f"KGS mới thấy {area_n} tin ở khu vực này, chưa đủ để biết rõ mặt bằng giá ở "
+                f"BigFortune mới thấy {area_n} tin ở khu vực này, chưa đủ để biết rõ mặt bằng giá ở "
                 "đây."
             )
             return "thấp", notes

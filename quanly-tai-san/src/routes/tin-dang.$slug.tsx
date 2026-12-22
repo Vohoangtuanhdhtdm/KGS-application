@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { inquiriesApi, savedListingsApi } from "@/lib/api/engagement";
+import { toLocalInput, viewingTimeError } from "@/lib/inputChecks";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -562,6 +563,7 @@ function EngagementActions({
   const [askOpen, setAskOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [viewingAt, setViewingAt] = useState("");
+  const viewingError = viewingTimeError(viewingAt);
 
   const save = useMutation({
     mutationFn: () =>
@@ -655,9 +657,12 @@ function EngagementActions({
               <Input
                 id="inquiry-time"
                 type="datetime-local"
+                min={toLocalInput(new Date())}
                 value={viewingAt}
                 onChange={(e) => setViewingAt(e.target.value)}
+                aria-invalid={!!viewingError}
               />
+              {viewingError && <p className="text-xs text-destructive">{viewingError}</p>}
             </div>
           </div>
 
@@ -665,7 +670,7 @@ function EngagementActions({
             <Button variant="ghost" onClick={() => setAskOpen(false)}>
               Huỷ
             </Button>
-            <Button disabled={ask.isPending} onClick={() => ask.mutate()}>
+            <Button disabled={ask.isPending || !!viewingError} onClick={() => ask.mutate()}>
               {ask.isPending ? "Đang gửi…" : "Gửi yêu cầu"}
             </Button>
           </DialogFooter>

@@ -236,6 +236,7 @@ namespace kgs_api.Services
                 throw new ConflictException("Tin này không còn hiển thị — chủ nhà có thể đã cho thuê.");
 
             var now = DateTime.UtcNow;
+            if (request.Accept) InputRules.ViewingTime(request.PreferredViewingAt, now);
             var target = request.Accept ? InvitationStatus.Accepted : InvitationStatus.Declined;
             Guid? newInquiryId = null;
 

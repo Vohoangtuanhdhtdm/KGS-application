@@ -96,6 +96,14 @@ namespace kgs_api.Common
 
                     await WriteProblemAsync(context, status, title, ex.Message);
                 }
+                // PostgreSQL không lưu được ký tự NUL (0x00) trong chữ: lỗi của dữ liệu gửi lên,
+                // không phải của máy chủ. Người dùng thường không gõ được, nhưng dán từ tệp thì có.
+                catch (Exception ex) when ((ex as Npgsql.PostgresException ?? ex.InnerException as Npgsql.PostgresException)
+                                           ?.SqlState == Npgsql.PostgresErrorCodes.CharacterNotInRepertoire)
+                {
+                    await WriteProblemAsync(context, StatusCodes.Status400BadRequest, "Bad Request",
+                        "Nội dung có ký tự không hợp lệ. Hãy gõ lại thay vì dán từ tệp khác.");
+                }
                 // Hai yêu cầu đồng thời cùng qua bước kiểm tra của dịch vụ (BR-01, mời trùng, gửi
                 // yêu cầu xem nhà trùng); chỉ mục duy nhất chặn yêu cầu ghi sau. Đó là xung đột
                 // nghiệp vụ (409), không phải lỗi máy chủ (500). Chỉ bắt đúng các ràng buộc đã
